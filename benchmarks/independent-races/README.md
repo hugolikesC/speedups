@@ -65,6 +65,29 @@ Review of the [development runner](https://github.com/hugolikesC/speedups/blob/6
 
 Read the [independent audit](AUDIT.md) for exact winner checks, cross-method time accounting and paired uncertainty calculations. In the original eight cases, the geometric mean ratio of direct to equal-weight timed execution was 1.13×, yet direct won six comparisons and spent less time in the sum of case medians. A small number of wins can dominate a summary statistic.
 
+## Independent workloads
+
+The [source hashes](sources.json) fix nine families of three requests each. Each family includes a direct method, two resumable methods and separate correctness checks.
+
+* [Counting documents containing two terms](I/README.md) · [Checks](I/check.py)
+* [Exact nonsingularity of one integer matrix](J/README.md) · [Checks](J/check.py)
+* [Total observed trip time](K/README.md) · [Checks](K/check.py)
+* [Overlap of two document masks](L/README.md) · [Checks](L/check.py)
+* [Peak demand from chronological logs](M/README.md) · [Checks](M/check.py)
+* [Two banks for a pipeline](N/README.md) · [Checks](N/check.py)
+* [Exact routes on occupancy maps](O/README.md) · [Checks](O/check.py)
+* [Strict ranks across two event streams](P/README.md) · [Checks](P/check.py)
+* [How many receipts do two logs share?](Q/README.md) · [Checks](Q/check.py)
+
+Run these commands from the repository root with Python 3.10 or newer. The audit reads the raw data without repeating the timings.
+
+~~~sh
+python3 -B benchmarks/independent-races/compare.py > first.json
+python3 -B benchmarks/independent-races/compare.py --repeat > second.json
+python3 -B benchmarks/independent-races/audit.py first.json
+python3 -B benchmarks/independent-races/report.py first.json second.json
+~~~
+
 ## Earlier cases used for development
 
 Use `--known` to reproduce the eight original examples. The new policy found the late log marker in 79 µs against 978 µs for direct containment. It lost on an absent marker and on the balanced routing request. The complete [measurements](known.json) include direct and isolated controls.
