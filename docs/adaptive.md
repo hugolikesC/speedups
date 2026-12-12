@@ -31,7 +31,7 @@ names = AdaptiveMap(lambda x: type(x).__name__, key=lambda x: (type(x), x))
 assert names([1, True, 1.0]) == ["int", "bool", "float"]
 ~~~
 
-A key function must itself be pure and defined for every input. Sampling may examine keys out of order. Exceptions from the main operation propagate. Avoid using `StopIteration` as a callback error. When the underlying map iterator consumes it, a length check raises `RuntimeError` instead of silently returning a partial batch. The last statistics then refer to the previous successful batch.
+A key function must itself be pure and defined for every input. Sampling may examine keys out of order. Exceptions from the main operation propagate. A callback raising `StopIteration` is treated as a `RuntimeError` so it cannot silently terminate a single batch or an outer iterator of batches. The last statistics then refer to the previous successful batch.
 
 ## Bounded streams
 

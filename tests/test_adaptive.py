@@ -118,6 +118,23 @@ class AdaptiveTests(unittest.TestCase):
                     op(rows)
             self.assertEqual(op.last.inputs, 0)
 
+    def test_nested_batches_cannot_end_silently(self):
+        def stop_at_two(x):
+            if x == 2:
+                raise StopIteration("unexpected end")
+            return x
+
+        for batches, job in (
+            ([[1], [2], [3]], AdaptiveMap(stop_at_two)),
+            ([[1], [1, 2], [3]], AdaptiveMap(abs, key=stop_at_two)),
+            ([[1], [1] * 64 + [2] + [1] * 64, [3]],
+             AdaptiveMap(stop_at_two, key=lambda x: x)),
+        ):
+            with patch("speedups.adaptive.perf_counter_ns", side_effect=[0, 1000, 100000]):
+                with self.assertRaisesRegex(RuntimeError, "StopIteration"):
+                    list(map(job, batches))
+            self.assertEqual(job.last.inputs, 1)
+
     def test_stream_keeps_work_bounded(self):
         seen = []
 

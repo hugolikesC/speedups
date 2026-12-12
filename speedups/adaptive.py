@@ -67,6 +67,14 @@ class AdaptiveMap(Generic[T, V]):
             yield from self(batch)
 
     def __call__(self, items: Iterable[T]) -> list[V]:
+        try:
+            return self._evaluate(items)
+        except StopIteration as exc:
+            # An outer map treats this sentinel as normal completion. A
+            # callback error must never discard the remaining batches.
+            raise RuntimeError("a callback raised StopIteration") from exc
+
+    def _evaluate(self, items: Iterable[T]) -> list[V]:
         seq = items if type(items) is list or type(items) is tuple else tuple(items)
         n = len(seq)
         fn, key = self._fn, self._key

@@ -10,6 +10,9 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 |---|---|---|
 | A batch of pure function calls with unknown repetition | [AdaptiveMap](docs/adaptive.md) | Calls have side effects or equal keys can give different answers |
 | Unknown number of future queries on the same data | [AdaptiveQuery](benchmarks/queries/README.md) | You already know which method is cheaper |
+| A single task with several resumable methods | [race](benchmarks/race/README.md) | A step could block or the answers might differ |
+| Different methods win for different request sizes | [Portfolio](labs/portfolio/README.md) | The same method usually wins |
+| Independent calls that might benefit from threads | [ThreadMap](labs/threadmap/README.md) | A function is unsafe to run concurrently |
 | Concurrent calls requesting the same data | [SingleFlight](docs/flight.md) | Keys almost never repeat |
 | Many percentile or count queries on a static series | [RangeIndex](docs/ranges.md) | Very short slices or one query |
 | Bookings, job queues and resource utilization | [IntervalIndex](docs/intervals.md) | You only need a single report |
@@ -29,9 +32,13 @@ assert total.last.evaluations == 2
 
 Version 0.6 measures a pilot of up to 64 items and checks up to 512 additional keys before deciding whether future work should be shared. For long inputs use the bounded [streaming interface](docs/adaptive.md).
 
-**Does it transfer?** On 11 [previously unseen workloads](benchmarks/holdout2/REPORT.md), the revised selector beat plain mapping six times and the fastest fixed alternative once. On two 1,024-item HTML batches the selector avoided the same 749 calls. When the expensive strings repeated, it finished in 0.37 ms versus 9.19 ms directly. When the expensive strings were unique, it took 3.20 ms versus 3.15 ms directly. Which work disappears matters more than a count of repetitions.
+**Does it transfer?** On 11 [previously unseen workloads](benchmarks/holdout2/REPORT.md), the revised selector beat plain mapping six times in each of two runs. It beat the fastest fixed alternative once in the first run and zero times in the second. On two 1,024-item HTML batches the selector avoided the same 749 calls. When the expensive strings repeated, it finished in 0.37 ms versus 9.19 ms directly. When the expensive strings were unique, it took 3.20 ms versus 3.15 ms directly. Which work disappears matters more than a count of repetitions.
 
 The [earlier results](reports/adaptive.md) and [test plan for a wider comparison](benchmarks/universal/README.md) explain how these experiments fit together.
+
+## Try two approaches on a single request
+
+[race](benchmarks/race/README.md) alternates between equivalent generators. Giving the first method nine turns for every turn spent on the second limits extra generator advances to at most one per nine steps of the first method. Step lengths can vary, so elapsed time has no such bound. On a generated log with a marker near the end, equal turns took 82 µs against 993 µs for ordinary byte containment. With no marker, the same policy took 2.22 ms against 1.02 ms for containment.
 
 ## Delay expensive setup
 
@@ -101,6 +108,8 @@ When the whole batch is known, grouping keys with a dictionary is a strong basel
 [Recorded measurements](benchmarks/flight-v04.json) include the platform, work counts and times. Each input block contains 131,080 bytes before compression. The script excludes input generation, warms each method, randomizes execution order and uses five timed trials. The results describe one host and workload.
 
 ## Run it yourself
+
+Use Python 3.10 or later. From a checkout, the core package runs directly with the standard library. To install it in a virtual environment, use `python3 -m pip install .`. The NumPy extension is optional and installs with `python3 -m pip install '.[numpy]'`.
 
 ~~~sh
 python3 -B -m unittest discover -s tests -v
