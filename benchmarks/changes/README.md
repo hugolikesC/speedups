@@ -92,6 +92,8 @@ slot as clean. The other seven methods return 5.
 This defect is reproducible on all three Python versions. The original
 outputs matched direct evaluation on the recorded inputs. The timing data
 remain available for audit. **E is disqualified under the full contract.**
+
+The [new comparison](retest/SUMMARY.md) preserves that failure and measures twelve secondary methods on twelve fresh streams. A [separate repair](retest/P/README.md) passed five reproductions. The original timings apply only to the original code.
 Its speed cannot support a recommendation. The [next test](retest/PLAN.md)
 specified no replacement for a failed primary method. All surviving
 methods in that test are secondary comparisons.

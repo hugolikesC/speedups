@@ -67,6 +67,8 @@ assert totals.stats.hits == 1
 
 [TrackedMap](docs/tracked.md) records the fields a request reads, including absent ones. Report every edit and use a deterministic function with shareable answers. The [package measurements](benchmarks/changes/package/RESULTS.md) on Python 3.15 include an import lookup that went from 9.54 ms to 2.34 ms. Checking previous reads on demand took 2.06 ms. Across twelve mixed workloads the mapper was slower overall. Prefer direct evaluation for cheap work or high churn.
 
+In the [fresh comparison of twelve methods](benchmarks/changes/retest/SUMMARY.md), a fixed check of the last inputs had the lowest total on all three interpreters. It beat direct evaluation on half of the Python 3.15 observations. The method selected in advance failed a [dashboard regression](benchmarks/changes/retest/P/README.md).
+
 ## Reorder checks on new data
 
 If three independent checks must all pass, reject rows cheaply before doing expensive work. On 63,626 lines of Python, [automatic filter ordering](benchmarks/filter-order/SUMMARY.md) cut a search for long annotated function signatures from 20.02 ms to 5.29 ms. A fixed order that checked the length first took 4.83 ms. On six new synthetic batches, the automatic method beat the original order three times and the fastest fixed order per batch zero times in each of two runs. Its [total on the six](benchmarks/filter-order/RESULTS.md) was about 19% lower than sticking with the original order.

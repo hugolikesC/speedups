@@ -71,6 +71,7 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 
 ## Supplementary methods and workloads
 
+- [Which edits justify checking previous work?](../benchmarks/changes/retest/SUMMARY.md)
 - [How much repeated work is hiding in an import?](../benchmarks/confirmation/G/SUMMARY.md)
 - [When does a repeated calculation pay for its lookup?](../benchmarks/confirmation/H/SUMMARY.md)
 - [Similar repeat rates, opposite results](../benchmarks/confirmation/N/SUMMARY.md)

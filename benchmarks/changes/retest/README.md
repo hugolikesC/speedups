@@ -50,3 +50,37 @@ python3 -B benchmarks/changes/retest/Q/check.py
 python3 -B benchmarks/changes/retest/audit/check.py
 python3 -B benchmarks/changes/retest/H/check.py
 ~~~
+
+## After opening
+
+[The final freeze](https://github.com/hugolikesC/speedups/commit/0ec402589c9fc5e316410b058933d7420063bd2d)
+locked all twelve eligible methods and the screens before the new tests.
+The streams cover [configuration and builds](C/README.md), [order
+costs](D/README.md), [meters and conveyors](K/README.md), [masks and
+icons](L/README.md), [guide and display edits](M/README.md) and [room and
+appointment requests](R/README.md). The [two additional views](N/README.md)
+use twelve editions of this public repository. The [diagnostic cases](P/README.md)
+and the later repair have no part in the timing roster.
+
+[Full comparison](RESULTS.md) · [Short report](SUMMARY.md)
+
+The fixed V method had the lowest total and the highest geometric score
+on each interpreter across the twelve streams. On Python 3.15 it took
+36.70 ms against 46.56 ms for direct evaluation and 36.85 ms for B.
+It beat direct on half the observations. Picking a fixed method per stream
+and seed with hindsight lowered the time to 29.22 ms. All figures are
+secondary comparisons. Several competing times are close.
+
+A [follow-up on cache capacity](budget/README.md) compares evaluator calls at 16 through 256 entries to offline bounds. It covers the initial and retest streams. It measures how much work eviction can cause even with the same edit log.
+
+~~~sh
+python3 -B benchmarks/changes/retest/report.py --check
+python3 -B benchmarks/changes/retest/report.py
+PYTHONHASHSEED=280173 python3 -B benchmarks/changes/retest/benchmark.py --stage streams > first.json
+PYTHONHASHSEED=280173 python3 -B benchmarks/changes/retest/benchmark.py --stage streams --repeat > second.json
+python3 -B benchmarks/changes/retest/benchmark.py --verify first.json
+~~~
+
+Replace `streams` with `source` for the Git pair. Regenerating those inputs
+requires local Git history. Rebuilding the reports and checking stored
+records needs no Git history or network access.
