@@ -1,5 +1,7 @@
 # Exact JSON validation for recurring local data
 
+The [calendar transfer test](TRANSFER.md) compares this validator, direct decoding, two caches and a new rolling method on complete schedules with insertions, edits and invalid records.
+
 Validate UTF-8 rows, inventory snapshots and sliding arrays using Python 3.10 or newer and its standard library. Identical rows reuse a boolean verdict. For distinct snapshots, the validator can check the changed fields and compare the rest exactly. A separate streaming guard can stop an invalid record before it finishes arriving.
 
 See the [measured results](SUMMARY.md) and [correctness argument](CORRECTNESS.md). The API returns decisions. It does not return decoded objects. It supports a deliberately small schema language.
