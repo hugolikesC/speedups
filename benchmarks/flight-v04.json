@@ -1,0 +1,77 @@
+{
+  "python": "3.15.3",
+  "system": "Darwin",
+  "architecture": "arm64",
+  "workers": 4,
+  "requests": 256,
+  "bytes_per_block": 131080,
+  "trials": 5,
+  "workloads": [
+    {
+      "distinct": 8,
+      "calls": {
+        "independent": 256,
+        "in_flight": 8,
+        "batch": 8,
+        "grouped": 8
+      },
+      "median_seconds": {
+        "independent": 0.013843,
+        "grouped": 0.0005129,
+        "in_flight": 0.0020103,
+        "batch": 0.0007245
+      },
+      "speed_vs_independent": {
+        "independent": 1.0,
+        "grouped": 26.991,
+        "in_flight": 6.886,
+        "batch": 19.108
+      },
+      "all_digests_match": true
+    },
+    {
+      "distinct": 64,
+      "calls": {
+        "in_flight": 64,
+        "grouped": 64,
+        "batch": 64,
+        "independent": 256
+      },
+      "median_seconds": {
+        "independent": 0.0141621,
+        "grouped": 0.00369,
+        "in_flight": 0.0059042,
+        "batch": 0.0050137
+      },
+      "speed_vs_independent": {
+        "independent": 1.0,
+        "grouped": 3.838,
+        "in_flight": 2.399,
+        "batch": 2.825
+      },
+      "all_digests_match": true
+    },
+    {
+      "distinct": 256,
+      "calls": {
+        "independent": 256,
+        "batch": 256,
+        "grouped": 256,
+        "in_flight": 256
+      },
+      "median_seconds": {
+        "independent": 0.0137235,
+        "grouped": 0.0137951,
+        "in_flight": 0.0179406,
+        "batch": 0.0192791
+      },
+      "speed_vs_independent": {
+        "independent": 1.0,
+        "grouped": 0.995,
+        "in_flight": 0.765,
+        "batch": 0.712
+      },
+      "all_digests_match": true
+    }
+  ]
+}

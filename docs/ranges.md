@@ -57,6 +57,8 @@ python3 -B benchmarks/ranges.py --numpy
 python3 -B benchmarks/ranges.py
 ~~~
 
+The first implementation produced the table below. The [updated measurements](../benchmarks/ranges-v04.json) and [paired comparison](../benchmarks/README.md) cover faster selection for small batches and faster building for mixed data.
+
 The [measurement file](../benchmarks/ranges.json) contains individual trials and checksums. With 32,768 integer durations and 1,316 distinct values, the routing buffers occupied 67,716 bytes. Wide windows crossed 8,266 to 24,433 observations. Short windows held 8 to 32 observations. Each method returned the same ordered list for the 50th, 90th and 99th percentiles in rotation.
 
 | End-to-end median in ms | One wide window | 256 short windows | 256 wide windows |

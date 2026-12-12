@@ -2,16 +2,31 @@
 
 Reusable algorithms for ordinary software, with differential tests and measured baselines. The examples run locally on generated data. The core package uses only the Python standard library.
 
-[Performance reports](reports/README.md) · [Experiment catalog](labs/README.md) · [Benchmarks](benchmarks)
+[Performance reports](reports/README.md) · [Experiment catalog](labs/README.md) · [Benchmarks](benchmarks/README.md)
 
 ## Choose by workload
 
 | Workload | Start here | When to skip it |
 |---|---|---|
+| A batch of pure function calls with unknown repetition | [AdaptiveMap](docs/adaptive.md) | Calls have side effects or equal keys can give different answers |
 | Concurrent calls requesting the same data | [SingleFlight](docs/flight.md) | Keys almost never repeat |
 | Many percentile or count queries on a static series | [RangeIndex](docs/ranges.md) | Very short slices or one query |
 | Bookings, job queues and resource utilization | [IntervalIndex](docs/intervals.md) | You only need a single report |
 | File changes, filters, arithmetic and scheduling | [Standalone experiments](labs/README.md) | Check each lab’s setup and baseline |
+
+## Decide when to reuse work
+
+~~~python
+import json
+from speedups import AdaptiveMap
+
+total = AdaptiveMap(lambda text: sum(json.loads(text)))
+answers = total(["[2, 3]", "[3, 4]", "[2, 3]"])
+assert answers == [5, 7, 5]
+assert total.last.evaluations == 2
+~~~
+
+The selector uses a short sample of the real input and chooses whether to keep sharing results. Across seven trials on a repetitive JSON workload it took 0.187 ms versus 38.62 ms for recomputation and 0.199 ms for grouping with a dictionary. On 100,000 cheap unique operations it took 1.44 ms versus 1.43 ms for direct mapping. The [eleven-workload comparison](reports/adaptive.md) includes shifting input distributions. For long inputs use the bounded [streaming interface](docs/adaptive.md).
 
 ## Summarize a job history
 
@@ -35,7 +50,7 @@ assert ticks.median_low(0, 4) == 8
 assert ticks.count(1, 6, 8, 90) == 3
 ~~~
 
-For 256 wide windows over 32,768 integer samples, rebuilding the index and answering every query took 42.33 ms in plain Python and 6.71 ms with the optional NumPy batch path. A NumPy histogram took 11.25 ms, NumPy partition took 39.27 ms and sorting each Python slice took 793.70 ms. **Sorting won on short windows.** The [guide](docs/ranges.md) includes a command-line example, measured tradeoffs and the [individual trials](benchmarks/ranges.json).
+For 256 wide windows over 32,768 integer samples, rebuilding the index and answering every query took 30.14 ms in plain Python and 3.33 ms with the optional NumPy batch path. A NumPy histogram took 9.25 ms, NumPy partition took 29.92 ms and sorting each Python slice took 339.93 ms. **Sorting won on short windows.** The [guide](docs/ranges.md) includes a command-line example, measured tradeoffs and the [individual trials](benchmarks/ranges-v04.json).
 
 ## Avoid repeated work
 
@@ -62,19 +77,19 @@ asyncio.run(main())
 
 From the repository root, Python 3.10 or later is enough to run this example. Install the package into a project with `python -m pip install .` or copy the [module](speedups/flight.py). See the [usage guide](docs/flight.md) for sharing boundaries, cancellation and caching.
 
-## What changed in a real workload
+## Shared reads of compressed data
 
 The [benchmark](benchmarks/flight.py) decompresses local zlib blocks and hashes the original data with SHA-256. Each method receives the same 256 keys in the same order and has four workers. Every digest is checked. Here are median speed ratios relative to a bounded parallel worker pool that performs one load per request.
 
 | Distinct keys | Independent loads | Shared loads | Group once with a dictionary | Join in flight | SingleFlight batch |
 |---:|---:|---:|---:|---:|---:|
-| 8 | 256 | 8 | 28.00× | 7.29× | 20.51× |
-| 64 | 256 | 64 | 2.86× | 2.76× | 3.52× |
-| 256 | 256 | 256 | 1.03× | 0.68× | 0.81× |
+| 8 | 256 | 8 | 26.99× | 6.89× | 19.11× |
+| 64 | 256 | 64 | 3.84× | 2.40× | 2.83× |
+| 256 | 256 | 256 | 1.00× | 0.77× | 0.71× |
 
 When the whole batch is known, grouping keys with a dictionary is a strong baseline and was fastest on the most repetitive input. In-flight sharing also works for callers that arrive separately. **For unique reads, prefer a plain worker pool.** The coordination costs extra time in that case.
 
-[Recorded measurements](benchmarks/flight.json) include the platform, work counts and times. Each input block contains 131,080 bytes before compression. The script excludes input generation, warms each method, randomizes execution order and uses five timed trials. The results describe one host and workload.
+[Recorded measurements](benchmarks/flight-v04.json) include the platform, work counts and times. Each input block contains 131,080 bytes before compression. The script excludes input generation, warms each method, randomizes execution order and uses five timed trials. The results describe one host and workload.
 
 ## Run it yourself
 

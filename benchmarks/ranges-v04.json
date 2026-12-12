@@ -1,0 +1,365 @@
+{
+  "python": "3.13.18",
+  "architecture": "arm64",
+  "system": "Darwin",
+  "numpy": "2.5.5",
+  "samples": 32768,
+  "trials": 5,
+  "seed": 1388,
+  "cases": [
+    {
+      "shape": "wide",
+      "window_count": 1,
+      "lengths": [
+        23377,
+        23377
+      ],
+      "values_across_windows": 23377,
+      "distinct": 1316,
+      "routing_bytes": 67716,
+      "checked_answers_sha256": "a2cb382e59002d59916ea6b36e2b8e8c114c9a6859b9b1ba128207f7475fe2a6",
+      "median_ms": {
+        "sort": 1.851416,
+        "index_build": 27.337708,
+        "index_warm": 0.008125,
+        "index_total": 27.875416,
+        "array_index_build": 2.864125,
+        "array_index_warm": 0.013125,
+        "array_index_total": 2.832917,
+        "partition_warm": 0.168917,
+        "partition_total": 0.7075,
+        "histogram_warm": 0.041542,
+        "histogram_total": 0.593291
+      },
+      "ratios": {
+        "sort_over_index_total": 0.066,
+        "sort_over_index_warm": 227.867,
+        "partition_over_index_total": 0.025,
+        "partition_over_array_index_total": 0.25,
+        "partition_over_index_warm": 20.79,
+        "partition_over_array_index_warm": 12.87,
+        "histogram_over_index_total": 0.021,
+        "histogram_over_array_index_total": 0.209,
+        "histogram_over_index_warm": 5.113,
+        "histogram_over_array_index_warm": 3.165,
+        "sort_over_array_index_total": 0.654,
+        "sort_over_array_index_warm": 141.06
+      },
+      "samples_ns": {
+        "sort": [
+          1897458,
+          1851416,
+          1768250,
+          2038083,
+          1799709
+        ],
+        "index_build": [
+          30352000,
+          27185833,
+          27337708,
+          29162500,
+          26386292
+        ],
+        "index_warm": [
+          10291,
+          7416,
+          8833,
+          6000,
+          8125
+        ],
+        "index_total": [
+          30528292,
+          26971625,
+          27068250,
+          28534041,
+          27875416
+        ],
+        "array_index_build": [
+          2967459,
+          2828292,
+          2757667,
+          2932750,
+          2864125
+        ],
+        "array_index_warm": [
+          13125,
+          10750,
+          18208,
+          18875,
+          9916
+        ],
+        "array_index_total": [
+          2875125,
+          2748417,
+          2846458,
+          2832917,
+          2663125
+        ],
+        "partition_warm": [
+          160125,
+          168917,
+          187375,
+          196584,
+          165375
+        ],
+        "partition_total": [
+          707500,
+          714708,
+          729916,
+          690667,
+          678291
+        ],
+        "histogram_warm": [
+          64208,
+          36584,
+          41542,
+          46417,
+          36833
+        ],
+        "histogram_total": [
+          597667,
+          543542,
+          635000,
+          593291,
+          554042
+        ]
+      }
+    },
+    {
+      "shape": "short",
+      "window_count": 256,
+      "lengths": [
+        8,
+        32
+      ],
+      "values_across_windows": 5178,
+      "distinct": 1316,
+      "routing_bytes": 67716,
+      "checked_answers_sha256": "2aa956c679baf24dbeac4d134bfa240b7cdac03ec5d16949261ff2aaea150ece",
+      "median_ms": {
+        "sort": 0.214792,
+        "index_build": 27.98625,
+        "index_warm": 0.983083,
+        "index_total": 28.722333,
+        "array_index_build": 2.869958,
+        "array_index_warm": 0.250209,
+        "array_index_total": 3.233583,
+        "partition_warm": 0.291667,
+        "partition_total": 0.833875,
+        "histogram_warm": 0.910791,
+        "histogram_total": 1.398333
+      },
+      "ratios": {
+        "sort_over_index_total": 0.007,
+        "sort_over_index_warm": 0.218,
+        "partition_over_index_total": 0.029,
+        "partition_over_array_index_total": 0.258,
+        "partition_over_index_warm": 0.297,
+        "partition_over_array_index_warm": 1.166,
+        "histogram_over_index_total": 0.049,
+        "histogram_over_array_index_total": 0.432,
+        "histogram_over_index_warm": 0.926,
+        "histogram_over_array_index_warm": 3.64,
+        "sort_over_array_index_total": 0.066,
+        "sort_over_array_index_warm": 0.858
+      },
+      "samples_ns": {
+        "sort": [
+          237375,
+          248834,
+          211333,
+          196125,
+          214792
+        ],
+        "index_build": [
+          29057083,
+          27891833,
+          28228750,
+          26879209,
+          27986250
+        ],
+        "index_warm": [
+          1022667,
+          1029292,
+          970334,
+          924583,
+          983083
+        ],
+        "index_total": [
+          27366291,
+          42792208,
+          28559917,
+          29122250,
+          28722333
+        ],
+        "array_index_build": [
+          2835417,
+          4263875,
+          2869958,
+          2772167,
+          2950666
+        ],
+        "array_index_warm": [
+          340958,
+          207458,
+          250209,
+          239625,
+          369542
+        ],
+        "array_index_total": [
+          3006375,
+          3386958,
+          3494208,
+          3009791,
+          3233583
+        ],
+        "partition_warm": [
+          274125,
+          380291,
+          291667,
+          298917,
+          286458
+        ],
+        "partition_total": [
+          963041,
+          839125,
+          828291,
+          816250,
+          833875
+        ],
+        "histogram_warm": [
+          778375,
+          925667,
+          952875,
+          826167,
+          910791
+        ],
+        "histogram_total": [
+          1398333,
+          1751875,
+          1369333,
+          1351250,
+          1417000
+        ]
+      }
+    },
+    {
+      "shape": "wide",
+      "window_count": 256,
+      "lengths": [
+        8266,
+        24433
+      ],
+      "values_across_windows": 4274010,
+      "distinct": 1316,
+      "routing_bytes": 67716,
+      "checked_answers_sha256": "38e18f47e406656ae03d77db7e2e2c7f9fc41d421a1caefc7f06bfbb33013d46",
+      "median_ms": {
+        "sort": 339.931709,
+        "index_build": 28.015292,
+        "index_warm": 1.10875,
+        "index_total": 30.1425,
+        "array_index_build": 2.966167,
+        "array_index_warm": 0.310167,
+        "array_index_total": 3.333,
+        "partition_warm": 26.361083,
+        "partition_total": 29.916042,
+        "histogram_warm": 7.547541,
+        "histogram_total": 9.247959
+      },
+      "ratios": {
+        "sort_over_index_total": 11.277,
+        "sort_over_index_warm": 306.59,
+        "partition_over_index_total": 0.992,
+        "partition_over_array_index_total": 8.976,
+        "partition_over_index_warm": 23.775,
+        "partition_over_array_index_warm": 84.99,
+        "histogram_over_index_total": 0.307,
+        "histogram_over_array_index_total": 2.775,
+        "histogram_over_index_warm": 6.807,
+        "histogram_over_array_index_warm": 24.334,
+        "sort_over_array_index_total": 101.99,
+        "sort_over_array_index_warm": 1095.963
+      },
+      "samples_ns": {
+        "sort": [
+          383396834,
+          403917125,
+          338772917,
+          339931709,
+          328114334
+        ],
+        "index_build": [
+          27147792,
+          30218333,
+          28015292,
+          31424125,
+          26327709
+        ],
+        "index_warm": [
+          1204125,
+          1124625,
+          1108750,
+          1069042,
+          992958
+        ],
+        "index_total": [
+          29316042,
+          34049291,
+          30142500,
+          34076459,
+          27397833
+        ],
+        "array_index_build": [
+          2957875,
+          4943625,
+          2966167,
+          2806666,
+          2989416
+        ],
+        "array_index_warm": [
+          616041,
+          237625,
+          246416,
+          458708,
+          310167
+        ],
+        "array_index_total": [
+          3362708,
+          7526750,
+          3333000,
+          2900750,
+          3010375
+        ],
+        "partition_warm": [
+          25723167,
+          32834916,
+          26361083,
+          33096125,
+          24890250
+        ],
+        "partition_total": [
+          30123000,
+          29916042,
+          32087125,
+          25394792,
+          25286208
+        ],
+        "histogram_warm": [
+          7129500,
+          7547541,
+          7577792,
+          9585375,
+          6930375
+        ],
+        "histogram_total": [
+          7938583,
+          9316167,
+          9505333,
+          9247959,
+          7589959
+        ]
+      }
+    }
+  ]
+}

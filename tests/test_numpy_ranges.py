@@ -49,6 +49,21 @@ class ArrayTests(unittest.TestCase):
                     self.assertTrue(np.array_equal(q, old))
                 self.assertEqual(tree.kth_numpy(np.zeros((0, 3), dtype=np.int32)), [])
 
+    def test_mixed_and_grouped_routes(self):
+        rng = random.Random(1313)
+        for n in (2047, 2048, 8192):
+            original = [i % 71 for i in range(n)]
+            for data in (original, sorted(original), [rng.randrange(2**61) for _ in range(n)]):
+                tree = RangeIndex.from_numpy(np.array(data, dtype=np.int64))
+                self.assertEqual(tree._layers, RangeIndex(data)._layers)
+                rows = [(0, n, i) for i in range(17)]
+                for size in (1, 16, 17):
+                    query = np.array(rows[:size], dtype=np.uint64)
+                    self.assertEqual(tree.kth_numpy(query), sorted(data)[:size])
+                    with self.assertRaises(IndexError):
+                        query[-1, 2] = n
+                        tree.kth_numpy(query)
+
     def test_unbounded_scalar_values(self):
         tree = RangeIndex([-10**100, 0, 10**200, 2])
         self.assertEqual(tree.kth_numpy(np.array([[0, 4, 3]])), [10**200])

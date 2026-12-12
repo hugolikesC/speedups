@@ -1,6 +1,7 @@
 import asyncio
 import unittest
 from collections import Counter
+from unittest.mock import patch
 
 from speedups import SingleFlight
 
@@ -179,6 +180,53 @@ class FlightTests(unittest.IsolatedAsyncioTestCase):
             await pool.get_many([])
         await pool.aclose()
         self.assertEqual(pool.stats.active, 0)
+
+    async def test_batch_snapshots_and_generators(self):
+        ready, go = asyncio.Event(), asyncio.Event()
+
+        async def read(key):
+            ready.set()
+            await go.wait()
+            return None if not key else key * 10
+
+        async with SingleFlight(read, concurrency=2) as pool:
+            keys = [1, 2, 2, 0, 1]
+            waiting = asyncio.create_task(pool.get_many(keys))
+            await ready.wait()
+            keys[:] = [93]
+            go.set()
+            self.assertEqual(await waiting, [10, 20, 20, None, 10])
+            self.assertEqual(await pool.get_many(x for x in [2, 0, 0, 1, 2]),
+                             [20, None, None, 10, 20])
+            self.assertEqual(await pool.get_many(()), [])
+            self.assertEqual(await pool.get_many(iter(())), [])
+            self.assertEqual(pool.stats.batch_duplicates, 4)
+            self.assertEqual(pool.stats.started, 6)
+
+    async def test_expired_recent_value_loses_to_live_older_value(self):
+        calls = Counter()
+
+        async def read(k):
+            calls[k] += 1
+            return calls[k]
+
+        loop = asyncio.get_running_loop()
+        clock = [loop.time()]
+        async with SingleFlight(read, max_entries=2, ttl=0.005) as pool:
+            with patch.object(loop, "time", new=lambda: clock[0]):
+                self.assertEqual(await pool.get("a"), 1)
+                clock[0] += 0.004
+                self.assertEqual(await pool.get("b"), 1)
+                self.assertEqual(await pool.get("a"), 1)
+                clock[0] += 0.002
+                self.assertEqual(await pool.get("c"), 1)
+                self.assertEqual(await pool.get("b"), 1)
+                self.assertEqual(await pool.get("a"), 2)
+                self.assertEqual(pool.stats.cached, 2)
+                pool.invalidate("b")
+                self.assertEqual(await pool.get("b"), 2)
+                pool.clear()
+                self.assertEqual(pool.stats.cached, 0)
 
     async def test_invalid_options(self):
         for params in ({"concurrency": 0}, {"max_entries": 0}, {"ttl": -1}, {"ttl": float("nan")}):

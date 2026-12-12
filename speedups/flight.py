@@ -63,6 +63,9 @@ class SingleFlight(Generic[K, V]):
         self._current: dict[K, _Flight[V]] = {}
         self._tasks: set[asyncio.Task[V]] = set()
         self._cache: OrderedDict[K, tuple[float, V]] = OrderedDict()
+        # With a uniform TTL, completion order is also expiration order.
+        # It can differ from recency when an old result is read again.
+        self._expiry: OrderedDict[K, None] = OrderedDict()
         self._started = self._joined = self._hits = self._failures = self._duplicates = 0
 
     def _bind(self) -> asyncio.AbstractEventLoop:
@@ -86,12 +89,14 @@ class SingleFlight(Generic[K, V]):
         self._bind()
         self._current.pop(key, None)
         self._cache.pop(key, None)
+        self._expiry.pop(key, None)
 
     def clear(self) -> None:
         """Detach all running reads without cancelling existing waiters."""
         self._bind()
         self._current.clear()
         self._cache.clear()
+        self._expiry.clear()
 
     async def _run(self, key: K) -> V:
         # Also register the task before calling user code under eager task factories.
@@ -105,10 +110,17 @@ class SingleFlight(Generic[K, V]):
                 raise
         entry = self._current.get(key)
         if self._ttl and entry is not None and entry.task is asyncio.current_task():
-            self._cache[key] = (asyncio.get_running_loop().time() + self._ttl, value)
-            self._cache.move_to_end(key)
-            if len(self._cache) > self._max:
-                self._cache.popitem(last=False)
+            now = asyncio.get_running_loop().time()
+            if len(self._cache) >= self._max:
+                oldest = next(iter(self._expiry))
+                if self._cache[oldest][0] <= now:
+                    self._expiry.popitem(last=False)
+                    del self._cache[oldest]
+                else:
+                    evicted, _ = self._cache.popitem(last=False)
+                    del self._expiry[evicted]
+            self._cache[key] = (now + self._ttl, value)
+            self._expiry[key] = None
         return value
 
     def _finished(self, key: K, task: asyncio.Task[V]) -> None:
@@ -135,6 +147,7 @@ class SingleFlight(Generic[K, V]):
                     self._hits += 1
                     return stored[1]
                 del self._cache[key]
+                del self._expiry[key]
         entry = self._current.get(key)
         if entry is None or entry.task.done():
             task = loop.create_task(self._run(key))
@@ -164,21 +177,28 @@ class SingleFlight(Generic[K, V]):
             raise RuntimeError("SingleFlight is closed")
         if asyncio.current_task() in self._tasks:
             raise RuntimeError("a loader cannot wait on its own SingleFlight pool")
-        positions: dict[K, list[int]] = {}
-        result: list[V | None] = []
-        for key in keys:
-            positions.setdefault(key, []).append(len(result))
-            result.append(None)
-        self._duplicates += len(result) - len(positions)
-        queue = iter(positions.items())
+        order: list[int] | None = None
+        original: tuple[K, ...] = ()
+        if type(keys) in (list, tuple):
+            # A list can change while the workers await I/O. Snapshot its order.
+            original = tuple(keys)
+            pending: dict[K, object] = dict.fromkeys(original)
+            self._duplicates += len(original) - len(pending)
+        else:
+            # A generator may create a new, large equal object for every duplicate.
+            # Retain one key and one shared ordinal per distinct value.
+            slots: dict[K, int] = {}
+            order = [slots.setdefault(key, len(slots)) for key in keys]
+            self._duplicates += len(order) - len(slots)
+            pending = cast(dict[K, object], slots)
+        queue = iter(pending)
 
         async def worker() -> None:
-            for key, indices in queue:
-                value = await self.get(key)
-                for index in indices:
-                    result[index] = value
+            for key in queue:
+                # Replacing an existing value leaves iteration order unchanged.
+                pending[key] = await self.get(key)
 
-        workers = [asyncio.create_task(worker()) for _ in range(min(self._limit, len(positions)))]
+        workers = [asyncio.create_task(worker()) for _ in range(min(self._limit, len(pending)))]
         try:
             await asyncio.gather(*workers)
         finally:
@@ -187,7 +207,12 @@ class SingleFlight(Generic[K, V]):
                     task.cancel()
             if workers:
                 await asyncio.gather(*workers, return_exceptions=True)
-        return cast(list[V], result)
+        # Every placeholder has been replaced after a successful gather.
+        values = cast(dict[K, V], pending)
+        if order is None:
+            return [values[k] for k in original]
+        distinct = list(values.values())
+        return [distinct[i] for i in order]
 
     async def aclose(self) -> None:
         """Stop accepting work and await cancellation of all underlying tasks."""

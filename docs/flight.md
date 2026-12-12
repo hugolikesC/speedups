@@ -18,6 +18,8 @@ Use this for idempotent reads. Independent random samples, writes, metered per-u
 
 Failures go to current waiters and are never cached. Cancelling one waiter leaves the others running. When the last waiter leaves, the pool requests cancellation of the loader. Underlying OS threads or remote operations may continue after local cancellation. A batch that fails cancels its own outstanding workers.
 
+When the cache fills, an expired entry is removed before a live entry can be evicted. Successful hits change recency without extending the lifetime. The cached count may include expired slots until they are encountered or replaced.
+
 ## Interpret the measurements
 
 The limit controls active loader calls across the pool. Use a bounded producer if millions of individual requests might otherwise be submitted at once. Cancelling a task cannot guarantee that an operation in an external process has stopped.

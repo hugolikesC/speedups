@@ -4,9 +4,12 @@ These short reports describe the workload, the actual comparison and the point a
 
 ## Installable package
 
+- [Choosing when to reuse work](adaptive.md) tests one selector across unrelated workloads.
 - [Sharing simultaneous reads](flight.md) covers independent calls, grouping and a plain worker pool.
 - [Exact range queries](ranges.md) compares sorting, selection, histograms and a wavelet matrix.
 - [Utilization from booking histories](intervals.md) compares clipped sweeps, sparse tables and blocks.
+
+The [paired comparison](../benchmarks/README.md) measures newer implementations alongside the original package on the same machine.
 
 ## Standalone experiments
 

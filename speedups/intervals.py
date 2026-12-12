@@ -40,12 +40,17 @@ class _Peaks:
         p, q = first >> _SHIFT, last >> _SHIFT
         if q <= p + 1:
             return max(self.data[first:last + 1])
-        p += 1
-        # The interior [p, q) is covered by two possibly overlapping dyadic ranges.
-        level = (q - p).bit_length() - 1
+        # Two overlapping groups cover all complete interior blocks. A boundary
+        # fragment can only improve the result if its full block can do so.
+        level = (q - p - 1).bit_length() - 1
         row = self.levels[level]
-        return max(max(self.data[first:p << _SHIFT]), max(self.data[q << _SHIFT:last + 1]),
-                   row[p], row[q - (1 << level)])
+        best = max(row[p + 1], row[q - (1 << level)])
+        blocks = self.levels[0]
+        if blocks[p] > best:
+            best = max(best, max(self.data[first:(p + 1) << _SHIFT]))
+        if blocks[q] > best:
+            best = max(best, max(self.data[q << _SHIFT:last + 1]))
+        return best
 
 
 class IntervalIndex:
@@ -112,13 +117,15 @@ class IntervalIndex:
         if not times or a == b or b <= times[0] or a >= times[-1]:
             return _EMPTY
         i = bisect_right(times, a) - 1
-        j = bisect_left(times, b) - 1
         if i < 0:
             a, i = times[0], 0
         depth = self._depth
-        first, last = depth[i], depth[j]
-        if i == j:
-            return Utilization(first, first * (b - a), b - a if first else 0, first)
+        first = depth[i]
+        # The earlier bounds check guarantees i is before the final endpoint.
+        if b <= times[i + 1]:
+            return Utilization(first, first * (b - a), b - a, first) if first else _EMPTY
+        j = bisect_left(times, b, i + 2) - 1
+        last = depth[j]
         # The left state includes arrivals and departures at a. The right state
         # excludes all events at b. Integrate partial segments at both ends.
         left, right = a - times[i], b - times[j]

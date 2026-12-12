@@ -15,10 +15,12 @@ from speedups import IntervalIndex
 
 def direct(rows, a, b):
     # One clipped sweep. Sort end events ahead of any starts at the same time.
+    if a >= b:
+        return 0, 0, 0, 0
     edges = []
     total = 0
     for x, y in rows:
-        if x < b and a < y:
+        if x < b and a < y and x < y:
             lo, hi = max(a, x), min(y, b)
             total += hi - lo
             edges.extend(((lo, 1), (hi, -1)))

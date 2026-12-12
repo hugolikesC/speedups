@@ -185,7 +185,13 @@ class RangeIndex:
             split = n - int(totals[-1]) - int(counts[-1])
             result._layers.append((split, prefix, words))
             if shift:
-                ranks = np.concatenate((ranks[~right], ranks[right]))
+                # Mixed masks tend to favor integer gathers. Already grouped bits
+                # favor direct Boolean slices. This probe only affects speed.
+                if n >= 2048 and np.count_nonzero(right[1:513] != right[:512]) >= 32:
+                    ranks = np.concatenate((ranks[np.flatnonzero(~right)],
+                                            ranks[np.flatnonzero(right)]))
+                else:
+                    ranks = np.concatenate((ranks[~right], ranks[right]))
         return result
 
     def kth_numpy(self, queries) -> list[int]:
@@ -196,9 +202,10 @@ class RangeIndex:
                 or queries.shape[1] != 3 or queries.dtype.kind not in "iu"
                 or isinstance(queries, np.ma.MaskedArray)):
             raise TypeError("expected an integer ndarray with shape (queries, 3)")
-        if len(queries) == 0:
-            return []
         raw = np.asarray(queries)
+        # For small batches, scalar rank queries avoid setting up many ufuncs.
+        if len(raw) <= 16:
+            return [self.kth(i, j, k) for i, j, k in raw.tolist()]
         if raw.min() < 0 or raw.max() > self._size:
             raise IndexError("invalid range or rank")
         i, j, k = np.ascontiguousarray(raw.T, dtype=np.intp)
