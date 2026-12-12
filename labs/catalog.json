@@ -233,6 +233,14 @@
       "1"
     ]
   },
+  "shared_search": {
+    "description": "Searching from both ends without repeating work",
+    "requires": "Python 3.9+",
+    "bench": [
+      "--repeat",
+      "3"
+    ]
+  },
   "streaming": {
     "description": "Chunked SSE, log and JSON Lines parsing with incremental aggregates",
     "requires": "Python 3.10+, optional C11",

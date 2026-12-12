@@ -40,6 +40,7 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 - [Reuse work when a data pipeline changes](../labs/replay/SUMMARY.md) · [Code and commands](../labs/replay/README.md)
 - [Faster BM25 search on local text](../labs/retrieval/SUMMARY.md) · [Code and commands](../labs/retrieval/README.md)
 - [Faster batch packing under two resource limits](../labs/scheduling/SUMMARY.md) · [Code and commands](../labs/scheduling/README.md)
+- [Search both ends and cover each position once](../labs/shared_search/SUMMARY.md) · [Code and commands](../labs/shared_search/README.md)
 - [When does a streaming parser pay off?](../labs/streaming/SUMMARY.md) · [Code and commands](../labs/streaming/README.md)
 - [Group repeating records without expanding their joint period](../labs/structured/SUMMARY.md) · [Code and commands](../labs/structured/README.md)
 - [Fast-forwarding a binary tape program](../labs/tape/SUMMARY.md) · [Code and commands](../labs/tape/README.md)

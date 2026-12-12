@@ -26,6 +26,7 @@ Each folder includes its own implementation, correctness checks, workload genera
 | [replay](replay/README.md) | Reusing unchanged steps in local data pipelines | Python 3.10+ |
 | [retrieval](retrieval/README.md) | Local BM25 text search with exact ranking and score checks | Python 3.10+, optional C++ |
 | [scheduling](scheduling/README.md) | Offline packing, quota-aware scheduling and result recovery | Python 3.10+ |
+| [shared_search](shared_search/README.md) | Searching from both ends without repeating work | Python 3.9+ |
 | [streaming](streaming/README.md) | Chunked SSE, log and JSON Lines parsing with incremental aggregates | Python 3.10+, optional C11 |
 | [structured](structured/README.md) | Lossless JSON compaction and selective table reads | Python 3.10+ |
 | [tape](tape/README.md) | Fast-forwarding deterministic binary read/write programs | Python 3.10+ and C++17 with 128-bit integers |
