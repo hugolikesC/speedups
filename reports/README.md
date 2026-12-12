@@ -94,6 +94,7 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 - [When every file changes](replacements.md) · [Generate controlled Git histories](../labs/history/live/churn/README.md)
 - [A one-GiB job in a much smaller worker](live-next.md) · [Memory and timing evidence](../labs/history/live/next/limits/RESULTS.md)
 - [Counting two bytes at once](bytes.md) · [Git sessions, buffers and primed files](../labs/history/live/next/scan/RESULTS.md)
+- [A complete JSON document after every change](../benchmarks/record-output/SUMMARY.md) · [Methods and results](../benchmarks/record-output/README.md)
 - [How far does the 223× result travel?](../labs/arithmetic/TRANSFER_SUMMARY.md)
 - [Exact minimum and maximum filters for image windows](../labs/image_windows/TRANSFER_SUMMARY.md)
 - [When a timetable change can skip route searches](../labs/replay/TRANSFER_SUMMARY.md)

@@ -258,6 +258,8 @@ def main():
         run("-bb", folder + "/compare.py", "--audit")
         generated_report(folder, "tables.py", "RESULTS.md")
     run(records + "/verification/check.py")
+    run("-bb", records + "/edits/trial.py", "--audit")
+    generated_report(records + "/edits", "tables.py", "RESULTS.md")
     generated_report(records + "/transfer", "tables.py", "RESULTS.md")
     order = records + "/verification"
     generated_report(order, "trial.py", "RESULTS.txt", "--report",
