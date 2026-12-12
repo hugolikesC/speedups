@@ -2,6 +2,8 @@
 
 Run these from a source checkout. The tables below link to raw measurements. Several scripts use `--json` to emit data. Timing differences between separate sessions can reflect changing system load. Use paired comparisons to isolate code changes. No external services or private data are involved.
 
+For a saved check under `batched-cache` or `changes` that pins the original package, insert `tools/historical.py` between the Python flags and script path. The [replay guide](archive/README.md) explains the source check and the temporary copy. The full verifier handles it automatically.
+
 | Workload | Command | Recorded data |
 |---|---|---|
 | Check the native writer against application specialists | `python3 -B benchmarks/pipeline/accelerated/tables.py` | [44 new streams](pipeline/accelerated/RESULTS.md) · [Fresh processes](pipeline/accelerated/startup/RESULTS.md) |

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from functools import partial
 import json
 import os
 from pathlib import Path
@@ -51,26 +52,99 @@ def documents():
     print(f"Checked {len(summaries)} short reports and {links} local links", flush=True)
 
 
-def run(*args):
+def run(*args, root=ROOT):
     print("+ python -B", *args, flush=True)
     env = os.environ.copy()
     env.pop("PYTHONOPTIMIZE", None)
     env.pop("PYTHONPATH", None)
-    subprocess.run([sys.executable, "-B", *args], cwd=ROOT, env=env, check=True)
+    subprocess.run([sys.executable, "-B", *args], cwd=root, env=env, check=True)
 
 
-def generated_report(study, script, file, *args):
+def generated_report(study, script, file, *args, root=ROOT):
     """Check the published tables from raw trials with no new measurements."""
-    stored = (ROOT / study / file).read_text(encoding="utf-8")
+    stored = (root / study / file).read_text(encoding="utf-8")
     env = os.environ.copy()
     env.pop("PYTHONOPTIMIZE", None)
     env.pop("PYTHONPATH", None)
     env["PYTHONIOENCODING"] = "utf-8"
     computed = subprocess.check_output(
-        [sys.executable, "-B", study + "/" + script, *args], cwd=ROOT,
+        [sys.executable, "-B", study + "/" + script, *args], cwd=root,
         text=True, encoding="utf-8", env=env)
     if computed.rstrip() != stored.rstrip():
         raise ValueError(f"Tables in {study}/{file} differ from the audited data")
+
+
+def archived(args, run, generated_report):
+    """Keep the old source checks intact without modifying the checkout."""
+    batches = "benchmarks/batched-cache"
+    run(batches + "/check.py")
+    for part in ("A", "O", "P", "Q", "S", "H"):
+        run(f"{batches}/{part}/check.py")
+    run(batches + "/lifetime/check.py")
+    generated_report(batches + "/cycle", "report.py", "RESULTS.md")
+    generated_report(batches + "/cycle", "width.py", "WIDTH.md")
+    for part in ("B", "C", "D", "E", "F", "R", "G", "I", "J", "K", "L", "M", "greedy"):
+        run(f"{batches}/{part}/check.py")
+    run(batches + "/N/check.py", "--synthetic")
+    run(batches + "/report.py", "--check")
+    run(batches + "/measure.py", "--verify", batches + "/apps-16-315-131047.json", "--replay")
+    run(batches + "/package/compare.py", "--check")
+    generated_report(batches, "report.py", "RESULTS.md")
+    generated_report(batches, "certify.py", "BOUNDS.md")
+    generated_report(batches + "/package", "report.py", "RESULTS.md")
+    native_cache = batches + "/native"
+    run(native_cache + "/transfer/check.py")
+    run(native_cache + "/audit_native.py", *(["--replay"] if args.native else []))
+    generated_report(native_cache, "report.py", "RESULTS.md")
+    run(native_cache + "/sensitivity/check.py")
+    generated_report(native_cache + "/sensitivity", "sensitivity.py", "RESULTS.md")
+    if args.native:
+        run(native_cache + "/runner.py", "--screen", "--check-roster")
+        run("-I", native_cache + "/install/check.py")
+        run("-bb", "-X", "dev", native_cache + "/tax/check.py")
+    confirmed = native_cache + "/confirmation"
+    for part in "ABCDEFGHIJKLMNOPQRS":
+        run(f"{confirmed}/{part}/check.py")
+    run(confirmed + "/drive.py", "--check")
+    run(confirmed + "/check.py")
+    generated_report(confirmed, "report.py", "RESULTS.md")
+    generated_report(confirmed, "memory.py", "MEMORY.md")
+    if args.native:
+        run(confirmed + "/drive.py", "--replay")
+    stress = native_cache + "/stress"
+    run(stress + "/trial.py", "--check")
+    run(stress + "/report.py", "--check")
+    generated_report(stress, "report.py", "RESULTS.md")
+    if args.native:
+        run("-bb", "-X", "dev", native_cache + "/trim/check.py")
+        run(stress + "/trial.py", "--replay")
+    run("benchmarks/changes/check.py")
+    run("benchmarks/changes/Q/check.py")
+    run("benchmarks/changes/check_dashboard.py")
+    generated_report("benchmarks/changes", "report.py", "RESULTS.md")
+    run("benchmarks/changes/trie/check.py")
+    run("benchmarks/changes/package/check_package.py")
+    generated_report("benchmarks/changes/package", "report.py", "RESULTS.md")
+    run("-bb", "-m", "unittest", "discover", "-s", "tests", "-p", "test_validated.py")
+    run("benchmarks/changes/validated/compare.py", "--check")
+    run("benchmarks/changes/validated/compare.py", "--verify",
+        "benchmarks/changes/validated/retest-315-451719.json")
+    generated_report("benchmarks/changes/validated", "report.py", "RESULTS.md")
+    run("benchmarks/changes/retest/P/check_repair.py")
+    run("benchmarks/changes/retest/Q/check.py")
+    run("benchmarks/changes/retest/H/check.py")
+    run("benchmarks/changes/retest/budget/budget.py", "--check")
+    retest = "benchmarks/changes/retest"
+    run(retest + "/lookahead/check.py")
+    run(retest + "/lookahead/counts.py", "--check")
+    run(retest + "/window/check.py")
+    run(retest + "/window/check_pairs.py")
+    run(retest + "/weighted/check.py", "--quick")
+    generated_report(retest + "/weighted", "charges.py", "CHARGES.md")
+    run(retest + "/clocks/compare.py", "--check")
+    generated_report(retest + "/clocks", "report.py", "RESULTS.md")
+    run("benchmarks/changes/retest/report.py", "--check")
+    generated_report("benchmarks/changes/retest", "report.py", "RESULTS.md")
 
 
 def main():
@@ -176,75 +250,9 @@ def main():
     run("benchmarks/sampling/review/fees.py")
     run("benchmarks/sampling/review/pairs.py")
     run("benchmarks/check_balance.py")
-    batches = "benchmarks/batched-cache"
-    run(batches + "/check.py")
-    for part in ("A", "O", "P", "Q", "S", "H"):
-        run(f"{batches}/{part}/check.py")
-    run(batches + "/lifetime/check.py")
-    generated_report(batches + "/cycle", "report.py", "RESULTS.md")
-    generated_report(batches + "/cycle", "width.py", "WIDTH.md")
-    for part in ("B", "C", "D", "E", "F", "R", "G", "I", "J", "K", "L", "M", "greedy"):
-        run(f"{batches}/{part}/check.py")
-    run(batches + "/N/check.py", "--synthetic")
-    run(batches + "/report.py", "--check")
-    run(batches + "/measure.py", "--verify", batches + "/apps-16-315-131047.json", "--replay")
-    run(batches + "/package/compare.py", "--check")
-    generated_report(batches, "report.py", "RESULTS.md")
-    generated_report(batches, "certify.py", "BOUNDS.md")
-    generated_report(batches + "/package", "report.py", "RESULTS.md")
-    native_cache = batches + "/native"
-    run(native_cache + "/transfer/check.py")
-    run(native_cache + "/audit_native.py", *(["--replay"] if args.native else []))
-    generated_report(native_cache, "report.py", "RESULTS.md")
-    run(native_cache + "/sensitivity/check.py")
-    generated_report(native_cache + "/sensitivity", "sensitivity.py", "RESULTS.md")
-    if args.native:
-        run(native_cache + "/runner.py", "--screen", "--check-roster")
-        run("-I", native_cache + "/install/check.py")
-        run("-bb", "-X", "dev", native_cache + "/tax/check.py")
-    confirmed = native_cache + "/confirmation"
-    for part in "ABCDEFGHIJKLMNOPQRS":
-        run(f"{confirmed}/{part}/check.py")
-    run(confirmed + "/drive.py", "--check")
-    run(confirmed + "/check.py")
-    generated_report(confirmed, "report.py", "RESULTS.md")
-    generated_report(confirmed, "memory.py", "MEMORY.md")
-    if args.native:
-        run(confirmed + "/drive.py", "--replay")
-    stress = native_cache + "/stress"
-    run(stress + "/trial.py", "--check")
-    run(stress + "/report.py", "--check")
-    generated_report(stress, "report.py", "RESULTS.md")
-    if args.native:
-        run("-bb", "-X", "dev", native_cache + "/trim/check.py")
-        run(stress + "/trial.py", "--replay")
-    run("benchmarks/changes/check.py")
-    run("benchmarks/changes/Q/check.py")
-    run("benchmarks/changes/check_dashboard.py")
-    generated_report("benchmarks/changes", "report.py", "RESULTS.md")
-    run("benchmarks/changes/trie/check.py")
-    run("benchmarks/changes/package/check_package.py")
-    generated_report("benchmarks/changes/package", "report.py", "RESULTS.md")
-    run("-bb", "-m", "unittest", "discover", "-s", "tests", "-p", "test_validated.py")
-    run("benchmarks/changes/validated/compare.py", "--check")
-    run("benchmarks/changes/validated/compare.py", "--verify",
-        "benchmarks/changes/validated/retest-315-451719.json")
-    generated_report("benchmarks/changes/validated", "report.py", "RESULTS.md")
-    run("benchmarks/changes/retest/P/check_repair.py")
-    run("benchmarks/changes/retest/Q/check.py")
-    run("benchmarks/changes/retest/H/check.py")
-    run("benchmarks/changes/retest/budget/budget.py", "--check")
-    retest = "benchmarks/changes/retest"
-    run(retest + "/lookahead/check.py")
-    run(retest + "/lookahead/counts.py", "--check")
-    run(retest + "/window/check.py")
-    run(retest + "/window/check_pairs.py")
-    run(retest + "/weighted/check.py", "--quick")
-    generated_report(retest + "/weighted", "charges.py", "CHARGES.md")
-    run(retest + "/clocks/compare.py", "--check")
-    generated_report(retest + "/clocks", "report.py", "RESULTS.md")
-    run("benchmarks/changes/retest/report.py", "--check")
-    generated_report("benchmarks/changes/retest", "report.py", "RESULTS.md")
+    from historical import snapshot
+    with snapshot() as folder:
+        archived(args, partial(run, root=folder), partial(generated_report, root=folder))
     run("benchmarks/confirmation/check_cached.py")
     run("benchmarks/confirmation/Q/check.py")
     run("benchmarks/confirmation/verification/I/check.py")
