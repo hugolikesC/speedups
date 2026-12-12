@@ -20,6 +20,7 @@ def documents():
     index = (reports / "README.md").read_text(encoding="utf-8")
     summaries = [p for p in reports.glob("*.md") if p.name != "README.md"]
     summaries.extend(ROOT / "labs" / name / "SUMMARY.md" for name in catalog)
+    summaries.extend((ROOT / "labs").glob("*/TRANSFER_SUMMARY.md"))
     summaries.extend((ROOT / "benchmarks").glob("*/SUMMARY.md"))
     summaries.append(ROOT / "benchmarks/map-limits/REPORT.md")
     summaries.append(ROOT / "benchmarks/queries/SENSITIVITY.md")

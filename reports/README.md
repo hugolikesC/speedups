@@ -55,4 +55,8 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 - [Faster JSON validation when most of a record stays the same](../labs/validation/SUMMARY.md) · [Code and commands](../labs/validation/README.md)
 - [When exact vector search can skip 99% of the rows](../labs/vectors/SUMMARY.md) · [Code and commands](../labs/vectors/README.md)
 
+## Additional workload tests
+
+- [What survives a change of corpus?](../labs/retrieval/TRANSFER_SUMMARY.md)
+
 The [independent tests](../labs/CHALLENGES.md) include follow-up experiments and counterexamples. The [experiment catalog](../labs/README.md) lists the prerequisites and commands for running all checks.

@@ -1,6 +1,6 @@
 # Exact BM25 search for local text
 
-[Measured results and trade-offs](SUMMARY.md) · [Run the checks](check.py)
+[Measured results and trade-offs](SUMMARY.md) · [Run the checks](check.py) · [Transfer to 387 source files](TRANSFER_SUMMARY.md)
 
 Build an index once and ask many lexical queries. Each search returns the
 same document IDs, tie order and binary64 scores as the included full
