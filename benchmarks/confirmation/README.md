@@ -15,3 +15,17 @@ This follow-up treats all 27 generated workloads from the first experiment as **
 * Also report the direct loop ratios, strict wins above 10%, worst slowdown, best single fixed method across the set, total of case medians, and every case. Count a gain over the best direct loop only when the policy beats both direct mapping and comprehension. Tiny differences can be noise. Two data seeds from the same family are related observations.
 
 The [fixed implementation notes](R/SUMMARY.md) explain why comparing with an efficient direct loop and a fast nonadaptive cache helps distinguish decision costs from execution costs.
+
+## A control failed the additional call audit
+
+The [second correctness suite](Q/README.md) found two one-item failures in the original fixed cache. A callback can have an attribute called `cache_info`. A cache wrapping that callback can inherit the attribute. The benchmark can then report zero evaluations after one call or raise an error while reading the count. Both witnesses passed the earlier checks because the older fixtures did not exercise this conflict.
+
+The earlier study remains reproducible with its original sources. There is no indication that its timed functions used the conflicting attributes. Before timing or opening the new data we replaced the fixed cache for this study with [a corrected implementation](cached.py). A fresh partial forwards calls without inheriting the callback's attributes. All setup and forwarding costs count. The [regression test](check_cached.py) also checks that an unrelated cache cannot be cleared. This affects a benchmark control. The packaged adaptive mapper passed both audits.
+
+~~~sh
+python3 -B benchmarks/confirmation/Q/check.py
+python3 -B benchmarks/confirmation/check_cached.py
+python3 -B benchmarks/confirmation/validation/check.py
+~~~
+
+The [independent analysis](validation/README.md) checks timings, counts, position and predecessor balance, ranking and aggregate statistics. The measurement runner separately binds the random seeds, input generators, implementations and operating environment to each run.

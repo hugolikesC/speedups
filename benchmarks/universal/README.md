@@ -109,3 +109,7 @@ Rebuild the tables and the resampling statistics from all six saved runs without
 python3 -B benchmarks/universal/evidence.py
 python3 -B benchmarks/universal/evidence.py --intervals
 ~~~
+
+## Subsequent audit of the fixed cache
+
+A [later test](../confirmation/Q/README.md) found that a callback defining its own `cache_info` can interfere with the original fixed cache's bookkeeping. Two one-item examples give an incorrect call count or an exception. The original files are preserved here to reproduce the measurements. Use the [revised control](../confirmation/cached.py) to test callbacks whose attributes may collide. The earlier workload data do not establish any such collision.
