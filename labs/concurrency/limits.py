@@ -1,0 +1,321 @@
+"""Sliding I/O operation and work unit windows with optional adaptive concurrency.
+
+All times use the injected monotonic clock in seconds. The controller never
+sleeps. A scheduler can race delay() against its next completion, then call
+acquire() to check all constraints and reserve a ticket atomically.
+"""
+
+import math
+import sys
+import time
+from collections import deque
+from collections.abc import Callable
+from dataclasses import dataclass
+from threading import Lock
+
+
+def _count(name: str, value: int, minimum: int = 1) -> int:
+    if type(value) is not int or value < minimum:
+        raise ValueError(f"{name} must be an integer >= {minimum}")
+    return value
+
+
+def _seconds(name: str, value: float, *, allow_zero: bool = False) -> float:
+    if (
+        type(value) not in (int, float)
+        or not math.isfinite(value)
+        or value < 0
+        or (value == 0 and not allow_zero)
+    ):
+        raise ValueError(f"invalid {name} in seconds")
+    return float(value)
+
+
+def _deadline(now: float, duration: float) -> float:
+    # A clock with a large origin can round a small positive window to zero.
+    end = now + duration
+    return math.nextafter(now, math.inf) if duration > 0 and end <= now else end
+
+
+@dataclass(slots=True)
+class _Reservation:
+    expires: float
+    cost: int
+    wave: int
+    index: int = 0
+    subtotal: int = 0
+
+
+class _Charges:
+    """Fenwick tree in admission order, with an expired prefix.
+
+    Each one-based node i sums positions i - lowbit(i) + 1 through i.
+    This permits both out-of-order refunds and lookup by cumulative cost.
+    """
+
+    def __init__(self):
+        self.rows: list[_Reservation] = []
+        self.head = self.holes = self.released = self.used = 0
+
+    def append(self, charge: _Reservation) -> None:
+        # Build only the new node. The number of additions is the number
+        # of trailing zero bits in its index, averaging less than one.
+        i = charge.index = len(self.rows) + 1
+        charge.subtotal = charge.cost
+        start = i & (i - 1)
+        j = i - 1
+        while j > start:
+            charge.subtotal += self.rows[j - 1].subtotal
+            j &= j - 1
+        self.rows.append(charge)
+        self.used += charge.cost
+
+    def reconcile(self, charge: _Reservation, actual: int) -> None:
+        refund = charge.cost - actual
+        charge.cost = actual
+        if actual == 0:
+            self.holes += 1
+        self.used -= refund
+        i = charge.index
+        while i <= len(self.rows):
+            self.rows[i - 1].subtotal -= refund
+            i += i & -i
+
+    def expire(self, now: float) -> None:
+        while self.head < len(self.rows):
+            first = self.rows[self.head]
+            if first.expires > now and first.cost:
+                break
+            if not first.cost:
+                self.holes -= 1
+            self.head += 1
+            self.released += first.cost
+            self.used -= first.cost
+        # Include fully refunded interior rows. A long-lived first charge
+        # must not pin arbitrarily many later refunds. Each rebuild removes
+        # at least half the rows and refreshes unfinished ticket indices.
+        dead = self.head + self.holes
+        if dead >= 64 and 2 * dead >= len(self.rows):
+            tail = [row for row in self.rows[self.head:] if row.cost]
+            self.rows = []
+            self.head = self.holes = self.released = self.used = 0
+            for charge in tail:
+                self.append(charge)
+
+    def release_time(self, needed: int) -> float:
+        """First expiration releasing at least needed of the live units."""
+        if self.rows[self.head].cost >= needed:
+            return self.rows[self.head].expires
+        # Find the longest prefix with cost strictly below the target.
+        target = self.released + needed
+        i = 0
+        step = 1 << (len(self.rows).bit_length() - 1)
+        while step:
+            j = i + step
+            if j <= len(self.rows) and self.rows[j - 1].subtotal < target:
+                target -= self.rows[j - 1].subtotal
+                i = j
+            step >>= 1
+        return self.rows[i].expires
+
+
+class Controller:
+    """Nonblocking gate for one shared quota.
+
+    Each sliding window allows at most operations admissions. Each unit_window
+    allows at most units of work. The latter duration defaults to the former.
+    Omit either ceiling to skip tracking that budget. Without a unit budget,
+    the single-operation ceiling is sys.maxsize. Reservations must be positive
+    integers no greater than the single-operation ceiling.
+
+    With adaptive=True, each group of limit successes earns one extra slot,
+    capped at maximum. Setting slow_start=True adds a slot for each success
+    until the first 429. The first 429 in each wave halves the slot limit,
+    rounded down with a floor of one. Static mode holds initial fixed. Both
+    modes honor all 429 cooldowns and count failed attempts against quota.
+
+    Admission, expiration and ordinary completion take amortized constant
+    time. A blocked delay query or a refund takes logarithmic time in the
+    number of work charges, plus any pending expiration work.
+    Storage grows with active tickets and enabled budgets. The operation
+    window stores one timestamp per unexpired admission. The unit window
+    retains at most twice the positive live charge count plus 64 records.
+    """
+
+    def __init__(
+        self,
+        operations: int | None = None,
+        units: int | None = None,
+        *,
+        initial: int = 1,
+        maximum: int = 8,
+        window: float = 60.0,
+        unit_window: float | None = None,
+        adaptive: bool = True,
+        slow_start: bool = False,
+        clock: Callable[[], float] = time.monotonic,
+    ):
+        self._operations = None if operations is None else _count("operations", operations)
+        self._units = sys.maxsize if units is None else _count("units", units)
+        self._limit = _count("initial", initial)
+        self._maximum = _count("maximum", maximum)
+        if initial > maximum:
+            raise ValueError("initial must be <= maximum")
+        if type(adaptive) is not bool:
+            raise ValueError("adaptive must be a boolean")
+        if type(slow_start) is not bool:
+            raise ValueError("slow_start must be a boolean")
+        self._window = _seconds("window", window)
+        self._unit_window = (
+            self._window if unit_window is None else _seconds("unit_window", unit_window)
+        )
+        self._adaptive = adaptive
+        self._slow_start = slow_start
+        self._clock = clock
+        self._lock = Lock()
+        self._last = self._cooldown = -math.inf
+        self._wave = self._credit = self._ticket = 0
+        self._active: dict[int, _Reservation] = {}
+        self._expiries: deque[float] | None = None if operations is None else deque()
+        self._charges = None if units is None else _Charges()
+
+    @property
+    def operations(self) -> int | None:
+        return self._operations
+
+    @property
+    def units(self) -> int:
+        """Single-operation cost ceiling. Defaults to sys.maxsize."""
+        return self._units
+
+    @property
+    def limit(self) -> int:
+        with self._lock:
+            return self._limit
+
+    @property
+    def in_flight(self) -> int:
+        with self._lock:
+            return len(self._active)
+
+    def _refresh(self) -> float:
+        now = self._clock()
+        if not math.isfinite(now) or now < self._last:
+            raise ValueError("clock must be finite and nondecreasing")
+        self._last = now
+        # A charge made at t exits the window exactly at t + window.
+        if self._expiries is not None:
+            while self._expiries and self._expiries[0] <= now:
+                self._expiries.popleft()
+        if self._charges is not None:
+            self._charges.expire(now)
+        return now
+
+    def _available(self, now: float) -> int:
+        if (
+            len(self._active) >= self._limit
+            or now < self._cooldown
+            or (self._expiries is not None and len(self._expiries) == self._operations)
+        ):
+            return 0
+        return self._units if self._charges is None else self._units - self._charges.used
+
+    def available_units(self) -> int:
+        """Largest reservation admissible now, or zero if blocked."""
+        with self._lock:
+            return self._available(self._refresh())
+
+    def _check(self, cost: int) -> None:
+        if _count("cost", cost) > self._units:
+            raise ValueError("reservation exceeds units")
+
+    def delay(self, cost: int) -> float:
+        """Seconds to admission assuming no other changes.
+
+        A full slot pool returns infinity, since a completion is required.
+        Any completion can change this estimate, including by a work unit refund.
+        """
+        self._check(cost)
+        with self._lock:
+            now = self._refresh()
+            if len(self._active) >= self._limit:
+                return math.inf
+            ready = max(now, self._cooldown)
+            if self._expiries is not None and len(self._expiries) == self._operations:
+                ready = max(ready, self._expiries[0])
+            if self._charges is not None:
+                needed = self._charges.used + cost - self._units
+                if needed > 0:
+                    ready = max(ready, self._charges.release_time(needed))
+            wait = ready - now
+            # Adding the returned delay to a floating clock must reach ready.
+            return math.nextafter(wait, math.inf) if now + wait < ready else wait
+
+    def acquire(self, cost: int) -> int | None:
+        """Charge one attempt and reserve its work unit ceiling if capacity allows."""
+        self._check(cost)
+        with self._lock:
+            now = self._refresh()
+            if cost > self._available(now):
+                return None
+            charge = _Reservation(0.0, cost, self._wave)
+            if self._expiries is not None:
+                self._expiries.append(_deadline(now, self._window))
+            if self._charges is not None:
+                charge.expires = _deadline(now, self._unit_window)
+                self._charges.append(charge)
+            self._ticket += 1
+            self._active[self._ticket] = charge
+            return self._ticket
+
+    def finish(
+        self,
+        ticket: int,
+        *,
+        status: int = 200,
+        retry_after: float | None = None,
+        actual: int | None = None,
+    ) -> None:
+        """Close one ticket. Unknown or already closed tickets raise KeyError.
+
+        Set actual to the final usage, from zero to the reservation.
+        Unused units are refunded only while the original charge is live.
+        Retry-After is a duration in seconds from this response. A missing
+        duration on a 429 defaults to one second.
+        """
+        if not isinstance(status, int) or isinstance(status, bool):
+            raise ValueError("status must be an integer")
+        if retry_after is not None:
+            retry_after = _seconds("retry_after", retry_after, allow_zero=True)
+        with self._lock:
+            if type(ticket) is not int:
+                raise KeyError(ticket)
+            charge = self._active[ticket]
+            if actual is not None and _count("actual", actual, 0) > charge.cost:
+                raise ValueError("actual usage exceeds reservation")
+            now = self._refresh()
+            del self._active[ticket]
+            if (
+                self._charges is not None
+                and actual is not None
+                and actual != charge.cost
+                and charge.expires > now
+            ):
+                self._charges.reconcile(charge, actual)
+
+            if status == 429:
+                seconds = 1.0 if retry_after is None else retry_after
+                self._cooldown = max(self._cooldown, _deadline(now, seconds))
+            # Every ticket outstanding at a cut belongs to the old wave.
+            # Late replies still extend the cooldown but cannot change slots.
+            if not self._adaptive or charge.wave != self._wave:
+                return
+            if status == 429:
+                self._wave += 1
+                self._credit = 0
+                self._limit = max(1, self._limit // 2)
+            elif 200 <= status < 300 and self._limit < self._maximum:
+                self._credit += 1
+                if (self._slow_start and self._wave == 0) or self._credit >= self._limit:
+                    self._credit = 0
+                    self._limit += 1

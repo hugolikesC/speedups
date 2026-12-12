@@ -1,4 +1,8 @@
 {
+  "arithmetic": {
+    "description": "Bounded multiplication, integer comparisons, ranking and modular arithmetic",
+    "requires": "Python 3.10+, optional C11 and GMP"
+  },
   "cascade": {
     "description": "Exact filters, projections and aggregates on dictionary rows",
     "requires": "Python 3.10+",
@@ -18,6 +22,16 @@
     "bench": [
       "--quick",
       "--python-only"
+    ]
+  },
+  "concurrency": {
+    "description": "Bounded asynchronous I/O with fair admission and backoff",
+    "requires": "Python 3.10+",
+    "bench": [
+      "--jobs",
+      "32",
+      "--repeats",
+      "1"
     ]
   },
   "delta": {
@@ -77,6 +91,25 @@
       "1"
     ]
   },
+  "records": {
+    "description": "Searching, hashing and storing records with shared prefixes",
+    "requires": "Python 3.10+",
+    "bench": [
+      "--quick",
+      "--repeat",
+      "2"
+    ]
+  },
+  "structured": {
+    "description": "Lossless JSON compaction and selective table reads",
+    "requires": "Python 3.10+",
+    "bench": [
+      "--trials",
+      "1",
+      "--rows",
+      "128"
+    ]
+  },
   "tools": {
     "description": "Parallel function batches with dependency tracking and exact reuse",
     "requires": "Python 3.10+",
@@ -85,6 +118,28 @@
       "1",
       "--scale",
       "0.1"
+    ]
+  },
+  "vectors": {
+    "description": "Exact ordered top-k search on dense, sparse and integer data",
+    "requires": "Python 3.10+, optional C11",
+    "bench": [
+      "--python-only",
+      "--rows",
+      "128",
+      "--queries",
+      "3",
+      "--dimension",
+      "16",
+      "--inner",
+      "1",
+      "--repeat",
+      "1",
+      "--k",
+      "4"
+    ],
+    "check": [
+      "--python-only"
     ]
   }
 }

@@ -4,15 +4,20 @@ Each folder includes its own implementation, correctness checks, workload genera
 
 | Lab | What it accelerates | Default run |
 |---|---|---|
+| [arithmetic](arithmetic/README.md) | Bounded multiplication, integer comparisons, ranking and modular arithmetic | Python 3.10+, optional C11 and GMP |
 | [cascade](cascade/README.md) | Exact filters, projections and aggregates on dictionary rows | Python 3.10+ |
 | [clock](clock/README.md) | Repeated modular counter updates and ordered phase schedules | Python, optional C++17 |
+| [concurrency](concurrency/README.md) | Bounded asynchronous I/O with fair admission and backoff | Python 3.10+ |
 | [delta](delta/README.md) | Exact versioned log updates and binary document patches | Python 3.10+ |
 | [dependencies](dependencies/README.md) | Async pipelines that start a job when its own inputs are ready | Python 3.10+ |
 | [documents](documents/README.md) | Reusing computations across edited UTF-8 files | Python 3.10+ with SQLite |
 | [evaluation](evaluation/README.md) | Incremental scores, ranked measures and text comparisons | Python 3.10+ |
 | [means](means/README.md) | Memory-constrained arithmetic–geometric mean with resumption | 64-bit POSIX, Python 3.9+, C11 and GMP 6.2+ |
 | [orbits](orbits/README.md) | Iterated integer maps and summaries of packed bit sequences | Python 3.9+ |
+| [records](records/README.md) | Searching, hashing and storing records with shared prefixes | Python 3.10+ |
+| [structured](structured/README.md) | Lossless JSON compaction and selective table reads | Python 3.10+ |
 | [tools](tools/README.md) | Parallel function batches with dependency tracking and exact reuse | Python 3.10+ |
+| [vectors](vectors/README.md) | Exact ordered top-k search on dense, sparse and integer data | Python 3.10+, optional C11 |
 
 From the repository root, run a single experiment or omit its name to run all of them.
 

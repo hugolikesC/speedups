@@ -2,6 +2,8 @@
 
 Reusable algorithms for ordinary software, with differential tests and measured baselines. The examples run locally on generated data. The core package uses only the Python standard library.
 
+[Performance reports](reports/README.md) · [Experiment catalog](labs/README.md) · [Benchmarks](benchmarks)
+
 ## Choose by workload
 
 | Workload | Start here | When to skip it |
