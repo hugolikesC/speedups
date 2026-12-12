@@ -11,6 +11,7 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 | A batch of pure function calls with unknown repetition | [AdaptiveMap](docs/adaptive.md) | Calls have side effects or equal keys can give different answers |
 | Unknown number of future queries on the same data | [AdaptiveQuery](benchmarks/queries/README.md) | You already know which method is cheaper |
 | A single task with several resumable methods | [race](benchmarks/race/README.md) | A step could block or the answers might differ |
+| Time per step differs between methods | [timed_race](benchmarks/independent-races/README.md) | A single step can take arbitrarily long |
 | Different methods win for different request sizes | [Portfolio](labs/portfolio/README.md) | The same method usually wins |
 | Independent calls that might benefit from threads | [ThreadMap](labs/threadmap/README.md) | A function is unsafe to run concurrently |
 | Concurrent calls requesting the same data | [SingleFlight](docs/flight.md) | Keys almost never repeat |

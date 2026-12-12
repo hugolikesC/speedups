@@ -1,0 +1,72 @@
+# When a step is a poor measure of work
+
+A single merge operation and one binary search have different costs. Even two steps of the same algorithm can take different amounts of time. The [step scheduler](../race/README.md) gives each method a fixed number of advances. A second policy, [timed_race](../../speedups/race.py), adjusts future turns using the measured duration of earlier turns on that same request.
+
+This is a cooperative form of [proportional-share scheduling](https://dspace.mit.edu/entities/publication/8c904d2a-0875-4130-8cc1-a56c4bbf1b75). It uses one thread. Every candidate needs a fresh Python generator with bounded work between yields. Factories must return equivalent results and permit safe early close. Both schedulers attempt to close all generators in reverse order. A failure during cleanup can replace a result.
+
+~~~python
+from speedups import timed_race
+
+def contains(items, target):
+    for item in items:
+        if item == target:
+            return True
+        yield
+    return False
+
+values = (6, 2, 4, 7, 9)
+result = timed_race({
+    "front": lambda: contains(values, 9),
+    "back": lambda: contains(reversed(values), 9),
+})
+assert result.value is True
+print(result.winner, result.counts, result.charged_ns)
+~~~
+
+The example shows the interface. Use ordinary membership for a tuple of five values.
+
+## Accounting guarantee
+
+Each turn advances up to `quantum` steps. On the first turn this also includes creating the generator. The scheduler charges the interval measured by a monotonic clock, with a minimum of one nanosecond. It selects the method with the lowest total charge divided by weight and breaks ties in insertion order.
+
+Let *Cᵢ* be a method's cumulative charge, *wᵢ* its positive integer weight, and *Mᵢ* its largest charged turn, all on the same run. Pick any reference method *j*. Immediately before a different method *i* last ran, its charge per unit weight was at most that of *j*. Method *j*'s charge can only increase. Adding *i*'s last turn gives
+
+```text
+Cᵢ ≤ wᵢ Cⱼ / wⱼ + Mᵢ
+```
+
+The same inequality holds for unstarted methods, whose charges and maximum turns are zero. Summing all terms yields
+
+```text
+sum(Cᵢ) ≤ sum(wᵢ) Cⱼ / wⱼ + sum(Mᵢ for i ≠ j)
+```
+
+With two methods weighted 9 to 1, the combined charge is at most 10/9 of the first method's observed charge plus the other method's largest turn. This is an accounting bound within the observed schedule. It does **not** compare to the time the first method would have taken alone. It excludes choosing turns, bookkeeping between turns, packaging the result and closing suspended generators. An expensive turn can dominate the entire run, and there is no forced preemption.
+
+## Comparison plan
+
+The [frozen plan](plan.json) records the implementation digest, the measurement script digest and two data and order seeds. Each of nine independent contributors supplies three requests for one task, using different inputs. Three nonadaptive comparisons are the ordinary direct implementation and each resumable candidate alone. Time both schedulers with equal weights and with 9 to 1 weighting for the first candidate. All runs use one step per unit and each query starts fresh.
+
+The primary comparison divides each direct implementation's median time by the median for the equal-weight time-based scheduler. Report every case, the median and geometric mean of case ratios, wins and losses, and comparisons with both isolated generators. Repeat on the second seed without changing policy. The source cases are developed independently of this scheduler. This is a same-project test on generated data.
+
+Every case receives two warmups and 14 timed rounds. Randomized rotations place each method twice at every position. Measurements include the entire query, factory and cleanup work. Supplied inputs and any common preexisting data structures are built before the timer. Check answers, step totals and both time-charge inequalities outside the interval. The raw data retain all trials.
+
+## Earlier cases used for development
+
+Use `--known` to reproduce the eight original examples. The new policy found the late log marker in 79 µs against 978 µs for direct containment. It lost on an absent marker and on the balanced routing request. The complete [measurements](known.json) include direct and isolated controls.
+
+Case | Plain µs | First | Second | Equal | 9 to 1 | Time | Time 9 to 1
+---|---:|---:|---:|---:|---:|---:|---:
+route-distribute | 43.98 | 3,173.94 | 26.35 | 84.77 | 480.38 | 71.40 | 282.69
+route-collect | 57.31 | 25.40 | 3,016.21 | 72.83 | 30.62 | 66.02 | 46.92
+route-balanced | 466.40 | 344.98 | 342.13 | 794.92 | 421.35 | 770.69 | 425.29
+ids-snapshots | 3,562.62 | 3,434.92 | 11,092.44 | 4,878.17 | 3,616.31 | 7,241.23 | 3,998.46
+ids-manifest | 988.29 | 2,450.65 | 56.73 | 163.77 | 910.17 | 140.94 | 601.02
+log-early | 35.31 | 33.69 | 1,055.81 | 75.08 | 39.19 | 85.52 | 51.56
+log-late | 978.06 | 1,044.25 | 33.56 | 83.38 | 417.92 | 79.23 | 367.75
+log-none | 1,015.25 | 1,078.08 | 1,089.04 | 2,204.69 | 1,209.23 | 2,243.50 | 1,275.83
+
+~~~sh
+python3 -B benchmarks/independent-races/compare.py --known
+python3 -B benchmarks/independent-races/compare.py --report benchmarks/independent-races/known.json
+~~~

@@ -1,7 +1,9 @@
 import unittest
+from importlib import import_module
 from itertools import product
+from unittest.mock import patch
 
-from speedups import RaceResult, WorkLimitExceeded, race
+from speedups import RaceResult, WorkLimitExceeded, race, timed_race
 
 
 def finish(steps, answer=17):
@@ -103,6 +105,39 @@ class ShareTests(unittest.TestCase):
         with self.assertRaisesRegex(LookupError, "failed"):
             race({"x": slow, "y": broken})
         self.assertEqual(closed, [True])
+
+    def test_factory_cannot_end_a_parent_iterator(self):
+        def bad():
+            raise StopIteration("broken factory")
+
+        async def invalid():
+            return 5
+
+        for run in (race, timed_race):
+            with self.assertRaisesRegex(RuntimeError, "factory raised StopIteration"):
+                list(map(run, [{"bad": bad}]))
+            with self.assertRaises(TypeError):
+                run({"bad": invalid})
+
+    def test_timed_prefers_cheaper_turns(self):
+        with patch.object(import_module("speedups.race"), "perf_counter_ns",
+                   side_effect=[0, 100, 100, 105, 105, 110, 110, 113]):
+            result = timed_race({"a": lambda: finish(2), "b": lambda: finish(3)})
+        self.assertEqual(result.winner, "b")
+        self.assertEqual(dict(result.counts), {"a": 1, "b": 3})
+        self.assertEqual(dict(result.charged_ns), {"a": 100, "b": 13})
+        self.assertEqual(dict(result.largest_turn_ns), {"a": 100, "b": 5})
+
+    def test_timed_equal_clock_ties_weights_and_quantum(self):
+        with patch.object(import_module("speedups.race"), "perf_counter_ns", return_value=100):
+            entries = {"a": lambda: finish(8), "b": lambda: finish(4)}
+            result = timed_race(entries, weights={"a": 3}, quantum=2)
+            self.assertEqual(result.winner, "a")
+            self.assertEqual(dict(result.counts), {"a": 8, "b": 2})
+            self.assertEqual(dict(result.charged_ns), {"a": 4, "b": 1})
+            with self.assertRaises(WorkLimitExceeded) as err:
+                timed_race(entries, weights={"a": 3}, quantum=2, limit=9)
+            self.assertEqual(dict(err.exception.counts), {"a": 7, "b": 2})
 
     def test_bad_parameters_and_tasks(self):
         entries = {"x": lambda: finish(10)}

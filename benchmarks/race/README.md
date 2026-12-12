@@ -41,9 +41,11 @@ There are *aᵢ* full rounds, a partial round up to its turn, then the final adv
 
 Longer turns allow the first method a head start. For *k* methods receiving the same *L = q w* advances per turn, let *n* be the shortest isolated run. The sharp bound is *k n + (k − 1)(L − 1)*. To see it, write *n = a L + r*, with *1 ≤ r ≤ L*. Even if the fastest candidate is last, its answer appears by *a k L + (k − 1)L + r*. The difference from *k n* is *(k − 1)(L − r)*. For example, turns of ten and isolated lengths of 100 and one require eleven advances. The second method waits through all ten advances of the first. This correction narrows an earlier statement that omitted the turn length.
 
-Pass `weights={"first": 9}` to protect the first method. Pass `limit=1000` to allow at most 1,000 advances. If no answer arrives within the budget, `WorkLimitExceeded.counts` gives each method’s count. On success the same counts are available on the result. Exceptions abort execution and the scheduler closes started generators. Factories must return fresh Python generators that can be closed safely. They must agree on their result, including how ties are handled. A race cannot check this promise.
+Pass `weights={"first": 9}` to protect the first method. Pass `limit=1000` to allow at most 1,000 advances. If no answer arrives within the budget, `WorkLimitExceeded.counts` gives each method’s count. On success the same counts are available on the result. Exceptions abort execution. The scheduler attempts to close started generators in reverse order. A cleanup failure can replace the result. Factories must return fresh Python generators that can be closed safely. They must agree on their result, including how ties are handled. A race cannot check this promise.
 
 **No elapsed-time guarantee.** One advance can be much more expensive than another. The formula excludes initialization, cleanup, dispatch, memory use, side effects and variable costs within a block. A blocked call can prevent any other candidate from running. A timeout needs a separate execution mechanism.
+
+For operations with different costs per step, compare with [time-weighted turns](../independent-races/README.md).
 
 ## Results on generated data
 
