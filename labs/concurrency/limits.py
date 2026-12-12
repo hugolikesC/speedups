@@ -43,32 +43,42 @@ class _Reservation:
     cost: int
     wave: int
     index: int = 0
-    subtotal: int = 0
+
+
+_BLOCK = 8
 
 
 class _Charges:
-    """Fenwick tree in admission order, with an expired prefix.
+    """Fenwick tree over eight-row blocks in admission order.
 
-    Each one-based node i sums positions i - lowbit(i) + 1 through i.
-    This permits both out-of-order refunds and lookup by cumulative cost.
+    Zero-based tree node i holds totals for blocks i & (i+1) through i.
+    The current partial block ends the tree, so ordinary appends touch
+    just one number. A lookup scans at most one block after tree search.
     """
 
     def __init__(self):
         self.rows: list[_Reservation] = []
+        self.tree: list[int] = []
         self.head = self.holes = self.released = self.used = 0
 
     def append(self, charge: _Reservation) -> None:
-        # Build only the new node. The number of additions is the number
-        # of trailing zero bits in its index, averaging less than one.
-        i = charge.index = len(self.rows) + 1
-        charge.subtotal = charge.cost
-        start = i & (i - 1)
-        j = i - 1
-        while j > start:
-            charge.subtotal += self.rows[j - 1].subtotal
-            j &= j - 1
+        pos = len(self.rows)
+        charge.index = pos // _BLOCK
         self.rows.append(charge)
         self.used += charge.cost
+        tree = self.tree
+        if pos % _BLOCK:
+            tree[-1] += charge.cost
+            return
+        # The new block begins with this charge. Fold in adjacent complete
+        # nodes covering the rest of its Fenwick interval.
+        j = len(tree)
+        start = j & (j + 1)
+        subtotal = charge.cost
+        while j > start:
+            subtotal += tree[j - 1]
+            j &= j - 1
+        tree.append(subtotal)
 
     def reconcile(self, charge: _Reservation, actual: int) -> None:
         refund = charge.cost - actual
@@ -76,10 +86,11 @@ class _Charges:
         if actual == 0:
             self.holes += 1
         self.used -= refund
+        tree = self.tree
         i = charge.index
-        while i <= len(self.rows):
-            self.rows[i - 1].subtotal -= refund
-            i += i & -i
+        while i < len(tree):
+            tree[i] -= refund
+            i |= i + 1
 
     def expire(self, now: float) -> None:
         while self.head < len(self.rows):
@@ -96,27 +107,38 @@ class _Charges:
         # at least half the rows and refreshes unfinished ticket indices.
         dead = self.head + self.holes
         if dead >= 64 and 2 * dead >= len(self.rows):
-            tail = [row for row in self.rows[self.head:] if row.cost]
+            tail = self.rows[self.head:]
             self.rows = []
+            self.tree = []
             self.head = self.holes = self.released = self.used = 0
             for charge in tail:
-                self.append(charge)
+                if charge.cost:
+                    self.append(charge)
 
     def release_time(self, needed: int) -> float:
         """First expiration releasing at least needed of the live units."""
-        if self.rows[self.head].cost >= needed:
-            return self.rows[self.head].expires
-        # Find the longest prefix with cost strictly below the target.
+        rows = self.rows
+        if rows[self.head].cost >= needed:
+            return rows[self.head].expires
+        # Include the expired prefix in the target since its costs remain
+        # in the tree until compaction. Skip blocks strictly below target.
         target = self.released + needed
-        i = 0
-        step = 1 << (len(self.rows).bit_length() - 1)
+        tree = self.tree
+        n = len(tree)
+        i = -1
+        step = 1 << (n.bit_length() - 1)
         while step:
             j = i + step
-            if j <= len(self.rows) and self.rows[j - 1].subtotal < target:
-                target -= self.rows[j - 1].subtotal
+            if j < n and tree[j] < target:
+                target -= tree[j]
                 i = j
             step >>= 1
-        return self.rows[i].expires
+        start = (i + 1) * _BLOCK
+        for row in rows[start:start + _BLOCK]:
+            target -= row.cost
+            if target <= 0:
+                return row.expires
+        raise AssertionError("insufficient live charges")
 
 
 class Controller:

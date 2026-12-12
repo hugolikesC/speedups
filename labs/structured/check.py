@@ -7,7 +7,7 @@ import zlib
 
 if __package__:
     from . import (baselines, column_tests, columnpack, compact, grouped_tests, indexed,
-                   jsonio, rowpack_tests, samples, treepack_tests)
+                   jsonio, periodic, phase, rowpack_tests, samples, treepack_tests)
 else:
     import baselines
     import column_tests
@@ -16,6 +16,8 @@ else:
     import grouped_tests
     import indexed
     import jsonio
+    import periodic
+    import phase
     import rowpack_tests
     import samples
     import treepack_tests
@@ -130,6 +132,27 @@ def large_virtual_table():
     _reject(lambda: indexed.IndexedTable(indexed.frame(wire), max_cells=500))
 
 
+def periodic_controls():
+    """Recheck the ramp identity and the independent optimized control."""
+    rng = random.Random(733177)
+    for _ in range(640):
+        n, a = rng.randrange(22), rng.randrange(24)
+        m, c = rng.randrange(1, 31), rng.randrange(51)
+        direct = sum(sum(range(a*i+c-m, 0, -m)) for i in range(n))
+        assert periodic.ramps(n, a, m, c) == direct
+        width, span = rng.randrange(1, 25), rng.randrange(1, 24)
+        labels = [rng.choice(('n', 's', 'e', 'w')) for _ in range(rng.randrange(1, 8))]
+        amounts = [rng.randrange(-20, 21) for _ in range(rng.randrange(1, 9))]
+        length = rng.randrange(802)
+        expected = {}
+        for i in range(length):
+            label = labels[i//width % len(labels)]
+            expected[label] = expected.get(label, 0) + amounts[i//span % len(amounts)]
+        for method in (phase.phase, periodic._sweep, periodic._boundaries, periodic.sum_periodic):
+            got = method(length, width, labels, span, amounts)
+            assert list(got.items()) == list(expected.items())
+
+
 def commands():
     def run(data, *args):
         return compact._run(compact._parser().parse_args(args), io.BytesIO(data))
@@ -159,7 +182,8 @@ def main():
     column_tests.run_tests()
     print('column and indexed checks passed')
     grouped_tests.run_tests()
-    print('grouped aggregate checks passed')
+    periodic_controls()
+    print('grouped aggregate checks and 640 ramp and control cases passed')
     total = 0
     for v in _values():
         _check(v)

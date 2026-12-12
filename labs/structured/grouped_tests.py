@@ -106,12 +106,123 @@ def _invalid():
         raise AssertionError("bad arguments accepted")
 
 
+def test_period_pair(*, include_huge=True):
+    """Cross-check independent row periods and truncated joint cycles."""
+    from itertools import cycle, islice
+    from math import gcd, lcm
+    if __package__:
+        from .periodic import _boundaries, _sweep, sum_periodic
+    else:
+        from periodic import _boundaries, _sweep, sum_periodic
+
+    def check(n, b, labels, d, weights, expected):
+        _check(_wire(n, ['p', b, *labels], ['p', d, *weights]), expected)
+
+    def rows(width, slots, n):
+        block = [v for v in slots for _ in range(width)]
+        return islice(cycle(block), n)
+
+    def direct(n, b, labels, d, weights):
+        # Keep direct sweeps strictly separate from the virtual cases below.
+        if n > 8192:
+            raise AssertionError("direct periodic cross-check is too large")
+        expected = _reference(rows(b, labels, n), rows(d, weights, n))
+        for kernel in (_boundaries, _sweep, sum_periodic):
+            actual = kernel(n, b, labels, d, weights)
+            assert list(actual.items()) == list(expected.items()), (
+                kernel.__name__, n, b, labels, d, weights, actual, expected)
+            assert all(type(x) is int for x in actual.values())
+        return expected
+
+    patterns = [
+        (['z', 'a', 'z', 'δ'], [13, 0, -9]),
+        (['', 'b', 'b'], [1, -1, -1, 1]),
+        (['same'], [2**90, -2**90, 0]),
+        (['a', 'b'], [0]),
+    ]
+    for b, d, (labels, weights) in product((1, 2, 3, 4, 7), (1, 2, 3, 4, 6), patterns):
+        g, m = b*len(labels), d*len(weights)
+        low = max(b, d, g-b+1, m-d+1)  # Every encoded slot occurs.
+        joint = lcm(g, m)
+        cuts = {low, low+1, g, m, joint//2, joint-1, joint, joint+1,
+                2*joint-1, 3*joint+b+d}
+        for n in sorted(cuts):
+            if n >= low:
+                expected = direct(n, b, labels, d, weights)
+                check(n, b, labels, d, weights, expected)
+
+    # Both directions of skew, with and without a shared divisor. The
+    # scalar API also permits n=0 or stopping before some slots ever occur.
+    # The 1:257 case crosses the current dispatch threshold at 240 rows.
+    for b, d, pattern in ((1, 257, 0), (257, 1, 0), (2, 256, 1), (256, 2, 1)):
+        labels, weights = patterns[pattern]
+        g, m = b*len(labels), d*len(weights)
+        joint = lcm(g, m)
+        cuts = {0, 1, 2*joint+7}
+        for edge in (b, d, g, m, 240, joint//2, joint):
+            cuts.update((edge-1, edge, edge+1))
+        for n in sorted(cuts):
+            direct(n, b, labels, d, weights)
+
+    for bad in (True, 0.0, None, [], {}):
+        for labels, weights in ((['a', bad], [3, 4]), (['a', 'b'], [3, bad])):
+            table = columnpack.Table(_wire(13, ['p', 2, *labels], ['p', 3, *weights]))
+            try:
+                sum_by(table, 'g', 'x')
+            except TypeError:
+                continue
+            raise AssertionError('accepted invalid periodic group or measure')
+
+    if not include_huge:
+        return
+
+    # Coprime full periods give a bijection between positions of one joint
+    # cycle and pairs of residues. Every pair of slots meets b*d times.
+    copies = 10**24+1
+    cases = [
+        (10**30+3, ['z', 'a', 'z'], 10**30+4, [9, 2, 0, -6]),
+        (5**63, ['z', 'q', 'a', 'q', 'z'], 2**111, [13, -8, -8, 13]),
+    ]
+    for b, labels, d, weights in cases:
+        g, m = b*len(labels), d*len(weights)
+        assert gcd(g, m) == 1
+        joint = g*m
+        full = {k: labels.count(k)*b*d*sum(weights) for k in labels}
+        bases = [(copies*joint, {k: copies*x for k, x in full.items()})]
+        if labels == labels[::-1] and weights == weights[::-1]:
+            # Reflection i -> joint-1-i preserves both values. This checks
+            # a huge incomplete cycle independently of the floor-sum code.
+            assert joint % 2 == 0 and all(x % 2 == 0 for x in full.values())
+            bases.append((joint//2, {k: x//2 for k, x in full.items()}))
+        for stop, totals in bases:
+            for delta in (-19, -1, 0, 1, 23):
+                expected = totals.copy()
+                for i in range(min(stop, stop+delta), max(stop, stop+delta)):
+                    name = labels[(i//b) % len(labels)]
+                    amount = weights[(i//d) % len(weights)]
+                    expected[name] += amount if delta > 0 else -amount
+                check(stop+delta, b, labels, d, weights, expected)
+
+    # Dilation duplicates each small row scale times. Stop inside the next
+    # duplicate run to exercise a large common divisor and nonzero residual.
+    b, d, n, scale = 4, 6, 67, 10**32+9
+    labels, weights = patterns[0]
+    names = list(rows(b, labels, n+1))
+    amounts = list(rows(d, weights, n+1))
+    base = _reference(names[:-1], amounts[:-1])
+    for extra in (0, 1, scale//2, scale-1):
+        expected = {k: scale*x for k, x in base.items()}
+        expected[names[-1]] += extra*amounts[-1]
+        check(n*scale+extra, b*scale, labels, d*scale, weights, expected)
+
+
 def run_tests():
     if not __debug__:
         raise RuntimeError("enable assertions")
     _small()
     _huge()
     _invalid()
+    test_period_pair()
     rng = Random(430)
     for _ in range(80):
         n = rng.randrange(1, 60)

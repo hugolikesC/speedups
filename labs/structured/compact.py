@@ -43,7 +43,7 @@ def _candidates(value):
 
 
 def variants(value):
-    """Return all applicable non-indexed representations before zlib."""
+    """Return the candidate frames compared by auto before zlib."""
     validate(value)
     return dict(_candidates(value))
 

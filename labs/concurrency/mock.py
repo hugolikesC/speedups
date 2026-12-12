@@ -73,6 +73,12 @@ def _job_id(value: str) -> str:
     return value
 
 
+def _remaining(now: float, deadline: float) -> float:
+    # Subtracting first can round the next admission just below its deadline.
+    wait = max(0.0, deadline - now)
+    return math.nextafter(wait, math.inf) if now + wait < deadline else wait
+
+
 class _Window:
     """Find the first expiry releasing enough capacity by cumulative charge."""
 
@@ -97,7 +103,7 @@ class _Window:
             return 0.0
         # A single oversize operation has already been rejected by run().
         index = bisect_left(entries, required, lo=self._first, key=itemgetter(1))
-        return entries[index][0] - now
+        return _remaining(now, entries[index][0])
 
     def charge(self, now: float, amount: int) -> None:
         if self.limit is not None:
@@ -226,7 +232,7 @@ class MockDevice:
                 if wait > 0:
                     limits[name] = wait
             if self._maximum is not None and self.in_flight >= self._maximum:
-                limits["in_flight"] = max(0.0, min(self._active.values()) - now)
+                limits["in_flight"] = _remaining(now, min(self._active.values()))
         if oversize or limits:
             status = 413 if oversize else 429
             delay = None if oversize else max(limits.values())

@@ -51,6 +51,17 @@ class DeviceTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((device.admitted, device.completed, device.reserved_units), (3, 3, 9))
         self.assertEqual((device.succeeded, device.rejected, clock.now), (1, 1, 10))
 
+    async def test_retry_hint_reaches_the_window_boundary_after_rounding(self):
+        clock = Clock()
+        device = clock.device(operations_limit=1, operation_window=.9, latency=0)
+        self.assertEqual((await device.run("a")).status, 200)
+        clock.now = .2
+        retry = await device.run("b")
+        self.assertEqual(retry.status, 429)
+        clock.now += retry.retry_after
+        self.assertGreaterEqual(clock.now, .9)
+        self.assertEqual((await device.run("b")).status, 200)
+
     async def test_cost_and_operation_windows_have_independent_boundaries(self):
         clock = Clock()
         device = clock.device(

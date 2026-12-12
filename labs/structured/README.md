@@ -2,6 +2,8 @@
 
 This directory is a standalone Python 3.10+ package. It uses the standard library only. Store an ordered JSON value in a compact byte frame, read a few columns from a seekable file, or compute integer aggregates directly from encoded runs and progressions.
 
+[Read the measured example](SUMMARY.md) or inspect [the complete benchmark output](bench.txt). One test starts with 8,192 materialized records. Two larger tests operate only on compact descriptors of virtual tables.
+
 Choose **indexed** for repeated selective reads. Choose **auto** for a small uncompressed representation of a general JSON value. Use **archive** when storage dominates and extra encoding time is acceptable. Full decoding and automatic format search can take substantially longer than ordinary JSON.
 
 ## Quick start
@@ -49,7 +51,15 @@ with open("example.sj", "rb") as source:
 
 `view.columns` exposes field names in order. `view.records(["site", "id"])` iterates projected records in the requested key order. A view caches parsed descriptors on first use. Individual access uses `view["site"][i]` with a nonnegative index. A run lookup uses binary search. Integer differences require a prefix pass on the first random lookup. Repeated reads on a file require the caller to keep that file open and unchanged.
 
-`sum_int()` rejects noninteger cells, including booleans. `count(x)` uses type-sensitive equality, including object key order and signed floating-point zero. `sum_by(table, key, metric)` groups integer values by string keys in first-appearance order. When the metric is constant or affine and the labels are periodic, run-length encoded or sparse, the arithmetic visits encoded segments directly. Irregular columns fall back to scanning the two selected fields.
+`sum_int()` rejects noninteger cells, including booleans. `count(x)` uses type-sensitive equality, including object key order and signed floating-point zero. `sum_by(table, key, metric)` groups integer values by string keys in first-appearance order. When the metric is constant or affine and the labels are periodic, run-length encoded or sparse, the arithmetic visits encoded segments directly. When both columns are periodic, the [Euclidean summation algorithm](PERIODIC.md) computes exact totals even when the two periods drift apart. Irregular columns fall back to scanning the two selected fields.
+
+If the patterns are already available, call the arithmetic routine directly. This example has 8,192 logical rows. The first pattern holds each label for 17 rows and the second holds each reading for 43.
+
+~~~python
+from periodic import sum_periodic
+sums = sum_periodic(8192, 17, ("east", "west", "east", "south"), 43, (13, -5, 4))
+assert sums == {"east": 16541, "west": 8274, "south": 8142}
+~~~
 
 For nested JSON, [treepack.py](treepack.py) exposes a path operation. Each string selects an object key. Each `None` maps over an array, preserving its shape.
 
@@ -92,6 +102,7 @@ Use trusted inputs. A small descriptor can expand to a large table. The convenie
 python3 -B bench.py --scale 1 --rows 768 --trials 7 --clock cpu
 python3 -B bench.py --rows 2048 --trials 7 --clock wall
 python3 -B bench.py --sizes-only
+python3 -B bench.py --periodic-only --clock cpu --trials 7
 python3 -B rowpack_tests.py --bench
 python3 -B treepack_tests.py --bench
 python3 -B grouped_tests.py --bench
@@ -100,3 +111,5 @@ python3 -B grouped_tests.py --bench
 The size report includes the complete stored frames. The [alternative formats](baselines.py) get their format name externally, and bare zlib needs no extra marker in the comparison. The end-to-end timings include JSON serialization or parsing, dictionary and schema searches where applicable, and frame processing. The standard JSON and zlib controls use direct library calls without the package's extra validation.
 
 The query benchmark starts from in-memory bytes, excluding one-time frame construction. Each fresh indexed query parses the directory and requested fields. The separate-array control assumes field addresses are already known. The parsed control starts with the original records in memory. The cached control reuses an initialized view. `read_B` reports logical bytes selected by the indexed reader, including the header. It is independent of physical disk read-ahead. Trial medians vary with Python version, data shape and machine load.
+
+The grouped benchmark separately times construction and a first query on the materialized table. The two virtual cases start with known descriptors. Their timing includes no scan of a hypothetical expanded input. The [stride control](phase.py) uses near alignment to skip whole runs. The [folded sweep](periodic.py) sums one label block at a time after removing repeated joint cycles. The largest case skips that slower control. See [SUMMARY.md](SUMMARY.md) for the tradeoffs and crossover on the measured inputs.

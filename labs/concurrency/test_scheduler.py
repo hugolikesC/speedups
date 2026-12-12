@@ -81,6 +81,40 @@ class PoolTests(unittest.TestCase):
             with self.subTest(seed=seed):
                 simulate(trial(seed))
 
+    def test_seeded_interruptions_under_both_budgets(self):
+        async def scenario(seed):
+            rng = random.Random(seed)
+            count = 14
+            device = MockDevice(latency=.03125, jitter=.01, seed=seed, max_in_flight=3,
+                                retry_after_by_job={str(i): [.125] for i in range(0, count, 3)})
+            gate = Controller(6, 12, window=.125, unit_window=.25,
+                              initial=4, maximum=8, clock=clock)
+            async with Pool(device_operation(device), gate, capacity=count,
+                            max_attempts=3, max_bypass=seed % 4) as pool:
+                handles = []
+                for i in range(count):
+                    job = Job(str(i), bytes([i]), rng.randint(1, 7), str(i % 3))
+                    handle = await pool.submit(job)
+                    handles.append(handle)
+                    if rng.random() < .65:
+                        asyncio.get_running_loop().call_later(rng.random(), handle.cancel)
+                await asyncio.sleep(.5)
+                await pool.aclose(cancel=seed % 3 == 0)
+            self.assertTrue(all(f.done() for f in handles))
+            self.assertEqual(pool.stats.cancelled, sum(f.cancelled() for f in handles))
+            self.assertEqual(pool.stats.succeeded + pool.stats.failed + pool.stats.cancelled, count)
+            self.assertEqual((pool.pending, gate.in_flight, device.in_flight), (0, 0, 0))
+            self.assertLessEqual(device.peak_in_flight, 3)
+            self.assertLessEqual(pool.stats.attempts, count * 3)
+            for f in handles:
+                if not f.cancelled() and f.result().ok:
+                    row = f.result()
+                    self.assertEqual(row.value, hashlib.sha256(row.job.payload).digest())
+
+        for seed in range(12):
+            with self.subTest(seed=seed):
+                simulate(scenario(seed))
+
     def test_retry_does_not_occupy_a_slot_or_jump_the_queue(self):
         async def scenario():
             gate = Controller(20, 20, maximum=1, clock=clock)

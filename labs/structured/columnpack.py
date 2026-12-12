@@ -4,8 +4,10 @@ The wire form is [row_count, {field: [operation, ...], ...}]. Each record
 must have the same ordered key sequence. Read README.md for the grammar.
 """
 from bisect import bisect_left, bisect_right
-from itertools import accumulate, chain, cycle, islice, repeat
+from collections import Counter
+from itertools import accumulate, chain, cycle, islice, pairwise, repeat
 from math import gcd
+from operator import eq, sub
 import re
 
 if __package__:
@@ -74,89 +76,151 @@ def _serial(values):
     return None
 
 
+_DIGITS = bytes.maketrans(bytes(range(10)), b'0123456789')
+
+
+def _possible_period(seq, size):
+    # A representation of p values needs at least 7+2p bytes.
+    upper = (size-8)//2
+    if upper < 1:
+        return None
+    if type(seq) is bytes and len(seq) > 8:
+        # A winning candidate needs a border of at least n-upper.
+        width = max(8, len(seq)-upper)
+        pos = seq.find(seq[:width], 1)
+        if pos < 0:
+            if len(seq)-upper < 8:
+                for d in range(7, 0, -1):
+                    if seq.startswith(seq[-d:]):
+                        return len(seq)-d
+                return len(seq)
+            return None
+        if seq.startswith(seq[pos:]):
+            return pos
+    return _period(seq)
+
+
 def _spec(values):
-    n = len(values)
-    a = values[0]
+    n, a = len(values), values[0]
     if n == 1:
         return ['=', a]
-    if type(a) in (str, bool, int, type(None)):
-        if all(type(x) is type(a) and x == a for x in values):
-            return ['=', a]
-    ints = type(a) is int and all(type(x) is int for x in values)
-    if ints and n >= 3:
-        step = values[1] - a
-        if all(x == a+i*step for i, x in enumerate(values)):
-            return ['+', a, step]
-    if n >= 3 and type(a) is str:
+    kind = type(a)
+    if n >= 3 and kind is str:
         encoded = _serial(values)
         if encoded is not None:
             if n >= 10 or len(dumps(encoded)) < len(dumps(['v', *values])):
                 return encoded
 
-    plain = ints or type(a) is str and all(type(x) is str for x in values)
-    codes, pool, lookup, freq = [], [], {}, []
-    for v in values:
-        key = v if plain else identity(v)
-        j = lookup.get(key)
-        if j is None:
-            j = lookup[key] = len(pool)
-            pool.append(v)
-            freq.append(0)
-        freq[j] += 1
-        codes.append(j)
-    if len(pool) == 1:
-        return ['=', a]
+    # Raw Python equality agrees with typed JSON identity within these
+    # homogeneous columns. Float zeros take the general path for their sign.
+    plain = (kind in (int, bool, str, float, type(None))
+             and list(map(type, values)).count(kind) == n
+             and (kind is not float or 0.0 not in values))
+    ints = plain and kind is int
+    width = None
+    if plain:
+        if values.count(a) == n:
+            return ['=', a]
+        if ints and n >= 3:
+            step = values[1]-a
+            if step and all(map(eq, values, range(a, a+n*step, step))):
+                return ['+', a, step]
+        counts = Counter(values)
+        k = len(counts)
+        if k == n and not ints:
+            return ['v', *values]
+        # Conservative upper bound on bytes per value including the comma.
+        if kind is str:
+            width = 3 + 6*max(map(len, counts))
+        elif ints:
+            width = 3 + max(map(int.bit_length, counts))
+        # If the first value occurs once, block=1 and there is no proper
+        # period. At least k runs add >=2k bytes, removing at most n-k
+        # values. A pool larger than n//2+1 also rules out a majority.
+        if (k > max(10, n//2+1) and counts[a] == 1
+                and width is not None and (n-k)*width <= 2*k):
+            k = n  # only v or t can win
+        if k < n:
+            pool = list(counts)
+            freq = list(counts.values())
+            lookup = dict(zip(pool, range(k)))
+            mapped = map(lookup.__getitem__, values)
+            codes = bytes(mapped) if k <= 256 else list(mapped)
+    else:
+        codes, pool, lookup, freq = [], [], {}, []
+        for v in values:
+            key = identity(v)
+            j = lookup.get(key)
+            if j is None:
+                j = lookup[key] = len(pool)
+                pool.append(v)
+                freq.append(0)
+            freq[j] += 1
+            codes.append(j)
+        k = len(pool)
+        if k == 1:
+            return ['=', a]
+        if k == n:
+            return ['v', *values]
 
-    best = ['v', *values]
-    if not ints and len(pool) == n:
-        return best
-    size = len(dumps(best))
-
-    def offer(spec):
+    def offer(candidate):
         nonlocal best, size
-        length = len(dumps(spec))
+        length = len(dumps(candidate))
         if length < size:
-            best, size = spec, length
+            best, size = candidate, length
 
-    if ints:
-        # Two individually printable integers can differ by one more digit
-        # than the interpreter's conversion limit. The literals already fit.
-        try:
-            offer(['t', a, *(values[i]-values[i-1] for i in range(1, n))])
-        except ValueError:
-            pass
-    if type(a) is bool and all(type(v) is bool for v in values):
-        bits = int(''.join('1' if v else '0' for v in reversed(values)), 2)
-        offer(['b', format(bits, 'x')])
-    if len(pool) == n:
-        return best
-    if len(pool) <= 10:
-        digits = '0123456789'
-        offer(['d', pool, ''.join(digits[j] for j in codes)])
+    # v and t use at least 5+2n bytes. If d wins strictly against
+    # this bound, skip both serializations. Keep ties in original order.
+    # For nonconstant bool columns of n>=3, b beats v and d outright.
+    if plain and kind is bool:
+        bits = int(bytes(reversed(values)).translate(_DIGITS), 2)
+        best = ['b', format(bits, 'x')]
+        size = len(dumps(best))
+    else:
+        dsize = n+9+len(dumps(pool)) if k < n and k <= 10 else None
+        size = 5+2*n
+        if dsize is None or dsize >= size:
+            best = ['v', *values]
+            size = len(dumps(best))
+            if ints:
+                # A difference may need more decimal digits than either input.
+                try:
+                    offer(['t', a, *map(sub, values[1:], values)])
+                except ValueError:
+                    pass
+            if k == n:
+                return best
+        if dsize is not None and dsize < size:
+            best = ['d', pool, bytes(codes).translate(_DIGITS).decode()]
+            size = dsize
 
-    common = max(range(len(pool)), key=freq.__getitem__)
-    if freq[common]*2 > n:
-        spec = ['m', pool[common]]
+    common = max(range(k), key=freq.__getitem__)
+    if 2*freq[common] > n and 7+4*(n-freq[common]) < size:
+        sparse = ['m', pool[common]]
         for i, j in enumerate(codes):
             if j != common:
-                spec.extend((i, values[i]))
-        offer(spec)
+                sparse.extend((i, values[i]))
+        offer(sparse)
 
-    change = [0]
-    block = 0
-    for i in range(1, n):
-        if codes[i] != codes[i-1]:
-            change.append(i)
-            block = gcd(block, i)
-    if len(change) < n:
+    changes = [0] + [i for i, (x, y) in enumerate(pairwise(codes), 1) if x != y]
+    runs = len(changes)
+    if runs < n and 5+4*runs < size and (width is None or (n-runs)*width > 2*runs):
         run = ['r']
-        for i, k in zip(change, change[1:]+[n]):
-            run.extend((k-i, values[i]))
+        for i, stop in zip(changes, changes[1:]+[n]):
+            run.extend((stop-i, values[i]))
         offer(run)
-    for b in dict.fromkeys((1, block)):
-        period = _period(codes[::b])
-        if period < n:
-            offer(['p', b, *values[:period*b:b]])
+    if freq[0] == 1:
+        return best
+    block = changes[1]
+    if block != 1:
+        for i in islice(changes, 2, None):
+            block = gcd(block, i)
+            if block == 1:
+                break
+    for b in ((1,) if block == 1 else (1, block)):
+        p = _possible_period(codes[::b], size)
+        if p is not None and p < n:
+            offer(['p', b, *values[:p*b:b]])
     return best
 
 

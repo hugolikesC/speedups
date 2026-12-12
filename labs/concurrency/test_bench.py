@@ -21,6 +21,18 @@ class BenchmarkTests(unittest.TestCase):
             return await asyncio.gather(finish(.1), finish(.10000001), finish(.1))
         self.assertEqual(simulate(trial()), [.1, .10000001, .1])
 
+    def test_timer_ties_and_cancellation(self):
+        async def trial():
+            loop = asyncio.get_running_loop()
+            seen = []
+            timers = []
+            for i in range(64):
+                timers.append(loop.call_at(.125, seen.append, i))
+            timers[14].cancel()
+            await asyncio.sleep(.25)
+            return seen
+        self.assertEqual(simulate(trial()), [i for i in range(64) if i != 14])
+
     def test_virtual_replay_and_outputs(self):
         for case in bench.VIRTUAL:
             one = bench.compare(case, 24, 17, 1, True)
@@ -41,6 +53,12 @@ class BenchmarkTests(unittest.TestCase):
         self.assertTrue(any(r["successful"] < 32 for r in rows))
         for row in rows:
             self.assertEqual(row["serial_ratio"] is None, row["successful"] < 32)
+
+    def test_empty_lifecycle_reporting(self):
+        result = asyncio.run(bench.setup_cost(3, 3))
+        samples = result["seconds_per_pool_samples"]
+        self.assertEqual(len(samples), 3)
+        self.assertEqual(sorted(samples)[1], result["seconds_per_pool"])
 
     def test_even_wall_repeats_aggregate_p95_independently(self):
         def sample(_work):

@@ -1,5 +1,6 @@
 """Reproducible size, end-to-end CPU/wall time and selective-read comparisons."""
 import argparse
+from collections import defaultdict
 import json
 import platform
 import random
@@ -9,10 +10,10 @@ import time
 import zlib
 
 if __package__:
-    from . import baselines, columnpack, compact, indexed, samples
+    from . import baselines, columnpack, compact, grouped, indexed, periodic, phase, samples
     from .jsonio import dumps
 else:
-    import baselines, columnpack, compact, indexed, samples
+    import baselines, columnpack, compact, grouped, indexed, periodic, phase, samples
     from jsonio import dumps
 
 
@@ -53,8 +54,8 @@ def sizes(value):
     for name, frame in choices.items():
         _verified(value, compact.unpack(frame))
         out[name] = len(frame)
-    for name in ('auto', 'archive', 'indexed'):
-        if name == 'indexed' and not columnpack.applicable(value):
+    for name in ('auto', 'archive', 'indexed', 'flat'):
+        if name in ('indexed', 'flat') and not columnpack.applicable(value):
             continue
         data = compact.pack(value, name)
         _verified(value, compact.unpack(data))
@@ -165,13 +166,75 @@ def queries(rows, trials, timer):
           lambda t: t['note'][pos])
 
 
+def periodic_benchmark(trials, timer):
+    """Compare arithmetic, two optimized pattern controls and a real row scan."""
+    labels = ('east', 'west', 'east', 'south')
+    values = (13, -5, 4)
+
+    def scan(rows):
+        out = defaultdict(int)
+        for record in rows:
+            out[record['station']] += record['reading']
+        return dict(out)
+
+    print('\nPeriodic grouped sums. Times are median microseconds per call.')
+    print('Labels', labels, 'amounts', values)
+    print('All descriptor algorithms receive widths and pattern slots directly.')
+    print('Fresh indexed queries open a prebuilt frame and parse both fields.')
+    for n, a, b, actual in ((8192, 17, 43, True), (350012531, 10007, 13627, False),
+                             (6000000125331, 1000003, 1414213, False)):
+        args = n, a, labels, b, values
+        print('\n' + ('materialized' if actual else 'virtual'), 'rows', n,
+              'label width', a, 'measure width', b)
+        wire = [n, {'station': ['p', a, *labels], 'reading': ['p', b, *values]}]
+        data = indexed.frame(wire)
+        expected = phase.phase(*args)
+        arithmetic = lambda: periodic.sum_periodic(*args)
+        query = lambda: grouped.sum_by(indexed.IndexedTable(data), 'station', 'reading')
+        for f in (arithmetic, query):
+            _verified(expected, f())
+        print('Result', expected)
+        print('Indexed bytes', len(data))
+        if actual:
+            rows = [{'station': labels[i//a % len(labels)],
+                     'reading': values[i//b % len(values)]} for i in range(n)]
+            raw = dumps(rows)
+            build = lambda: compact.pack(rows, 'indexed')
+            if build() != data:
+                raise AssertionError('physical data did not reproduce the descriptors')
+            _verified(expected, scan(rows))
+            _verified(rows, compact.unpack(data))
+            print('Raw JSON bytes', len(raw), 'zlib6 bytes', len(zlib.compress(raw, 6)))
+            print('Build index from dicts %.3f' % measure(build, trials, timer))
+            print('Build index and query once %.3f' % measure(
+                lambda: grouped.sum_by(indexed.IndexedTable(build()), 'station', 'reading'),
+                trials, timer))
+            print('Scan existing dicts %.3f' % measure(lambda: scan(rows), trials, timer))
+            print('Parse raw and scan %.3f' % measure(lambda: scan(json.loads(raw)), trials, timer))
+        else:
+            print('Descriptor framing only %.3f' % measure(lambda: indexed.frame(wire), trials, timer))
+        if n <= 10**9:
+            _verified(expected, periodic.sweep(*args))
+            print('Folded prefix sweep %.3f' % measure(lambda: periodic.sweep(*args), trials, timer))
+        else:
+            print('Folded prefix sweep omitted for this large virtual case')
+        phase_time = measure(lambda: phase.phase(*args), trials, timer)
+        arith_time = measure(arithmetic, trials, timer)
+        print('Near-aligned stride control %.3f' % phase_time)
+        print('Arithmetic dispatcher %.3f' % arith_time)
+        print('Fresh indexed query %.3f' % measure(query, trials, timer))
+        print('Stride control / arithmetic %.2fx' % (phase_time/arith_time))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--trials', type=int, default=5)
     ap.add_argument('--scale', type=int, default=1)
     ap.add_argument('--rows', type=int, default=768)
     ap.add_argument('--clock', choices=('wall', 'cpu'), default='wall')
-    ap.add_argument('--sizes-only', action='store_true')
+    subset = ap.add_mutually_exclusive_group()
+    subset.add_argument('--sizes-only', action='store_true')
+    subset.add_argument('--periodic-only', action='store_true')
     args = ap.parse_args(argv)
     if min(args.trials, args.scale, args.rows) < 1:
         ap.error('trials, scale and rows must be positive')
@@ -179,10 +242,13 @@ def main(argv=None):
     print('Python', '.'.join(map(str,sys.version_info[:3])), platform.system(),
           platform.machine(), 'zlib', zlib.ZLIB_RUNTIME_VERSION)
     print('scale', args.scale, 'mixed rows', args.rows, 'trials', args.trials, 'clock', args.clock)
+    if args.periodic_only:
+        periodic_benchmark(args.trials, timer)
+        return
     values = samples.cases(args.scale)
     values['mixed'] = mixed(args.rows)
     labels = ('json', 'headers', 'typed_csv', 'sparse', 'dictionary', 'zlib6',
-              'rows', 'columns', 'tree', 'auto', 'archive', 'indexed', 'selected')
+              'flat', 'rows', 'columns', 'tree', 'auto', 'archive', 'indexed', 'selected')
     print('\nEncoded bytes. A dash means that format is inapplicable.')
     print(f'{"fixture":<19}' + ''.join(f'{x:>11}' for x in labels))
     for name, value in values.items():
@@ -192,6 +258,7 @@ def main(argv=None):
         for name in ('telemetry', 'nested_orders', 'mixed'):
             timings(name, values[name], args.trials, timer)
         queries(values['mixed'], args.trials, timer)
+        periodic_benchmark(args.trials, timer)
 
 
 if __name__ == '__main__':

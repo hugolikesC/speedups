@@ -19,6 +19,7 @@ Each folder includes its own implementation, correctness checks, workload genera
 | [means](means/README.md) | Memory-constrained arithmetic–geometric mean with resumption | 64-bit POSIX, Python 3.9+, C11 and GMP 6.2+ |
 | [orbits](orbits/README.md) | Iterated integer maps and summaries of packed bit sequences | Python 3.9+ |
 | [records](records/README.md) | Searching, hashing and storing records with shared prefixes | Python 3.10+ |
+| [replay](replay/README.md) | Reusing unchanged steps in local data pipelines | Python 3.10+ |
 | [retrieval](retrieval/README.md) | Local BM25 text search with exact ranking and score checks | Python 3.10+, optional C++ |
 | [scheduling](scheduling/README.md) | Offline packing, quota-aware scheduling and result recovery | Python 3.10+ |
 | [structured](structured/README.md) | Lossless JSON compaction and selective table reads | Python 3.10+ |

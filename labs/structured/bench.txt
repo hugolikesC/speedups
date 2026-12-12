@@ -1,0 +1,106 @@
+Python 3.15.3 Darwin arm64 zlib 1.2.12
+scale 1 mixed rows 768 trials 7 clock cpu
+
+Encoded bytes. A dash means that format is inapplicable.
+fixture                   json    headers  typed_csv     sparse dictionary      zlib6       flat       rows    columns       tree       auto    archive    indexed   selected
+telemetry                 3255       1026        867          -       1649        377       1049        915        261        497        261        186        276    columns
+repeated_rows             1987        901        748          -        769        157        924        405        180        294        180        160        189    columns
+multilingual              1183        712        605          -        822        347        735        546        407        519        407        345        417    columns
+mixed_cells                384        186        138          -        300        122        209        209        180        172        172        127        189       tree
+sparse_events              659          -          -        360        433        139          -        288          -        254        254        140          -       tree
+nested_orders             1079          -          -          -        695        196          -          -          -        267        267        194          -       tree
+literal_markers            823        630        633          -        553        138        653        467        406        256        256        143        219       tree
+opaque_fragments           172          -          -          -          -        122          -          -          -        177        172        127          -       json
+short_keys                  98         68         60          -          -         70         91         91         77         79         77         75         82    columns
+single_record               22         24         17          -          -         30         47         47         41         27         22         22         45       json
+tiny                        20          -          -          -          -         28          -          -          -         25         20         20          -       json
+mixed                   150093      65725      53279          -      94900      24824      65748      60077      31682      47599      31682      16218      16493    columns
+
+Full round trip for telemetry. Timings are per operation.
+method            bytes      encode_us      decode_us
+json               3255          17.26          19.51
+zlib6               377          33.96          22.57
+headers            1026          50.43          51.07
+typed_csv           867          92.40          67.67
+dictionary         1649         122.71          91.78
+rows                915          76.91          32.00
+tree                497         167.20          36.88
+auto                261         332.00          29.33
+archive             186         405.50          31.43
+flat               1049          32.11          34.11
+columns             261         107.71          30.15
+indexed             276         127.60          47.77
+
+Full round trip for nested_orders. Timings are per operation.
+method            bytes      encode_us      decode_us
+json               1079           9.46           8.89
+zlib6               196          19.34          11.52
+dictionary          695          87.40          60.00
+tree                267         142.50          22.42
+auto                267         141.00          34.05
+archive             194         154.00          24.36
+
+Full round trip for mixed. Timings are per operation.
+method            bytes      encode_us      decode_us
+json             150093         511.00         867.00
+zlib6             24824        2138.00         941.00
+headers           65725        1895.00        2124.00
+typed_csv         53279        3786.00        3002.00
+dictionary        94900        5003.00        3977.00
+rows              60077        3051.00        1093.00
+tree              47599        5788.00        1071.00
+auto              31682       10313.00        1046.00
+archive           16218       14952.00        1102.00
+flat              65748        1007.00        1074.00
+columns           31682        2934.00        1009.00
+indexed           16493        3205.00        1110.00
+
+Selective queries on 768 mixed records, in-memory bytes
+JSON 150093 B, zlib6 24824 B, indexed 16493 B, separate JSON arrays 64086 B plus field directory
+All timings are median microseconds. Read_B includes the index header.
+task                read_B       JSON      zlib6      split      index     parsed     cached  JSON/index
+sum record             184    841.000    941.000     45.750      7.840     24.031      0.188     107.27x
+sum price             2406    846.000    941.000     45.500     88.778     22.939      3.380       9.53x
+count teal             547    862.000    969.000     33.038     19.167     29.897      1.655      44.97x
+count returned         257    850.000    954.000     16.380     11.000     28.935      0.236      77.27x
+two cells              300    817.000    915.000     64.286     17.882      0.134      1.070      45.69x
+note lookup          12196    824.000    924.000     41.619    114.286      0.062      0.278       7.21x
+
+Periodic grouped sums. Times are median microseconds per call.
+Labels ('east', 'west', 'east', 'south') amounts (13, -5, 4)
+All descriptor algorithms receive widths and pattern slots directly.
+Fresh indexed queries open a prebuilt frame and parse both fields.
+
+materialized rows 8192 label width 17 measure width 43
+Result {'east': 16541, 'west': 8274, 'south': 8142}
+Indexed bytes 93
+Raw JSON bytes 261476 zlib6 bytes 2718
+Build index from dicts 7400.000
+Build index and query once 7433.000
+Scan existing dicts 474.500
+Parse raw and scan 2687.000
+Folded prefix sweep 111.125
+Near-aligned stride control 23.778
+Arithmetic dispatcher 24.370
+Fresh indexed query 32.533
+Stride control / arithmetic 0.98x
+
+virtual rows 350012531 label width 10007 measure width 13627
+Result {'east': 699966993, 'west': 351121606, 'south': 348961525}
+Indexed bytes 104
+Descriptor framing only 5.541
+Folded prefix sweep 9827.000
+Near-aligned stride control 66.000
+Arithmetic dispatcher 40.353
+Fresh indexed query 48.818
+Stride control / arithmetic 1.64x
+
+virtual rows 6000000125331 label width 1000003 measure width 1414213
+Result {'east': 11999993141142, 'west': 6000040993559, 'south': 5999972257888}
+Indexed bytes 112
+Descriptor framing only 5.560
+Folded prefix sweep omitted for this large virtual case
+Near-aligned stride control 2321.000
+Arithmetic dispatcher 86.600
+Fresh indexed query 94.833
+Stride control / arithmetic 26.80x

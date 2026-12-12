@@ -1,6 +1,6 @@
 """Wall time for rolling cost accounting, including maintenance.
 
-All three variants use the same controller, replacing only the unit ledger.
+All four variants use the same controller, replacing only the unit ledger.
 The ordinary trace probes a small cost and one just beyond current capacity.
 The heavy trace probes four costs requiring half to all live units to expire.
 Admissions, completions, refund order and rolling expirations are identical
@@ -90,6 +90,66 @@ class _Prefix:
         return self.rows[bisect_left(sums, target, self.head)].expires
 
 
+class _Blocks32:
+    """Scan live totals of 32-row blocks, then the selected block."""
+
+    def __init__(self):
+        self.rows = []
+        self.blocks = []
+        self.base = self.head = self.used = 0
+
+    def append(self, row):
+        pos = len(self.rows)
+        row.index = self.base + pos
+        self.rows.append(row)
+        if pos & 31:
+            self.blocks[-1] += row.cost
+        else:
+            self.blocks.append(row.cost)
+        self.used += row.cost
+
+    def expire(self, now):
+        rows = self.rows
+        head = self.head
+        while head < len(rows):
+            row = rows[head]
+            if row.expires > now and row.cost:
+                break
+            self.used -= row.cost
+            self.blocks[head >> 5] -= row.cost
+            head += 1
+        if head >= 64 and 2 * head >= len(rows):
+            cut = head & ~31
+            self.base += cut
+            del rows[:cut]
+            del self.blocks[:cut >> 5]
+            head -= cut
+        self.head = head
+
+    def reconcile(self, row, actual):
+        refund = row.cost - actual
+        self.used -= refund
+        self.blocks[(row.index - self.base) >> 5] -= refund
+        row.cost = actual
+
+    def release_time(self, needed):
+        rows = self.rows
+        blocks = self.blocks
+        head = self.head
+        if rows[head].cost >= needed:
+            return rows[head].expires
+        for block in range(head >> 5, len(blocks)):
+            if needed <= blocks[block]:
+                break
+            needed -= blocks[block]
+        for i in range(max(head, block << 5), len(rows)):
+            row = rows[i]
+            needed -= row.cost
+            if needed <= 0:
+                return row.expires
+        raise AssertionError("insufficient live block costs")
+
+
 def _trace(seed, size, rounds, heavy):
     """Build an untimed reference by explicit integer-tick accounting."""
     rng = Random(seed)
@@ -177,11 +237,12 @@ def _replay(events, size, ledger):
 
 
 def run_lookup(seed=179, size=1024, rounds=256, repeats=3):
-    """Time full traces from empty. Compare every delay and final balance."""
+    """Time full traces from empty. Set rounds >= size for full turnover."""
     for value in (size, rounds, repeats):
         if type(value) is not int or value < 1:
             raise ValueError("size, rounds and repeats must be positive integers")
-    methods = [("deque", _Deque), ("prefix", _Prefix), ("controller", None)]
+    methods = [("deque", _Deque), ("prefix", _Prefix), ("blocks32", _Blocks32),
+               ("controller", None)]
     rows = []
     for scenario in ("ordinary", "heavy"):
         events, expected, counts = _trace(seed, size, rounds, scenario == "heavy")
@@ -195,7 +256,7 @@ def run_lookup(seed=179, size=1024, rounds=256, repeats=3):
                 if observed != expected:
                     raise AssertionError(f"{scenario} {name} differs from reference")
                 samples[name].append(elapsed)
-        best = min(median(samples[name]) for name in ("deque", "prefix"))
+        best = min(median(samples[name]) for name, ledger in methods if ledger is not None)
         for name, durations in samples.items():
             elapsed = median(durations)
             rows.append({

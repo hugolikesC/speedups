@@ -43,11 +43,16 @@ class LookupTests(unittest.TestCase):
         for size, rounds in ((1, 2), (129, 270)):
             report = run_lookup(seed=17, size=size, rounds=rounds, repeats=1)
             json.dumps(report, allow_nan=False)
-            self.assertEqual(len(report["results"]), 6)
+            self.assertEqual(len(report["results"]), 8)
             for row in report["results"]:
                 self.assertEqual(row["admissions"], size + rounds)
                 self.assertEqual(row["completions"], size + rounds)
                 self.assertEqual(row["seconds"], median(row["seconds_samples"]))
+                best = min(record["seconds"] for record in report["results"]
+                           if record["scenario"] == row["scenario"]
+                           and record["policy"] != "controller")
+                if row["seconds"]:
+                    self.assertEqual(row["fastest_reference_ratio"], best / row["seconds"])
                 if row["scenario"] == "heavy":
                     self.assertEqual(row["blocked"], row["queries"])
 

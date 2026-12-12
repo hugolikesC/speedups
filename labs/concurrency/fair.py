@@ -94,7 +94,13 @@ class FairQueue:
 
     def needed(self) -> int | None:
         """Minimum available units for pop to succeed, or None when empty."""
-        return min((cost for _, _, _, cost in self._candidates()), default=None)
+        best = None
+        for _, _, _, cost in self._candidates():
+            if cost == 1:  # Every admitted cost is a positive integer.
+                return 1
+            if best is None or cost < best:
+                best = cost
+        return best
 
     def pop(self, available_units: int) -> int | None:
         """Dispatch the first eligible key that fits, or leave the queue intact."""

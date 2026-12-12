@@ -9,9 +9,15 @@ first-appearance order.
 
 For an affine or constant integer metric this costs one operation per
 encoded period slot, run or sparse exception, even for virtual tables.
-The output uses space proportional to the number of labels. Irregular
+If both descriptors are periodic, use the exact periodic kernel. Irregular
 columns use a single pass over the two selected columns.
 """
+
+
+if __package__:
+    from .periodic import sum_periodic
+else:
+    from periodic import sum_periodic
 
 
 def _add(result, label, value):
@@ -60,6 +66,8 @@ def sum_by(table, key, metric):
         raise TypeError("sum_by requires string groups and integer measures")
     result = {}
     spec = groups.spec
+    if groups.tag == values.tag == 'p':
+        return sum_periodic(n, spec[1], spec[2:], values.spec[1], values.spec[2:])
     if groups.tag == '=' or (groups.tag == 's' and spec[3] == 0):
         label = groups[0]
         if type(label) is not str:

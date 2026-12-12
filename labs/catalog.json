@@ -151,6 +151,18 @@
       "2"
     ]
   },
+  "replay": {
+    "description": "Reusing unchanged steps in local data pipelines",
+    "requires": "Python 3.10+",
+    "bench": [
+      "--trials",
+      "1",
+      "--count",
+      "4",
+      "--size",
+      "2048"
+    ]
+  },
   "retrieval": {
     "description": "Local BM25 text search with exact ranking and score checks",
     "requires": "Python 3.10+, optional C++",
