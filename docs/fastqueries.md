@@ -41,6 +41,8 @@ print(discount.apply({1: 10}, (0,)))
 PY
 ```
 
+Try a complete [shop order](../examples/queries/README.md) to compare recalculation, an updated subtotal and both checked package implementations.
+
 ## Rules for reuse
 
 - Pass a plain tuple of initial values, a nonnegative plain integer count of possible questions and a callable. Each input and answer is a plain integer of magnitude up to 10¹⁸, a plain string, plain bytes or `None`. Booleans and subclasses are excluded.

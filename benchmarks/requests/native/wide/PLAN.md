@@ -1,0 +1,19 @@
+# How does reuse behave above 1,024 editable inputs?
+
+In the [first native trial](../RESULTS.md) a checked C engine kept a mask of input dependencies for each cached answer. Up to 1,024 inputs fit in that representation without overlap. Beyond that, multiple inputs share a bit. A changed bit may make the engine recompute an independent answer. Storage also depends on all possible questions, including unused ones. The [memory observations](../memory/RESULTS.md) make that cost visible.
+
+## What is fixed?
+
+The primary test is the published [Masked engine](../masked/README.md) against [NativeDirect](../direct/README.md) and the Python Trusted path on new, wider programs. The engines, their contracts and the width threshold were fixed before the input designs were commissioned. NativeDirect and Masked check all batches and callback results. Trusted puts those checks on the caller. Include each program's own application-specific code. It may exploit the structure of the task and need not use the supplied callback. Native methods must enforce the same limits as Masked.
+
+Also compare four exploratory checked designs, A, B, D and E. Run all methods on the 50 previous streams as development data. Give the new methods the same chance to qualify on small cases. Keep Masked as a fifth candidate. For this secondary test select one general, checked dependency-tracking candidate by the lowest sum of complete medians across the 50 known streams on CPython 3.13. Break ties in favor of Masked, then alphabetically. If a candidate fails a prerelease audit or is unavailable, identify the failure and use Masked as a schedule placeholder only. An invalid method cannot win. Publish the choice, source fingerprints and available results before opening the wide applications. Report all compared methods on the new cases. A failure on the new cases disqualifies the method without replacing the fixed choice.
+
+## Workloads
+
+The existing 24 previous, four project and 22 new streams are now known. Use the same samples, including their order of input edits, per-question computations and output tuples, as the [earlier trial](../trial.py). For the 24 streams with no specialist, use the checked Python engine in its place. For the four older project streams, use the direct Edited specialist. Those data informed the design of the new native methods.
+
+Eleven authors each create a program with 1,100 to 16,384 inputs and 1,100 to 16,384 possible questions. Use seeds 592217 and 862117. Each scenario is generated twice and tested on both interpreters. Use deterministic computations, up to 24 questions along each active path, signed integers bounded by 10¹⁸, strings, bytes and nulls. Independently validate every answer and input. Keep a separate practical test over public project data, one stream at seed 1. No new inputs are used to select methods. The synthetic programs test a range of plausible designs and requests. They are neither isolated production histories nor a random sample of applications.
+
+## Costs
+
+Compile and load libraries once. Record both costs separately. Use a fresh engine for each stream, including initialization, edits, all ordered answer tuples and release. Retain replies until timing ends, then compare every scalar, its type and its position. Generate data and check answers outside timing. Use PYTHONHASHSEED=280173 and the [eight-method balanced schedule](../../../sequence_trials.py) with one unscored warm pass and eight timed rounds. Run on GIL-enabled CPython 3.13 and 3.15 on one arm64 Mac. Compare the sums of per-stream medians with the same streams on both sides. Report strict wins and losses. Instrument calculation calls separately. An independent analysis of folded versus exact dependency sets counts avoided calculations. It cannot establish elapsed time.
