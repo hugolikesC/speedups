@@ -57,14 +57,16 @@ def _realign(names, previous, parts, table, edits):
 
 
 def _patch(parts, changed, ids, old, values):
-    # A likely move or copy can justify building a temporary payload index.
-    # The probe only chooses a strategy. Each hit still requires exact equality.
-    first = ids[changed[0]]
-    if len(changed) < 3 or (first != ids[changed[-1]] and first not in old):
-        for i in changed:
-            parts[2 * i + 1] = _value(values[ids[i]])
+    i = changed[0]
+    first = ids[i]
+    if len(changed) == 1:
+        parts[2 * i + 1] = _value(values[first])
         return
-    known = dict(zip(old, parts[1::2]))
+
+    # Look for a move before paying to index the entire previous snapshot.
+    # Always index this patch's new encodings, even when the probe misses.
+    reuse = len(changed) >= 3 and (first == ids[changed[-1]] or first in old)
+    known = dict(zip(old, parts[1::2])) if reuse else {}
     for i in changed:
         version = ids[i]
         payload = known.get(version)
