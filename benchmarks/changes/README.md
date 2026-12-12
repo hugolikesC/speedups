@@ -40,3 +40,26 @@ For any unchanged sequence of reads, determinism forces the same first lookup, t
 The index stores one link in each direction for each distinct input that a live answer used. Each edit visits affected answers and removes the links they own. A widely shared edit can invalidate everything. One-use requests, cheap computations and long read sets can make bookkeeping more expensive than simply computing the answer. The implementation has no eviction policy. Direct, flush and validate use a None tombstone for removals, which can also retain keys.
 
 Run `python3 -B benchmarks/changes/check.py` from the repository root. It compares all four controls to a separate evaluator with actual key removals and checks data types, branches, missing keys, input order and consumption of the frame iterator.
+
+## Locked comparison
+
+The [primary protocol](PLAN.md) specifies the reverse dependency index before
+seeing any application stream. All eight implementations passed the [common
+tests](check.py) and [separate audit](D/README.md) on [3.15](eligibility.json),
+[3.13](eligibility-313.json) and [3.10](eligibility-310.json). The [manifest](sources.json)
+pins the runner, all methods, checks and the seven unopened generators, including
+a supplementary source test.
+
+The [controls](controls.py) implement direct evaluation, a full cache flush,
+validation against recorded values and the primary index. Secondary methods
+[A](A/README.md), [B](B/README.md), [E](E/README.md) and [the history
+trie](trie/README.md) face the same workloads. The [independent timing
+audit](Q/README.md) checks balanced rounds and scores. A separate
+[memory experiment](space/README.md) measures what the indexes retain as
+requests change. Its bounded implementation is outside the timed comparison.
+
+~~~sh
+PYTHONHASHSEED=280173 python3 -B benchmarks/changes/measure.py --eligibility
+python3 -B benchmarks/changes/Q/check.py
+PYTHONHASHSEED=280173 python3 -B benchmarks/changes/space/check.py
+~~~
