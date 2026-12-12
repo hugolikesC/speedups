@@ -4,10 +4,13 @@ Each folder includes its own implementation, correctness checks, workload genera
 
 | Lab | What it accelerates | Default run |
 |---|---|---|
+| [cascade](cascade/README.md) | Exact filters, projections and aggregates on dictionary rows | Python 3.10+ |
 | [clock](clock/README.md) | Repeated modular counter updates and ordered phase schedules | Python, optional C++17 |
 | [delta](delta/README.md) | Exact versioned log updates and binary document patches | Python 3.10+ |
 | [dependencies](dependencies/README.md) | Async pipelines that start a job when its own inputs are ready | Python 3.10+ |
+| [documents](documents/README.md) | Reusing computations across edited UTF-8 files | Python 3.10+ with SQLite |
 | [evaluation](evaluation/README.md) | Incremental scores, ranked measures and text comparisons | Python 3.10+ |
+| [means](means/README.md) | Memory-constrained arithmetic–geometric mean with resumption | 64-bit POSIX, Python 3.9+, C11 and GMP 6.2+ |
 | [orbits](orbits/README.md) | Iterated integer maps and summaries of packed bit sequences | Python 3.9+ |
 | [tools](tools/README.md) | Parallel function batches with dependency tracking and exact reuse | Python 3.10+ |
 
@@ -15,9 +18,12 @@ From the repository root, run a single experiment or omit its name to run all of
 
 ~~~sh
 python3 -B tools/labs.py list
+python3 -B tools/labs.py check --portable
 python3 -B tools/labs.py check clock
 python3 -B tools/labs.py bench clock
 ~~~
+
+Add `--portable` to omit labs that require a native compiler or native development libraries. A run with no filters includes these labs. Check their individual prerequisites in the table before starting.
 
 The runner uses a separate process per experiment. The [catalog](catalog.json) records its options. The runner favors short checks and benchmarks when available. Each lab guide describes the complete measurements and any native dependencies. Run those longer experiments on an otherwise idle machine when comparing timings.
 

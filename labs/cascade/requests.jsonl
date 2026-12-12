@@ -1,0 +1,2 @@
+{"protocol":"cascade.v1","dataset":"sales.v1","tool":"filter","args":{"where":[["team","eq","east"],["active","eq",true]],"select":["t","amount"],"limit":8}}
+{"protocol":"cascade.v1","dataset":"sales.v1","tool":"group","args":{"where":[["t","ge",2],["t","lt",4]],"group_by":"team","sum_field":"amount"}}

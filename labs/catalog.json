@@ -1,4 +1,17 @@
 {
+  "cascade": {
+    "description": "Exact filters, projections and aggregates on dictionary rows",
+    "requires": "Python 3.10+",
+    "bench": [
+      "--rows",
+      "1500",
+      "--queries",
+      "12",
+      "--repeat",
+      "1",
+      "--sqlite"
+    ]
+  },
   "clock": {
     "description": "Repeated modular counter updates and ordered phase schedules",
     "requires": "Python, optional C++17",
@@ -28,12 +41,32 @@
       "--quick"
     ]
   },
+  "documents": {
+    "description": "Reusing computations across edited UTF-8 files",
+    "requires": "Python 3.10+ with SQLite",
+    "bench": [
+      "--rounds",
+      "1",
+      "--edits",
+      "6",
+      "--only",
+      "session"
+    ]
+  },
   "evaluation": {
     "description": "Incremental scores, ranked measures and text comparisons",
     "requires": "Python 3.10+",
     "bench": [
       "--quick"
     ]
+  },
+  "means": {
+    "description": "Memory-constrained arithmetic–geometric mean with resumption",
+    "requires": "64-bit POSIX, Python 3.9+, C11 and GMP 6.2+",
+    "bench": [
+      "--quick"
+    ],
+    "native": true
   },
   "orbits": {
     "description": "Iterated integer maps and summaries of packed bit sequences",

@@ -1,0 +1,6 @@
+{"dataset":"sales.v1","schema":{"t":"int","team":"str","active":"bool","amount":"int"},"indexed":["team"],"monotone":["t"],"windows":[["team","amount"]]}
+{"t":1,"team":"west","active":true,"amount":7}
+{"t":2,"team":"east","active":true,"amount":10}
+{"t":2,"team":"west","active":false,"amount":-3}
+{"t":3,"team":"east","active":true,"amount":5}
+{"t":4,"team":"north","active":true,"amount":8}

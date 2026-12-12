@@ -32,6 +32,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("list", "check", "bench"))
     parser.add_argument("names", nargs="*", help="lab names (default all)")
+    parser.add_argument("--portable", action="store_true",
+                        help="omit experiments that require a native toolchain")
     parser.add_argument("--timeout", type=int, default=300, help="seconds per lab")
     args = parser.parse_args()
     if args.timeout <= 0:
@@ -41,6 +43,13 @@ def main() -> int:
     unknown = sorted(set(names) - set(index))
     if unknown:
         parser.error("Unknown labs " + ", ".join(unknown))
+    if args.portable:
+        excluded = [name for name in names if index[name].get("native")]
+        if excluded:
+            print("Native experiments omitted by --portable: " + ", ".join(excluded), file=sys.stderr)
+        names = [name for name in names if name not in excluded]
+        if not names:
+            parser.error("No portable labs selected")
     if args.action == "list":
         for name in names:
             print(f"{name:18} {index[name]['description']} ({index[name]['requires']})")
