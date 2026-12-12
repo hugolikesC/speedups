@@ -71,3 +71,13 @@ PYTHONHASHSEED=280173 python3 -B benchmarks/filter-order/study.py --split source
 ~~~
 
 The report works offline without Git history. Regenerating the source input needs the named earlier commit locally. New timings can differ. Only the saved first selection run determines the locked choice.
+
+## Does the order choice still help with the same loop?
+
+The [matched follow-up](matched/README.md) compares all six predicate orders
+twice, using a comprehension and nested filters. On the six known final cases,
+A's geometric mean advantage over nested filters in the original order was
+1.19–1.21× across six runs. It won three or four of the six cases in each run.
+On three searches of actual source lines, this ratio ranged from 1.47× to 1.64×.
+A still trailed the best nested order per case on geometric mean in every run.
+See the [timings](matched/RESULTS.md) and [case table](matched/cases.csv).

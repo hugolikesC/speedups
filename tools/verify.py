@@ -90,6 +90,8 @@ def main():
     run("labs/validation/hybrid.py", "--check")
     run("labs/validation/next.py", "--check")
     run("benchmarks/filter-order/review/check_audit.py")
+    run("benchmarks/filter-order/matched/check.py")
+    generated_report("benchmarks/filter-order/matched", "report.py", "RESULTS.md")
     generated_report("benchmarks/filter-order", "report.py", "RESULTS.md")
     for probe in ("check.py", "check_review.py"):
         run("benchmarks/map-guard/" + probe, *(["--native"] if args.native else []))
