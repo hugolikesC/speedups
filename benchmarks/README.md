@@ -21,6 +21,7 @@ Run these from a source checkout. The tables below link to raw measurements. Sev
 | Percentiles on arbitrary windows | `python3 -B benchmarks/ranges.py --numpy` | [Updated paths](ranges-v04.json) · [Original](ranges.json) |
 | Utilization from overlapping intervals | `python3 -B benchmarks/intervals.py --time-direct` | [Original interval index](intervals.json) |
 | Setup cost versus number of queries | `python3 -B benchmarks/interval_grid.py` | [Original query grid](interval_grid.json) |
+| Group a 17-ID cycle | `python3 -B benchmarks/batched-cache/cycle/report.py` | [Methods](batched-cache/cycle/README.md) · [Eight widths](batched-cache/cycle/WIDTH.md) · [Memory](batched-cache/O/README.md) |
 | Set cache limits after edits | `python3 -B benchmarks/changes/package/report.py` | [Default and small caches](changes/package/RESULTS.md) · [API](../docs/tracked.md) |
 | Check the installed validator | `python3 -B benchmarks/changes/validated/report.py` | [Five methods on four suites](changes/validated/README.md) |
 | Look ahead before eviction | `python3 -B benchmarks/changes/retest/clocks/report.py` | [Paired times](changes/retest/clocks/README.md) · [Calls](changes/retest/lookahead/README.md) · [Weighted work](changes/retest/weighted/CHARGES.md) |

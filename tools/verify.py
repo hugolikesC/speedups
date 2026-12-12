@@ -126,6 +126,13 @@ def main():
     run("benchmarks/sampling/review/fees.py")
     run("benchmarks/sampling/review/pairs.py")
     run("benchmarks/check_balance.py")
+    batches = "benchmarks/batched-cache"
+    run(batches + "/check.py")
+    for part in ("A", "O", "P", "Q", "S", "H"):
+        run(f"{batches}/{part}/check.py")
+    run(batches + "/lifetime/check.py")
+    generated_report(batches + "/cycle", "report.py", "RESULTS.md")
+    generated_report(batches + "/cycle", "width.py", "WIDTH.md")
     run("benchmarks/changes/check.py")
     run("benchmarks/changes/Q/check.py")
     run("benchmarks/changes/check_dashboard.py")

@@ -57,3 +57,8 @@ differs from simply trimming the cache. The [work proof](../benchmarks/batched-c
 establishes the minimum evaluation count given the required boundary state
 and full batch scratch. A built-in cache can be faster when it already
 fits the working set or when evaluation is inexpensive.
+
+An [example with seventeen recurring keys](../benchmarks/batched-cache/cycle/SUMMARY.md)
+compares grouping with an extra cache slot and includes the cost of computing an
+optimal grouping. The [allocation comparison](../benchmarks/batched-cache/O/README.md)
+uses a separate scratch implementation and 2 KiB results.

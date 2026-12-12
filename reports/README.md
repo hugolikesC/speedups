@@ -73,6 +73,7 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 
 ## Supplementary methods and workloads
 
+- [Before changing the algorithm, check the seventeenth key](../benchmarks/batched-cache/cycle/SUMMARY.md)
 - [Which edits justify checking previous work?](../benchmarks/changes/retest/SUMMARY.md)
 - [When keeping the previous answer pays](../benchmarks/changes/validated/SUMMARY.md)
 - [How much repeated work is hiding in an import?](../benchmarks/confirmation/G/SUMMARY.md)
