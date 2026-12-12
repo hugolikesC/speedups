@@ -4,6 +4,7 @@ Each folder includes its own implementation, correctness checks, workload genera
 
 | Lab | What it accelerates | Default run |
 |---|---|---|
+| [aggregates](aggregates/README.md) | Incremental ordered folds over batches of point updates | Python 3.10+ |
 | [arithmetic](arithmetic/README.md) | Bounded multiplication, integer comparisons, ranking and modular arithmetic | Python 3.10+, optional C11 and GMP |
 | [bulk](bulk/README.md) | Bit-parallel filters, thresholds and weighted totals for changing queries | Python 3.10+, optional C++ |
 | [byte_scan](byte_scan/README.md) | Sparse record indexing and tail reads on large files | Python 3.9+ on POSIX, optional C11 |

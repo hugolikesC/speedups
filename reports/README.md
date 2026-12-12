@@ -8,6 +8,7 @@ Start with [the most useful results](highlights.md) for measured improvements an
 
 - [Choosing when to reuse work](adaptive.md) tests one selector across unrelated workloads.
 - [Choosing when to share work on unfamiliar batches](../benchmarks/universal/SUMMARY.md) tests nine policies, including 18 selection batches and nine final batches.
+- [How slow can reuse become?](../benchmarks/map-stress/SUMMARY.md) challenges methods E and F with expensive keys and exact hash collisions.
 - [Finding the limits of automatic reuse](../benchmarks/map-limits/REPORT.md) shows how fixed sampling and expensive keys can backfire.
 - [Capping the cost of very large keys](../benchmarks/map-guard/SUMMARY.md) compares a guarded prototype with the package and plain mapping.
 - [Giving two algorithms a turn](race.md) bounds extra steps on a single request.
@@ -23,6 +24,7 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 
 ## Standalone experiments
 
+- [Updating an ordered calculation after a batch of edits](../labs/aggregates/SUMMARY.md) · [Code and commands](../labs/aggregates/README.md)
 - [Testing a rounding tolerance with 64 low bits](../labs/arithmetic/SUMMARY.md) · [Code and commands](../labs/arithmetic/README.md)
 - [Counting and weighing records across many filters](../labs/bulk/SUMMARY.md) · [Code and commands](../labs/bulk/README.md)
 - [Find records without storing every line position](../labs/byte_scan/SUMMARY.md) · [Code and commands](../labs/byte_scan/README.md)

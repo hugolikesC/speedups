@@ -44,6 +44,8 @@ Version 0.6 measures a pilot of up to 64 items and checks up to 512 additional k
 
 A [wider comparison](benchmarks/universal/README.md) chose an experimental method on 18 batches before testing nine more. It beat direct execution on eight of the nine and the fastest fixed method per case on two. On four operations over this repository's source it helped two and slowed two. The [experimental code](benchmarks/universal/E/README.md) is separate from the packaged selector. See the [earlier results](reports/adaptive.md) for context.
 
+[Stress tests of E and F](benchmarks/map-stress/SUMMARY.md) exposed severe slowdowns with colliding dictionary keys. On one constructed batch, E took 279 times as long as direct evaluation. Test key costs before using either method.
+
 ## Skip unchanged source files
 
 A [scan of 16 Git revisions](labs/history/SUMMARY.md) produced 6,454 Python file outlines. Reading everything and parsing each occurrence took 7.60 s. Caching by Git blob ID took 0.759 s. Reusing content and asking Git for changed paths in one batch took 0.548 s, including startup, lookups and complete output. Most files were unchanged. Once [both methods batched Git operations and reused results](labs/history/strong/README.md), skipping unchanged paths gave 1.095× on that history and 1.022× on an earlier history. In generated snapshots where every file changed, direct execution won the cheap line-count test.

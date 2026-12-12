@@ -1,4 +1,11 @@
 {
+  "aggregates": {
+    "description": "Incremental ordered folds over batches of point updates",
+    "requires": "Python 3.10+",
+    "bench": [
+      "--smoke"
+    ]
+  },
   "arithmetic": {
     "description": "Bounded multiplication, integer comparisons, ranking and modular arithmetic",
     "requires": "Python 3.10+, optional C11 and GMP"

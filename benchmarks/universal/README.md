@@ -2,6 +2,8 @@
 
 [Short report](SUMMARY.md) · [All comparisons and times](RESULTS.md) · [Resampling results](intervals.json)
 
+**Later stress tests** found [slowdowns above 50×](../map-stress/SUMMARY.md) with deliberately difficult keys. These two candidates are experimental. The original observations below are unchanged.
+
 This experiment asks whether a single policy can choose when to share work across **unfamiliar batches of pure functions**. The answer has to include what that policy costs on tiny, unique and changing inputs. This is a narrower test than accelerating arbitrary programs. The [previous sealed test](../holdout2/REPORT.md) motivated the design.
 
 ## Plan fixed before measuring the entries
