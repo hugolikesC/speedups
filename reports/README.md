@@ -10,6 +10,7 @@ Start with [the most useful results](highlights.md) for measured improvements an
 - [Finding the limits of automatic reuse](../benchmarks/map-limits/REPORT.md) shows how fixed sampling and expensive keys can backfire.
 - [Giving two algorithms a turn](race.md) bounds extra steps on a single request.
 - [Deciding when to prepare an index](queries.md) studies one-off and repeated queries on separate datasets.
+- [Testing setup on a parcel log](../benchmarks/queries/SENSITIVITY.md) checks how calibration and window lengths affect the result.
 - [Sharing simultaneous reads](flight.md) covers independent calls, grouping and a plain worker pool.
 - [Exact range queries](ranges.md) compares sorting, selection, histograms and a wavelet matrix.
 - [Utilization from booking histories](intervals.md) compares clipped sweeps, sparse tables and blocks.

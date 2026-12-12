@@ -21,6 +21,7 @@ def documents():
     summaries = [p for p in reports.glob("*.md") if p.name != "README.md"]
     summaries.extend(ROOT / "labs" / name / "SUMMARY.md" for name in catalog)
     summaries.append(ROOT / "benchmarks/map-limits/REPORT.md")
+    summaries.append(ROOT / "benchmarks/queries/SENSITIVITY.md")
     for p in summaries:
         count = len(p.read_text(encoding="utf-8"))
         if count != 4000:
