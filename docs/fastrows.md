@@ -97,17 +97,34 @@ python3 -B -m unittest discover -s tests -p test_fastrows.py
 SPEEDUPS_BUILD_FASTROWS=1 python3 -B -m unittest discover -s tests -p test_fastrows.py
 ```
 
+## Version 0.16
+
+The [combined implementation](../benchmarks/pipeline/accelerated/next/combined/README.md)
+checks where printable ASCII text can go straight into an answer. Strings
+requiring escapes or Unicode conversion still use the standard JSON encoder.
+It stages integers, checks the widths of all changes and emits digits directly.
+When each changed field is an integer occupying its old byte width, it can
+copy the whole previous reply once and overwrite those positions. The code
+assumes trusted standard-library implementations. Replacing encoder globals
+or patching function bodies in place is outside the contract.
+
+A prebuilt library remains the version you compiled. Build in a fresh
+directory after upgrading the package, then pass the new path to `load`.
+
 ## What was timed
 
-The [44-stream experiment](../benchmarks/pipeline/accelerated/RESULTS.md)
-uses the same C source and a separate benchmark builder. Its time starts
-with the extension already loaded. The [process test](../benchmarks/pipeline/accelerated/startup/RESULTS.md)
-includes a direct import of a prebuilt extension. It does not include the
-Python helper's path handling. Keep compilation outside the request path and
-measure startup on the machine you plan to use.
+The [new test](../benchmarks/pipeline/accelerated/next/RESULTS.md) uses the same
+C source with the experiment's compiler wrapper. It measures full replies
+with the binary already loaded. On 44 fresh streams the 0.16 writer was
+faster than 0.15 on every stream in both Python versions. It beat the
+fastest direct choice on 30 of 44. Test your own documents and account
+for how often you pay for setup.
 
+The [first experiment](../benchmarks/pipeline/accelerated/RESULTS.md) and
+[original startup test](../benchmarks/pipeline/accelerated/startup/RESULTS.md)
+used the [0.15 source](../benchmarks/pipeline/accelerated/native/rows.c).
 The [six-way process comparison](../benchmarks/pipeline/accelerated/startup/PACKAGE.md)
-also times the explicit helper from a fresh process. It wins 11 of 12
-rounds against the better direct method for 32 passes on each interpreter
-and one of 12 for a single pass. It uses the same prebuilt binary for
-the direct import and helper paths.
+also timed that earlier library through the explicit helper from a fresh
+process. It won 11 of 12 rounds against the better direct method for 32
+passes on each interpreter and one of 12 for a single pass. The helper
+and direct import used the same prebuilt binary.

@@ -27,7 +27,7 @@ class TestFastRowsPaths(unittest.TestCase):
     def test_packaged_source(self):
         source = resources.files("speedups").joinpath("rows.c").read_bytes()
         self.assertEqual(sha256(source).hexdigest(),
-                         "2d19ac38428d860c4005cbb0317197750478818f99ee4e3d9134d4227ccae7cd")
+                         "b3838c4750905e30bf6db063777599649356b6e2f8ec29d3070f0609fdefa268")
 
     def test_unsupported_platform(self):
         with patch.object(sys, "platform", "unsupported"), self.assertRaises(RuntimeError):
