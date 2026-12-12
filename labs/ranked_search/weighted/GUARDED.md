@@ -160,3 +160,22 @@ expected problems. The [proof](multicap/BOUNDS.md) explains the reverse
 scan for the fixed order and the upper envelope for expected work.
 The [file example](../../../benchmarks/weighted-search/multiple/README.md)
 shows how to calculate the minimum allowance for two competing priorities.
+
+## Exact integer implementation
+
+[The integer implementation](INTEGER_LOTTERY.md) preserves the full output
+while reducing repeated fraction work. Run `from integer_factor import protect_compact`
+from this directory and pass the same arguments as to `protect_fast`.
+The [summary](../../../reports/planning.md) distinguishes complete setup
+from finding only an order or an expected factor.
+
+| Archive on CPython | Original | Binary | Compact | Original / compact |
+|---|---:|---:|---:|---:|
+| [3.15](INTEGER-315.md) · [raw](integer-315.json) | 12.421 ms | 11.393 ms | 1.620 ms | 7.67× |
+| [3.10](INTEGER-310.md) · [raw](integer-310.json) | 14.230 ms | 13.432 ms | 1.830 ms | 7.77× |
+| [3.13](INTEGER-313.md) · [raw](integer-313.json) | 11.981 ms | 11.051 ms | 1.703 ms | 7.04× |
+
+These medians come from a separate paired comparison that includes three
+integer variants. The individual tables cover six inputs and also time the
+isolated steps. Ticket drawing, searching and file reads are outside the
+timed call.

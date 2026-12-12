@@ -100,6 +100,11 @@ def main():
     run("labs/ranked_search/weighted/check_fast.py", "--quick")
     run("labs/ranked_search/weighted/check_planners.py")
     run("labs/ranked_search/weighted/check_planning_times.py")
+    weighted = "labs/ranked_search/weighted"
+    run(weighted + "/check_integer_lottery.py", "--quick")
+    for suffix in ("315", "310", "313"):
+        generated_report(weighted, "bench_integer_lottery.py", f"INTEGER-{suffix}.md",
+                         "--verify", f"{weighted}/integer-{suffix}.json")
     run("labs/ranked_search/weighted/frontier/oracle.py")
     run("labs/ranked_search/weighted/multicap/check.py", "--quick")
     generated_report("benchmarks/weighted-search/multiple", "policies.py", "RESULTS.md")
