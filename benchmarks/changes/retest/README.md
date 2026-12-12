@@ -73,6 +73,12 @@ secondary comparisons. Several competing times are close.
 
 A [follow-up on cache capacity](budget/README.md) compares evaluator calls at 16 through 256 entries to offline bounds. It covers the initial and retest streams. It measures how much work eviction can cause even with the same edit log.
 
+The [current-list policy](lookahead/README.md) can prevent eviction of an
+answer just before its next use. Its [measured cost](clocks/RESULTS.md)
+depends on the workload. See the [short window](window/README.md),
+[one-step decisions by cost](window/PAIRS.md) and [exact weighted solver](weighted/README.md)
+for results with limited lookahead or expensive evaluations.
+
 ~~~sh
 python3 -B benchmarks/changes/retest/report.py --check
 python3 -B benchmarks/changes/retest/report.py

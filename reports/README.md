@@ -22,6 +22,7 @@ Start with [the most useful results](highlights.md) for measured improvements an
 - [Which SQL reads are worth sharing?](../benchmarks/flight-transfer/SUMMARY.md) holds the repeated request count fixed and changes what it costs.
 - [Exact range queries](ranges.md) compares sorting, selection, histograms and a wavelet matrix.
 - [Utilization from booking histories](intervals.md) compares clipped sweeps, sparse tables and blocks.
+- [Which result would you evict?](lookahead.md) separates guaranteed savings in calls from end-to-end time on edits.
 - [Search under uncertain costs](uncertainty.md) tests whether a nominal bound survives independent variation and shared charges.
 - [Faster exact planning](planning.md) separates improvements to the search solver from the cost of preparing the full distribution.
 - [Protecting a favorite search order](../benchmarks/weighted-search/SUMMARY.md) gives sharp work guarantees and tests them on 338 files.

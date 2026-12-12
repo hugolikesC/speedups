@@ -93,6 +93,10 @@ If three independent checks must all pass, reject rows cheaply before doing expe
 
 A [scan of 16 Git revisions](labs/history/SUMMARY.md) produced 6,454 Python file outlines. Reading everything and parsing each occurrence took 7.60 s. Caching by Git blob ID took 0.759 s. Reusing content and asking Git for changed paths in one batch took 0.548 s, including startup, lookups and complete output. Most files were unchanged. Once [both methods batched Git operations and reused results](labs/history/strong/README.md), skipping unchanged paths gave 1.095× on that history and 1.022× on an earlier history. In generated snapshots where every file changed, direct execution won the cheap line-count test.
 
+## Use a known list to avoid evicting the next answer
+
+When a [dashboard with 18 trays](reports/lookahead.md) had room for 16 answers, looking ahead cut calls from 844 to 206. The same replay took 1.52 ms against 5.17 ms for ordinary eviction and 3.23 ms for direct computation. Across the entire mixed suite, direct evaluation was faster. The [pointwise guarantee](benchmarks/changes/retest/window/README.md) covers evaluations at equal capacity. Planning also costs time.
+
 ## Plan a search once
 
 When files have known costs, [an exact planner](labs/ranked_search/weighted/GUARDED.md) can protect a preferred search order and limit the work relative to the fastest of several orders. On a 338-file archive, [integer arithmetic](reports/planning.md) cut complete planning from 12.42 ms to 1.62 ms on CPython 3.15. The guarantees count bytes charged. The [search measurements](benchmarks/weighted-search/time/RESULTS.md) include a simpler method that was quicker on the actual queries.
