@@ -3,5 +3,5 @@
   "benchmarks/batched-cache/lifetime/release.py": "2f60ae51db494ab91daa61b7c1f4cc876768edd788a250a1786b5f3df07b11bf",
   "benchmarks/batched-cache/package/compare.py": "7d32de9e3650bfb6d42ecc6832771d6a77231ef059396544af8b37b1584e3727",
   "benchmarks/batched-cache/package/README.md": "cf0ecedc5d77d69e042dc01f0299a8bc463cdd2a03ba490061219d0899930e01",
-  "benchmarks/batched-cache/measure.py": "d9df3aedec9b933d8f7222b193eaf61ba3925f8000254a2dd73f2b9171528a6c"
+  "benchmarks/batched-cache/measure.py": "60d46cb65c387d936c4c2d66040317735be68359bc04d614951fe05061f1b66f"
 }

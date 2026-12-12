@@ -39,3 +39,12 @@ deterministic and return shareable values. The primary outcome is
 descriptive even if the planned method loses. Remaining methods and any
 later fixes are secondary. The physical lifetime finding remains in force
 regardless of measured speed.
+
+## Replay of time-dependent decisions
+
+Method F samples elapsed time during its run. The replay checker originally
+demanded identical counters from every implementation. Before screening
+or timing the applications, we corrected the replay check for F to enforce
+the same output, boundary, distinct-ID and per-batch work constraints
+while permitting its actual path to change. All deterministic counters
+must still match. No timing method or primary decision changed.

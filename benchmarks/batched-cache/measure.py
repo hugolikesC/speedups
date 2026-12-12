@@ -185,8 +185,19 @@ def verify(data, replay=False):
                     and sum(map(len, truth)) == c["outputs"]
                     and fingerprint(batches, truth) == c["answer_sha256"], "replay inputs")
             for key in names:
-                require(c["work"][key] == check.inspect(key, runners[key], fn, batches, k, truth),
-                        "replay counts for " + key)
+                observed = check.inspect(key, runners[key], fn, batches, k, truth)
+                # F estimates its own cost on the clock. Its replay must
+                # obey all work bounds but can make different decisions.
+                if key == "F":
+                    require(well_formed_adaptive(c, observed), "adaptive replay range")
+                else:
+                    require(c["work"][key] == observed, "replay counts for " + key)
+
+
+def well_formed_adaptive(case, observed):
+    work = case["work"]
+    return (work["scratch"][0] <= observed[0] <= work["lru"][0]
+            and observed[1] == work["direct"][1])
 
 
 def measure(stage, k, seed):
