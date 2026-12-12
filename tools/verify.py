@@ -56,6 +56,20 @@ def run(*args):
     subprocess.run([sys.executable, "-B", *args], cwd=ROOT, env=env, check=True)
 
 
+def generated_report(study, script, file, *args):
+    """Check the published tables from raw trials with no new measurements."""
+    stored = (ROOT / study / file).read_text(encoding="utf-8")
+    env = os.environ.copy()
+    env.pop("PYTHONOPTIMIZE", None)
+    env.pop("PYTHONPATH", None)
+    env["PYTHONIOENCODING"] = "utf-8"
+    computed = subprocess.check_output(
+        [sys.executable, "-B", study + "/" + script, *args], cwd=ROOT,
+        text=True, encoding="utf-8", env=env)
+    if computed.rstrip() != stored.rstrip():
+        raise ValueError(f"Tables in {study}/{file} differ from the audited data")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--labs", action="store_true", help="include standalone lab checks")
@@ -77,13 +91,11 @@ def main():
     run("benchmarks/race/check_timed.py", "--quick")
     study = "benchmarks/independent-races"
     run(study + "/check.py")
-    stored = (ROOT / study / "RESULTS.md").read_text(encoding="utf-8")
-    computed = subprocess.check_output(
-        [sys.executable, "-B", study + "/report.py", study + "/run-1.json",
-         study + "/run-2.json"], cwd=ROOT, text=True, encoding="utf-8",
-        env={**os.environ, "PYTHONIOENCODING": "utf-8"})
-    if computed.rstrip() != stored.rstrip():
-        raise ValueError("Stored single-request report differs from the audited data")
+    generated_report(study, "report.py", "RESULTS.md", study + "/run-1.json",
+                     study + "/run-2.json")
+    run("benchmarks/universal/check.py")
+    run("benchmarks/universal/S/check.py")
+    generated_report("benchmarks/universal", "evidence.py", "RESULTS.md")
     h = "benchmarks/holdout2"
     for extra in ([], ["--rerun", h + "/replay.json"]):
         run(h + "/audit.py", "--source", h + "/frozen/speedups/adaptive.py", *extra)

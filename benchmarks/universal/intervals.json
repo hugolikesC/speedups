@@ -1,0 +1,618 @@
+{
+  "selection.json": {
+    "direct": {
+      "median_ratio": 1.3602306609968855,
+      "geomean_ratio": 1.6794646351469507,
+      "sum_ratio": 2.231728551974443,
+      "worst_case": "l-wave-info",
+      "worst_ratio": 0.869855825691512,
+      "wins": 14,
+      "ties": 0,
+      "losses": 4,
+      "wins_gt_10pct": 11,
+      "losses_gt_10pct": 1,
+      "loss_cases": [
+        "j-aligned-grid",
+        "k-packet-index",
+        "l-wave-info",
+        "m-tabs"
+      ],
+      "ci95": {
+        "median_ratio": [
+          1.310667885753029,
+          1.3945048207042376
+        ],
+        "geomean_ratio": [
+          1.6638503450718654,
+          1.6901288358701716
+        ],
+        "sum_ratio": [
+          2.2085936489045364,
+          2.2423335324823053
+        ]
+      }
+    },
+    "strongest_fixed": {
+      "median_ratio": 0.9950994365092714,
+      "geomean_ratio": 1.5397941474949361,
+      "sum_ratio": 1.400192662447519,
+      "worst_case": "m-visits",
+      "worst_ratio": 0.9531410979989738,
+      "wins": 7,
+      "ties": 0,
+      "losses": 11,
+      "wins_gt_10pct": 6,
+      "losses_gt_10pct": 0,
+      "loss_cases": [
+        "i-catalog",
+        "i-review-wrap",
+        "j-aligned-grid",
+        "j-skew-grid",
+        "k-opening-hours",
+        "k-parcel-rates",
+        "l-page-inflate",
+        "m-cartons",
+        "m-visits",
+        "n-casepacks",
+        "n-kit-counts"
+      ],
+      "ci95": {
+        "median_ratio": [
+          0.9897615929977713,
+          1.0116161393864602
+        ],
+        "geomean_ratio": [
+          1.5275818147013878,
+          1.5533080200750138
+        ],
+        "sum_ratio": [
+          1.3870401303321573,
+          1.4091669508809634
+        ]
+      }
+    },
+    "best_per_case": {
+      "median_ratio": 0.9795706230517298,
+      "geomean_ratio": 0.9957558064739337,
+      "sum_ratio": 0.9865706401071815,
+      "worst_case": "l-wave-info",
+      "worst_ratio": 0.869855825691512,
+      "wins": 4,
+      "ties": 0,
+      "losses": 14,
+      "wins_gt_10pct": 1,
+      "losses_gt_10pct": 1,
+      "loss_cases": [
+        "i-catalog",
+        "i-review-wrap",
+        "j-aligned-grid",
+        "j-skew-grid",
+        "k-opening-hours",
+        "k-packet-index",
+        "k-parcel-rates",
+        "l-page-inflate",
+        "l-wave-info",
+        "m-cartons",
+        "m-tabs",
+        "m-visits",
+        "n-casepacks",
+        "n-kit-counts"
+      ],
+      "ci95": {
+        "median_ratio": [
+          0.9745729457727151,
+          0.9919361906496647
+        ],
+        "geomean_ratio": [
+          0.9869413050053022,
+          1.0029240143095064
+        ],
+        "sum_ratio": [
+          0.9771452143486201,
+          0.9918631317231703
+        ]
+      }
+    }
+  },
+  "selection-repeat.json": {
+    "direct": {
+      "median_ratio": 1.3297122392798246,
+      "geomean_ratio": 1.6657468212362843,
+      "sum_ratio": 2.1552809260759966,
+      "worst_case": "l-wave-info",
+      "worst_ratio": 0.8656610449619982,
+      "wins": 14,
+      "ties": 1,
+      "losses": 3,
+      "wins_gt_10pct": 13,
+      "losses_gt_10pct": 2,
+      "loss_cases": [
+        "j-aligned-grid",
+        "k-packet-index",
+        "l-wave-info"
+      ],
+      "ci95": {
+        "median_ratio": [
+          1.3057285953871194,
+          1.3770656141520246
+        ],
+        "geomean_ratio": [
+          1.6387007391383153,
+          1.7234171363190423
+        ],
+        "sum_ratio": [
+          2.1323850651627585,
+          2.2163958245067596
+        ]
+      }
+    },
+    "strongest_fixed": {
+      "median_ratio": 0.9909639154292561,
+      "geomean_ratio": 1.5221538274485742,
+      "sum_ratio": 1.3653564943407135,
+      "worst_case": "k-opening-hours",
+      "worst_ratio": 0.9131264336451467,
+      "wins": 7,
+      "ties": 0,
+      "losses": 11,
+      "wins_gt_10pct": 6,
+      "losses_gt_10pct": 0,
+      "loss_cases": [
+        "i-catalog",
+        "i-review-wrap",
+        "j-aligned-grid",
+        "j-skew-grid",
+        "k-opening-hours",
+        "k-parcel-rates",
+        "l-page-inflate",
+        "m-cartons",
+        "m-visits",
+        "n-casepacks",
+        "n-kit-counts"
+      ],
+      "ci95": {
+        "median_ratio": [
+          0.9857754304726072,
+          1.0208572421976023
+        ],
+        "geomean_ratio": [
+          1.5081437239404067,
+          1.5639472014762081
+        ],
+        "sum_ratio": [
+          1.349823233695028,
+          1.404708048136691
+        ]
+      }
+    },
+    "best_per_case": {
+      "median_ratio": 0.9798021120390416,
+      "geomean_ratio": 1.0003525302691751,
+      "sum_ratio": 0.9761261059420187,
+      "worst_case": "l-wave-info",
+      "worst_ratio": 0.8656610449619982,
+      "wins": 4,
+      "ties": 1,
+      "losses": 13,
+      "wins_gt_10pct": 3,
+      "losses_gt_10pct": 2,
+      "loss_cases": [
+        "i-catalog",
+        "i-review-wrap",
+        "j-aligned-grid",
+        "j-skew-grid",
+        "k-opening-hours",
+        "k-packet-index",
+        "k-parcel-rates",
+        "l-page-inflate",
+        "l-wave-info",
+        "m-cartons",
+        "m-visits",
+        "n-casepacks",
+        "n-kit-counts"
+      ],
+      "ci95": {
+        "median_ratio": [
+          0.9683433958268519,
+          0.9863042183165099
+        ],
+        "geomean_ratio": [
+          0.981137257876217,
+          1.0312294575632968
+        ],
+        "sum_ratio": [
+          0.960905234651455,
+          0.995833135914724
+        ]
+      }
+    }
+  },
+  "final.json": {
+    "direct": {
+      "median_ratio": 1.1368107257429938,
+      "geomean_ratio": 1.7084857971416885,
+      "sum_ratio": 2.2637120829169093,
+      "worst_case": "p-dock-slot",
+      "worst_ratio": 0.4836417713152677,
+      "wins": 8,
+      "ties": 0,
+      "losses": 1,
+      "wins_gt_10pct": 6,
+      "losses_gt_10pct": 1,
+      "loss_cases": [
+        "p-dock-slot"
+      ],
+      "ci95": {
+        "median_ratio": [
+          1.1261767704023506,
+          1.1970342502487805
+        ],
+        "geomean_ratio": [
+          1.6921588735005935,
+          1.739273546026315
+        ],
+        "sum_ratio": [
+          2.2183342168816633,
+          2.3004390470876968
+        ]
+      }
+    },
+    "strongest_fixed": {
+      "median_ratio": 0.9650057288590983,
+      "geomean_ratio": 1.2710245062631178,
+      "sum_ratio": 1.1360915064962127,
+      "worst_case": "p-dock-slot",
+      "worst_ratio": 0.839928949107733,
+      "wins": 2,
+      "ties": 0,
+      "losses": 7,
+      "wins_gt_10pct": 2,
+      "losses_gt_10pct": 1,
+      "loss_cases": [
+        "o-shore",
+        "o-stock",
+        "p-billing",
+        "p-dock-slot",
+        "p-stock-card",
+        "q-icons",
+        "q-manifests"
+      ],
+      "ci95": {
+        "median_ratio": [
+          0.9560333802102,
+          0.9886549914331573
+        ],
+        "geomean_ratio": [
+          1.2538789773364085,
+          1.2876057321816146
+        ],
+        "sum_ratio": [
+          1.1107361061737173,
+          1.1578252668383133
+        ]
+      }
+    },
+    "best_per_case": {
+      "median_ratio": 0.9650057288590983,
+      "geomean_ratio": 0.9159388860284963,
+      "sum_ratio": 0.971150024503089,
+      "worst_case": "p-dock-slot",
+      "worst_ratio": 0.4836417713152677,
+      "wins": 2,
+      "ties": 0,
+      "losses": 7,
+      "wins_gt_10pct": 1,
+      "losses_gt_10pct": 1,
+      "loss_cases": [
+        "o-shore",
+        "o-stock",
+        "p-billing",
+        "p-dock-slot",
+        "p-stock-card",
+        "q-icons",
+        "q-manifests"
+      ],
+      "ci95": {
+        "median_ratio": [
+          0.9560333802102,
+          0.984908183455555
+        ],
+        "geomean_ratio": [
+          0.9038655170556935,
+          0.9273105596376107
+        ],
+        "sum_ratio": [
+          0.9484590428991198,
+          0.9826675736825602
+        ]
+      }
+    }
+  },
+  "final-repeat.json": {
+    "direct": {
+      "median_ratio": 1.17908338511811,
+      "geomean_ratio": 1.9096682577007553,
+      "sum_ratio": 2.341621682110335,
+      "worst_case": "p-dock-slot",
+      "worst_ratio": 0.9929512461189897,
+      "wins": 8,
+      "ties": 0,
+      "losses": 1,
+      "wins_gt_10pct": 6,
+      "losses_gt_10pct": 0,
+      "loss_cases": [
+        "p-dock-slot"
+      ],
+      "ci95": {
+        "median_ratio": [
+          1.1332002105932184,
+          1.218897916107444
+        ],
+        "geomean_ratio": [
+          1.7690474147326074,
+          1.9241776616573396
+        ],
+        "sum_ratio": [
+          2.2936235590590237,
+          2.3718104073354254
+        ]
+      }
+    },
+    "strongest_fixed": {
+      "median_ratio": 0.9817154222954124,
+      "geomean_ratio": 1.3922341238044935,
+      "sum_ratio": 1.1513832060873879,
+      "worst_case": "o-shore",
+      "worst_ratio": 0.9312465826103746,
+      "wins": 3,
+      "ties": 0,
+      "losses": 6,
+      "wins_gt_10pct": 3,
+      "losses_gt_10pct": 0,
+      "loss_cases": [
+        "o-shore",
+        "o-stock",
+        "p-billing",
+        "p-stock-card",
+        "q-icons",
+        "q-manifests"
+      ],
+      "ci95": {
+        "median_ratio": [
+          0.975845797995374,
+          1.0050204537002603
+        ],
+        "geomean_ratio": [
+          1.2919854636078787,
+          1.4083653216267158
+        ],
+        "sum_ratio": [
+          1.1322384354906907,
+          1.1709914943813249
+        ]
+      }
+    },
+    "best_per_case": {
+      "median_ratio": 0.9817154222954124,
+      "geomean_ratio": 1.0035833073391585,
+      "sum_ratio": 0.9804798478103971,
+      "worst_case": "o-shore",
+      "worst_ratio": 0.9312465826103746,
+      "wins": 2,
+      "ties": 0,
+      "losses": 7,
+      "wins_gt_10pct": 1,
+      "losses_gt_10pct": 0,
+      "loss_cases": [
+        "o-shore",
+        "o-stock",
+        "p-billing",
+        "p-dock-slot",
+        "p-stock-card",
+        "q-icons",
+        "q-manifests"
+      ],
+      "ci95": {
+        "median_ratio": [
+          0.9742330636923909,
+          1.0003081841319088
+        ],
+        "geomean_ratio": [
+          0.9316666875593517,
+          1.013186314339127
+        ],
+        "sum_ratio": [
+          0.963856906400346,
+          0.9955607442639988
+        ]
+      }
+    }
+  },
+  "real.json": {
+    "direct": {
+      "median_ratio": 1.4958683091356344,
+      "geomean_ratio": 1.4948759398448934,
+      "sum_ratio": 1.5606077351709584,
+      "worst_case": "source_html",
+      "worst_ratio": 0.7122632245207573,
+      "wins": 2,
+      "ties": 0,
+      "losses": 2,
+      "wins_gt_10pct": 2,
+      "losses_gt_10pct": 2,
+      "loss_cases": [
+        "source_html",
+        "source_manifest"
+      ],
+      "ci95": {
+        "median_ratio": [
+          1.48650356691014,
+          1.530184989872306
+        ],
+        "geomean_ratio": [
+          1.4861476983835809,
+          1.5140955868728714
+        ],
+        "sum_ratio": [
+          1.5518399191869143,
+          1.5868492219528822
+        ]
+      }
+    },
+    "strongest_fixed": {
+      "median_ratio": 1.005954136352697,
+      "geomean_ratio": 0.9818862635233965,
+      "sum_ratio": 0.9632696099442778,
+      "worst_case": "source_html",
+      "worst_ratio": 0.8822405522574063,
+      "wins": 3,
+      "ties": 0,
+      "losses": 1,
+      "wins_gt_10pct": 0,
+      "losses_gt_10pct": 1,
+      "loss_cases": [
+        "source_html"
+      ],
+      "ci95": {
+        "median_ratio": [
+          0.9818188782790472,
+          1.0193964555695318
+        ],
+        "geomean_ratio": [
+          0.9747545484521768,
+          1.003541186316034
+        ],
+        "sum_ratio": [
+          0.9552647030904093,
+          0.9745653142318901
+        ]
+      }
+    },
+    "best_per_case": {
+      "median_ratio": 0.8533268177117386,
+      "geomean_ratio": 0.848370885341153,
+      "sum_ratio": 0.8285635530350489,
+      "worst_case": "source_html",
+      "worst_ratio": 0.7122632245207573,
+      "wins": 1,
+      "ties": 0,
+      "losses": 3,
+      "wins_gt_10pct": 0,
+      "losses_gt_10pct": 2,
+      "loss_cases": [
+        "source_html",
+        "source_imports",
+        "source_manifest"
+      ],
+      "ci95": {
+        "median_ratio": [
+          0.8499545233672766,
+          0.8626447152772742
+        ],
+        "geomean_ratio": [
+          0.8420609012430353,
+          0.8565482269720249
+        ],
+        "sum_ratio": [
+          0.8234890919443701,
+          0.8371180033762536
+        ]
+      }
+    }
+  },
+  "real-repeat.json": {
+    "direct": {
+      "median_ratio": 1.4759403016234647,
+      "geomean_ratio": 1.5050768937281611,
+      "sum_ratio": 1.5366919885921702,
+      "worst_case": "source_manifest",
+      "worst_ratio": 0.7138609219671926,
+      "wins": 2,
+      "ties": 0,
+      "losses": 2,
+      "wins_gt_10pct": 2,
+      "losses_gt_10pct": 2,
+      "loss_cases": [
+        "source_html",
+        "source_manifest"
+      ],
+      "ci95": {
+        "median_ratio": [
+          1.443838449112075,
+          1.570922588445666
+        ],
+        "geomean_ratio": [
+          1.4849745248670678,
+          1.5456521516334378
+        ],
+        "sum_ratio": [
+          1.5162766756754014,
+          1.600203877179287
+        ]
+      }
+    },
+    "strongest_fixed": {
+      "median_ratio": 0.9929643459855716,
+      "geomean_ratio": 0.9628453357867665,
+      "sum_ratio": 0.9421883588281047,
+      "worst_case": "source_html",
+      "worst_ratio": 0.8563949370513616,
+      "wins": 1,
+      "ties": 0,
+      "losses": 3,
+      "wins_gt_10pct": 0,
+      "losses_gt_10pct": 1,
+      "loss_cases": [
+        "source_html",
+        "source_imports",
+        "source_manifest"
+      ],
+      "ci95": {
+        "median_ratio": [
+          0.971425091072744,
+          1.0065992020237122
+        ],
+        "geomean_ratio": [
+          0.9478215341311156,
+          0.9872944309463013
+        ],
+        "sum_ratio": [
+          0.9278576582655522,
+          0.9638930503611288
+        ]
+      }
+    },
+    "best_per_case": {
+      "median_ratio": 0.8376558473616236,
+      "geomean_ratio": 0.8324004537675214,
+      "sum_ratio": 0.8174585169821105,
+      "worst_case": "source_manifest",
+      "worst_ratio": 0.7138609219671926,
+      "wins": 0,
+      "ties": 0,
+      "losses": 4,
+      "wins_gt_10pct": 0,
+      "losses_gt_10pct": 2,
+      "loss_cases": [
+        "source_html",
+        "source_imports",
+        "source_manifest",
+        "source_terms"
+      ],
+      "ci95": {
+        "median_ratio": [
+          0.8259115422698866,
+          0.8620299128360938
+        ],
+        "geomean_ratio": [
+          0.821740944951495,
+          0.8537872678483026
+        ],
+        "sum_ratio": [
+          0.8035385182454847,
+          0.8303325892379297
+        ]
+      }
+    }
+  }
+}

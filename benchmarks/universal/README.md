@@ -1,5 +1,7 @@
 # Can one policy speed up many kinds of work?
 
+[Short report](SUMMARY.md) · [All comparisons and times](RESULTS.md) · [Resampling results](intervals.json)
+
 This experiment asks whether a single policy can choose when to share work across **unfamiliar batches of pure functions**. The answer has to include what that policy costs on tiny, unique and changing inputs. This is a narrower test than accelerating arbitrary programs. The [previous sealed test](../holdout2/REPORT.md) motivated the design.
 
 ## Plan fixed before measuring the entries
@@ -97,4 +99,11 @@ PYTHONHASHSEED=280173 python3 -B benchmarks/universal/compare.py --split final >
 python3 -B benchmarks/universal/analyze.py final-local.json
 PYTHONHASHSEED=280173 python3 -B benchmarks/universal/real.py > source-local.json
 python3 -B benchmarks/universal/real.py --report source-local.json
+~~~
+
+Rebuild the tables and the resampling statistics from all six saved runs without a Git checkout. The statistics command also compares every policy with a separate implementation.
+
+~~~sh
+python3 -B benchmarks/universal/evidence.py
+python3 -B benchmarks/universal/evidence.py --intervals
 ~~~
