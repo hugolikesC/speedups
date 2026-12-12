@@ -9,6 +9,7 @@ Each folder includes its own implementation, correctness checks, workload genera
 | [bulk](bulk/README.md) | Bit-parallel filters, thresholds and weighted totals for changing queries | Python 3.10+, optional C++ |
 | [byte_scan](byte_scan/README.md) | Sparse record indexing and tail reads on large files | Python 3.9+ on POSIX, optional C11 |
 | [cascade](cascade/README.md) | Exact filters, projections and aggregates on dictionary rows | Python 3.10+ |
+| [certificates](certificates/README.md) | Exact matrix and rational decisions with arithmetic bounds | Python 3.10+ |
 | [clock](clock/README.md) | Repeated modular counter updates and ordered phase schedules | Python, optional C++17 |
 | [concurrency](concurrency/README.md) | Bounded asynchronous I/O with fair admission and backoff | Python 3.10+ |
 | [connectivity](connectivity/README.md) | Path cost thresholds and bottlenecks across a fixed weighted graph | Python 3.9+ |
@@ -17,10 +18,12 @@ Each folder includes its own implementation, correctness checks, workload genera
 | [documents](documents/README.md) | Reusing computations across edited UTF-8 files | Python 3.10+ with SQLite |
 | [edit_search](edit_search/README.md) | Exact edit-distance lookup in catalogs and spelling dictionaries | 64-bit POSIX, Python 3.9+, C++17 |
 | [evaluation](evaluation/README.md) | Incremental scores, ranked measures and text comparisons | Python 3.10+ |
+| [gate](gate/README.md) | Choosing when to try a shortcut that can certify its answer | Python 3.10+ |
 | [grammar](grammar/README.md) | Lossless compression, indexed reads and search over repeated byte records | Python 3.10+ |
 | [history](history/README.md) | Pure checks on changing Git trees and repeated blobs | Python 3.10+, optional local Git history |
 | [image_windows](image_windows/README.md) | Sliding rectangular minimum and maximum on images and grids | Python 3.9+, optional C99 |
 | [means](means/README.md) | Memory-constrained arithmetic–geometric mean with resumption | 64-bit POSIX, Python 3.9+, C11 and GMP 6.2+ |
+| [native_batch](native_batch/README.md) | Native calls with optional dictionary reuse | GIL-enabled CPython 3.10–3.15 on POSIX and C11 |
 | [orbits](orbits/README.md) | Iterated integer maps and summaries of packed bit sequences | Python 3.9+ |
 | [portfolio](portfolio/README.md) | Selecting an implementation as request sizes change | Python 3.10+ |
 | [range_native](range_native/README.md) | Batched rank selection on signed 64-bit observations | Python 3.9+, C++17 on macOS or Linux |

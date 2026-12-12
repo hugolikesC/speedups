@@ -19,6 +19,7 @@ Start with [the most useful results](highlights.md) for measured improvements an
 - [Which SQL reads are worth sharing?](../benchmarks/flight-transfer/SUMMARY.md) holds the repeated request count fixed and changes what it costs.
 - [Exact range queries](ranges.md) compares sorting, selection, histograms and a wavelet matrix.
 - [Utilization from booking histories](intervals.md) compares clipped sweeps, sparse tables and blocks.
+- [Choosing when to index time windows](../benchmarks/interval-transfer/SUMMARY.md) tests when to pay for a local index.
 
 The [paired comparison](../benchmarks/README.md) measures newer implementations alongside the original package on the same machine.
 
@@ -29,6 +30,7 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 - [Counting and weighing records across many filters](../labs/bulk/SUMMARY.md) · [Code and commands](../labs/bulk/README.md)
 - [Find records without storing every line position](../labs/byte_scan/SUMMARY.md) · [Code and commands](../labs/byte_scan/README.md)
 - [Cascade makes repeated queries cheaper on a fixed table](../labs/cascade/SUMMARY.md) · [Code and commands](../labs/cascade/README.md)
+- [When quick proofs save time](../labs/certificates/SUMMARY.md) · [Code and commands](../labs/certificates/README.md)
 - [Advancing a simulation without replaying every step](../labs/clock/SUMMARY.md) · [Code and commands](../labs/clock/README.md)
 - [How many I/O jobs should run at once?](../labs/concurrency/SUMMARY.md) · [Code and commands](../labs/concurrency/README.md)
 - [A faster way to answer route questions](../labs/connectivity/SUMMARY.md) · [Code and commands](../labs/connectivity/README.md)
@@ -37,10 +39,12 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 - [Reuse Unicode records when a document changes](../labs/documents/SUMMARY.md) · [Code and commands](../labs/documents/README.md)
 - [Faster exact spelling and catalog searches](../labs/edit_search/SUMMARY.md) · [Code and commands](../labs/edit_search/README.md)
 - [Choosing exact thresholds for a changing inspection queue](../labs/evaluation/SUMMARY.md) · [Code and commands](../labs/evaluation/README.md)
+- [When is it worth trying a shortcut?](../labs/gate/SUMMARY.md) · [Code and commands](../labs/gate/README.md)
 - [Count shared bytes once, then test the shortcut](../labs/grammar/SUMMARY.md) · [Code and commands](../labs/grammar/README.md)
 - [When only a few files change, how much work can a history scan skip?](../labs/history/SUMMARY.md) · [Code and commands](../labs/history/README.md)
 - [Minimum and maximum filters for wide image windows](../labs/image_windows/SUMMARY.md) · [Code and commands](../labs/image_windows/README.md)
 - [Fitting a high-precision mean into less memory](../labs/means/SUMMARY.md) · [Code and commands](../labs/means/README.md)
+- [How much does a C loop save when Python has repeated work?](../labs/native_batch/SUMMARY.md) · [Code and commands](../labs/native_batch/README.md)
 - [Jump through long integer recurrences](../labs/orbits/SUMMARY.md) · [Code and commands](../labs/orbits/README.md)
 - [Choosing an implementation from real calls](../labs/portfolio/SUMMARY.md) · [Code and commands](../labs/portfolio/README.md)
 - [Exact percentiles across overlapping windows](../labs/range_native/SUMMARY.md) · [Code and commands](../labs/range_native/README.md)

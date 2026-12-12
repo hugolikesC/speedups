@@ -20,6 +20,7 @@ Run these from a source checkout. The tables below link to raw measurements. Sev
 | Percentiles on arbitrary windows | `python3 -B benchmarks/ranges.py --numpy` | [Updated paths](ranges-v04.json) · [Original](ranges.json) |
 | Utilization from overlapping intervals | `python3 -B benchmarks/intervals.py --time-direct` | [Original interval index](intervals.json) |
 | Setup cost versus number of queries | `python3 -B benchmarks/interval_grid.py` | [Original query grid](interval_grid.json) |
+| Choose a time-window index as requests arrive | `python3 -B benchmarks/interval-transfer/check.py` | [Summary](interval-transfer/SUMMARY.md) · [Measurements](interval-transfer/sample.csv) |
 | Compare two versions back to back | `python3 -B benchmarks/paired.py --suites batch array interval` | [Raw paired trials](paired.json) |
 
 The array suite and `--numpy` require NumPy 2 or later. Without it, omit `--numpy` and run the paired test with `--suites batch interval`. The paired script needs the project’s full Git history available locally. It reads four Python files from [the 0.3 package](https://github.com/hugolikesC/speedups/commit/e7dd54373c064dab8bb6f0b7bb8fb467cc8fe484), verifies their SHA-256 hashes, then imports them from a temporary directory. It never fetches code.

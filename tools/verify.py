@@ -84,6 +84,7 @@ def main():
     documents()
     run("-m", "unittest", "discover", "-s", "tests")
     run("benchmarks/flight-transfer/check.py")
+    run("benchmarks/interval-transfer/check.py")
     run("benchmarks/queries/check.py", "--quick")
     run("labs/validation/transfer.py", "--check")
     run("labs/validation/hybrid.py", "--check")

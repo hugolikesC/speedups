@@ -49,6 +49,14 @@
       "--sqlite"
     ]
   },
+  "certificates": {
+    "description": "Exact matrix and rational decisions with arithmetic bounds",
+    "requires": "Python 3.10+",
+    "bench": [
+      "--rounds",
+      "1"
+    ]
+  },
   "clock": {
     "description": "Repeated modular counter updates and ordered phase schedules",
     "requires": "Python, optional C++17",
@@ -126,6 +134,10 @@
       "--quick"
     ]
   },
+  "gate": {
+    "description": "Choosing when to try a shortcut that can certify its answer",
+    "requires": "Python 3.10+"
+  },
   "grammar": {
     "description": "Lossless compression, indexed reads and search over repeated byte records",
     "requires": "Python 3.10+",
@@ -167,6 +179,19 @@
     "requires": "64-bit POSIX, Python 3.9+, C11 and GMP 6.2+",
     "bench": [
       "--quick"
+    ],
+    "native": true
+  },
+  "native_batch": {
+    "description": "Native calls with optional dictionary reuse",
+    "requires": "GIL-enabled CPython 3.10–3.15 on POSIX and C11",
+    "bench": [
+      "--build",
+      "--cycles",
+      "1"
+    ],
+    "check": [
+      "--build"
     ],
     "native": true
   },
