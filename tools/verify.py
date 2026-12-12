@@ -119,6 +119,9 @@ def main():
         generated_report(folder, "tables.py", "RESULTS.md")
     scan = next_live + "/scan"
     generated_report(scan, "tables.py", "RESULTS.md")
+    pair = scan + "/pair/package"
+    generated_report(pair, "trial.py", "RESULTS.md", "--report",
+                     pair + "/py313.json", pair + "/py315.json")
     run(scan + "/pair/check.py")
     if args.native:
         for part in ("", "/controls", "/pair"):

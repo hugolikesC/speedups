@@ -154,3 +154,19 @@ handled writable buffers differently. Its ratios exclude compilation
 and constructor costs. They do not measure this package version or
 locate a universal crossover. Include those costs and actual file I/O
 when evaluating your own workload.
+
+## Measured package costs
+
+The [package comparison](../labs/history/live/next/scan/pair/package/RESULTS.md)
+checks the released wrapper on a generated settings file. Count LF and
+equals signs in a previously read file of 4,195,683 bytes. With 64 KiB
+blocks and an existing counter, the median time from open to close fell
+from 6.402 to 0.339 ms on CPython 3.13.18 and from 3.165 to 0.368 ms on
+3.15.3. The direct comparison uses the same block size and two built-in
+counts. The file was local to an arm64 Mac.
+
+Direct counts also beat the packaged counter for every 512-byte buffer
+in the trial. Counting the same target twice is one built-in operation
+in the package. On 3.15 it sometimes still beat the native method near
+the cutoff. The [plan](../labs/history/live/next/scan/pair/package/PLAN.md)
+describes the startup costs excluded from those measurements.
