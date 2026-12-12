@@ -29,3 +29,23 @@ python3 -B benchmarks/confirmation/validation/check.py
 ~~~
 
 The [independent analysis](validation/README.md) checks timings, counts, position and predecessor balance, ranking and aggregate statistics. The measurement runner separately binds the random seeds, input generators, implementations and operating environment to each run.
+
+## Implementations before joint timing
+
+All seven candidates, the package and all seven fixed controls passed both independent call audits on [3.15](eligibility.json), [3.13](eligibility-313.json) and [3.10](eligibility-310.json). The roster uses the primary 3.15 screen. The [source manifest](sources.json) combines the actual implementation digests, the 27 development workloads, a familiar source workload and the four previously sealed [generator digests](inputs.json).
+
+* The original candidates are [E](../universal/E/README.md) and [F](../universal/F/README.md).
+* Five new entries are [C](C/README.md), [K](K/README.md), [L](L/README.md), [M](M/README.md) and [T](T/README.md).
+* Controls include [the original loops](../universal/baselines.py), the [corrected cache](cached.py) and [three further implementations](R/README.md). The [package mapper](../../speedups/adaptive.py) is a separate reference.
+
+The [runner](measure.py) constructs fresh input lists outside every timed call. A separate instrumented pass checks the identity and order of actual evaluations on each case. Timed calls return their evaluation count. The runner checks answer values and types and verifies admissible counts outside the timer. Timing-dependent decisions can differ in the instrumented run. A [balanced schedule](../balance.py) gives each method each position twice and every ordered pair of distinct methods two adjacencies within rounds.
+
+~~~sh
+PYTHONHASHSEED=280173 python3 -B benchmarks/confirmation/measure.py --eligibility
+PYTHONHASHSEED=280173 python3 -B benchmarks/confirmation/measure.py --stage development > dev-one.json
+PYTHONHASHSEED=280173 python3 -B benchmarks/confirmation/measure.py --stage development --repeat > dev-two.json
+python3 -B benchmarks/confirmation/measure.py --verify dev-one.json
+python3 -B benchmarks/confirmation/validation/audit.py dev-one.json dev-two.json > comparison.json
+~~~
+
+The selection uses the two saved development runs. Local measurements may rank methods differently. A previously published training result from a single contributor can use different controls and hardware conditions.
