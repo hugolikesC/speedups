@@ -1,0 +1,522 @@
+{
+  "flask": [
+    {
+      "checks": 80,
+      "paths": 82,
+      "payload_bytes": 554251,
+      "tree_bytes": 11897,
+      "trees_held": 54,
+      "trees_read": 54
+    },
+    {
+      "checks": 20,
+      "paths": 82,
+      "payload_bytes": 322977,
+      "tree_bytes": 2182,
+      "trees_held": 54,
+      "trees_read": 6
+    },
+    {
+      "checks": 0,
+      "paths": 82,
+      "payload_bytes": 0,
+      "tree_bytes": 1068,
+      "trees_held": 54,
+      "trees_read": 3
+    },
+    {
+      "checks": 0,
+      "paths": 82,
+      "payload_bytes": 0,
+      "tree_bytes": 1068,
+      "trees_held": 54,
+      "trees_read": 3
+    },
+    {
+      "checks": 0,
+      "paths": 82,
+      "payload_bytes": 0,
+      "tree_bytes": 1068,
+      "trees_held": 54,
+      "trees_read": 3
+    },
+    {
+      "checks": 0,
+      "paths": 82,
+      "payload_bytes": 0,
+      "tree_bytes": 743,
+      "trees_held": 54,
+      "trees_read": 1
+    },
+    {
+      "checks": 0,
+      "paths": 82,
+      "payload_bytes": 0,
+      "tree_bytes": 743,
+      "trees_held": 54,
+      "trees_read": 1
+    },
+    {
+      "checks": 1,
+      "paths": 82,
+      "payload_bytes": 30879,
+      "tree_bytes": 1709,
+      "trees_held": 54,
+      "trees_read": 4
+    },
+    {
+      "checks": 2,
+      "paths": 82,
+      "payload_bytes": 55849,
+      "tree_bytes": 2668,
+      "trees_held": 54,
+      "trees_read": 4
+    },
+    {
+      "checks": 0,
+      "paths": 82,
+      "payload_bytes": 0,
+      "tree_bytes": 743,
+      "trees_held": 54,
+      "trees_read": 1
+    },
+    {
+      "checks": 6,
+      "paths": 82,
+      "payload_bytes": 71007,
+      "tree_bytes": 5125,
+      "trees_held": 54,
+      "trees_read": 12
+    },
+    {
+      "checks": 0,
+      "paths": 82,
+      "payload_bytes": 0,
+      "tree_bytes": 742,
+      "trees_held": 54,
+      "trees_read": 1
+    },
+    {
+      "checks": 1,
+      "paths": 82,
+      "payload_bytes": 14807,
+      "tree_bytes": 1557,
+      "trees_held": 54,
+      "trees_read": 3
+    },
+    {
+      "checks": 0,
+      "paths": 82,
+      "payload_bytes": 0,
+      "tree_bytes": 2077,
+      "trees_held": 54,
+      "trees_read": 2
+    },
+    {
+      "checks": 4,
+      "paths": 82,
+      "payload_bytes": 133259,
+      "tree_bytes": 1708,
+      "trees_held": 54,
+      "trees_read": 4
+    },
+    {
+      "checks": 0,
+      "paths": 82,
+      "payload_bytes": 0,
+      "tree_bytes": 742,
+      "trees_held": 54,
+      "trees_read": 1
+    }
+  ],
+  "pytest": [
+    {
+      "checks": 243,
+      "paths": 256,
+      "payload_bytes": 3035478,
+      "tree_bytes": 29097,
+      "trees_held": 78,
+      "trees_read": 78
+    },
+    {
+      "checks": 2,
+      "paths": 256,
+      "payload_bytes": 68570,
+      "tree_bytes": 6077,
+      "trees_held": 78,
+      "trees_read": 5
+    },
+    {
+      "checks": 33,
+      "paths": 256,
+      "payload_bytes": 1234221,
+      "tree_bytes": 17193,
+      "trees_held": 78,
+      "trees_read": 18
+    },
+    {
+      "checks": 0,
+      "paths": 256,
+      "payload_bytes": 0,
+      "tree_bytes": 1882,
+      "trees_held": 78,
+      "trees_read": 4
+    },
+    {
+      "checks": 7,
+      "paths": 256,
+      "payload_bytes": 296182,
+      "tree_bytes": 6945,
+      "trees_held": 78,
+      "trees_read": 9
+    },
+    {
+      "checks": 0,
+      "paths": 256,
+      "payload_bytes": 0,
+      "tree_bytes": 11989,
+      "trees_held": 78,
+      "trees_read": 7
+    },
+    {
+      "checks": 0,
+      "paths": 256,
+      "payload_bytes": 0,
+      "tree_bytes": 2468,
+      "trees_held": 78,
+      "trees_read": 3
+    },
+    {
+      "checks": 1,
+      "paths": 256,
+      "payload_bytes": 15513,
+      "tree_bytes": 3587,
+      "trees_held": 80,
+      "trees_read": 9
+    },
+    {
+      "checks": 0,
+      "paths": 256,
+      "payload_bytes": 0,
+      "tree_bytes": 2903,
+      "trees_held": 80,
+      "trees_read": 5
+    },
+    {
+      "checks": 2,
+      "paths": 256,
+      "payload_bytes": 64202,
+      "tree_bytes": 6027,
+      "trees_held": 80,
+      "trees_read": 5
+    },
+    {
+      "checks": 1,
+      "paths": 256,
+      "payload_bytes": 15726,
+      "tree_bytes": 2748,
+      "trees_held": 80,
+      "trees_read": 4
+    },
+    {
+      "checks": 1,
+      "paths": 256,
+      "payload_bytes": 42509,
+      "tree_bytes": 3129,
+      "trees_held": 80,
+      "trees_read": 3
+    },
+    {
+      "checks": 0,
+      "paths": 256,
+      "payload_bytes": 0,
+      "tree_bytes": 2502,
+      "trees_held": 80,
+      "trees_read": 3
+    },
+    {
+      "checks": 1,
+      "paths": 256,
+      "payload_bytes": 22439,
+      "tree_bytes": 3419,
+      "trees_held": 80,
+      "trees_read": 4
+    },
+    {
+      "checks": 2,
+      "paths": 256,
+      "payload_bytes": 221672,
+      "tree_bytes": 6441,
+      "trees_held": 80,
+      "trees_read": 6
+    },
+    {
+      "checks": 0,
+      "paths": 256,
+      "payload_bytes": 0,
+      "tree_bytes": 12068,
+      "trees_held": 80,
+      "trees_read": 7
+    }
+  ],
+  "requests": [
+    {
+      "checks": 36,
+      "paths": 36,
+      "payload_bytes": 370440,
+      "tree_bytes": 5971,
+      "trees_held": 24,
+      "trees_read": 24
+    },
+    {
+      "checks": 0,
+      "paths": 36,
+      "payload_bytes": 0,
+      "tree_bytes": 1378,
+      "trees_held": 24,
+      "trees_read": 3
+    },
+    {
+      "checks": 1,
+      "paths": 36,
+      "payload_bytes": 4322,
+      "tree_bytes": 1564,
+      "trees_held": 24,
+      "trees_read": 3
+    },
+    {
+      "checks": 1,
+      "paths": 36,
+      "payload_bytes": 104506,
+      "tree_bytes": 1446,
+      "trees_held": 24,
+      "trees_read": 2
+    },
+    {
+      "checks": 0,
+      "paths": 36,
+      "payload_bytes": 0,
+      "tree_bytes": 1378,
+      "trees_held": 24,
+      "trees_read": 3
+    },
+    {
+      "checks": 0,
+      "paths": 36,
+      "payload_bytes": 0,
+      "tree_bytes": 1378,
+      "trees_held": 24,
+      "trees_read": 3
+    },
+    {
+      "checks": 1,
+      "paths": 36,
+      "payload_bytes": 104496,
+      "tree_bytes": 1446,
+      "trees_held": 24,
+      "trees_read": 2
+    },
+    {
+      "checks": 4,
+      "paths": 36,
+      "payload_bytes": 43211,
+      "tree_bytes": 2106,
+      "trees_held": 24,
+      "trees_read": 5
+    },
+    {
+      "checks": 1,
+      "paths": 36,
+      "payload_bytes": 22721,
+      "tree_bytes": 1564,
+      "trees_held": 24,
+      "trees_read": 3
+    },
+    {
+      "checks": 1,
+      "paths": 36,
+      "payload_bytes": 435,
+      "tree_bytes": 1564,
+      "trees_held": 24,
+      "trees_read": 3
+    },
+    {
+      "checks": 1,
+      "paths": 36,
+      "payload_bytes": 435,
+      "tree_bytes": 1564,
+      "trees_held": 24,
+      "trees_read": 3
+    },
+    {
+      "checks": 1,
+      "paths": 36,
+      "payload_bytes": 23949,
+      "tree_bytes": 1564,
+      "trees_held": 24,
+      "trees_read": 3
+    },
+    {
+      "checks": 1,
+      "paths": 36,
+      "payload_bytes": 435,
+      "tree_bytes": 1564,
+      "trees_held": 24,
+      "trees_read": 3
+    },
+    {
+      "checks": 1,
+      "paths": 36,
+      "payload_bytes": 27000,
+      "tree_bytes": 1564,
+      "trees_held": 24,
+      "trees_read": 3
+    },
+    {
+      "checks": 1,
+      "paths": 36,
+      "payload_bytes": 27451,
+      "tree_bytes": 1564,
+      "trees_held": 24,
+      "trees_read": 3
+    },
+    {
+      "checks": 1,
+      "paths": 36,
+      "payload_bytes": 435,
+      "tree_bytes": 1564,
+      "trees_held": 24,
+      "trees_read": 3
+    }
+  ],
+  "speedups": [
+    {
+      "checks": 775,
+      "paths": 775,
+      "payload_bytes": 5276961,
+      "tree_bytes": 63763,
+      "trees_held": 194,
+      "trees_read": 194
+    },
+    {
+      "checks": 7,
+      "paths": 782,
+      "payload_bytes": 30866,
+      "tree_bytes": 2981,
+      "trees_held": 197,
+      "trees_read": 6
+    },
+    {
+      "checks": 18,
+      "paths": 799,
+      "payload_bytes": 87472,
+      "tree_bytes": 5346,
+      "trees_held": 205,
+      "trees_read": 15
+    },
+    {
+      "checks": 4,
+      "paths": 802,
+      "payload_bytes": 23516,
+      "tree_bytes": 6837,
+      "trees_held": 206,
+      "trees_read": 8
+    },
+    {
+      "checks": 3,
+      "paths": 805,
+      "payload_bytes": 4972,
+      "tree_bytes": 4841,
+      "trees_held": 208,
+      "trees_read": 5
+    },
+    {
+      "checks": 7,
+      "paths": 812,
+      "payload_bytes": 38498,
+      "tree_bytes": 5283,
+      "trees_held": 210,
+      "trees_read": 6
+    },
+    {
+      "checks": 3,
+      "paths": 815,
+      "payload_bytes": 10866,
+      "tree_bytes": 7204,
+      "trees_held": 212,
+      "trees_read": 6
+    },
+    {
+      "checks": 1,
+      "paths": 815,
+      "payload_bytes": 10183,
+      "tree_bytes": 7739,
+      "trees_held": 212,
+      "trees_read": 6
+    },
+    {
+      "checks": 7,
+      "paths": 821,
+      "payload_bytes": 29926,
+      "tree_bytes": 7594,
+      "trees_held": 214,
+      "trees_read": 7
+    },
+    {
+      "checks": 12,
+      "paths": 833,
+      "payload_bytes": 44650,
+      "tree_bytes": 8089,
+      "trees_held": 220,
+      "trees_read": 11
+    },
+    {
+      "checks": 31,
+      "paths": 864,
+      "payload_bytes": 136531,
+      "tree_bytes": 9534,
+      "trees_held": 235,
+      "trees_read": 20
+    },
+    {
+      "checks": 1,
+      "paths": 865,
+      "payload_bytes": 5083,
+      "tree_bytes": 9411,
+      "trees_held": 235,
+      "trees_read": 5
+    },
+    {
+      "checks": 1,
+      "paths": 866,
+      "payload_bytes": 8482,
+      "tree_bytes": 7368,
+      "trees_held": 235,
+      "trees_read": 5
+    },
+    {
+      "checks": 1,
+      "paths": 866,
+      "payload_bytes": 10694,
+      "tree_bytes": 10171,
+      "trees_held": 235,
+      "trees_read": 7
+    },
+    {
+      "checks": 1,
+      "paths": 867,
+      "payload_bytes": 5952,
+      "tree_bytes": 8638,
+      "trees_held": 235,
+      "trees_read": 5
+    },
+    {
+      "checks": 4,
+      "paths": 867,
+      "payload_bytes": 21853,
+      "tree_bytes": 9686,
+      "trees_held": 235,
+      "trees_read": 9
+    }
+  ]
+}
