@@ -4,6 +4,10 @@ Run these from a source checkout. The tables below link to raw measurements. Sev
 
 | Workload | Command | Recorded data |
 |---|---|---|
+| Check the native writer against application specialists | `python3 -B benchmarks/pipeline/accelerated/tables.py` | [44 new streams](pipeline/accelerated/RESULTS.md) · [Fresh processes](pipeline/accelerated/startup/RESULTS.md) |
+| Format complete reports after calculations | `python3 -B benchmarks/pipeline/tables.py --replay` | [Eleven applications](pipeline/README.md) · [Package](pipeline/package/RESULTS.md) |
+| Recalculate a fixed graph after edits | `python3 -B benchmarks/graph-edits/tables.py` | [Selection and transfer](graph-edits/README.md) |
+| Return complete documents using IDs and edits | `python3 -B benchmarks/record-output/tables.py` | [Selection and transfer](record-output/README.md) |
 | Choose between direct execution and reuse | `python3 -B benchmarks/adaptive.py` | [Eleven workloads](adaptive.json) |
 | Independently designed input distributions | `python3 -B benchmarks/automap_holdout.py` | [First results](holdout-v04.json) |
 | Sealed test of version 0.6 | `python3 -B benchmarks/holdout2/audit.py` | [Report](holdout2/REPORT.md) · [Raw timings](holdout2/result.json) |

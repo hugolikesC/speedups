@@ -12,7 +12,7 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 
 | Workload | Start here | When to skip it |
 |---|---|---|
-| The same JSON fields with new scalar values | [FixedRows](docs/fixed.md) | Labels change, payloads are nested or you only need one reply |
+| The same JSON fields with new scalar values | [FixedRows](docs/fixed.md) or the [optional C writer](docs/fastrows.md) | Labels change, payloads are nested or you only need one reply |
 | Fixed calculations after input changes | [Graph and EditGraph](docs/graph.md) | Dependencies cannot be declared or nearly every input changes |
 | Complete JSON replies from versioned records | [SnapshotEncoder](docs/snapshots.md) | A version can change its meaning, or you lack stable IDs |
 | A batch of pure function calls with unknown repetition | [AdaptiveMap](docs/adaptive.md) | Calls have side effects or equal keys can give different answers |
@@ -48,6 +48,8 @@ assert send((3, "west")) == b'[["bay","west"],["waiting",3]]\n'
 ~~~
 
 Keep the calculations you already have. [FixedRows](docs/fixed.md) caches labels and the last value fragments. The [matched application comparison](benchmarks/pipeline/RESULTS.md) holds either calculator fixed and changes the writer. Its research implementation assumes validated scalars. The package checks types and ranges by default.
+
+The [optional checked native writer](docs/fastrows.md) beat the best direct alternative on **34 of 44 new streams** with the binary already loaded. On CPython 3.13 the total for 5,741 documents fell from 17.83 to 11.39 ms. Read the [specialist comparisons](benchmarks/pipeline/accelerated/RESULTS.md) and [fresh process measurements](benchmarks/pipeline/accelerated/startup/RESULTS.md) before choosing it. Every checked Python writer lost to the application specialists on all 44 streams. [Check a wheel offline](docs/wheel.md) to test both optional C sources in the distribution.
 
 If you can declare a fixed calculation and supply input edits, [Graph](docs/graph.md) also reuses intermediate results. [Six held-back application families](benchmarks/graph-edits/RESULTS.md) show both the gains on sparse changes and the cost on dense ones.
 

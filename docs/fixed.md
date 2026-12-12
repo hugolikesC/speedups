@@ -72,3 +72,8 @@ for invalid types, retained replies and mixed calls.
 On [22 application streams](../benchmarks/pipeline/package/RESULTS.md), each method ran the same hand-written calculations and returned the complete document after every edit. On CPython 3.13 the fastest of three direct writers per stream took 102.82 ms in total. With validation the total was 74.45 ms. With prevalidated inputs it was 64.34 ms. The corresponding times on 3.15 were 92.45, 69.80 and 62.08 ms. Each total sums the individual stream medians on one host.
 
 Both package paths beat the direct methods in 20 of 22 streams. The exceptions were two recordings of a motion-tracking report with its own format for integers. First replies usually cost more. Keep your existing implementation as a check and compare whole streams, including setup, on the data you expect.
+
+For fixed scalar labels in longer-running processes, try the [optional
+native implementation](fastrows.md). Its checked interface has the same
+value limits. [Independent tests](../benchmarks/pipeline/accelerated/RESULTS.md)
+include cases where a specialized writer wins.

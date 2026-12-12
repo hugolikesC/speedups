@@ -1,0 +1,193 @@
+"""Verify a trusted local speedups-lab wheel against this checkout, offline."""
+import argparse
+from base64 import urlsafe_b64encode
+import csv
+from email.parser import BytesHeaderParser
+from hashlib import sha256
+from importlib import import_module, metadata, resources
+from io import StringIO
+from operator import mul
+import os
+from pathlib import Path
+import platform
+import re
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+from zipimport import zipimporter
+
+
+def require(ok, detail):
+    if not ok:
+        raise ValueError(detail)
+
+
+def verify_record(files, record):
+    seen = set()
+    for path, digest, size in csv.reader(StringIO(files[record].decode("utf-8"), newline=""),
+                                         strict=True):
+        require(path in files and path not in seen, f"unexpected RECORD entry {path}")
+        seen.add(path)
+        if path == record:
+            require(not digest and not size, "RECORD must omit its own digest and size")
+            continue
+        raw = files[path]
+        encoded = urlsafe_b64encode(sha256(raw).digest()).rstrip(b"=").decode("ascii")
+        require(digest == "sha256=" + encoded and size == str(len(raw)), f"bad RECORD for {path}")
+    require(seen == files.keys(), f"missing RECORD entries {sorted(files.keys() - seen)}")
+
+
+def verify_archive(wheel, root):
+    # This project's static, one-line project fields also work on Python 3.10.
+    text = (root / "pyproject.toml").read_text(encoding="utf-8")
+    project = text.split("[project]", 1)[1].split("\n[", 1)[0]
+    fields = dict(re.findall(r'''(?m)^([\w-]+)\s*=\s*["']([^"']+)["']''', project))
+    require(fields["name"] == "speedups-lab", "unexpected checkout")
+    version = fields["version"]
+    stem = f"speedups_lab-{version}"
+    info = stem + ".dist-info/"
+    with ZipFile(wheel) as archive:
+        require(len(archive.namelist()) == len(set(archive.namelist())), "duplicate ZIP member")
+        files = {i.filename: archive.read(i) for i in archive.infolist() if not i.is_dir()}
+    required = {info + f for f in ("RECORD", "WHEEL", "METADATA")}
+    require(required <= files.keys(), f"missing metadata {sorted(required - files.keys())}")
+    verify_record(files, info + "RECORD")
+    headers = BytesHeaderParser()
+    package = headers.parsebytes(files[info + "METADATA"])
+    for key in ("Name", "Version", "Requires-Python"):
+        require(package.get_all(key) == [fields[key.lower()]], f"wrong METADATA {key}")
+    tags = headers.parsebytes(files[info + "WHEEL"])
+    require(tags.get_all("Root-Is-Purelib") == ["true"] and tags.get_all("Tag") == ["py3-none-any"],
+            "expected a pure Python wheel")
+    require(wheel.name == stem + "-py3-none-any.whl", "wheel filename disagrees with metadata")
+
+    src = root / "speedups"
+    paths = [*src.rglob("*.py"), src / "pair.c"]
+    if (src / "rows.c").is_file():
+        paths.append(src / "rows.c")
+    wanted = {p.relative_to(root).as_posix(): p for p in paths}
+    actual = {p for p in files if not p.startswith(info)}
+    require(actual == wanted.keys(), f"package file differences {sorted(actual ^ wanted.keys())}")
+    for name, path in wanted.items():
+        require(files[name] == path.read_bytes(), f"checkout differs at {name}")
+    print(f"Verified {len(files)} RECORD entries and {len(wanted)} package files.", flush=True)
+    return version
+
+
+def build_pair(source):
+    if sys.platform == "darwin":
+        if not os.environ.get("SDKROOT"):
+            sdk = subprocess.check_output(["xcrun", "--show-sdk-path"], text=True)
+            os.environ["SDKROOT"] = sdk.strip()  # Only the isolated native test process.
+        flags, output = ["-arch", platform.machine(), "-dynamiclib"], "pair.dylib"
+    elif sys.platform.startswith("linux"):
+        flags, output = ["-shared"], "pair.so"
+    else:
+        raise ValueError("--native supports macOS and Linux")
+    Path("pair.c").write_bytes(source)
+    subprocess.run(["cc", "-O3", "-std=c11", "-fPIC", *flags, "pair.c", "-o", output],
+                   check=True)
+    return Path(output).resolve()
+
+
+def pairs(cls, library=None):
+    data = bytes(range(256)) * 256 + b"\0\n\n,,\n"
+    path = Path("bytes.bin")
+    path.write_bytes(data)
+    for a, b in ((44, 10), (0, 255), (10, 10)):
+        counter = cls(a, b, library)
+        valid = ("builtin",) if library is None else ("neon", "portable")
+        require(counter.backend in valid, "BytePair backend")
+        for n in (0, 2047, 2048, 16321, len(data)):
+            expected = data.count(a, 0, n), data.count(b, 0, n)
+            require(counter.count(data, n) == counter.count(bytearray(data), n) == expected,
+                    "BytePair buffer")
+        totals = data.count(a), data.count(b)
+        require(counter.count_file(path, block_size=4096) == totals, "BytePair file")
+    print("BytePair passed using", counter.backend)
+
+
+def smoke(wheel, version, native):
+    # Run only in a fresh isolated interpreter in the temporary directory.
+    sys.path.insert(0, wheel)
+    with ZipFile(wheel) as archive:
+        for member in archive.namelist():
+            if member.startswith("speedups/") and member.endswith(".py"):
+                module = member[:-3].replace("/", ".").removesuffix(".__init__")
+                loader = import_module(module).__loader__
+                require(isinstance(loader, zipimporter) and loader.archive == wheel, module)
+        bundled = resources.files("speedups")
+        source = bundled.joinpath("pair.c").read_bytes()
+        require(source == archive.read("speedups/pair.c"), "wrong pair.c resource")
+        fast = "speedups/fastrows.py" in archive.namelist()
+        if fast:
+            rows = bundled.joinpath("rows.c").read_bytes()
+            require(rows == archive.read("speedups/rows.c"), "wrong rows.c resource")
+    require(metadata.version("speedups-lab") == version, "wrong imported distribution")
+
+    import speedups as s
+    from speedups.batched import map_batches
+    from speedups.validated import map_edits
+
+    require(all(hasattr(s, name) for name in s.__all__), "missing public export")
+    g = s.Graph()
+    price, units = g.input(7), g.input(2)
+    total = g.call(mul, price, units)
+    order = g.compile(total, units)
+    indexed = s.EditGraph(*g.plan(total, units))
+    require(order.apply({}) == indexed.apply({}) == (14, 2), "initial graph")
+    values = order.apply({units: 3})
+    require(values == indexed.apply({1: 3}) == (21, 3), "edited graph")
+    report = s.FixedRows(("units", "total"))
+    require(report.encode((values[1], values[0])) == b'[["total",21],["units",3]]\n', "FixedRows")
+    snapshots = s.SnapshotEncoder()
+    require(snapshots.encode({"b": 7, "a": 7}, {7: 15}) == b'[["a",15],["b",15]]\n',
+            "SnapshotEncoder")
+    samples = s.RangeIndex([12, 8, 8, 150, 16, 90, 2])
+    require(samples.median_low(0, 4) == 8 and samples.count_less(2, 7, 16) == 2, "RangeIndex")
+    require(s.AdaptiveMap(str.upper)(["a", "b", "a"]) == ["A", "B", "A"], "AdaptiveMap")
+    require(s.IntervalIndex([(1, 5), (3, 7)]).query(2, 6).peak == 2, "IntervalIndex")
+    require(list(map_batches(str.upper, [["a", "a"]], max_entries=1)) == [["A", "A"]], "batches")
+
+    def amount(item, read):
+        return read(item) * read("qty")
+
+    initial = {"tea": 4, "qty": 2}
+    frames = [({}, ["tea"]), ({"qty": 3}, ["tea"])]
+    require(list(map_edits(amount, initial, frames)) ==
+            list(s.TrackedMap(amount, initial).stream(frames)) == [[8], [12]], "edits")
+    pairs(s.BytePair)
+    if native == "native":
+        pairs(s.BytePair, build_pair(source))
+        if fast:
+            from speedups import fastrows
+
+            destination = Path("rows-build").resolve()
+            destination.mkdir()
+            library = fastrows.build(destination)
+            writer = fastrows.load(library)(("x",))
+            require(writer.encode((1,)) == b'[["x",1]]\n', "fastrows")
+            print("Native fastrows passed.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("wheel", type=Path, help="trusted local .whl with its original filename")
+    parser.add_argument("--native", action="store_true", help="build and test bundled C helpers")
+    args = parser.parse_args()
+    with TemporaryDirectory() as directory:
+        work = Path(directory).resolve()
+        wheel = work / args.wheel.name
+        shutil.copyfile(args.wheel, wheel)
+        version = verify_archive(wheel, Path(__file__).resolve().parents[1])
+        shutil.copyfile(__file__, work / "check_wheel.py")
+        launch = "import runpy, sys\nrunpy.run_path('check_wheel.py')['smoke'](*sys.argv[1:])"
+        subprocess.run([sys.executable, "-I", "-B", "-S", "-c", launch, str(wheel), version,
+                        "native" if args.native else "builtin"], cwd=work, check=True)
+    print("Wheel imports, resources and examples verified.")
+
+
+if __name__ == "__main__":
+    main()
