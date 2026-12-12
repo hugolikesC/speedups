@@ -105,6 +105,20 @@ def main():
             run(live + "/" + file)
     run(live + "/tables.py", "--check")
     generated_report(live, "tables.py", "RESULTS.md")
+    next_live = live + "/next"
+    run(next_live + "/rows/check.py")
+    if shutil.which("git"):
+        for check in ("stream", "edge", "space", "chunks"):
+            run(next_live + "/" + check + "/check.py")
+        run(next_live + "/check.py")
+        if os.name == "posix":
+            run(next_live + "/delta/check.py")
+            run(next_live + "/limits/check.py")
+    for folder in (next_live, next_live + "/limits"):
+        run(folder + "/tables.py", "--check")
+        generated_report(folder, "tables.py", "RESULTS.md")
+    if args.native:
+        run(next_live + "/scan/check.py", "--build")
     churn = live + "/churn"
     if shutil.which("git"):
         run(churn + "/fixtures/check.py")

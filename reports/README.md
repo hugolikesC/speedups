@@ -92,6 +92,7 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 - [Does the Git shortcut work on other projects?](release-windows.md) · [Three release histories](../labs/history/restart/transfer/README.md)
 - [Can the next commit be a surprise?](live.md) · [Run the streaming worker](../labs/history/live/README.md)
 - [When every file changes](replacements.md) · [Generate controlled Git histories](../labs/history/live/churn/README.md)
+- [A one-GiB job in a much smaller worker](live-next.md) · [Memory and timing evidence](../labs/history/live/next/limits/RESULTS.md)
 - [How far does the 223× result travel?](../labs/arithmetic/TRANSFER_SUMMARY.md)
 - [Exact minimum and maximum filters for image windows](../labs/image_windows/TRANSFER_SUMMARY.md)
 - [When a timetable change can skip route searches](../labs/replay/TRANSFER_SUMMARY.md)

@@ -28,9 +28,14 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 | Bookings, job queues and resource utilization | [IntervalIndex](docs/intervals.md) | You only need a single report |
 | A pure per-file check over several Git revisions | [History](labs/history/README.md) | The result depends on neighbors or on the file path |
 | One commit at a time, keeping a worker open | [Stream Git file checks](labs/history/live/README.md) | You need to release memory after every request |
+| Count bytes, lines and tabs in large committed files | [Small working buffer](labs/history/live/next/README.md) | The analysis needs a full file or uncommitted changes |
 | A new process for each incoming commit | [Resume from one saved snapshot](labs/history/restart/README.md) | Cache handoff costs more than the avoided work |
 | Repeated validation of independently editable events | [Calendar](labs/validation/HYBRID.md) | A change can invalidate other events |
 | File changes, filters, arithmetic and scheduling | [Standalone experiments](labs/README.md) | Check each lab’s setup and baseline |
+
+## Read large files in small pieces
+
+On a [one-GiB history](reports/live-next.md), switching from batches of whole blobs to a 64 KiB working buffer cut the worker’s peak resident memory from **149.53 to 20.73 MiB**. Each commit still returned its complete JSON inventory. The median run fell from 2.33 to 2.19 seconds. A [separate comparison](labs/history/live/next/RESULTS.md) also shows the first case where a simpler reader beat the persistent tree plan in every round. See the [commands and scope](labs/history/live/next/README.md) before choosing a worker.
 
 ## Decide when to reuse work
 
