@@ -4,6 +4,10 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 
 [Performance reports](reports/README.md) · [Experiment catalog](labs/README.md) · [Benchmarks](benchmarks/README.md) · [Independent tests](labs/CHALLENGES.md)
 
+## Can one method speed up everything?
+
+[The short answer](reports/universal.md) explains why no method can beat every correct program on every input. The [broader trial](benchmarks/universal/README.md) tests how often one automatic policy helps on unfamiliar workloads.
+
 ## Choose by workload
 
 | Workload | Start here | When to skip it |

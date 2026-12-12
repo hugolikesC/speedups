@@ -59,6 +59,10 @@ The primary comparison divides each direct implementation's median time by the m
 
 Every case receives two warmups and 14 timed rounds. Randomized rotations place each method twice at every position. Measurements include the entire query, factory and cleanup work. Supplied inputs and any common preexisting data structures are built before the timer. Check answers, step totals and both time-charge inequalities outside the interval. The raw data retain all trials.
 
+## Protocol amendment before the independent cases
+
+Review of the [development runner](https://github.com/hugolikesC/speedups/blob/67fc63cda43984ed26d56ceb21b991f820249e41/benchmarks/independent-races/compare.py) found a small asymmetry. Each isolated generator checked for an empty yield during every timed step. The two schedulers did that check only indirectly, through verification of completed answers. We moved this validation into a single untimed pass over each generator before executing the independent workloads. The updated runner also checks its own digest. Both digests are retained in the plan. The primary comparison of the direct control with the time-based scheduler is unchanged. The table below preserves the original development measurements. A [repeat on these eight cases](known-recheck.json) uses the corrected timing procedure.
+
 ## Earlier cases used for development
 
 Use `--known` to reproduce the eight original examples. The new policy found the late log marker in 79 µs against 978 µs for direct containment. It lost on an absent marker and on the balanced routing request. The complete [measurements](known.json) include direct and isolated controls.

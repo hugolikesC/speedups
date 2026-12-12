@@ -40,7 +40,7 @@ def exercise_direct(direct):
     return direct(), None
 
 
-def alone(factory):
+def check_yields(factory):
     iterator = factory()
     calls = 0
     while True:
@@ -50,6 +50,17 @@ def alone(factory):
         except StopIteration as answer:
             return answer.value, calls
         demand(value is None, "expected empty checkpoint")
+
+
+def alone(factory):
+    iterator = factory()
+    calls = 0
+    while True:
+        calls += 1
+        try:
+            next(iterator)
+        except StopIteration as answer:
+            return answer.value, calls
 
 
 def compete(factories, method):
@@ -92,7 +103,7 @@ def experiment(case, rng, repetitions):
     for name, factory in factories.items():
         demand(name not in POLICIES and name != "direct", "reserved label")
         functions[name] = lambda factory=factory: alone(factory)
-        answer, calls = alone(factory)
+        answer, calls = check_yields(factory)
         demand(type(answer) is type(expected) and answer == expected, "fixture result")
         isolated[name] = calls
     for name in POLICIES:
@@ -144,6 +155,8 @@ def main():
         display(json.loads(args.report.read_bytes()))
         return
     plan = json.loads((HERE / "plan.json").read_bytes())
+    runner = sha256(Path(__file__).read_bytes()).hexdigest()
+    demand(runner == plan["runner"], "the measurement script changed")
     code = sha256((ROOT / "speedups/race.py").read_bytes()).hexdigest()
     demand(code == plan["scheduler"], "the scheduler changed")
     seed = plan["seeds"][int(args.repeat)]
@@ -165,7 +178,7 @@ def main():
     names = {c["case"] for c in results}
     demand(len(names) == len(results), "duplicate case")
     out = {"python": platform.python_version(), "os": platform.system(),
-           "machine": platform.machine(), "seed": seed, "scheduler": code,
+           "machine": platform.machine(), "seed": seed, "scheduler": code, "runner": runner,
            "known": args.known, "cycles": plan["cycles"], "cases": results}
     print(json.dumps(out, allow_nan=False, separators=(",", ":")))
 
