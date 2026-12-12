@@ -256,6 +256,13 @@
     ],
     "native": true
   },
+  "threadmap": {
+    "description": "Choosing when to use threads for independent batches",
+    "requires": "Python 3.10+",
+    "bench": [
+      "--smoke"
+    ]
+  },
   "tools": {
     "description": "Parallel function batches with dependency tracking and exact reuse",
     "requires": "Python 3.10+",

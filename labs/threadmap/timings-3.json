@@ -1,0 +1,2526 @@
+{
+  "python": "3.13.18",
+  "system": "Darwin",
+  "architecture": "arm64",
+  "workers": 3,
+  "trials": 7,
+  "smoke": false,
+  "seed": 17802,
+  "order_seed": 2981,
+  "threadmap_import_ns": 11934791,
+  "results": [
+    {
+      "name": "abs_8",
+      "jobs": 8,
+      "workers": 3,
+      "pool_start_ns": 376083,
+      "pool_stop_ns": 41083,
+      "median_ms": {
+        "direct": 0.000542,
+        "fixed_cold": 0.085542,
+        "caller_cold": 0.058791,
+        "chunked_cold": 0.173667,
+        "fixed_warm": 0.028334,
+        "caller_warm": 0.027459,
+        "chunked_warm": 0.050458,
+        "auto_cold": 0.002875,
+        "auto_warm": 0.001375
+      },
+      "ratios": {
+        "cold": {
+          "best_fixed": "direct",
+          "best_over_auto": 0.189,
+          "direct_over_auto": 0.189,
+          "policy": {
+            "direct": 7
+          }
+        },
+        "warm": {
+          "best_fixed": "direct",
+          "best_over_auto": 0.394,
+          "direct_over_auto": 0.394,
+          "policy": {
+            "direct": 7
+          }
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          708,
+          667,
+          500,
+          500,
+          542,
+          667,
+          458
+        ],
+        "fixed_cold": [
+          83500,
+          99750,
+          85542,
+          86125,
+          82333,
+          94916,
+          79125
+        ],
+        "caller_cold": [
+          70000,
+          58791,
+          51500,
+          65917,
+          62291,
+          55167,
+          52167
+        ],
+        "chunked_cold": [
+          195833,
+          164500,
+          173667,
+          155834,
+          179875,
+          160208,
+          174000
+        ],
+        "fixed_warm": [
+          38750,
+          28334,
+          27833,
+          36167,
+          27875,
+          28375,
+          27792
+        ],
+        "caller_warm": [
+          30458,
+          22375,
+          33584,
+          25500,
+          27459,
+          21708,
+          29125
+        ],
+        "chunked_warm": [
+          48417,
+          50167,
+          53375,
+          56375,
+          47208,
+          50458,
+          57875
+        ],
+        "auto_cold": [
+          3750,
+          2167,
+          1875,
+          4125,
+          2875,
+          3083,
+          2083
+        ],
+        "auto_warm": [
+          1625,
+          917,
+          834,
+          2709,
+          1375,
+          1500,
+          1042
+        ]
+      },
+      "decisions": {
+        "auto_cold": [
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          }
+        ],
+        "auto_warm": [
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "abs_100k",
+      "jobs": 100000,
+      "workers": 3,
+      "pool_start_ns": 172583,
+      "pool_stop_ns": 263791,
+      "median_ms": {
+        "direct": 1.31025,
+        "fixed_cold": 2.676875,
+        "caller_cold": 2.002042,
+        "chunked_cold": 2.246875,
+        "fixed_warm": 1.94825,
+        "caller_warm": 1.82925,
+        "chunked_warm": 1.994042,
+        "auto_cold": 1.347125,
+        "auto_warm": 1.315125
+      },
+      "ratios": {
+        "cold": {
+          "best_fixed": "direct",
+          "best_over_auto": 0.973,
+          "direct_over_auto": 0.973,
+          "policy": {
+            "direct": 7
+          }
+        },
+        "warm": {
+          "best_fixed": "direct",
+          "best_over_auto": 0.996,
+          "direct_over_auto": 0.996,
+          "policy": {
+            "direct": 7
+          }
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          1531250,
+          1477916,
+          1526041,
+          1310250,
+          1258458,
+          1240084,
+          1280792
+        ],
+        "fixed_cold": [
+          3106208,
+          3554833,
+          3203834,
+          2091917,
+          1909500,
+          1856500,
+          2676875
+        ],
+        "caller_cold": [
+          2073708,
+          6050000,
+          2002042,
+          2014666,
+          1848167,
+          1832500,
+          1782166
+        ],
+        "chunked_cold": [
+          2265541,
+          3618584,
+          2442875,
+          2150458,
+          2047542,
+          2180208,
+          2246875
+        ],
+        "fixed_warm": [
+          1948250,
+          3702083,
+          2087458,
+          2070666,
+          1896584,
+          1809250,
+          1850042
+        ],
+        "caller_warm": [
+          1829250,
+          4441708,
+          1940334,
+          1824792,
+          1783834,
+          1759708,
+          1857292
+        ],
+        "chunked_warm": [
+          1994042,
+          4737542,
+          2013291,
+          2021375,
+          1883833,
+          1859958,
+          1932916
+        ],
+        "auto_cold": [
+          1372791,
+          2999250,
+          1347125,
+          1278917,
+          1255625,
+          1263916,
+          1821208
+        ],
+        "auto_warm": [
+          2401250,
+          3025834,
+          2125666,
+          1292708,
+          1249375,
+          1315125,
+          1315042
+        ]
+      },
+      "decisions": {
+        "auto_cold": [
+          {
+            "policy": "direct",
+            "jobs": 100000,
+            "head": 144,
+            "probe_width": 0,
+            "head_ns": 5374,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 100000,
+            "head": 144,
+            "probe_width": 0,
+            "head_ns": 11000,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 100000,
+            "head": 144,
+            "probe_width": 0,
+            "head_ns": 8375,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 100000,
+            "head": 144,
+            "probe_width": 0,
+            "head_ns": 5959,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 100000,
+            "head": 144,
+            "probe_width": 0,
+            "head_ns": 4458,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 100000,
+            "head": 144,
+            "probe_width": 0,
+            "head_ns": 5042,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 100000,
+            "head": 144,
+            "probe_width": 0,
+            "head_ns": 6959,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          }
+        ],
+        "auto_warm": [
+          {
+            "policy": "direct",
+            "jobs": 100000,
+            "head": 144,
+            "probe_width": 0,
+            "head_ns": 7208,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 100000,
+            "head": 144,
+            "probe_width": 0,
+            "head_ns": 21543,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 100000,
+            "head": 144,
+            "probe_width": 0,
+            "head_ns": 7291,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 100000,
+            "head": 144,
+            "probe_width": 0,
+            "head_ns": 7374,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 100000,
+            "head": 144,
+            "probe_width": 0,
+            "head_ns": 5417,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 100000,
+            "head": 144,
+            "probe_width": 0,
+            "head_ns": 5583,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 100000,
+            "head": 144,
+            "probe_width": 0,
+            "head_ns": 9375,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "python_loop",
+      "jobs": 256,
+      "workers": 3,
+      "pool_start_ns": 378208,
+      "pool_stop_ns": 96292,
+      "median_ms": {
+        "direct": 25.269542,
+        "fixed_cold": 25.026583,
+        "caller_cold": 25.044625,
+        "chunked_cold": 25.755833,
+        "fixed_warm": 25.281542,
+        "caller_warm": 26.580792,
+        "chunked_warm": 25.719583,
+        "auto_cold": 25.404417,
+        "auto_warm": 25.927916
+      },
+      "ratios": {
+        "cold": {
+          "best_fixed": "fixed_cold",
+          "best_over_auto": 0.985,
+          "direct_over_auto": 0.995,
+          "policy": {
+            "serial-tail": 6,
+            "threads": 1
+          }
+        },
+        "warm": {
+          "best_fixed": "direct",
+          "best_over_auto": 0.975,
+          "direct_over_auto": 0.975,
+          "policy": {
+            "serial-tail": 6,
+            "threads": 1
+          }
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          25999708,
+          25940833,
+          24562833,
+          24129292,
+          25269542,
+          24344875,
+          27982250
+        ],
+        "fixed_cold": [
+          24589041,
+          25589333,
+          27715250,
+          24519083,
+          25026583,
+          54910583,
+          24549791
+        ],
+        "caller_cold": [
+          24858375,
+          24137833,
+          25511833,
+          27608500,
+          25044625,
+          25189209,
+          23978000
+        ],
+        "chunked_cold": [
+          26183667,
+          26144083,
+          25104917,
+          24639125,
+          25026917,
+          25765958,
+          25755833
+        ],
+        "fixed_warm": [
+          24348000,
+          28756375,
+          31376125,
+          25293083,
+          25281542,
+          24648542,
+          24284292
+        ],
+        "caller_warm": [
+          24636541,
+          26580792,
+          28931417,
+          26149084,
+          25180875,
+          146984458,
+          27207458
+        ],
+        "chunked_warm": [
+          27131625,
+          25719583,
+          24783958,
+          25784084,
+          25321167,
+          24684708,
+          31945708
+        ],
+        "auto_cold": [
+          29386042,
+          25904000,
+          25027208,
+          28869416,
+          25226417,
+          25404417,
+          24501208
+        ],
+        "auto_warm": [
+          26494666,
+          25927916,
+          25404917,
+          24939208,
+          76458916,
+          24906875,
+          27539542
+        ]
+      },
+      "decisions": {
+        "auto_cold": [
+          {
+            "policy": "serial-tail",
+            "jobs": 256,
+            "head": 4,
+            "probe_width": 15,
+            "head_ns": 389708,
+            "first_wave_ns": 1609042,
+            "serial_ns": 1445542,
+            "warm_wave_ns": 1463041,
+            "wave_jobs": 30
+          },
+          {
+            "policy": "serial-tail",
+            "jobs": 256,
+            "head": 4,
+            "probe_width": 15,
+            "head_ns": 409750,
+            "first_wave_ns": 1516500,
+            "serial_ns": 1431125,
+            "warm_wave_ns": 1698917,
+            "wave_jobs": 30
+          },
+          {
+            "policy": "serial-tail",
+            "jobs": 256,
+            "head": 4,
+            "probe_width": 15,
+            "head_ns": 383500,
+            "first_wave_ns": 1485208,
+            "serial_ns": 1382584,
+            "warm_wave_ns": 1473291,
+            "wave_jobs": 30
+          },
+          {
+            "policy": "serial-tail",
+            "jobs": 256,
+            "head": 4,
+            "probe_width": 15,
+            "head_ns": 385958,
+            "first_wave_ns": 1544709,
+            "serial_ns": 1424625,
+            "warm_wave_ns": 1533625,
+            "wave_jobs": 30
+          },
+          {
+            "policy": "serial-tail",
+            "jobs": 256,
+            "head": 4,
+            "probe_width": 15,
+            "head_ns": 358917,
+            "first_wave_ns": 1494541,
+            "serial_ns": 1390375,
+            "warm_wave_ns": 1447959,
+            "wave_jobs": 30
+          },
+          {
+            "policy": "threads",
+            "jobs": 256,
+            "head": 4,
+            "probe_width": 15,
+            "head_ns": 358334,
+            "first_wave_ns": 1470750,
+            "serial_ns": 1682416,
+            "warm_wave_ns": 1450000,
+            "wave_jobs": 237
+          },
+          {
+            "policy": "serial-tail",
+            "jobs": 256,
+            "head": 4,
+            "probe_width": 15,
+            "head_ns": 377250,
+            "first_wave_ns": 1485167,
+            "serial_ns": 1358333,
+            "warm_wave_ns": 1469417,
+            "wave_jobs": 30
+          }
+        ],
+        "auto_warm": [
+          {
+            "policy": "serial-tail",
+            "jobs": 256,
+            "head": 4,
+            "probe_width": 9,
+            "head_ns": 589291,
+            "first_wave_ns": 935875,
+            "serial_ns": 857166,
+            "warm_wave_ns": 939042,
+            "wave_jobs": 18
+          },
+          {
+            "policy": "serial-tail",
+            "jobs": 256,
+            "head": 4,
+            "probe_width": 15,
+            "head_ns": 398083,
+            "first_wave_ns": 1548750,
+            "serial_ns": 1476750,
+            "warm_wave_ns": 1554916,
+            "wave_jobs": 30
+          },
+          {
+            "policy": "serial-tail",
+            "jobs": 256,
+            "head": 4,
+            "probe_width": 15,
+            "head_ns": 372458,
+            "first_wave_ns": 1426750,
+            "serial_ns": 1613958,
+            "warm_wave_ns": 1561875,
+            "wave_jobs": 30
+          },
+          {
+            "policy": "serial-tail",
+            "jobs": 256,
+            "head": 4,
+            "probe_width": 15,
+            "head_ns": 386125,
+            "first_wave_ns": 1457792,
+            "serial_ns": 1431708,
+            "warm_wave_ns": 1511917,
+            "wave_jobs": 30
+          },
+          {
+            "policy": "serial-tail",
+            "jobs": 256,
+            "head": 4,
+            "probe_width": 15,
+            "head_ns": 358625,
+            "first_wave_ns": 1430041,
+            "serial_ns": 1349875,
+            "warm_wave_ns": 1396875,
+            "wave_jobs": 30
+          },
+          {
+            "policy": "serial-tail",
+            "jobs": 256,
+            "head": 4,
+            "probe_width": 15,
+            "head_ns": 383750,
+            "first_wave_ns": 1426834,
+            "serial_ns": 1373250,
+            "warm_wave_ns": 1466333,
+            "wave_jobs": 30
+          },
+          {
+            "policy": "threads",
+            "jobs": 256,
+            "head": 4,
+            "probe_width": 15,
+            "head_ns": 389042,
+            "first_wave_ns": 1476708,
+            "serial_ns": 1705167,
+            "warm_wave_ns": 1728666,
+            "wave_jobs": 237
+          }
+        ]
+      }
+    },
+    {
+      "name": "sha256_short",
+      "jobs": 8,
+      "workers": 3,
+      "pool_start_ns": 580250,
+      "pool_stop_ns": 85333,
+      "median_ms": {
+        "direct": 0.872334,
+        "fixed_cold": 0.544792,
+        "caller_cold": 0.504042,
+        "chunked_cold": 0.626,
+        "fixed_warm": 0.445208,
+        "caller_warm": 0.384292,
+        "chunked_warm": 0.390917,
+        "auto_cold": 0.89525,
+        "auto_warm": 0.871458
+      },
+      "ratios": {
+        "cold": {
+          "best_fixed": "caller_cold",
+          "best_over_auto": 0.563,
+          "direct_over_auto": 0.974,
+          "policy": {
+            "direct": 7
+          }
+        },
+        "warm": {
+          "best_fixed": "caller_warm",
+          "best_over_auto": 0.441,
+          "direct_over_auto": 1.001,
+          "policy": {
+            "direct": 7
+          }
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          864666,
+          859292,
+          896958,
+          853708,
+          927833,
+          1122625,
+          872334
+        ],
+        "fixed_cold": [
+          453083,
+          429667,
+          495375,
+          1220833,
+          544792,
+          603583,
+          550958
+        ],
+        "caller_cold": [
+          435333,
+          394167,
+          405916,
+          504042,
+          721125,
+          628875,
+          602375
+        ],
+        "chunked_cold": [
+          447917,
+          440375,
+          682041,
+          446458,
+          1072167,
+          626000,
+          881792
+        ],
+        "fixed_warm": [
+          355583,
+          364875,
+          361875,
+          590167,
+          617583,
+          461041,
+          445208
+        ],
+        "caller_warm": [
+          352750,
+          348250,
+          351750,
+          384292,
+          476250,
+          395542,
+          443708
+        ],
+        "chunked_warm": [
+          380084,
+          380458,
+          378167,
+          515459,
+          520125,
+          437917,
+          390917
+        ],
+        "auto_cold": [
+          828041,
+          857708,
+          862000,
+          976375,
+          941000,
+          895250,
+          1062916
+        ],
+        "auto_warm": [
+          864375,
+          863792,
+          856334,
+          879958,
+          1015750,
+          871458,
+          920833
+        ]
+      },
+      "decisions": {
+        "auto_cold": [
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          }
+        ],
+        "auto_warm": [
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 8,
+            "head": 0,
+            "probe_width": 0,
+            "head_ns": 0,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "sha256_256KiB",
+      "jobs": 160,
+      "workers": 3,
+      "pool_start_ns": 285916,
+      "pool_stop_ns": 48625,
+      "median_ms": {
+        "direct": 16.779042,
+        "fixed_cold": 6.282792,
+        "caller_cold": 6.352666,
+        "chunked_cold": 6.329292,
+        "fixed_warm": 6.183334,
+        "caller_warm": 5.887459,
+        "chunked_warm": 6.117,
+        "auto_cold": 7.48575,
+        "auto_warm": 7.170292
+      },
+      "ratios": {
+        "cold": {
+          "best_fixed": "fixed_cold",
+          "best_over_auto": 0.839,
+          "direct_over_auto": 2.241,
+          "policy": {
+            "threads": 7
+          }
+        },
+        "warm": {
+          "best_fixed": "caller_warm",
+          "best_over_auto": 0.821,
+          "direct_over_auto": 2.34,
+          "policy": {
+            "threads": 7
+          }
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          16779042,
+          16449667,
+          16947625,
+          16809000,
+          16811875,
+          16625083,
+          16685667
+        ],
+        "fixed_cold": [
+          6433750,
+          6282792,
+          6302333,
+          6543959,
+          6050875,
+          5992209,
+          6040917
+        ],
+        "caller_cold": [
+          6424166,
+          5951291,
+          6354375,
+          5984750,
+          5967833,
+          6352666,
+          6843167
+        ],
+        "chunked_cold": [
+          6502167,
+          6329292,
+          6843250,
+          6942958,
+          6262666,
+          6146542,
+          6180250
+        ],
+        "fixed_warm": [
+          6602042,
+          5836208,
+          5882250,
+          6183334,
+          6467833,
+          6009542,
+          6216667
+        ],
+        "caller_warm": [
+          5873708,
+          6215250,
+          5887459,
+          5822292,
+          6240417,
+          5843208,
+          6244541
+        ],
+        "chunked_warm": [
+          6146250,
+          6057042,
+          6143667,
+          6117000,
+          6070750,
+          6098042,
+          6131625
+        ],
+        "auto_cold": [
+          7276166,
+          7160833,
+          7529584,
+          7485750,
+          7589125,
+          7605292,
+          7211042
+        ],
+        "auto_warm": [
+          7170292,
+          7903792,
+          7730541,
+          7147000,
+          7108583,
+          7531583,
+          7085625
+        ]
+      },
+      "decisions": {
+        "auto_cold": [
+          {
+            "policy": "threads",
+            "jobs": 160,
+            "head": 4,
+            "probe_width": 12,
+            "head_ns": 403709,
+            "first_wave_ns": 550500,
+            "serial_ns": 1223125,
+            "warm_wave_ns": 487291,
+            "wave_jobs": 144
+          },
+          {
+            "policy": "threads",
+            "jobs": 160,
+            "head": 4,
+            "probe_width": 12,
+            "head_ns": 416042,
+            "first_wave_ns": 526625,
+            "serial_ns": 1225083,
+            "warm_wave_ns": 470167,
+            "wave_jobs": 144
+          },
+          {
+            "policy": "threads",
+            "jobs": 160,
+            "head": 4,
+            "probe_width": 12,
+            "head_ns": 419708,
+            "first_wave_ns": 541167,
+            "serial_ns": 1238041,
+            "warm_wave_ns": 470417,
+            "wave_jobs": 144
+          },
+          {
+            "policy": "threads",
+            "jobs": 160,
+            "head": 4,
+            "probe_width": 12,
+            "head_ns": 430500,
+            "first_wave_ns": 682625,
+            "serial_ns": 1274417,
+            "warm_wave_ns": 507375,
+            "wave_jobs": 144
+          },
+          {
+            "policy": "threads",
+            "jobs": 160,
+            "head": 4,
+            "probe_width": 12,
+            "head_ns": 419250,
+            "first_wave_ns": 540959,
+            "serial_ns": 1442500,
+            "warm_wave_ns": 592375,
+            "wave_jobs": 144
+          },
+          {
+            "policy": "threads",
+            "jobs": 160,
+            "head": 4,
+            "probe_width": 12,
+            "head_ns": 402667,
+            "first_wave_ns": 578042,
+            "serial_ns": 1430875,
+            "warm_wave_ns": 478208,
+            "wave_jobs": 144
+          },
+          {
+            "policy": "threads",
+            "jobs": 160,
+            "head": 4,
+            "probe_width": 12,
+            "head_ns": 412333,
+            "first_wave_ns": 538917,
+            "serial_ns": 1213208,
+            "warm_wave_ns": 465458,
+            "wave_jobs": 144
+          }
+        ],
+        "auto_warm": [
+          {
+            "policy": "threads",
+            "jobs": 160,
+            "head": 4,
+            "probe_width": 12,
+            "head_ns": 420375,
+            "first_wave_ns": 496416,
+            "serial_ns": 1278209,
+            "warm_wave_ns": 490500,
+            "wave_jobs": 144
+          },
+          {
+            "policy": "threads",
+            "jobs": 160,
+            "head": 4,
+            "probe_width": 12,
+            "head_ns": 403917,
+            "first_wave_ns": 481875,
+            "serial_ns": 1269458,
+            "warm_wave_ns": 979959,
+            "wave_jobs": 144
+          },
+          {
+            "policy": "threads",
+            "jobs": 160,
+            "head": 4,
+            "probe_width": 12,
+            "head_ns": 433167,
+            "first_wave_ns": 477958,
+            "serial_ns": 1280417,
+            "warm_wave_ns": 494625,
+            "wave_jobs": 144
+          },
+          {
+            "policy": "threads",
+            "jobs": 160,
+            "head": 4,
+            "probe_width": 12,
+            "head_ns": 447375,
+            "first_wave_ns": 502083,
+            "serial_ns": 1247292,
+            "warm_wave_ns": 476958,
+            "wave_jobs": 144
+          },
+          {
+            "policy": "threads",
+            "jobs": 160,
+            "head": 4,
+            "probe_width": 12,
+            "head_ns": 411375,
+            "first_wave_ns": 468708,
+            "serial_ns": 1232917,
+            "warm_wave_ns": 482666,
+            "wave_jobs": 144
+          },
+          {
+            "policy": "threads",
+            "jobs": 160,
+            "head": 4,
+            "probe_width": 12,
+            "head_ns": 419375,
+            "first_wave_ns": 471125,
+            "serial_ns": 1209458,
+            "warm_wave_ns": 469292,
+            "wave_jobs": 144
+          },
+          {
+            "policy": "threads",
+            "jobs": 160,
+            "head": 4,
+            "probe_width": 12,
+            "head_ns": 411958,
+            "first_wave_ns": 476792,
+            "serial_ns": 1240417,
+            "warm_wave_ns": 476166,
+            "wave_jobs": 144
+          }
+        ]
+      }
+    },
+    {
+      "name": "zlib_32KiB",
+      "jobs": 96,
+      "workers": 3,
+      "pool_start_ns": 219500,
+      "pool_stop_ns": 83667,
+      "median_ms": {
+        "direct": 34.92725,
+        "fixed_cold": 12.814792,
+        "caller_cold": 12.173791,
+        "chunked_cold": 12.525959,
+        "fixed_warm": 12.283167,
+        "caller_warm": 11.902917,
+        "chunked_warm": 12.161542,
+        "auto_cold": 14.406292,
+        "auto_warm": 14.498417
+      },
+      "ratios": {
+        "cold": {
+          "best_fixed": "caller_cold",
+          "best_over_auto": 0.845,
+          "direct_over_auto": 2.424,
+          "policy": {
+            "threads": 7
+          }
+        },
+        "warm": {
+          "best_fixed": "caller_warm",
+          "best_over_auto": 0.821,
+          "direct_over_auto": 2.409,
+          "policy": {
+            "threads": 7
+          }
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          35750458,
+          33614959,
+          34155500,
+          35743834,
+          34927250,
+          34936292,
+          34879875
+        ],
+        "fixed_cold": [
+          13102167,
+          12229708,
+          11897334,
+          12814792,
+          12727459,
+          12938750,
+          13012250
+        ],
+        "caller_cold": [
+          12797958,
+          12173791,
+          11879166,
+          12149292,
+          12005916,
+          12385166,
+          12857916
+        ],
+        "chunked_cold": [
+          12525959,
+          12227250,
+          12434959,
+          12490833,
+          12538750,
+          12652042,
+          12771375
+        ],
+        "fixed_warm": [
+          13523541,
+          11979208,
+          12163166,
+          12283167,
+          11974333,
+          12307333,
+          20055750
+        ],
+        "caller_warm": [
+          12002250,
+          11805584,
+          12191084,
+          11686958,
+          11902917,
+          12129209,
+          11700833
+        ],
+        "chunked_warm": [
+          12161542,
+          11842416,
+          12109958,
+          12050000,
+          12615208,
+          12552041,
+          12194584
+        ],
+        "auto_cold": [
+          14435750,
+          14406292,
+          14406208,
+          14267333,
+          14954042,
+          14877500,
+          14216750
+        ],
+        "auto_warm": [
+          14616333,
+          14576500,
+          14128250,
+          14141875,
+          14582833,
+          14048208,
+          14498417
+        ]
+      },
+      "decisions": {
+        "auto_cold": [
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 1403625,
+            "first_wave_ns": 504833,
+            "serial_ns": 1059625,
+            "warm_wave_ns": 415625,
+            "wave_jobs": 89
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 1418792,
+            "first_wave_ns": 479666,
+            "serial_ns": 1020542,
+            "warm_wave_ns": 412000,
+            "wave_jobs": 89
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 1386583,
+            "first_wave_ns": 495875,
+            "serial_ns": 1037708,
+            "warm_wave_ns": 418958,
+            "wave_jobs": 89
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 1451666,
+            "first_wave_ns": 495958,
+            "serial_ns": 1049125,
+            "warm_wave_ns": 416625,
+            "wave_jobs": 89
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 1559167,
+            "first_wave_ns": 572875,
+            "serial_ns": 1123292,
+            "warm_wave_ns": 419125,
+            "wave_jobs": 89
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 1401458,
+            "first_wave_ns": 497750,
+            "serial_ns": 1043792,
+            "warm_wave_ns": 415000,
+            "wave_jobs": 89
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 1555958,
+            "first_wave_ns": 548541,
+            "serial_ns": 1086417,
+            "warm_wave_ns": 451792,
+            "wave_jobs": 89
+          }
+        ],
+        "auto_warm": [
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 1463791,
+            "first_wave_ns": 782625,
+            "serial_ns": 1154334,
+            "warm_wave_ns": 427458,
+            "wave_jobs": 89
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 1449167,
+            "first_wave_ns": 428208,
+            "serial_ns": 1055708,
+            "warm_wave_ns": 426917,
+            "wave_jobs": 89
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 1441875,
+            "first_wave_ns": 424791,
+            "serial_ns": 1252792,
+            "warm_wave_ns": 438958,
+            "wave_jobs": 89
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 1416334,
+            "first_wave_ns": 421750,
+            "serial_ns": 1083625,
+            "warm_wave_ns": 673417,
+            "wave_jobs": 89
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 1416333,
+            "first_wave_ns": 421875,
+            "serial_ns": 1048875,
+            "warm_wave_ns": 413292,
+            "wave_jobs": 89
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 1535334,
+            "first_wave_ns": 458583,
+            "serial_ns": 1060500,
+            "warm_wave_ns": 433250,
+            "wave_jobs": 89
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 1410708,
+            "first_wave_ns": 436000,
+            "serial_ns": 1047458,
+            "warm_wave_ns": 653667,
+            "wave_jobs": 89
+          }
+        ]
+      }
+    },
+    {
+      "name": "zlib_fast_prefix",
+      "jobs": 96,
+      "workers": 3,
+      "pool_start_ns": 252209,
+      "pool_stop_ns": 63083,
+      "median_ms": {
+        "direct": 28.46225,
+        "fixed_cold": 12.228333,
+        "caller_cold": 12.034458,
+        "chunked_cold": 11.933125,
+        "fixed_warm": 12.26975,
+        "caller_warm": 11.624292,
+        "chunked_warm": 11.984625,
+        "auto_cold": 13.86475,
+        "auto_warm": 13.915417
+      },
+      "ratios": {
+        "cold": {
+          "best_fixed": "chunked_cold",
+          "best_over_auto": 0.861,
+          "direct_over_auto": 2.053,
+          "policy": {
+            "threads": 7
+          }
+        },
+        "warm": {
+          "best_fixed": "caller_warm",
+          "best_over_auto": 0.835,
+          "direct_over_auto": 2.045,
+          "policy": {
+            "threads": 7
+          }
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          28157042,
+          28406541,
+          28984666,
+          28613209,
+          28279667,
+          28644750,
+          28462250
+        ],
+        "fixed_cold": [
+          11637041,
+          12141167,
+          12247959,
+          12290583,
+          12228333,
+          12349209,
+          11870667
+        ],
+        "caller_cold": [
+          12127459,
+          12034458,
+          11863667,
+          11804584,
+          11575666,
+          12145250,
+          12175917
+        ],
+        "chunked_cold": [
+          12303541,
+          11933125,
+          11867875,
+          11794917,
+          11727750,
+          12267916,
+          12144083
+        ],
+        "fixed_warm": [
+          11642500,
+          11905042,
+          12433208,
+          12433125,
+          12269750,
+          12270625,
+          12037166
+        ],
+        "caller_warm": [
+          12132625,
+          11494042,
+          11515375,
+          11886000,
+          12075917,
+          11567791,
+          11624292
+        ],
+        "chunked_warm": [
+          12046958,
+          12309666,
+          11984625,
+          11560583,
+          12030875,
+          11616583,
+          11894583
+        ],
+        "auto_cold": [
+          13969208,
+          13859041,
+          14146000,
+          13763084,
+          14074541,
+          13864750,
+          13791250
+        ],
+        "auto_warm": [
+          13714125,
+          13944417,
+          14380458,
+          13954916,
+          13674459,
+          13844458,
+          13915417
+        ]
+      },
+      "decisions": {
+        "auto_cold": [
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 6,
+            "head_ns": 2800083,
+            "first_wave_ns": 1312209,
+            "serial_ns": 2153041,
+            "warm_wave_ns": 793959,
+            "wave_jobs": 66
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 6,
+            "head_ns": 2707167,
+            "first_wave_ns": 859041,
+            "serial_ns": 2034667,
+            "warm_wave_ns": 800708,
+            "wave_jobs": 66
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 6,
+            "head_ns": 2727167,
+            "first_wave_ns": 866375,
+            "serial_ns": 2118916,
+            "warm_wave_ns": 785125,
+            "wave_jobs": 66
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 6,
+            "head_ns": 2723875,
+            "first_wave_ns": 872916,
+            "serial_ns": 2050209,
+            "warm_wave_ns": 793833,
+            "wave_jobs": 66
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 6,
+            "head_ns": 2764792,
+            "first_wave_ns": 861292,
+            "serial_ns": 2069875,
+            "warm_wave_ns": 815500,
+            "wave_jobs": 66
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 6,
+            "head_ns": 2772458,
+            "first_wave_ns": 855541,
+            "serial_ns": 2497042,
+            "warm_wave_ns": 821917,
+            "wave_jobs": 66
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 6,
+            "head_ns": 2683417,
+            "first_wave_ns": 872458,
+            "serial_ns": 2029167,
+            "warm_wave_ns": 784750,
+            "wave_jobs": 66
+          }
+        ],
+        "auto_warm": [
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 6,
+            "head_ns": 2737292,
+            "first_wave_ns": 790542,
+            "serial_ns": 2057708,
+            "warm_wave_ns": 816667,
+            "wave_jobs": 66
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 6,
+            "head_ns": 2705666,
+            "first_wave_ns": 801584,
+            "serial_ns": 2061375,
+            "warm_wave_ns": 812833,
+            "wave_jobs": 66
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 6,
+            "head_ns": 2824542,
+            "first_wave_ns": 898959,
+            "serial_ns": 2601416,
+            "warm_wave_ns": 798500,
+            "wave_jobs": 66
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 6,
+            "head_ns": 2808999,
+            "first_wave_ns": 793834,
+            "serial_ns": 2067708,
+            "warm_wave_ns": 1045500,
+            "wave_jobs": 66
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 6,
+            "head_ns": 3112958,
+            "first_wave_ns": 786834,
+            "serial_ns": 2137000,
+            "warm_wave_ns": 810000,
+            "wave_jobs": 66
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 6,
+            "head_ns": 2829541,
+            "first_wave_ns": 799167,
+            "serial_ns": 2332167,
+            "warm_wave_ns": 985291,
+            "wave_jobs": 66
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 6,
+            "head_ns": 2816957,
+            "first_wave_ns": 812500,
+            "serial_ns": 2155958,
+            "warm_wave_ns": 812209,
+            "wave_jobs": 66
+          }
+        ]
+      }
+    },
+    {
+      "name": "zlib_late_switch",
+      "jobs": 96,
+      "workers": 3,
+      "pool_start_ns": 242084,
+      "pool_stop_ns": 87959,
+      "median_ms": {
+        "direct": 16.866042,
+        "fixed_cold": 11.722167,
+        "caller_cold": 11.607542,
+        "chunked_cold": 6.609708,
+        "fixed_warm": 11.526791,
+        "caller_warm": 11.60375,
+        "chunked_warm": 5.960792,
+        "auto_cold": 16.892875,
+        "auto_warm": 16.875958
+      },
+      "ratios": {
+        "cold": {
+          "best_fixed": "chunked_cold",
+          "best_over_auto": 0.391,
+          "direct_over_auto": 0.998,
+          "policy": {
+            "direct": 7
+          }
+        },
+        "warm": {
+          "best_fixed": "chunked_warm",
+          "best_over_auto": 0.353,
+          "direct_over_auto": 0.999,
+          "policy": {
+            "direct": 7
+          }
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          17847208,
+          16795583,
+          16841000,
+          17033667,
+          16866042,
+          16972416,
+          16720625
+        ],
+        "fixed_cold": [
+          11805250,
+          11385209,
+          11722167,
+          13015584,
+          11292459,
+          11358666,
+          11756834
+        ],
+        "caller_cold": [
+          11277958,
+          11646459,
+          11469333,
+          11607542,
+          11763167,
+          11634625,
+          11331042
+        ],
+        "chunked_cold": [
+          6681209,
+          6132583,
+          6609708,
+          6503041,
+          6732250,
+          6795459,
+          6136083
+        ],
+        "fixed_warm": [
+          11410875,
+          11551208,
+          11325417,
+          11722083,
+          11526791,
+          11765209,
+          11406709
+        ],
+        "caller_warm": [
+          11617875,
+          11519375,
+          11523459,
+          11208791,
+          11899459,
+          11789625,
+          11603750
+        ],
+        "chunked_warm": [
+          5901875,
+          5997750,
+          5937917,
+          6683583,
+          5995500,
+          5918458,
+          5960792
+        ],
+        "auto_cold": [
+          16949000,
+          16790584,
+          16892875,
+          16858833,
+          17101334,
+          16876125,
+          17429541
+        ],
+        "auto_warm": [
+          17600000,
+          16875958,
+          17034584,
+          16880625,
+          16768958,
+          16781125,
+          16736125
+        ]
+      },
+      "decisions": {
+        "auto_cold": [
+          {
+            "policy": "direct",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 0,
+            "head_ns": 3333,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 0,
+            "head_ns": 3417,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 0,
+            "head_ns": 2583,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 0,
+            "head_ns": 2749,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 0,
+            "head_ns": 3459,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 0,
+            "head_ns": 2751,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 0,
+            "head_ns": 3251,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          }
+        ],
+        "auto_warm": [
+          {
+            "policy": "direct",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 0,
+            "head_ns": 4625,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 0,
+            "head_ns": 2750,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 0,
+            "head_ns": 2708,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 0,
+            "head_ns": 2626,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 0,
+            "head_ns": 3208,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 0,
+            "head_ns": 2292,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          },
+          {
+            "policy": "direct",
+            "jobs": 96,
+            "head": 24,
+            "probe_width": 0,
+            "head_ns": 3126,
+            "first_wave_ns": 0,
+            "serial_ns": 0,
+            "warm_wave_ns": 0,
+            "wave_jobs": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "zlib_fast_tail",
+      "jobs": 96,
+      "workers": 3,
+      "pool_start_ns": 217250,
+      "pool_stop_ns": 61542,
+      "median_ms": {
+        "direct": 5.729416,
+        "fixed_cold": 5.880792,
+        "caller_cold": 5.840667,
+        "chunked_cold": 3.277667,
+        "fixed_warm": 6.034584,
+        "caller_warm": 5.631625,
+        "chunked_warm": 3.012167,
+        "auto_cold": 5.056084,
+        "auto_warm": 4.94225
+      },
+      "ratios": {
+        "cold": {
+          "best_fixed": "chunked_cold",
+          "best_over_auto": 0.648,
+          "direct_over_auto": 1.133,
+          "policy": {
+            "threads": 7
+          }
+        },
+        "warm": {
+          "best_fixed": "chunked_warm",
+          "best_over_auto": 0.609,
+          "direct_over_auto": 1.159,
+          "policy": {
+            "threads": 7
+          }
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          5729416,
+          6012917,
+          5631167,
+          5741166,
+          6003167,
+          5628625,
+          5603667
+        ],
+        "fixed_cold": [
+          5912250,
+          6364333,
+          5880792,
+          5843833,
+          5847042,
+          6246083,
+          5679667
+        ],
+        "caller_cold": [
+          6727417,
+          6319333,
+          5840667,
+          5820250,
+          6482625,
+          5729042,
+          5723792
+        ],
+        "chunked_cold": [
+          3277667,
+          3559500,
+          3121125,
+          3356667,
+          3059708,
+          3347000,
+          3118250
+        ],
+        "fixed_warm": [
+          5778708,
+          5902333,
+          6358833,
+          6034584,
+          6043375,
+          5668125,
+          6194125
+        ],
+        "caller_warm": [
+          5631625,
+          5718416,
+          6336084,
+          6478958,
+          5591042,
+          5616333,
+          5603042
+        ],
+        "chunked_warm": [
+          3524167,
+          3012167,
+          3133959,
+          3019375,
+          3007958,
+          3001875,
+          2966083
+        ],
+        "auto_cold": [
+          5704709,
+          5037875,
+          4788750,
+          5737083,
+          4673500,
+          5215291,
+          5056084
+        ],
+        "auto_warm": [
+          5060875,
+          4536875,
+          6068667,
+          5333791,
+          4494084,
+          4449458,
+          4942250
+        ]
+      },
+      "decisions": {
+        "auto_cold": [
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 1393125,
+            "first_wave_ns": 488833,
+            "serial_ns": 1091542,
+            "warm_wave_ns": 842541,
+            "wave_jobs": 89
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 1451959,
+            "first_wave_ns": 707583,
+            "serial_ns": 1076083,
+            "warm_wave_ns": 482542,
+            "wave_jobs": 89
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 1461500,
+            "first_wave_ns": 487958,
+            "serial_ns": 1101875,
+            "warm_wave_ns": 436167,
+            "wave_jobs": 89
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 1478959,
+            "first_wave_ns": 602959,
+            "serial_ns": 1109000,
+            "warm_wave_ns": 933500,
+            "wave_jobs": 89
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 1455958,
+            "first_wave_ns": 499584,
+            "serial_ns": 1062208,
+            "warm_wave_ns": 406833,
+            "wave_jobs": 89
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 1388250,
+            "first_wave_ns": 1011292,
+            "serial_ns": 1142333,
+            "warm_wave_ns": 410875,
+            "wave_jobs": 89
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 1544583,
+            "first_wave_ns": 788958,
+            "serial_ns": 1088500,
+            "warm_wave_ns": 420833,
+            "wave_jobs": 89
+          }
+        ],
+        "auto_warm": [
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 1469417,
+            "first_wave_ns": 660000,
+            "serial_ns": 1091625,
+            "warm_wave_ns": 672791,
+            "wave_jobs": 89
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 1426709,
+            "first_wave_ns": 415333,
+            "serial_ns": 1066084,
+            "warm_wave_ns": 424375,
+            "wave_jobs": 89
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 2446084,
+            "first_wave_ns": 904292,
+            "serial_ns": 1099667,
+            "warm_wave_ns": 416750,
+            "wave_jobs": 89
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 1646541,
+            "first_wave_ns": 936833,
+            "serial_ns": 1123959,
+            "warm_wave_ns": 415750,
+            "wave_jobs": 89
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 1430250,
+            "first_wave_ns": 412834,
+            "serial_ns": 1066000,
+            "warm_wave_ns": 421416,
+            "wave_jobs": 89
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 1410375,
+            "first_wave_ns": 408166,
+            "serial_ns": 1049625,
+            "warm_wave_ns": 402375,
+            "wave_jobs": 89
+          },
+          {
+            "policy": "threads",
+            "jobs": 96,
+            "head": 4,
+            "probe_width": 3,
+            "head_ns": 1420834,
+            "first_wave_ns": 406125,
+            "serial_ns": 1059459,
+            "warm_wave_ns": 734666,
+            "wave_jobs": 89
+          }
+        ]
+      }
+    }
+  ]
+}

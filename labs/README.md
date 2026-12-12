@@ -28,6 +28,7 @@ Each folder includes its own implementation, correctness checks, workload genera
 | [streaming](streaming/README.md) | Chunked SSE, log and JSON Lines parsing with incremental aggregates | Python 3.10+, optional C11 |
 | [structured](structured/README.md) | Lossless JSON compaction and selective table reads | Python 3.10+ |
 | [tape](tape/README.md) | Fast-forwarding deterministic binary read/write programs | Python 3.10+ and C++17 with 128-bit integers |
+| [threadmap](threadmap/README.md) | Choosing when to use threads for independent batches | Python 3.10+ |
 | [tools](tools/README.md) | Parallel function batches with dependency tracking and exact reuse | Python 3.10+ |
 | [validation](validation/README.md) | Reuse validation work on repeated JSON records and sliding arrays | Python 3.10+ |
 | [vectors](vectors/README.md) | Exact ordered top-k search on dense, sparse and integer data | Python 3.10+, optional C11 |

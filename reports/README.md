@@ -38,6 +38,7 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 - [When does a streaming parser pay off?](../labs/streaming/SUMMARY.md) · [Code and commands](../labs/streaming/README.md)
 - [Group repeating records without expanding their joint period](../labs/structured/SUMMARY.md) · [Code and commands](../labs/structured/README.md)
 - [Fast-forwarding a binary tape program](../labs/tape/SUMMARY.md) · [Code and commands](../labs/tape/README.md)
+- [Should this batch use threads?](../labs/threadmap/SUMMARY.md) · [Code and commands](../labs/threadmap/README.md)
 - [Do the work once, deliver every result](../labs/tools/SUMMARY.md) · [Code and commands](../labs/tools/README.md)
 - [Faster JSON validation when most of a record stays the same](../labs/validation/SUMMARY.md) · [Code and commands](../labs/validation/README.md)
 - [When exact vector search can skip 99% of the rows](../labs/vectors/SUMMARY.md) · [Code and commands](../labs/vectors/README.md)
