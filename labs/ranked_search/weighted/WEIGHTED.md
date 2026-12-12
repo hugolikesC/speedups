@@ -164,3 +164,7 @@ Five additional cases through 4,096 blocks check the expected vector
 independently. If the latest merger time between two positions is $t$,
 they invert with probability $(1-t)/2$. A stack sums these pair contributions
 without listing all schedules.
+
+## Further bounds and checks
+
+The [independent analysis](review/NOTES.md) includes an exact linear programming oracle for small games and explains why, on some inputs, even two original priorities can require a mixture of as many orders as blocks. It also bounds the possible gain from randomization. The finite checks and examples are separate from the general arguments.

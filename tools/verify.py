@@ -101,6 +101,9 @@ def main():
     run(study + "/check.py")
     generated_report(study, "report.py", "RESULTS.md", study + "/run-1.json",
                      study + "/run-2.json")
+    run("benchmarks/sampling/check.py")
+    run("benchmarks/sampling/review/fees.py")
+    run("benchmarks/sampling/review/pairs.py")
     run("benchmarks/changes/check.py")
     run("benchmarks/confirmation/check_cached.py")
     run("benchmarks/confirmation/validation/check.py")

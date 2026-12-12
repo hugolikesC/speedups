@@ -19,6 +19,7 @@ Start with [the most useful results](highlights.md) for measured improvements an
 - [Which SQL reads are worth sharing?](../benchmarks/flight-transfer/SUMMARY.md) holds the repeated request count fixed and changes what it costs.
 - [Exact range queries](ranges.md) compares sorting, selection, histograms and a wavelet matrix.
 - [Utilization from booking histories](intervals.md) compares clipped sweeps, sparse tables and blocks.
+- [How informative is a sample?](../benchmarks/sampling/SUMMARY.md) bounds the extra work of deciding between a direct loop and a cache.
 - [Which check should run first?](../benchmarks/filter-order/SUMMARY.md) compares automatic filter ordering with all six fixed orders on unseen batches and real source text.
 - [Choosing when to index time windows](../benchmarks/interval-transfer/SUMMARY.md) tests when to pay for a local index.
 
