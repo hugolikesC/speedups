@@ -29,7 +29,7 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 | Bookings, job queues and resource utilization | [IntervalIndex](docs/intervals.md) | You only need a single report |
 | A pure per-file check over several Git revisions | [History](labs/history/README.md) | The result depends on neighbors or on the file path |
 | One commit at a time, keeping a worker open | [Stream Git file checks](labs/history/live/README.md) | You need to release memory after every request |
-| Count two byte values in large files | [BytePair](labs/history/live/next/scan/pair/README.md) | Short buffers, a single small job or no trusted native build |
+| Count two byte values in large files | [BytePair](docs/bytepair.md) | Short buffers, a single small job or no trusted native build |
 | Count bytes, lines and tabs in large committed files | [Small working buffer](labs/history/live/next/README.md) | The analysis needs a full file or uncommitted changes |
 | A new process for each incoming commit | [Resume from one saved snapshot](labs/history/restart/README.md) | Cache handoff costs more than the avoided work |
 | Repeated validation of independently editable events | [Calendar](labs/validation/HYBRID.md) | A change can invalidate other events |

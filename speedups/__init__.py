@@ -1,6 +1,7 @@
 """Small, reusable, dependency-free performance tools."""
 
 from .adaptive import AdaptiveMap, MapStats
+from .bytepair import BytePair
 from .flight import FlightStats, SingleFlight
 from .intervals import IntervalIndex, Utilization
 from .queries import AdaptiveQuery, QueryCosts
@@ -10,7 +11,7 @@ from .snapshots import SnapshotEncoder
 from .tracked import TrackedMap, TrackedStats
 
 __all__ = [
-    "SnapshotEncoder", "TrackedMap", "TrackedStats",
+    "BytePair", "SnapshotEncoder", "TrackedMap", "TrackedStats",
     "AdaptiveMap", "MapStats", "AdaptiveQuery", "QueryCosts",
     "race", "timed_race", "RaceResult", "TimedResult", "WorkLimitExceeded",
     "FlightStats", "SingleFlight", "RangeIndex", "IntervalIndex", "Utilization",
