@@ -120,3 +120,28 @@ For a logarithmic bound on the number of scans, use
 The [second solver](FAST.md) sorts the breakpoints and recovers the exact
 optimum between them. Use [check_planners.py](check_planners.py) to compare
 the returned orders and lottery distributions, including empty inputs.
+
+## How much planning costs
+
+The [timing protocol](ORDER_ONLY.md) compares complete planner calls on the
+338-file archive and separately times finding the best expected factor on
+eight inputs. The [deterministic planner](order_only.py) skips the lottery when
+only an order is required. It also supports preparing an order family once
+and reusing it for several caps.
+
+| CPython | Full plan | Full plan with binary search | Only deterministic helpers | Deterministic plan | Archive solver ratio | 512-job stress solver ratio |
+|---|---:|---:|---:|---:|---:|---:|
+| [3.15](PLAN-315.md) · [raw](plan-315.json) | 12.485 ms | 11.467 ms | 0.387 ms | 0.312 ms | 1.92× | 60.45× |
+| [3.10](PLAN-310.md) · [raw](plan-310.json) | 14.215 ms | 13.277 ms | 0.556 ms | 0.477 ms | 1.98× | 61.98× |
+| [3.13](PLAN-313.md) · [raw](plan-313.json) | 12.011 ms | 11.110 ms | 0.474 ms | 0.407 ms | 1.94× | 61.22× |
+
+The solver ratios divide jump time by binary time on preprocessed inputs.
+Both solvers produce the same exact optimum. On the archive, both take nine
+scans. Much of the full call still goes to building the distribution. Dropping
+that part makes sense only if the caller wants a deterministic order. Compare
+the deterministic helpers with the deterministic plan to see the gain left
+after both skip the lottery. None of these ratios measures the speed of a
+file search. The 512-job family uses exponentially increasing integer costs.
+
+Run `python3 -B check_planning_times.py` in this directory to check all three
+tables, source hashes, orders, witnesses and timing schedules offline.
