@@ -1,0 +1,24 @@
+{
+  "choice": "E",
+  "seed": 5284291,
+  "split": "selection",
+  "selection_result_sha256": "4ac8ba50760fc83c7412852aa33ce229c3c657fc93083a628d022dba470764a4",
+  "score": 0.9957558064739337,
+  "methods": [
+    "direct",
+    "grouped",
+    "cached",
+    "onepass",
+    "adaptive",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+  ],
+  "cases": 18,
+  "criterion": "Maximize geometric mean of the lowest fixed median divided by policy median per case. Tie by ascending name."
+}

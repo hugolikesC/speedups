@@ -65,3 +65,11 @@ python3 -B benchmarks/universal/analyze.py local.json
 ~~~
 
 Use `--repeat` on the measurement command for the second seed. All timing comparisons are between methods from a single run. Recreating the timings requires no dependencies outside Python. To keep outputs separate, use a new local filename.
+
+## Decision before the final cases
+
+The [choice](selected.json) is **method E**. It had the largest product of case speed ratios in the [primary selection run](selection.json). Its geometric mean ratio was 0.9958× against the fastest fixed method for each case, and 1.6795× against direct execution. E beat direct execution on 14 of 18 cases and the fastest fixed method on four. F was close at 0.988× against the best method per case. These are the batches used to make the choice. Performance on further batches is a separate question.
+
+~~~sh
+python3 -B benchmarks/universal/analyze.py benchmarks/universal/selection.json
+~~~
