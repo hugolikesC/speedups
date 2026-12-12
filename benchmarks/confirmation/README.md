@@ -49,3 +49,19 @@ python3 -B benchmarks/confirmation/validation/audit.py dev-one.json dev-two.json
 ~~~
 
 The selection uses the two saved development runs. Local measurements may rank methods differently. A previously published training result from a single contributor can use different controls and hardware conditions.
+
+## Frozen decision
+
+The [first development run](development-149297.json) and [second development run](development-864517.json) select **K** by exact product over 54 observations. The [locked choice](selected.json) records both input hashes and the ranking. The independent auditor and the timing runner agree. The four new generators are still sealed at the time of this decision. No method will be replaced in response to the new data.
+
+| Candidate | Geometric mean vs best fixed per batch | Total ms |
+|---|---:|---:|
+| K | 0.975133 | 21.216 |
+| L | 0.968783 | 21.260 |
+| C | 0.967078 | 21.275 |
+| E | 0.948243 | 21.444 |
+| M | 0.940799 | 22.366 |
+| F | 0.931533 | 22.123 |
+| T | 0.917093 | 22.632 |
+
+The comparator is the minimum median over seven fixed methods for each batch. A ratio above one favors the candidate. Totals weight expensive batches more heavily and play no part in selection.
