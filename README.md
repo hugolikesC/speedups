@@ -27,6 +27,8 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 | Many percentile or count queries on a static series | [RangeIndex](docs/ranges.md) | Very short slices or one query |
 | Bookings, job queues and resource utilization | [IntervalIndex](docs/intervals.md) | You only need a single report |
 | A pure per-file check over several Git revisions | [History](labs/history/README.md) | The result depends on neighbors or on the file path |
+| One commit at a time, keeping a worker open | [Stream Git file checks](labs/history/live/README.md) | You need to release memory after every request |
+| A new process for each incoming commit | [Resume from one saved snapshot](labs/history/restart/README.md) | Cache handoff costs more than the avoided work |
 | Repeated validation of independently editable events | [Calendar](labs/validation/HYBRID.md) | A change can invalidate other events |
 | File changes, filters, arithmetic and scheduling | [Standalone experiments](labs/README.md) | Check each lab’s setup and baseline |
 
@@ -103,6 +105,8 @@ A [scan of 16 Git revisions](labs/history/SUMMARY.md) produced 6,454 Python file
 If commits arrive one at a time, the [command-line tool](labs/history/restart/README.md) remembers just the last revision. On [16 later revisions](reports/restarts.md), running a fresh Python process each time took 13.585 s for full outlines and 2.687 s with reuse, including the first fill, all cache reads and writes, and JSON output. With all revisions available together the same answers took 0.959 s. The [tables](labs/history/restart/RESULTS.md) also cover a cheaper check that benefited less from the saved state.
 
 On [three other projects](reports/release-windows.md), keeping the previous results sped up the same outline job by 1.29× on Requests, 1.51× on Flask and 2.68× on pytest. All 18 measured rounds favored reuse. For cheap byte and line counts on Requests, [1.9 ms of extra delay per handoff](labs/history/restart/transfer/RESULTS.md) would erase the median gain.
+
+When the caller can stay open, the [live Git worker](labs/history/live/README.md) returns one full answer before receiving the next commit. Compared with a Python worker that already cached file results, keeping Git open and reusing directory objects gave [1.45× to 3.31× for outlines](reports/live.md) and 3.07× to 4.95× for counts. Both methods computed the same file results. The live reader won all 64 measured comparisons across four known histories and two jobs. A [batch given every commit in advance](labs/history/live/RESULTS.md) still won the outline comparison on this project's history.
 
 ## Use a known list to avoid evicting the next answer
 

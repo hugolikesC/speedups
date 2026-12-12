@@ -1,14 +1,14 @@
 # Which speedups would we use again?
 
-Our strongest practical gains came from reusing earlier work. How much that saves depends on what the program already remembers. These local comparisons hold the answers fixed.
+Reusing work paid off most when files changed slowly. We compared methods locally with the same required answers.
 
 ## Start with a complete workflow
 
 A [Git history scan](../labs/history/SUMMARY.md) produced Python outlines for 6,454 paths across 16 consecutive revisions. Only 423 different file contents occurred. Parsing each occurrence took 7.604 seconds. Checking each Git blob once cut that to 0.759 seconds. Asking Git for all the changes together and updating the previous result map took 0.548 seconds. Every path and revision matched the fresh scan.
 
-That is 13.88× over the rebuild and 1.39× over ordinary reuse. How much came from processing fewer paths? In a [second comparison](../labs/history/strong/README.md) both plans reused answers and launched the same three Git processes. Reading changes won by 1.095× on this history and 1.022× on an earlier one. A result that depends on imports, neighboring files or a path needs a more complete key.
+That is 13.88× over the rebuild and 1.39× over ordinary reuse. How much came from processing fewer paths? In a [second comparison](../labs/history/strong/README.md) both plans reused answers and launched the same three Git processes. Reading changes won by 1.095× on this history and 1.022× on an earlier one. Checks that read imports need a broader key.
 
-On [16 newer revisions](restarts.md), reuse across independent Python processes gave 5.06× for Python outlines.
+For [16 later commits](restarts.md), reuse across Python launches gave 5.06× for outlines. On [three other projects](release-windows.md) it gave 1.29× to 2.68×. A [live worker](live.md) keeps Git open between requests.
 
 ## Make an exact calculation cheaper
 

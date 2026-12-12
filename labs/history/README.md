@@ -6,6 +6,8 @@ A [second comparison with three Git processes per method](strong/README.md) isol
 
 If revisions arrive one at a time, the [command-line tool](restart/README.md) saves results for just the latest tree. Its [separate comparison](restart/RESULTS.md) includes Python startup, previous result lookup, cache writes and JSON output for every revision.
 
+For a caller that can stay open, the [live worker](live/README.md) reads one commit ID, writes the complete answer and waits for the next request. The [live comparison](live/RESULTS.md) gives two methods the same past information and compares them with disk reuse and the batch.
+
 ## Run locally
 
 Use Python 3.10 or newer from this folder. The standard library is sufficient for the synthetic histories and the saved report.

@@ -98,6 +98,13 @@ def main():
     generated_report(restart, "report.py", "RESULTS.md")
     run(restart + "/transfer/tables.py", "--check")
     generated_report(restart + "/transfer", "tables.py", "RESULTS.md")
+    live = "labs/history/live"
+    run(live + "/trees/check.py")
+    if shutil.which("git"):
+        for file in ("pipe/check.py", "counts/check.py", "check.py"):
+            run(live + "/" + file)
+    run(live + "/tables.py", "--check")
+    generated_report(live, "tables.py", "RESULTS.md")
     run("labs/validation/transfer.py", "--check")
     run("labs/validation/hybrid.py", "--check")
     run("labs/validation/next.py", "--check")
