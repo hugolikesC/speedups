@@ -1,12 +1,12 @@
 # Which shortcuts are worth trying?
 
-The biggest ratios in this project answer different questions. Some time a single decision on a pair of integers. Others time an entire workflow or a query after setup. The figures below come from local experiments on generated inputs. Each link gives the workload and a way to rerun it.
+The biggest ratios in this project answer different questions. Some time a single decision on a pair of integers. Others time an entire workflow or a query after setup. The figures below come from local experiments on generated inputs. Each link gives the test setup and the measured results.
 
 ## Stop repeating a search
 
 A [shared interval](../labs/shared_search/README.md) lets two search directions divide work. Either end can locate a match. A block that finds nothing is removed from the remaining interval. Searching a two-megabyte log with a late marker took 85.6 microseconds, against 1,011.8 for native forward containment. A missing marker took 1,068.0 against 1,064.6 microseconds, nearly even in this run. Searching independently from both ends had taken 2,112.6 microseconds on the miss.
 
-This is the most transferable improvement within this family of searches. On late errors in a sorted sequence, the same scheduling idea beat the direct check by 9.21×. On a late set match it won by 7.21×. The result must be a yes or no. Finding the earliest match is a different problem. If the likely direction is known, use it. A native reverse search took just 34.5 microseconds on the late log.
+On late errors in a sorted sequence, the same scheduling idea beat the direct check by 9.21×. On a late set match it won by 7.21×. Native reverse search won the late case in 34.5 microseconds. In a [broader test](../labs/shared_search/FOLLOWUP.md), shared search beat native forward search on 62 of 384 queries and both directions on only seven. On 387 source files it lost by about 2% overall.
 
 ## Recheck only the changed parts
 
@@ -26,4 +26,4 @@ The [batch selector](../benchmarks/holdout2/REPORT.md) found a 24.8× advantage 
 
 For a stream of requests, [learning which method to call](../labs/portfolio/README.md) helped when the best algorithm changed with request size. On shuffled requests for the smallest entries in a list, the selector took 17.83 milliseconds against 26.76 for the best fixed method. A fixed method still won on membership checks and text searches.
 
-The ratios above come from separate tasks and should never be multiplied. A practical rule follows. Match the baseline to the result you actually need. Include setup when you pay for it, measure a case that defeats the shortcut, then check unfamiliar inputs before adopting the change. The [universal speedup report](universal.md) explains what a general method can guarantee.
+The ratios above come from separate tasks and should never be multiplied. A sensible rule follows. Match the baseline to the result you actually need. Include setup when you pay for it, measure a case that defeats the shortcut, then check unfamiliar inputs before adopting the change. The [universal speedup report](universal.md) explains what a general method can guarantee.

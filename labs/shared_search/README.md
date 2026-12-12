@@ -10,6 +10,8 @@ input. It answers existence questions. A first occurrence, a particular
 evaluation order or two algorithms with incompatible search spaces would
 need a different contract.
 
+**Wider test.** On 384 generated queries, the shared method beat ordinary containment on 62. Late hits produced most of the savings. The [position and file study](FOLLOWUP.md) also includes 387 real Python files and measures the worst slowdowns.
+
 ## Try it
 
 Python 3.9+ with the standard library is sufficient. From this directory

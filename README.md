@@ -46,7 +46,7 @@ The [earlier results](reports/adaptive.md) and [test plan for a wider comparison
 
 [race](benchmarks/race/README.md) alternates between equivalent generators. Giving the first method nine turns for every turn spent on the second limits extra generator advances to at most one per nine steps of the first method. Step lengths can vary, so elapsed time has no such bound. On a generated log with a marker near the end, equal turns took 82 µs against 993 µs for ordinary byte containment. With no marker, the same policy took 2.22 ms against 1.02 ms for containment.
 
-When the searches cover the same positions, [sharing the remaining range](labs/shared_search/README.md) helped. On the same log shape this took 85.6 µs for a late marker against 1,011.8 µs for ordinary containment. A miss took 1,068.0 µs versus 1,064.6 µs. A native reverse search won the late case in 34.5 µs, and a native forward search won the early case.
+When the searches cover the same positions, [sharing the remaining range](labs/shared_search/README.md) helped. On the same log shape this took 85.6 µs for a late marker against 1,011.8 µs for ordinary containment. A miss took 1,068.0 µs versus 1,064.6 µs. A native reverse search won the late case in 34.5 µs, and a native forward search won the early case. In the [wider test](labs/shared_search/FOLLOWUP.md), the shared approach beat both native directions on just 7 of 384 queries. It had little benefit on the 387 individual source files.
 
 ## Delay expensive setup
 
