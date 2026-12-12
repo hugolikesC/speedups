@@ -128,20 +128,19 @@ and their reported counters. No failed output check was suppressed.
 
 ## Reproduce or inspect
 
-Use the repository root containing the pinned `speedups/adaptive.py`
-and set `D` to the directory containing this report. These commands keep
+Run from the repository root. The [frozen copy](frozen/speedups/adaptive.py) preserves the exact tested code even when the installable package changes. These commands keep
 the recorded result untouched. Python's hash seed must be set before the
 interpreter starts.
 
 ```sh
 D=benchmarks/holdout2
-export PYTHONPATH=.
+export PYTHONPATH="$D/frozen"
 export PYTHONHASHSEED=2601773
-python3 -B "$D/audit.py" --source speedups/adaptive.py
+python3 -B "$D/audit.py" --source "$D/frozen/speedups/adaptive.py"
 python3 -B "$D/sealed.py" --report "$D/result.json"
 python3 -B "$D/sealed.py" --self-check
 nice -n 12 python3 -B "$D/sealed.py" --frozen --json > rerun.json
-python3 -B "$D/audit.py" --rerun rerun.json --source speedups/adaptive.py
+python3 -B "$D/audit.py" --rerun rerun.json --source "$D/frozen/speedups/adaptive.py"
 python3 -B "$D/sealed.py" --report rerun.json
 python3 -B "$D/audit.py" --csv > recorded-timings.csv
 ```
@@ -158,3 +157,11 @@ file alone cannot reconstruct or independently verify those values.
 Use the recorded Python version to match generator details. Hardware,
 runtime versions and system load affect timings and can also affect
 strategy choices. No timing threshold is a pass condition.
+
+## Repeatability check
+
+A [second run with the frozen source](replay.json) passed all 920 measured batch checks. Direct mapping again lost six of eleven comparisons. The adaptive method beat the best fixed alternative on zero of eleven. Its narrow barcode advantage in the first run did not repeat. The answer checks stayed the same, while elapsed-time decisions changed the number of calls avoided from 189,006 to 234,063 out of 573,380. Treat isolated small timing wins cautiously.
+
+~~~sh
+python3 -B benchmarks/holdout2/audit.py --rerun benchmarks/holdout2/replay.json --source benchmarks/holdout2/frozen/speedups/adaptive.py
+~~~

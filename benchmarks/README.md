@@ -39,6 +39,29 @@ Report each case against both plain execution and the fastest fixed alternative.
 
 The [sealed results](holdout2/REPORT.md) cover 920 measured batches. The revised policy beat direct mapping on 6 of 11 workloads. It beat the fastest fixed alternative on one by 1.3%. A [wider comparison](universal/README.md) separates selection and final evaluation.
 
+## What changed between the two selectors?
+
+The [paired script](mapper_pair.py) uses two SHA-256 verified files from local Git history. Each method sees fresh inputs. The order reverses within blocks of two trials. We discarded two warmups and kept [16 paired measurements](mapper_pair.json). These workloads informed the revision, so they measure a change on familiar cases. The [sealed test](holdout2/REPORT.md) measures transfer.
+
+~~~sh
+PYTHONHASHSEED=1623 python3 -B benchmarks/mapper_pair.py
+~~~
+
+| Workload | Earlier µs | Revised µs | Earlier / revised | Faster pairs |
+|---|---:|---:|---:|---:|
+| tiny-palette | 2.94 | 2.17 | 1.356× | 15/16 |
+| hot-palette | 159.48 | 158.50 | 1.006× | 13/16 |
+| unique-durations | 402.56 | 411.00 | 0.979× | 7/16 |
+| mixed-dates | 1,140.92 | 568.60 | 2.007× | 16/16 |
+| stems-hot-to-unique | 1,012.35 | 1,023.08 | 0.990× | 8/16 |
+| titles-unique-to-hot | 4,691.46 | 2,155.46 | 2.177× | 16/16 |
+| hot-receipts | 186.69 | 195.08 | 0.957× | 3/16 |
+| unique-receipts | 5,152.29 | 4,829.62 | 1.067× | 15/16 |
+| receipt-waves | 2,704.77 | 2,717.83 | 0.995× | 10/16 |
+| mixed-sort | 4,350.02 | 4,286.12 | 1.015× | 8/16 |
+
+On mixed dates the median saved calls rose from eight to 4,512. The shifted title batch went from zero to 4,080. On hot receipts both versions already skipped 3,040 of 3,072 calls. Extra sampling cost time there. Timed decisions can fluctuate even for identical input.
+
 ## What the paired run found
 
 Both implementations received identical requests. Their order was randomized within each of nine pairs after warming up. The tables below give ratios of medians. The JSON also includes the median of the individual ratios, the count of positive pairs and every sample.
