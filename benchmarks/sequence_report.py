@@ -1,4 +1,4 @@
-"""Generate tables for the two fixed-choice studies from the saved observations."""
+"""Generate tables for fixed-choice studies from the saved observations."""
 from __future__ import annotations
 
 import argparse
@@ -58,8 +58,11 @@ def load(study, versions):
 
 
 def render(study, selected, records):
+    nested = "Memo" in study.DIRECT
     graph = "Full" in study.DIRECT
     title = "Computing after edits" if graph else "Complete JSON after edits"
+    if nested:
+        title = "Nested requests after edits"
     count = 8 * study.BLOCKS
     print(f"# {title} with one fixed choice\n")
     print(f'The [development recording](development.json) selected **{selected}**. '
@@ -107,7 +110,11 @@ def render(study, selected, records):
     rows = []
     for name in sorted(data["cases"]):
         item = data["cases"][name]["info"]
-        if graph:
+        if nested:
+            calls = item["calls"]
+            cols = [item[k] for k in ("inputs", "questions", "frames", "writes", "requests")]
+            cols += [calls[p] for p in dict.fromkeys(("Memo", "A", selected))]
+        elif graph:
             calls = item["calls"]
             cols = [item[k] for k in ("inputs", "nodes", "targets", "frames", "writes")]
             cols += [calls[p] for p in ("Full", "Reachable", "A", selected)]
@@ -115,7 +122,13 @@ def render(study, selected, records):
             cols = [item[k] for k in ("frames", "rows", "reused_rows", "duplicate_ids",
                                       "identical_frames", "bytes")]
         rows.append([name, *(f"{n:,}" for n in cols)])
-    if graph:
+    if nested:
+        print("Requests count all answers in order, including duplicates. Writes include "
+              "unchanged assignments. The two direct methods always made the same number "
+              "of calls. Counts come from separate replays.\n")
+        headers = ["Case", "Inputs", "Questions", "Frames", "Writes", "Requests",
+                   *(name + " calls" for name in dict.fromkeys(("Memo", "A", selected)))]
+    elif graph:
         print("Callback counts come from separate instrumented replays. Writes include "
               "assignments that leave the value unchanged.\n")
         headers = ["Case", "Inputs", "Nodes", "Targets", "Frames", "Writes",
