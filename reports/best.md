@@ -1,12 +1,14 @@
 # Which speedups would we use again?
 
-The strongest practical result came from keeping the answer to a question that a program was about to ask again. How much that helps depends on what the program already remembers. All times below come from local measurements. Each comparison holds the requested answers fixed.
+The largest practical gain came from reusing earlier work. How much that saves depends on what the program already remembers. These local comparisons hold the answers fixed.
 
 ## Start with a complete workflow
 
 A [Git history scan](../labs/history/SUMMARY.md) produced Python outlines for 6,454 paths across 16 consecutive revisions. Only 423 different file contents occurred. Parsing each occurrence took 7.604 seconds. Checking each Git blob once cut that to 0.759 seconds. Asking Git for all the changes together and updating the previous result map took 0.548 seconds. Every path and revision matched the fresh scan.
 
 That is 13.88× over the rebuild and 1.39× over ordinary reuse. How much came from processing fewer paths? In a [second comparison](../labs/history/strong/README.md) both plans reused answers and launched the same three Git processes. Reading changes won by 1.095× on this history and 1.022× on an earlier one. A result that depends on imports, neighboring files or a path needs a more complete key.
+
+On [16 newer revisions](restarts.md), reuse across separate Python processes gave 5.06× for outlines.
 
 ## Make an exact calculation cheaper
 

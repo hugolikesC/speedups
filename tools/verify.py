@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 from urllib.parse import unquote
@@ -86,6 +87,15 @@ def main():
     run("benchmarks/flight-transfer/check.py")
     run("benchmarks/interval-transfer/check.py")
     run("benchmarks/queries/check.py", "--quick")
+    restart = "labs/history/restart"
+    run(restart + "/once/check.py")
+    run(restart + "/store/check.py")
+    if shutil.which("git"):
+        run(restart + "/check.py")
+    else:
+        print("Git unavailable, skipping the temporary repository fixture", flush=True)
+    run(restart + "/report.py", "--check")
+    generated_report(restart, "report.py", "RESULTS.md")
     run("labs/validation/transfer.py", "--check")
     run("labs/validation/hybrid.py", "--check")
     run("labs/validation/next.py", "--check")

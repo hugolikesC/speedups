@@ -4,6 +4,8 @@ A code browser can count lines or collect Python declarations for many revisions
 
 A [second comparison with three Git processes per method](strong/README.md) isolates the effect of skipping unchanged paths after both methods share repeated work and batch their Git calls. This gave 1.095× for Python outlines on the same 16 revisions and 1.022× in an earlier history with more change.
 
+If revisions arrive one at a time, the [command-line tool](restart/README.md) saves results for just the latest tree. Its [separate comparison](restart/RESULTS.md) includes Python startup, previous result lookup, cache writes and JSON output for every revision.
+
 ## Run locally
 
 Use Python 3.10 or newer from this folder. The standard library is sufficient for the synthetic histories and the saved report.

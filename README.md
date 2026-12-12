@@ -98,7 +98,9 @@ If three independent checks must all pass, reject rows cheaply before doing expe
 
 ## Skip unchanged source files
 
-A [scan of 16 Git revisions](labs/history/SUMMARY.md) produced 6,454 Python file outlines. Reading everything and parsing each occurrence took 7.60 s. Caching by Git blob ID took 0.759 s. Reusing content and asking Git for changed paths in one batch took 0.548 s, including startup, lookups and complete output. Most files were unchanged. Once [both methods batched Git operations and reused results](labs/history/strong/README.md), skipping unchanged paths gave 1.095× on that history and 1.022× on an earlier history. In generated snapshots where every file changed, direct execution won the cheap line-count test.
+A [scan of 16 Git revisions](labs/history/SUMMARY.md) produced 6,454 Python file outlines. Reading everything and parsing each occurrence took 7.60 s. Caching by Git blob ID took 0.759 s. Reusing content and asking Git for changed paths in one batch took 0.548 s, including Git startup, lookups and complete result maps. Most files were unchanged. Once [both methods batched Git operations and reused results](labs/history/strong/README.md), skipping unchanged paths gave 1.095× on that history and 1.022× on an earlier history. In generated snapshots where every file changed, direct execution won the cheap line-count test.
+
+If commits arrive one at a time, the [command-line tool](labs/history/restart/README.md) remembers just the last revision. On [16 later revisions](reports/restarts.md), running a fresh Python process each time took 13.585 s for full outlines and 2.687 s with reuse, including the first fill, all cache reads and writes, and JSON output. With all revisions available together the same answers took 0.959 s. The [tables](labs/history/restart/RESULTS.md) also cover a cheaper check that benefited less from the saved state.
 
 ## Use a known list to avoid evicting the next answer
 
