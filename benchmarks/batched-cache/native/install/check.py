@@ -10,13 +10,15 @@ import unittest
 
 HERE = Path(__file__).resolve().parent
 CHECK_IMPORT = """
+from importlib import import_module
 import sys
 from pathlib import Path
-from speedups_chain import run
-import speedups_chain._chain as ext
+method = sys.argv[2]
+run = import_module("speedups_" + method).run
+ext = import_module(f"speedups_{method}._{method}")
 if Path(ext.__file__).resolve() != Path(sys.argv[1]).resolve():
     raise SystemExit("unexpected extension location")
-if {"_chain", "chain", "speedups"} & sys.modules.keys():
+if {"_chain", "chain", "_trim", "trim", "speedups"} & sys.modules.keys():
     raise SystemExit("unexpected top-level module loaded")
 if list(run(len, [["x", "long", "x"], ["long"]], 1)) != [[1, 4, 1], [4]]:
     raise SystemExit("unexpected output")
@@ -24,6 +26,9 @@ if list(run(len, [["x", "long", "x"], ["long"]], 1)) != [[1, 4, 1], [4]]:
 
 
 class LocalBuild(unittest.TestCase):
+    method = "chain"
+    flags = ()
+
     def setUp(self):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -37,27 +42,27 @@ class LocalBuild(unittest.TestCase):
         return proc.stdout
 
     def invoke(self, **options):
-        return self.child("-I", HERE / "local.py", self.output.name, **options)
+        return self.child("-I", HERE / "local.py", *self.flags, self.output.name, **options)
 
     def test_package(self):
         self.assertEqual(Path(self.invoke().strip()).resolve(), self.output.resolve())
-        package = self.output / "speedups_chain"
+        package = self.output / f"speedups_{self.method}"
         wrapper = package / "__init__.py"
-        extension = package / ("_chain" + sysconfig.get_config_var("EXT_SUFFIX"))
+        extension = package / ("_" + self.method + sysconfig.get_config_var("EXT_SUFFIX"))
         self.assertEqual(list(self.output.iterdir()), [package])
         self.assertEqual(set(package.iterdir()), {wrapper, extension})
-        original = (HERE.parent / "chain" / "chain.py").read_bytes()
-        self.assertEqual(wrapper.read_bytes(), original.replace(b"from _chain ", b"from ._chain "))
+        original = (HERE.parent / self.method / f"{self.method}.py").read_bytes()
+        self.assertEqual(wrapper.read_bytes(), original.replace(b"from _", b"from ._"))
         # Put unrelated top-level modules before the package on the import path.
-        for name in ("chain", "_chain", "speedups"):
+        for name in ("chain", "_chain", "trim", "_trim", "speedups"):
             (self.cwd / (name + ".py")).write_text("raise ImportError('wrong module')\n")
         path = os.pathsep.join(map(str, (self.cwd, self.output)))
-        self.child("-S", "-c", CHECK_IMPORT, extension, PYTHONPATH=path)
-        lines = self.child("-S", HERE / "example.py", PYTHONPATH=path).splitlines()
+        self.child("-S", "-c", CHECK_IMPORT, extension, self.method, PYTHONPATH=path)
+        lines = self.child("-S", HERE / "example.py", *self.flags, PYTHONPATH=path).splitlines()
         self.assertEqual(lines, ["['Order sent', 'Order paid', 'Order sent']", "[]",
                                  "['Order sent', 'Order paid']"])
         self.invoke(success=False)
-        self.child("-S", "-c", CHECK_IMPORT, extension, PYTHONPATH=path)
+        self.child("-S", "-c", CHECK_IMPORT, extension, self.method, PYTHONPATH=path)
 
     def test_existing_paths(self):
         self.output.mkdir()
@@ -76,17 +81,27 @@ class LocalBuild(unittest.TestCase):
 
     def test_source_mismatch(self):
         install = self.cwd / "install"
-        source = self.cwd / "chain"
+        source = self.cwd / self.method
         install.mkdir()
         source.mkdir()
         helper = install / "local.py"
         helper.write_bytes((HERE / "local.py").read_bytes())
-        (source / "build.py").write_bytes(b"# different helper")
-        failure = subprocess.run([sys.executable, "-I", "-B", helper, self.output],
-                                 cwd=self.cwd, capture_output=True)
-        self.assertNotEqual(failure.returncode, 0)
-        self.assertIn(b"source mismatch for build.py", failure.stderr)
-        self.assertFalse(self.output.exists())
+        files = ("build.py", f"{self.method}.c", f"{self.method}.py")
+        for bad in files:
+            # Only the selected file differs from the pinned version.
+            for name in files:
+                path = source / name
+                if name == bad:
+                    path.write_bytes(b"# different source")
+                else:
+                    path.symlink_to(HERE.parent / self.method / name)
+            failure = subprocess.run([sys.executable, "-I", "-B", helper, *self.flags, self.output],
+                                     cwd=self.cwd, capture_output=True)
+            self.assertNotEqual(failure.returncode, 0)
+            self.assertIn(f"source mismatch for {bad}".encode(), failure.stderr)
+            self.assertFalse(self.output.exists())
+            for name in files:
+                (source / name).unlink()
 
     def test_invalid_artifact(self):
         # A pretend compiler writes an unusable file and exits successfully.
@@ -98,6 +113,40 @@ class LocalBuild(unittest.TestCase):
     def test_failed_compilation(self):
         self.invoke(success=False, CC="missing-compiler-for-local-package-check")
         self.assertFalse(self.output.exists())
+
+
+class TrimBuild(LocalBuild):
+    method = "trim"
+    flags = ("--method", "trim")
+
+
+class SideBySide(unittest.TestCase):
+    def test_independent_builds(self):
+        with TemporaryDirectory() as tmp:
+            cwd = Path(tmp)
+            outputs = []
+            for method in ("chain", "trim"):
+                # Each private layout contains only the selected source directory.
+                root = cwd / method
+                (root / "install").mkdir(parents=True)
+                (root / method).symlink_to(HERE.parent / method)
+                helper = root / "install" / "local.py"
+                helper.write_bytes((HERE / "local.py").read_bytes())
+                output = root / "runtime"
+                subprocess.run([sys.executable, "-I", "-B", helper, "--method", method, output],
+                               cwd=cwd, check=True, stdout=subprocess.PIPE)
+                outputs.append(str(output))
+            code = """
+from speedups_chain import run as chain
+from speedups_trim import run as trim
+if chain is trim:
+    raise SystemExit("unexpected alias")
+for run in (chain, trim):
+    if list(run(str.upper, [["x", "y", "x"]], 1)) != [["X", "Y", "X"]]:
+        raise SystemExit("unexpected result")
+"""
+            env = {**os.environ, "PYTHONPATH": os.pathsep.join(outputs)}
+            subprocess.run([sys.executable, "-S", "-B", "-c", code], cwd=cwd, env=env, check=True)
 
 
 if __name__ == "__main__":

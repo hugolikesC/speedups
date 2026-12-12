@@ -27,8 +27,9 @@ to mutable list storage spans a Python callback. Slot moves transfer
 ownership without invoking Python code. The table and recency links are
 consistent before the victim's references are released, since release
 can invoke a finalizer. Calls back into the same worker are rejected. The
-worker participates in cyclic collection. A failed serve discards its
-private state and propagates the exception. Callback `StopIteration`
+worker participates in cyclic collection. A failure after processing a
+batch begins clears the private state and propagates the exception.
+A rejected reentrant call leaves the active call intact. Callback `StopIteration`
 becomes a chained `RuntimeError`. The driver keeps neither list as a
 suspended local, even when an answer is identical to its string key.
 

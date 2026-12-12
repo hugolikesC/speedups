@@ -20,7 +20,7 @@ The [editor example](../benchmarks/changes/validated/SUMMARY.md) needed 45 fresh
 
 A [cycle of 17 IDs](../benchmarks/batched-cache/cycle/SUMMARY.md) showed how much a single cache entry can matter. At 16 entries, least recently used eviction missed on every one of 4,112 JSON requests. Grouping requests with [map_batches](../docs/batched.md) cut 16.42 ms to 0.76 ms using temporary storage. Giving the ordinary cache one more permanent slot cut it to 0.20 ms. If each answer must arrive before the next request, grouping is unavailable.
 
-On [24 new synthetic tasks](../benchmarks/batched-cache/native/confirmation/SUMMARY.md), the compiled cache beat 16-slot LRU in 143 of 144 comparisons on three versions. On CPython 3.15, time fell from 34.58 ms to 27.35 ms. An LRU allowed to retain as many answers as the prototype ever holds temporarily won at 25.36 ms.
+On [24 new synthetic tasks](../benchmarks/batched-cache/native/confirmation/SUMMARY.md), the compiled cache beat 16-slot LRU in 143 of 144 median comparisons over two seeds and three Python versions. Summed medians on Python 3.15 fell from 34.58 to 27.35 ms. LRU with the batch cache’s peak slot count took only 25.36 ms.
 
 ## Can software pick the shortcut?
 

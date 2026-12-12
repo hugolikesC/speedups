@@ -161,6 +161,13 @@ def main():
     generated_report(confirmed, "memory.py", "MEMORY.md")
     if args.native:
         run(confirmed + "/drive.py", "--replay")
+    stress = native_cache + "/stress"
+    run(stress + "/trial.py", "--check")
+    run(stress + "/report.py", "--check")
+    generated_report(stress, "report.py", "RESULTS.md")
+    if args.native:
+        run("-bb", "-X", "dev", native_cache + "/trim/check.py")
+        run(stress + "/trial.py", "--replay")
     run("benchmarks/changes/check.py")
     run("benchmarks/changes/Q/check.py")
     run("benchmarks/changes/check_dashboard.py")
