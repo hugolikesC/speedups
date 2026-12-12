@@ -20,6 +20,7 @@ Each folder includes its own implementation, correctness checks, workload genera
 | [image_windows](image_windows/README.md) | Sliding rectangular minimum and maximum on images and grids | Python 3.9+, optional C99 |
 | [means](means/README.md) | Memory-constrained arithmetic–geometric mean with resumption | 64-bit POSIX, Python 3.9+, C11 and GMP 6.2+ |
 | [orbits](orbits/README.md) | Iterated integer maps and summaries of packed bit sequences | Python 3.9+ |
+| [portfolio](portfolio/README.md) | Selecting an implementation as request sizes change | Python 3.10+ |
 | [range_native](range_native/README.md) | Batched rank selection on signed 64-bit observations | Python 3.9+, C++17 on macOS or Linux |
 | [records](records/README.md) | Searching, hashing and storing records with shared prefixes | Python 3.10+ |
 | [replay](replay/README.md) | Reusing unchanged steps in local data pipelines | Python 3.10+ |

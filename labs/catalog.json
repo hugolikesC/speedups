@@ -163,6 +163,16 @@
       "1"
     ]
   },
+  "portfolio": {
+    "description": "Selecting an implementation as request sizes change",
+    "requires": "Python 3.10+",
+    "bench": [
+      "--quick"
+    ],
+    "check": [
+      "--quick"
+    ]
+  },
   "range_native": {
     "description": "Batched rank selection on signed 64-bit observations",
     "requires": "Python 3.9+, C++17 on macOS or Linux",
