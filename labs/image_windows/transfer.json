@@ -1,0 +1,921 @@
+{
+  "runtime": [
+    "CPython",
+    "3.15.3",
+    "arm64"
+  ],
+  "rounds": 5,
+  "prior_ns": 482185041,
+  "setup": {
+    "eager": {
+      "compile_ns": 493680875,
+      "load_ns": 351733375
+    },
+    "deferred": {
+      "compile_ns": 182612750,
+      "load_ns": 242694792
+    }
+  },
+  "live_ns": {
+    "python": 2669330960,
+    "eager": 857212168,
+    "deferred": 618828874
+  },
+  "equal_fee_estimate_ns": {
+    "eager": 857212168,
+    "deferred": 1038935582
+  },
+  "jobs": [
+    {
+      "name": "icon",
+      "shape": [
+        40,
+        40,
+        3,
+        3
+      ],
+      "queries": 1,
+      "first_levels": [
+        162,
+        161
+      ],
+      "forecast_ns": 58200,
+      "native": "blocks",
+      "fresh": "packed",
+      "live": {
+        "eager": "blocks",
+        "deferred": "packed",
+        "python": "packed"
+      },
+      "live_ns": {
+        "eager": 845606750,
+        "deferred": 236542,
+        "python": 140750
+      },
+      "loops": {
+        "separable": 10,
+        "packed": 1,
+        "direct": 8,
+        "blocks": 25,
+        "doubling": 30
+      },
+      "wall_ns": {
+        "packed": [
+          123542,
+          122958,
+          120958,
+          120541,
+          122000
+        ],
+        "blocks": [
+          5801,
+          5783,
+          5856,
+          5843,
+          5858
+        ],
+        "doubling": [
+          5940,
+          5776,
+          5863,
+          5874,
+          5869
+        ],
+        "separable": [
+          7349,
+          7033,
+          7004,
+          7083,
+          6983
+        ],
+        "direct": [
+          17281,
+          16828,
+          16448,
+          16552,
+          16489
+        ]
+      },
+      "median_ns": {
+        "packed": 122000,
+        "blocks": 5843,
+        "doubling": 5869,
+        "separable": 7033,
+        "direct": 16552
+      },
+      "fresh_payback": 7279,
+      "load_payback": 3029,
+      "fresh_estimate_ns": 122000
+    },
+    {
+      "name": "identity",
+      "shape": [
+        96,
+        160,
+        1,
+        1
+      ],
+      "queries": 32,
+      "first_levels": [
+        142,
+        142
+      ],
+      "forecast_ns": 0,
+      "native": "blocks",
+      "fresh": "packed",
+      "live": {
+        "eager": "packed",
+        "python": "packed",
+        "deferred": "packed"
+      },
+      "live_ns": {
+        "eager": 65417,
+        "python": 55834,
+        "deferred": 51416
+      },
+      "loops": {
+        "blocks": 1,
+        "doubling": 1,
+        "separable": 1,
+        "direct": 1,
+        "packed": 6
+      },
+      "wall_ns": {
+        "packed": [
+          29166,
+          28965,
+          27298,
+          27187,
+          27132
+        ],
+        "blocks": [
+          159583,
+          164625,
+          155250,
+          149250,
+          151125
+        ],
+        "doubling": [
+          161166,
+          160500,
+          164167,
+          149333,
+          149875
+        ],
+        "separable": [
+          179959,
+          180834,
+          170875,
+          168333,
+          168625
+        ],
+        "direct": [
+          801333,
+          815292,
+          804167,
+          754750,
+          755459
+        ]
+      },
+      "median_ns": {
+        "packed": 27298,
+        "blocks": 155250,
+        "doubling": 160500,
+        "separable": 170875,
+        "direct": 801333
+      },
+      "fresh_payback": null,
+      "load_payback": null,
+      "fresh_estimate_ns": 27298
+    },
+    {
+      "name": "thermal",
+      "shape": [
+        120,
+        160,
+        4,
+        8
+      ],
+      "queries": 8,
+      "first_levels": [
+        156,
+        168
+      ],
+      "forecast_ns": 6795200,
+      "native": "doubling",
+      "fresh": "packed",
+      "live": {
+        "eager": "doubling",
+        "python": "packed",
+        "deferred": "packed"
+      },
+      "live_ns": {
+        "eager": 182833,
+        "python": 7836708,
+        "deferred": 7133292
+      },
+      "loops": {
+        "separable": 1,
+        "packed": 1,
+        "doubling": 2,
+        "blocks": 1
+      },
+      "wall_ns": {
+        "packed": [
+          6762292,
+          7033625,
+          6983334,
+          6836833,
+          7051666
+        ],
+        "blocks": [
+          372500,
+          371125,
+          347083,
+          346042,
+          371541
+        ],
+        "doubling": [
+          84083,
+          84729,
+          84416,
+          78229,
+          80562
+        ],
+        "separable": [
+          128708,
+          125083,
+          117834,
+          115458,
+          124250
+        ]
+      },
+      "median_ns": {
+        "packed": 6983334,
+        "blocks": 371125,
+        "doubling": 84083,
+        "separable": 124250
+      },
+      "fresh_payback": 981,
+      "load_payback": 408,
+      "fresh_estimate_ns": 6983334
+    },
+    {
+      "name": "stripe",
+      "shape": [
+        48,
+        960,
+        1,
+        81
+      ],
+      "queries": 6,
+      "first_levels": [
+        164,
+        177
+      ],
+      "forecast_ns": 15038160,
+      "native": "doubling",
+      "fresh": "packed",
+      "live": {
+        "eager": "doubling",
+        "python": "packed",
+        "deferred": "packed"
+      },
+      "live_ns": {
+        "eager": 188209,
+        "python": 15675875,
+        "deferred": 15094917
+      },
+      "loops": {
+        "doubling": 1,
+        "packed": 1,
+        "separable": 1,
+        "blocks": 1
+      },
+      "wall_ns": {
+        "packed": [
+          15132167,
+          15112959,
+          15082333,
+          19176041,
+          24444209
+        ],
+        "blocks": [
+          539500,
+          528958,
+          528500,
+          616958,
+          589208
+        ],
+        "doubling": [
+          104208,
+          102333,
+          109833,
+          109041,
+          117708
+        ],
+        "separable": [
+          671167,
+          663625,
+          780833,
+          692084,
+          1143083
+        ]
+      },
+      "median_ns": {
+        "packed": 15132167,
+        "blocks": 539500,
+        "doubling": 109041,
+        "separable": 692084
+      },
+      "fresh_payback": 338,
+      "load_payback": 141,
+      "fresh_estimate_ns": 15132167
+    },
+    {
+      "name": "column",
+      "shape": [
+        288,
+        128,
+        41,
+        1
+      ],
+      "queries": 6,
+      "first_levels": [
+        153,
+        169
+      ],
+      "forecast_ns": 10918608,
+      "native": "blocks",
+      "fresh": "packed",
+      "live": {
+        "deferred": "packed",
+        "eager": "blocks",
+        "python": "packed"
+      },
+      "live_ns": {
+        "deferred": 11053041,
+        "eager": 142792,
+        "python": 13856542
+      },
+      "loops": {
+        "blocks": 2,
+        "doubling": 2,
+        "packed": 1,
+        "separable": 1
+      },
+      "wall_ns": {
+        "packed": [
+          11061459,
+          11299083,
+          10963500,
+          10954250,
+          10856500
+        ],
+        "blocks": [
+          68604,
+          67292,
+          72562,
+          66124,
+          65687
+        ],
+        "doubling": [
+          70187,
+          73729,
+          78333,
+          70854,
+          66020
+        ],
+        "separable": [
+          395667,
+          405958,
+          386958,
+          395709,
+          384000
+        ]
+      },
+      "median_ns": {
+        "packed": 10963500,
+        "blocks": 67292,
+        "doubling": 70854,
+        "separable": 395667
+      },
+      "fresh_payback": 466,
+      "load_payback": 194,
+      "fresh_estimate_ns": 10963500
+    },
+    {
+      "name": "preview",
+      "shape": [
+        240,
+        320,
+        17,
+        17
+      ],
+      "queries": 16,
+      "first_levels": [
+        149,
+        166
+      ],
+      "forecast_ns": 91056000,
+      "native": "doubling",
+      "fresh": "packed",
+      "live": {
+        "deferred": "packed",
+        "python": "packed",
+        "eager": "doubling"
+      },
+      "live_ns": {
+        "deferred": 113347208,
+        "python": 94850125,
+        "eager": 670125
+      },
+      "loops": {
+        "doubling": 1,
+        "packed": 1,
+        "separable": 1,
+        "blocks": 1
+      },
+      "wall_ns": {
+        "packed": [
+          92940250,
+          92847583,
+          93094292,
+          92422709,
+          96439250
+        ],
+        "blocks": [
+          2478208,
+          2483750,
+          2560375,
+          2510000,
+          2471041
+        ],
+        "doubling": [
+          586041,
+          629375,
+          583792,
+          594709,
+          626125
+        ],
+        "separable": [
+          1420209,
+          1418375,
+          1404875,
+          1427791,
+          1416834
+        ]
+      },
+      "median_ns": {
+        "packed": 92940250,
+        "blocks": 2483750,
+        "doubling": 594709,
+        "separable": 1418375
+      },
+      "fresh_payback": 147,
+      "load_payback": 61,
+      "fresh_estimate_ns": 92940250
+    },
+    {
+      "name": "single",
+      "shape": [
+        384,
+        640,
+        63,
+        63
+      ],
+      "queries": 1,
+      "first_levels": [
+        168,
+        167
+      ],
+      "forecast_ns": 35404920,
+      "native": "doubling",
+      "fresh": "packed",
+      "live": {
+        "deferred": "packed",
+        "eager": "doubling",
+        "python": "packed"
+      },
+      "live_ns": {
+        "deferred": 34213416,
+        "eager": 141500,
+        "python": 34331750
+      },
+      "loops": {
+        "doubling": 2,
+        "blocks": 1,
+        "packed": 1,
+        "separable": 1
+      },
+      "wall_ns": {
+        "packed": [
+          50889542,
+          42277500,
+          34962708,
+          34155125,
+          34236000
+        ],
+        "blocks": [
+          972708,
+          489834,
+          476459,
+          464750,
+          461958
+        ],
+        "doubling": [
+          118854,
+          107521,
+          97687,
+          103458,
+          93625
+        ],
+        "separable": [
+          1282209,
+          1127458,
+          1117000,
+          1130208,
+          1114542
+        ]
+      },
+      "median_ns": {
+        "packed": 34962708,
+        "blocks": 476459,
+        "doubling": 103458,
+        "separable": 1127458
+      },
+      "fresh_payback": 25,
+      "load_payback": 11,
+      "fresh_estimate_ns": 34962708
+    },
+    {
+      "name": "borderline",
+      "shape": [
+        384,
+        640,
+        63,
+        63
+      ],
+      "queries": 13,
+      "first_levels": [
+        146,
+        162
+      ],
+      "forecast_ns": 460263960,
+      "native": "doubling",
+      "fresh": "packed",
+      "live": {
+        "deferred": "doubling",
+        "eager": "doubling",
+        "python": "packed"
+      },
+      "live_ns": {
+        "deferred": 430553500,
+        "eager": 3827875,
+        "python": 489045542
+      },
+      "loops": {
+        "blocks": 1,
+        "packed": 1,
+        "separable": 1,
+        "doubling": 1
+      },
+      "wall_ns": {
+        "packed": [
+          550996417,
+          486050750,
+          474750916,
+          480124250,
+          607446083
+        ],
+        "blocks": [
+          6551167,
+          6643959,
+          6487667,
+          6645167,
+          10548125
+        ],
+        "doubling": [
+          1423666,
+          1362166,
+          1619500,
+          1887083,
+          1438541
+        ],
+        "separable": [
+          15560917,
+          15626875,
+          15640875,
+          15738833,
+          21916375
+        ]
+      },
+      "median_ns": {
+        "packed": 486050750,
+        "blocks": 6643959,
+        "doubling": 1438541,
+        "separable": 15640875
+      },
+      "fresh_payback": 23,
+      "load_payback": 10,
+      "fresh_estimate_ns": 486050750
+    },
+    {
+      "name": "sequence",
+      "shape": [
+        384,
+        640,
+        63,
+        63
+      ],
+      "queries": 24,
+      "first_levels": [
+        142,
+        157
+      ],
+      "forecast_ns": 849718080,
+      "native": "doubling",
+      "fresh": "doubling",
+      "live": {
+        "deferred": "doubling",
+        "eager": "doubling",
+        "python": "packed"
+      },
+      "live_ns": {
+        "deferred": 3653125,
+        "eager": 2915459,
+        "python": 994366083
+      },
+      "loops": {
+        "separable": 1,
+        "blocks": 1,
+        "packed": 1,
+        "doubling": 1
+      },
+      "wall_ns": {
+        "packed": [
+          920800542,
+          1032258417,
+          902607834,
+          889349959,
+          911917792
+        ],
+        "blocks": [
+          12638084,
+          11723375,
+          13126500,
+          12324917,
+          11985583
+        ],
+        "doubling": [
+          2824375,
+          2801000,
+          3986709,
+          2598917,
+          2556959
+        ],
+        "separable": [
+          29200625,
+          28613125,
+          30778375,
+          29540125,
+          31567000
+        ]
+      },
+      "median_ns": {
+        "packed": 911917792,
+        "blocks": 12324917,
+        "doubling": 2801000,
+        "separable": 29540125
+      },
+      "fresh_payback": 23,
+      "load_payback": 10,
+      "fresh_estimate_ns": 848215250
+    },
+    {
+      "name": "wide",
+      "shape": [
+        448,
+        704,
+        33,
+        97
+      ],
+      "queries": 24,
+      "first_levels": [
+        145,
+        161
+      ],
+      "forecast_ns": 915237696,
+      "native": "doubling",
+      "fresh": "doubling",
+      "live": {
+        "python": "packed",
+        "deferred": "doubling",
+        "eager": "doubling"
+      },
+      "live_ns": {
+        "python": 973102375,
+        "deferred": 3355875,
+        "eager": 3155875
+      },
+      "loops": {
+        "packed": 1,
+        "blocks": 1,
+        "doubling": 1,
+        "separable": 1
+      },
+      "wall_ns": {
+        "packed": [
+          987928500,
+          1014340500,
+          943724250,
+          993675166,
+          972694917
+        ],
+        "blocks": [
+          18656000,
+          14997083,
+          14512625,
+          15048500,
+          14571833
+        ],
+        "doubling": [
+          3702500,
+          3012250,
+          3062709,
+          3087208,
+          3147250
+        ],
+        "separable": [
+          29923333,
+          27746583,
+          25122500,
+          26151958,
+          27756209
+        ]
+      },
+      "median_ns": {
+        "packed": 987928500,
+        "blocks": 14997083,
+        "doubling": 3087208,
+        "separable": 27746583
+      },
+      "fresh_payback": 21,
+      "load_payback": 9,
+      "fresh_estimate_ns": 848501458
+    },
+    {
+      "name": "profile",
+      "shape": [
+        128,
+        512,
+        9,
+        497
+      ],
+      "queries": 8,
+      "first_levels": [
+        53,
+        69
+      ],
+      "forecast_ns": 44262336,
+      "native": "blocks",
+      "fresh": "packed",
+      "live": {
+        "eager": "blocks",
+        "python": "packed",
+        "deferred": "blocks"
+      },
+      "live_ns": {
+        "eager": 214166,
+        "python": 45506417,
+        "deferred": 110250
+      },
+      "loops": {
+        "packed": 1,
+        "doubling": 1,
+        "separable": 1,
+        "blocks": 2
+      },
+      "wall_ns": {
+        "packed": [
+          48501625,
+          47412625,
+          45242791,
+          45277500,
+          49736042
+        ],
+        "blocks": [
+          79729,
+          81875,
+          101187,
+          78916,
+          78833
+        ],
+        "doubling": [
+          223500,
+          180167,
+          181584,
+          186167,
+          214208
+        ],
+        "separable": [
+          2296042,
+          2212000,
+          2205917,
+          2203292,
+          2631833
+        ]
+      },
+      "median_ns": {
+        "packed": 47412625,
+        "blocks": 79729,
+        "doubling": 186167,
+        "separable": 2212000
+      },
+      "fresh_payback": 143,
+      "load_payback": 60,
+      "fresh_estimate_ns": 47412625
+    },
+    {
+      "name": "thumbnail",
+      "shape": [
+        64,
+        80,
+        2,
+        2
+      ],
+      "queries": 3,
+      "first_levels": [
+        164,
+        172
+      ],
+      "forecast_ns": 438120,
+      "native": "blocks",
+      "fresh": "packed",
+      "live": {
+        "eager": "blocks",
+        "python": "packed",
+        "deferred": "blocks"
+      },
+      "live_ns": {
+        "eager": 101167,
+        "python": 562959,
+        "deferred": 26292
+      },
+      "loops": {
+        "direct": 4,
+        "packed": 1,
+        "separable": 8,
+        "doubling": 13,
+        "blocks": 14
+      },
+      "wall_ns": {
+        "packed": [
+          479375,
+          468250,
+          474542,
+          444333,
+          443750
+        ],
+        "blocks": [
+          13348,
+          13071,
+          12955,
+          13101,
+          12434
+        ],
+        "doubling": [
+          13375,
+          13060,
+          12945,
+          12871,
+          12644
+        ],
+        "separable": [
+          14338,
+          13958,
+          13801,
+          13890,
+          13223
+        ],
+        "direct": [
+          47395,
+          46291,
+          46260,
+          44708,
+          44385
+        ]
+      },
+      "median_ns": {
+        "packed": 468250,
+        "blocks": 13071,
+        "doubling": 12945,
+        "separable": 13890,
+        "direct": 46260
+      },
+      "fresh_payback": 5572,
+      "load_payback": 2319,
+      "fresh_estimate_ns": 468250
+    }
+  ]
+}

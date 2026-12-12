@@ -1,5 +1,7 @@
 # Reuse unchanged results in data pipelines
 
+[Reusing shortest paths as a timetable changes](TRANSFER_SUMMARY.md) · [Measurements and reproduction](TRANSFER.md)
+
 [Measurements and practical limits](SUMMARY.md) · [Engine](replay.py) · [CSV example](csv_example.py) · [Tests](check.py) · [Benchmark](bench.py)
 
 A step can be expensive even when its result is simple. This Python library records the result under a key derived from the operation, its version, its parameters and the exact values supplied on named inputs. A later run can reuse the record, including after a process restart. For repeated changes to a fixed graph, a live session walks only edited nodes and consumers of changed outputs.

@@ -1,5 +1,7 @@
 # Exact rectangular minimum and maximum filters
 
+[Do filter speedups hold for changing frames and window shapes?](TRANSFER_SUMMARY.md) · [Measurements and reproduction](TRANSFER.md)
+
 Find the darkest and brightest sample under each rectangular window
 in one pass over a stream, or operate on a flat byte buffer. Both
 results use the original sample values. The same operations are often
