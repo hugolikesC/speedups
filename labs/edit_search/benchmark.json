@@ -1,0 +1,1370 @@
+{
+  "build_library_ns": 1110954041,
+  "cases": [
+    {
+      "entries": 64,
+      "indexed_radius": 2,
+      "input_sha256": "42293eaf37e0773785a1cdff13324356602f4775146b340dbba401505f90a7fa",
+      "matches_sha256": "155ca871c280b0b8cdb9a88873c179c41293f9872765a5f66c3b1a591c25d9b8",
+      "methods": {
+        "auto": {
+          "counts": {
+            "banded": 0,
+            "bit_parallel": 36,
+            "candidates": 67,
+            "fallback": 0,
+            "index_candidates": 67,
+            "index_scored": 36,
+            "length_eligible": 1157,
+            "postings": 94,
+            "probes": 564,
+            "rejected": 31,
+            "scored": 36,
+            "used_index": 32
+          },
+          "index_bytes": 4352,
+          "medians": {
+            "batch_ns": 160062.0,
+            "build_and_batch_ns": 176459.0,
+            "build_and_one_ns": 22312.5,
+            "build_ns": 16354.5,
+            "first_ns": 5958.0
+          },
+          "nonempty": 32,
+          "returned": 34,
+          "samples": [
+            {
+              "batch_ns": 166333,
+              "build_and_batch_ns": 197542,
+              "build_and_one_ns": 28917,
+              "build_ns": 21584,
+              "first_ns": 7333
+            },
+            {
+              "batch_ns": 160833,
+              "build_and_batch_ns": 193834,
+              "build_and_one_ns": 28292,
+              "build_ns": 21542,
+              "first_ns": 6750
+            },
+            {
+              "batch_ns": 170125,
+              "build_and_batch_ns": 177334,
+              "build_and_one_ns": 21375,
+              "build_ns": 15584,
+              "first_ns": 5791
+            },
+            {
+              "batch_ns": 159291,
+              "build_and_batch_ns": 175584,
+              "build_and_one_ns": 23250,
+              "build_ns": 17125,
+              "first_ns": 6125
+            },
+            {
+              "batch_ns": 150042,
+              "build_and_batch_ns": 168125,
+              "build_and_one_ns": 20292,
+              "build_ns": 14792,
+              "first_ns": 5500
+            },
+            {
+              "batch_ns": 150833,
+              "build_and_batch_ns": 168084,
+              "build_and_one_ns": 19917,
+              "build_ns": 14417,
+              "first_ns": 5500
+            }
+          ]
+        },
+        "plain": {
+          "counts": {
+            "banded": 0,
+            "bit_parallel": 1157,
+            "candidates": 1157,
+            "fallback": 0,
+            "index_candidates": 0,
+            "index_scored": 0,
+            "length_eligible": 1157,
+            "postings": 0,
+            "probes": 0,
+            "rejected": 0,
+            "scored": 1157,
+            "used_index": 0
+          },
+          "index_bytes": 0,
+          "medians": {
+            "batch_ns": 181270.5,
+            "build_and_batch_ns": 203312.5,
+            "build_and_one_ns": 21771.0,
+            "build_ns": 14687.5,
+            "first_ns": 7083.5
+          },
+          "nonempty": 32,
+          "returned": 34,
+          "samples": [
+            {
+              "batch_ns": 186791,
+              "build_and_batch_ns": 1315209,
+              "build_and_one_ns": 1092000,
+              "build_ns": 1017500,
+              "first_ns": 74500
+            },
+            {
+              "batch_ns": 183417,
+              "build_and_batch_ns": 202583,
+              "build_and_one_ns": 21583,
+              "build_ns": 14250,
+              "first_ns": 7333
+            },
+            {
+              "batch_ns": 179500,
+              "build_and_batch_ns": 204042,
+              "build_and_one_ns": 18709,
+              "build_ns": 11917,
+              "first_ns": 6792
+            },
+            {
+              "batch_ns": 170875,
+              "build_and_batch_ns": 196042,
+              "build_and_one_ns": 21959,
+              "build_ns": 15125,
+              "first_ns": 6834
+            },
+            {
+              "batch_ns": 170208,
+              "build_and_batch_ns": 184542,
+              "build_and_one_ns": 17375,
+              "build_ns": 11083,
+              "first_ns": 6292
+            },
+            {
+              "batch_ns": 183041,
+              "build_and_batch_ns": 215750,
+              "build_and_one_ns": 30333,
+              "build_ns": 20791,
+              "first_ns": 9542
+            }
+          ]
+        },
+        "scan": {
+          "counts": {
+            "banded": 0,
+            "bit_parallel": 37,
+            "candidates": 1157,
+            "fallback": 0,
+            "index_candidates": 0,
+            "index_scored": 0,
+            "length_eligible": 1157,
+            "postings": 0,
+            "probes": 0,
+            "rejected": 1120,
+            "scored": 37,
+            "used_index": 0
+          },
+          "index_bytes": 0,
+          "medians": {
+            "batch_ns": 156479.5,
+            "build_and_batch_ns": 170833.5,
+            "build_and_one_ns": 17812.5,
+            "build_ns": 12083.5,
+            "first_ns": 5729.0
+          },
+          "nonempty": 32,
+          "returned": 34,
+          "samples": [
+            {
+              "batch_ns": 158584,
+              "build_and_batch_ns": 203125,
+              "build_and_one_ns": 36792,
+              "build_ns": 28709,
+              "first_ns": 8083
+            },
+            {
+              "batch_ns": 168917,
+              "build_and_batch_ns": 172333,
+              "build_and_one_ns": 18750,
+              "build_ns": 12792,
+              "first_ns": 5958
+            },
+            {
+              "batch_ns": 154375,
+              "build_and_batch_ns": 172583,
+              "build_and_one_ns": 18000,
+              "build_ns": 12250,
+              "first_ns": 5750
+            },
+            {
+              "batch_ns": 154250,
+              "build_and_batch_ns": 169334,
+              "build_and_one_ns": 17625,
+              "build_ns": 11917,
+              "first_ns": 5708
+            },
+            {
+              "batch_ns": 149125,
+              "build_and_batch_ns": 163583,
+              "build_and_one_ns": 16750,
+              "build_ns": 11291,
+              "first_ns": 5459
+            },
+            {
+              "batch_ns": 193584,
+              "build_and_batch_ns": 163000,
+              "build_and_one_ns": 16375,
+              "build_ns": 10875,
+              "first_ns": 5500
+            }
+          ]
+        }
+      },
+      "name": "tiny",
+      "operation": "within",
+      "queries": 32
+    },
+    {
+      "entries": 32768,
+      "indexed_radius": 1,
+      "input_sha256": "bd5b79b1fbcc0f4baf0f6b44dd53ae197e5fd27dd4004c1b332f7af2a03f0a4b",
+      "matches_sha256": "64e855dea41b0a721475cff583fe946cf08eea61fd42f3f0c1b7eef2f56f9d31",
+      "methods": {
+        "auto": {
+          "counts": {
+            "banded": 0,
+            "bit_parallel": 188,
+            "candidates": 1030,
+            "fallback": 0,
+            "index_candidates": 1030,
+            "index_scored": 188,
+            "length_eligible": 932717,
+            "postings": 1049,
+            "probes": 764,
+            "rejected": 842,
+            "scored": 188,
+            "used_index": 128
+          },
+          "index_bytes": 1441792,
+          "medians": {
+            "batch_ns": 611396.0,
+            "build_and_batch_ns": 5381854.0,
+            "build_and_one_ns": 4702020.5,
+            "build_ns": 4690729.0,
+            "first_ns": 12250.0
+          },
+          "nonempty": 128,
+          "returned": 143,
+          "samples": [
+            {
+              "batch_ns": 614084,
+              "build_and_batch_ns": 5738208,
+              "build_and_one_ns": 5084458,
+              "build_ns": 5068500,
+              "first_ns": 15958
+            },
+            {
+              "batch_ns": 612000,
+              "build_and_batch_ns": 5292250,
+              "build_and_one_ns": 4633708,
+              "build_ns": 4622291,
+              "first_ns": 11417
+            },
+            {
+              "batch_ns": 610792,
+              "build_and_batch_ns": 5642708,
+              "build_and_one_ns": 4986416,
+              "build_ns": 4973083,
+              "first_ns": 13333
+            },
+            {
+              "batch_ns": 601167,
+              "build_and_batch_ns": 5287166,
+              "build_and_one_ns": 4644083,
+              "build_ns": 4634583,
+              "first_ns": 9500
+            },
+            {
+              "batch_ns": 622792,
+              "build_and_batch_ns": 5471458,
+              "build_and_one_ns": 4759958,
+              "build_ns": 4746875,
+              "first_ns": 13083
+            },
+            {
+              "batch_ns": 596625,
+              "build_and_batch_ns": 5224250,
+              "build_and_one_ns": 4593667,
+              "build_ns": 4582334,
+              "first_ns": 11333
+            }
+          ]
+        },
+        "plain": {
+          "counts": {
+            "banded": 0,
+            "bit_parallel": 932717,
+            "candidates": 932717,
+            "fallback": 0,
+            "index_candidates": 0,
+            "index_scored": 0,
+            "length_eligible": 932717,
+            "postings": 0,
+            "probes": 0,
+            "rejected": 0,
+            "scored": 932717,
+            "used_index": 0
+          },
+          "index_bytes": 0,
+          "medians": {
+            "batch_ns": 17029208.0,
+            "build_and_batch_ns": 20697937.5,
+            "build_and_one_ns": 3678917.0,
+            "build_ns": 3562646.0,
+            "first_ns": 116895.5
+          },
+          "nonempty": 128,
+          "returned": 143,
+          "samples": [
+            {
+              "batch_ns": 17343583,
+              "build_and_batch_ns": 21752542,
+              "build_and_one_ns": 4318708,
+              "build_ns": 4162458,
+              "first_ns": 156250
+            },
+            {
+              "batch_ns": 16939583,
+              "build_and_batch_ns": 20451417,
+              "build_and_one_ns": 3585042,
+              "build_ns": 3468667,
+              "first_ns": 116375
+            },
+            {
+              "batch_ns": 17835292,
+              "build_and_batch_ns": 21587208,
+              "build_and_one_ns": 3661125,
+              "build_ns": 3545083,
+              "first_ns": 116042
+            },
+            {
+              "batch_ns": 17118833,
+              "build_and_batch_ns": 20654125,
+              "build_and_one_ns": 3811958,
+              "build_ns": 3668750,
+              "first_ns": 143208
+            },
+            {
+              "batch_ns": 16902917,
+              "build_and_batch_ns": 20741750,
+              "build_and_one_ns": 3696709,
+              "build_ns": 3580209,
+              "first_ns": 116500
+            },
+            {
+              "batch_ns": 16739833,
+              "build_and_batch_ns": 20474209,
+              "build_and_one_ns": 3581500,
+              "build_ns": 3464209,
+              "first_ns": 117291
+            }
+          ]
+        },
+        "scan": {
+          "counts": {
+            "banded": 0,
+            "bit_parallel": 1366,
+            "candidates": 932717,
+            "fallback": 0,
+            "index_candidates": 0,
+            "index_scored": 0,
+            "length_eligible": 932717,
+            "postings": 0,
+            "probes": 0,
+            "rejected": 931351,
+            "scored": 1366,
+            "used_index": 0
+          },
+          "index_bytes": 0,
+          "medians": {
+            "batch_ns": 3231604.0,
+            "build_and_batch_ns": 7018083.5,
+            "build_and_one_ns": 3612416.5,
+            "build_ns": 3579333.5,
+            "first_ns": 33083.0
+          },
+          "nonempty": 128,
+          "returned": 143,
+          "samples": [
+            {
+              "batch_ns": 3250750,
+              "build_and_batch_ns": 6723750,
+              "build_and_one_ns": 3568041,
+              "build_ns": 3533750,
+              "first_ns": 34291
+            },
+            {
+              "batch_ns": 3220917,
+              "build_and_batch_ns": 7168000,
+              "build_and_one_ns": 3920584,
+              "build_ns": 3879000,
+              "first_ns": 41584
+            },
+            {
+              "batch_ns": 3473959,
+              "build_and_batch_ns": 6778958,
+              "build_and_one_ns": 3550375,
+              "build_ns": 3519125,
+              "first_ns": 31250
+            },
+            {
+              "batch_ns": 3242291,
+              "build_and_batch_ns": 7427125,
+              "build_and_one_ns": 4051083,
+              "build_ns": 3982541,
+              "first_ns": 68542
+            },
+            {
+              "batch_ns": 3138125,
+              "build_and_batch_ns": 6938583,
+              "build_and_one_ns": 3501750,
+              "build_ns": 3470833,
+              "first_ns": 30917
+            },
+            {
+              "batch_ns": 3162875,
+              "build_and_batch_ns": 7097584,
+              "build_and_one_ns": 3656792,
+              "build_ns": 3624917,
+              "first_ns": 31875
+            }
+          ]
+        }
+      },
+      "name": "spellings",
+      "operation": "within",
+      "queries": 128
+    },
+    {
+      "entries": 40960,
+      "indexed_radius": 2,
+      "input_sha256": "28c356b25f7f60aec0ff7af424b1962e2f015e286ff0ffe7d83f0744cbc8d1f3",
+      "matches_sha256": "529a1ae272628147f7126f9929518b9e0250bb505e2e751680fcbeb9a7c4e092",
+      "methods": {
+        "auto": {
+          "counts": {
+            "banded": 0,
+            "bit_parallel": 6161,
+            "candidates": 79194,
+            "fallback": 0,
+            "index_candidates": 79194,
+            "index_scored": 6161,
+            "length_eligible": 2683052,
+            "postings": 81594,
+            "probes": 2403,
+            "rejected": 73033,
+            "scored": 6161,
+            "used_index": 128
+          },
+          "index_bytes": 2654208,
+          "medians": {
+            "batch_ns": 2315083.5,
+            "build_and_batch_ns": 10391479.0,
+            "build_and_one_ns": 7260521.0,
+            "build_ns": 7211625.0,
+            "first_ns": 48896.0
+          },
+          "nonempty": 128,
+          "returned": 171,
+          "samples": [
+            {
+              "batch_ns": 3355167,
+              "build_and_batch_ns": 10155375,
+              "build_and_one_ns": 7413417,
+              "build_ns": 7364750,
+              "first_ns": 48667
+            },
+            {
+              "batch_ns": 2342334,
+              "build_and_batch_ns": 10782625,
+              "build_and_one_ns": 7107625,
+              "build_ns": 7058500,
+              "first_ns": 49125
+            },
+            {
+              "batch_ns": 2204542,
+              "build_and_batch_ns": 9286833,
+              "build_and_one_ns": 6814666,
+              "build_ns": 6783583,
+              "first_ns": 31083
+            },
+            {
+              "batch_ns": 3420500,
+              "build_and_batch_ns": 9302959,
+              "build_and_one_ns": 6932459,
+              "build_ns": 6900292,
+              "first_ns": 32167
+            },
+            {
+              "batch_ns": 2287833,
+              "build_and_batch_ns": 11442292,
+              "build_and_one_ns": 8263750,
+              "build_ns": 8204917,
+              "first_ns": 58833
+            },
+            {
+              "batch_ns": 2143250,
+              "build_and_batch_ns": 10627583,
+              "build_and_one_ns": 7797417,
+              "build_ns": 7731750,
+              "first_ns": 65667
+            }
+          ]
+        },
+        "plain": {
+          "counts": {
+            "banded": 0,
+            "bit_parallel": 2683052,
+            "candidates": 2683052,
+            "fallback": 0,
+            "index_candidates": 0,
+            "index_scored": 0,
+            "length_eligible": 2683052,
+            "postings": 0,
+            "probes": 0,
+            "rejected": 0,
+            "scored": 2683052,
+            "used_index": 0
+          },
+          "index_bytes": 0,
+          "medians": {
+            "batch_ns": 85392021.0,
+            "build_and_batch_ns": 92452166.5,
+            "build_and_one_ns": 5382666.5,
+            "build_ns": 5150833.5,
+            "first_ns": 243583.5
+          },
+          "nonempty": 128,
+          "returned": 171,
+          "samples": [
+            {
+              "batch_ns": 84931334,
+              "build_and_batch_ns": 93332083,
+              "build_and_one_ns": 6043125,
+              "build_ns": 5786458,
+              "first_ns": 256667
+            },
+            {
+              "batch_ns": 92828292,
+              "build_and_batch_ns": 97247958,
+              "build_and_one_ns": 5288750,
+              "build_ns": 5033666,
+              "first_ns": 255084
+            },
+            {
+              "batch_ns": 85149750,
+              "build_and_batch_ns": 91572250,
+              "build_and_one_ns": 5380125,
+              "build_ns": 5148542,
+              "first_ns": 231583
+            },
+            {
+              "batch_ns": 91580417,
+              "build_and_batch_ns": 106563625,
+              "build_and_one_ns": 5385208,
+              "build_ns": 5153125,
+              "first_ns": 232083
+            },
+            {
+              "batch_ns": 83424250,
+              "build_and_batch_ns": 91363625,
+              "build_and_one_ns": 5938042,
+              "build_ns": 5622083,
+              "first_ns": 315959
+            },
+            {
+              "batch_ns": 85634292,
+              "build_and_batch_ns": 89187375,
+              "build_and_one_ns": 4989208,
+              "build_ns": 4786333,
+              "first_ns": 202875
+            }
+          ]
+        },
+        "scan": {
+          "counts": {
+            "banded": 0,
+            "bit_parallel": 10641,
+            "candidates": 2683052,
+            "fallback": 0,
+            "index_candidates": 0,
+            "index_scored": 0,
+            "length_eligible": 2683052,
+            "postings": 0,
+            "probes": 0,
+            "rejected": 2672411,
+            "scored": 10641,
+            "used_index": 0
+          },
+          "index_bytes": 0,
+          "medians": {
+            "batch_ns": 10064500.0,
+            "build_and_batch_ns": 15475291.5,
+            "build_and_one_ns": 5235354.5,
+            "build_ns": 5186437.5,
+            "first_ns": 48917.0
+          },
+          "nonempty": 128,
+          "returned": 171,
+          "samples": [
+            {
+              "batch_ns": 11072875,
+              "build_and_batch_ns": 15941000,
+              "build_and_one_ns": 5469458,
+              "build_ns": 5414167,
+              "first_ns": 55291
+            },
+            {
+              "batch_ns": 10088875,
+              "build_and_batch_ns": 15807750,
+              "build_and_one_ns": 5173042,
+              "build_ns": 5123000,
+              "first_ns": 50042
+            },
+            {
+              "batch_ns": 10737750,
+              "build_and_batch_ns": 15142833,
+              "build_and_one_ns": 5297667,
+              "build_ns": 5249875,
+              "first_ns": 47792
+            },
+            {
+              "batch_ns": 10040125,
+              "build_and_batch_ns": 16256375,
+              "build_and_one_ns": 5620625,
+              "build_ns": 5441750,
+              "first_ns": 178875
+            },
+            {
+              "batch_ns": 9578208,
+              "build_and_batch_ns": 14758083,
+              "build_and_one_ns": 4821166,
+              "build_ns": 4780541,
+              "first_ns": 40625
+            },
+            {
+              "batch_ns": 9734625,
+              "build_and_batch_ns": 14711458,
+              "build_and_one_ns": 4778458,
+              "build_ns": 4738583,
+              "first_ns": 39875
+            }
+          ]
+        }
+      },
+      "name": "products",
+      "operation": "within",
+      "queries": 128
+    },
+    {
+      "entries": 40960,
+      "indexed_radius": 2,
+      "input_sha256": "4233edca5350bdadf8db8d4e20ad0641f64f8f2ad2ad73912a0cbb26cc943a03",
+      "matches_sha256": "da3a894733688231749077f87bdc0e4ebb1abfb8732512e7c33bf69eb5274a0a",
+      "methods": {
+        "auto": {
+          "counts": {
+            "banded": 0,
+            "bit_parallel": 480337,
+            "candidates": 534693,
+            "fallback": 12,
+            "index_candidates": 43173,
+            "index_scored": 2059,
+            "length_eligible": 3932160,
+            "postings": 44566,
+            "probes": 1524,
+            "rejected": 54356,
+            "scored": 480337,
+            "used_index": 96
+          },
+          "index_bytes": 2654208,
+          "medians": {
+            "batch_ns": 45537437.0,
+            "build_and_batch_ns": 52898999.5,
+            "build_and_one_ns": 10876521.0,
+            "build_ns": 7163625.0,
+            "first_ns": 3796416.5
+          },
+          "nonempty": 96,
+          "returned": 127,
+          "samples": [
+            {
+              "batch_ns": 43774875,
+              "build_and_batch_ns": 52967083,
+              "build_and_one_ns": 11577625,
+              "build_ns": 7317167,
+              "first_ns": 4260458
+            },
+            {
+              "batch_ns": 45812916,
+              "build_and_batch_ns": 51835917,
+              "build_and_one_ns": 10733000,
+              "build_ns": 6735708,
+              "first_ns": 3997292
+            },
+            {
+              "batch_ns": 47239083,
+              "build_and_batch_ns": 56730917,
+              "build_and_one_ns": 10291125,
+              "build_ns": 6383792,
+              "first_ns": 3907333
+            },
+            {
+              "batch_ns": 47780750,
+              "build_and_batch_ns": 56016292,
+              "build_and_one_ns": 11020042,
+              "build_ns": 7334542,
+              "first_ns": 3685500
+            },
+            {
+              "batch_ns": 44331292,
+              "build_and_batch_ns": 52830916,
+              "build_and_one_ns": 11120708,
+              "build_ns": 7540000,
+              "first_ns": 3580708
+            },
+            {
+              "batch_ns": 45261958,
+              "build_and_batch_ns": 51844583,
+              "build_and_one_ns": 10417000,
+              "build_ns": 7010083,
+              "first_ns": 3406917
+            }
+          ]
+        },
+        "plain": {
+          "counts": {
+            "banded": 0,
+            "bit_parallel": 2059207,
+            "candidates": 2059207,
+            "fallback": 0,
+            "index_candidates": 0,
+            "index_scored": 0,
+            "length_eligible": 3932160,
+            "postings": 0,
+            "probes": 0,
+            "rejected": 0,
+            "scored": 2059207,
+            "used_index": 0
+          },
+          "index_bytes": 0,
+          "medians": {
+            "batch_ns": 114877542.0,
+            "build_and_batch_ns": 114112312.0,
+            "build_and_one_ns": 8743437.5,
+            "build_ns": 4880375.0,
+            "first_ns": 3772667.0
+          },
+          "nonempty": 96,
+          "returned": 127,
+          "samples": [
+            {
+              "batch_ns": 115550417,
+              "build_and_batch_ns": 122225000,
+              "build_and_one_ns": 8983417,
+              "build_ns": 4994709,
+              "first_ns": 3988708
+            },
+            {
+              "batch_ns": 115223000,
+              "build_and_batch_ns": 112929459,
+              "build_and_one_ns": 8785834,
+              "build_ns": 4934375,
+              "first_ns": 3851459
+            },
+            {
+              "batch_ns": 108334583,
+              "build_and_batch_ns": 112714750,
+              "build_and_one_ns": 8195791,
+              "build_ns": 4747083,
+              "first_ns": 3448708
+            },
+            {
+              "batch_ns": 116825375,
+              "build_and_batch_ns": 122005375,
+              "build_and_one_ns": 8815583,
+              "build_ns": 5121708,
+              "first_ns": 3693875
+            },
+            {
+              "batch_ns": 107719292,
+              "build_and_batch_ns": 113349458,
+              "build_and_one_ns": 8264000,
+              "build_ns": 4826375,
+              "first_ns": 3437625
+            },
+            {
+              "batch_ns": 114532084,
+              "build_and_batch_ns": 114875166,
+              "build_and_one_ns": 8701041,
+              "build_ns": 4811083,
+              "first_ns": 3889958
+            }
+          ]
+        },
+        "scan": {
+          "counts": {
+            "banded": 0,
+            "bit_parallel": 809592,
+            "candidates": 2059207,
+            "fallback": 0,
+            "index_candidates": 0,
+            "index_scored": 0,
+            "length_eligible": 3932160,
+            "postings": 0,
+            "probes": 0,
+            "rejected": 1249615,
+            "scored": 809592,
+            "used_index": 0
+          },
+          "index_bytes": 0,
+          "medians": {
+            "batch_ns": 72489896.0,
+            "build_and_batch_ns": 78140896.0,
+            "build_and_one_ns": 8869541.5,
+            "build_ns": 4897895.5,
+            "first_ns": 3687250.0
+          },
+          "nonempty": 96,
+          "returned": 127,
+          "samples": [
+            {
+              "batch_ns": 76305458,
+              "build_and_batch_ns": 78397250,
+              "build_and_one_ns": 8928416,
+              "build_ns": 4936458,
+              "first_ns": 3991958
+            },
+            {
+              "batch_ns": 72506334,
+              "build_and_batch_ns": 77038250,
+              "build_and_one_ns": 8244000,
+              "build_ns": 4776542,
+              "first_ns": 3467458
+            },
+            {
+              "batch_ns": 72473458,
+              "build_and_batch_ns": 77212417,
+              "build_and_one_ns": 8252458,
+              "build_ns": 4760292,
+              "first_ns": 3492166
+            },
+            {
+              "batch_ns": 76783041,
+              "build_and_batch_ns": 77884542,
+              "build_and_one_ns": 8851542,
+              "build_ns": 5209542,
+              "first_ns": 3642000
+            },
+            {
+              "batch_ns": 71851000,
+              "build_and_batch_ns": 79000375,
+              "build_and_one_ns": 8937583,
+              "build_ns": 5205083,
+              "first_ns": 3732500
+            },
+            {
+              "batch_ns": 72112666,
+              "build_and_batch_ns": 79488375,
+              "build_and_one_ns": 8887541,
+              "build_ns": 4859333,
+              "first_ns": 4028208
+            }
+          ]
+        }
+      },
+      "name": "nearest",
+      "operation": "nearest",
+      "queries": 96
+    },
+    {
+      "entries": 8192,
+      "indexed_radius": 2,
+      "input_sha256": "98626dae196fa77777d04a19bfdb53ab1889208ba1f1012a3009e3b748f763cd",
+      "matches_sha256": "63be24c26281c1dd2bc88d5efac5072ff68587d7db25678b981fd909b6131d16",
+      "methods": {
+        "auto": {
+          "counts": {
+            "banded": 0,
+            "bit_parallel": 258725,
+            "candidates": 262144,
+            "fallback": 32,
+            "index_candidates": 0,
+            "index_scored": 0,
+            "length_eligible": 262144,
+            "postings": 0,
+            "probes": 608,
+            "rejected": 3419,
+            "scored": 258725,
+            "used_index": 32
+          },
+          "index_bytes": 557056,
+          "medians": {
+            "batch_ns": 24542708.0,
+            "build_and_batch_ns": 26029603.5,
+            "build_and_one_ns": 2246729.0,
+            "build_ns": 1484979.0,
+            "first_ns": 765812.5
+          },
+          "nonempty": 32,
+          "returned": 198,
+          "samples": [
+            {
+              "batch_ns": 24496708,
+              "build_and_batch_ns": 25526375,
+              "build_and_one_ns": 2187541,
+              "build_ns": 1456833,
+              "first_ns": 730708
+            },
+            {
+              "batch_ns": 24704875,
+              "build_and_batch_ns": 25365959,
+              "build_and_one_ns": 2269500,
+              "build_ns": 1513125,
+              "first_ns": 756375
+            },
+            {
+              "batch_ns": 24249417,
+              "build_and_batch_ns": 25759291,
+              "build_and_one_ns": 2192750,
+              "build_ns": 1332000,
+              "first_ns": 860750
+            },
+            {
+              "batch_ns": 25393125,
+              "build_and_batch_ns": 26299916,
+              "build_and_one_ns": 2316541,
+              "build_ns": 1564833,
+              "first_ns": 751708
+            },
+            {
+              "batch_ns": 24382875,
+              "build_and_batch_ns": 26353083,
+              "build_and_one_ns": 2223958,
+              "build_ns": 1448708,
+              "first_ns": 775250
+            },
+            {
+              "batch_ns": 24588708,
+              "build_and_batch_ns": 26819375,
+              "build_and_one_ns": 2305375,
+              "build_ns": 1517417,
+              "first_ns": 787958
+            }
+          ]
+        },
+        "plain": {
+          "counts": {
+            "banded": 0,
+            "bit_parallel": 262144,
+            "candidates": 262144,
+            "fallback": 0,
+            "index_candidates": 0,
+            "index_scored": 0,
+            "length_eligible": 262144,
+            "postings": 0,
+            "probes": 0,
+            "rejected": 0,
+            "scored": 262144,
+            "used_index": 0
+          },
+          "index_bytes": 0,
+          "medians": {
+            "batch_ns": 23541687.5,
+            "build_and_batch_ns": 24739896.0,
+            "build_and_one_ns": 1780708.5,
+            "build_ns": 1049854.5,
+            "first_ns": 736270.5
+          },
+          "nonempty": 32,
+          "returned": 198,
+          "samples": [
+            {
+              "batch_ns": 23301000,
+              "build_and_batch_ns": 24221417,
+              "build_and_one_ns": 1759625,
+              "build_ns": 1035667,
+              "first_ns": 723958
+            },
+            {
+              "batch_ns": 24536583,
+              "build_and_batch_ns": 24914709,
+              "build_and_one_ns": 1763125,
+              "build_ns": 1030042,
+              "first_ns": 733083
+            },
+            {
+              "batch_ns": 22786250,
+              "build_and_batch_ns": 24089292,
+              "build_and_one_ns": 1798292,
+              "build_ns": 1058834,
+              "first_ns": 739458
+            },
+            {
+              "batch_ns": 25244250,
+              "build_and_batch_ns": 25426208,
+              "build_and_one_ns": 1808666,
+              "build_ns": 1054875,
+              "first_ns": 753791
+            },
+            {
+              "batch_ns": 23782375,
+              "build_and_batch_ns": 24938417,
+              "build_and_one_ns": 1761834,
+              "build_ns": 1044834,
+              "first_ns": 717000
+            },
+            {
+              "batch_ns": 23198125,
+              "build_and_batch_ns": 24565083,
+              "build_and_one_ns": 2018958,
+              "build_ns": 1171542,
+              "first_ns": 847416
+            }
+          ]
+        },
+        "scan": {
+          "counts": {
+            "banded": 0,
+            "bit_parallel": 258725,
+            "candidates": 262144,
+            "fallback": 0,
+            "index_candidates": 0,
+            "index_scored": 0,
+            "length_eligible": 262144,
+            "postings": 0,
+            "probes": 0,
+            "rejected": 3419,
+            "scored": 258725,
+            "used_index": 0
+          },
+          "index_bytes": 0,
+          "medians": {
+            "batch_ns": 24702854.0,
+            "build_and_batch_ns": 25049687.5,
+            "build_and_one_ns": 1882437.0,
+            "build_ns": 1108708.0,
+            "first_ns": 759021.0
+          },
+          "nonempty": 32,
+          "returned": 198,
+          "samples": [
+            {
+              "batch_ns": 24270583,
+              "build_and_batch_ns": 24605209,
+              "build_and_one_ns": 1701084,
+              "build_ns": 981000,
+              "first_ns": 720084
+            },
+            {
+              "batch_ns": 25135125,
+              "build_and_batch_ns": 24870208,
+              "build_and_one_ns": 1810666,
+              "build_ns": 1055666,
+              "first_ns": 755000
+            },
+            {
+              "batch_ns": 23553959,
+              "build_and_batch_ns": 24560000,
+              "build_and_one_ns": 1968500,
+              "build_ns": 1161750,
+              "first_ns": 806750
+            },
+            {
+              "batch_ns": 25337250,
+              "build_and_batch_ns": 26882083,
+              "build_and_one_ns": 2017041,
+              "build_ns": 1234250,
+              "first_ns": 782791
+            },
+            {
+              "batch_ns": 28207833,
+              "build_and_batch_ns": 25229167,
+              "build_and_one_ns": 1767834,
+              "build_ns": 1034417,
+              "first_ns": 733417
+            },
+            {
+              "batch_ns": 23266958,
+              "build_and_batch_ns": 26755500,
+              "build_and_one_ns": 1954208,
+              "build_ns": 1191166,
+              "first_ns": 763042
+            }
+          ]
+        }
+      },
+      "name": "misses",
+      "operation": "nearest",
+      "queries": 32
+    },
+    {
+      "entries": 8192,
+      "indexed_radius": 2,
+      "input_sha256": "10fcc1650365e104aaca4e3ee8e72a5777277c5917b6acde4e25e3da4e818e65",
+      "matches_sha256": "f31de6a9a8521717e783086aaa51be2b1e0c0cdbb5b852cbb6ace5354882c6c1",
+      "methods": {
+        "auto": {
+          "counts": {
+            "banded": 0,
+            "bit_parallel": 29431,
+            "candidates": 524288,
+            "fallback": 0,
+            "index_candidates": 524288,
+            "index_scored": 29431,
+            "length_eligible": 524288,
+            "postings": 542468,
+            "probes": 264,
+            "rejected": 494857,
+            "scored": 29431,
+            "used_index": 64
+          },
+          "index_bytes": 557056,
+          "medians": {
+            "batch_ns": 6791208.0,
+            "build_and_batch_ns": 7550521.0,
+            "build_and_one_ns": 1165958.0,
+            "build_ns": 1030937.0,
+            "first_ns": 135854.5
+          },
+          "nonempty": 64,
+          "returned": 67,
+          "samples": [
+            {
+              "batch_ns": 8871334,
+              "build_and_batch_ns": 8793375,
+              "build_and_one_ns": 1469625,
+              "build_ns": 1309334,
+              "first_ns": 160291
+            },
+            {
+              "batch_ns": 6554959,
+              "build_and_batch_ns": 7822291,
+              "build_and_one_ns": 1166458,
+              "build_ns": 1030916,
+              "first_ns": 135542
+            },
+            {
+              "batch_ns": 6880000,
+              "build_and_batch_ns": 7479500,
+              "build_and_one_ns": 1141458,
+              "build_ns": 1006458,
+              "first_ns": 135000
+            },
+            {
+              "batch_ns": 6378750,
+              "build_and_batch_ns": 7418416,
+              "build_and_one_ns": 1188750,
+              "build_ns": 1046958,
+              "first_ns": 141792
+            },
+            {
+              "batch_ns": 7069000,
+              "build_and_batch_ns": 7470583,
+              "build_and_one_ns": 1147417,
+              "build_ns": 1011250,
+              "first_ns": 136167
+            },
+            {
+              "batch_ns": 6702416,
+              "build_and_batch_ns": 7621542,
+              "build_and_one_ns": 1165458,
+              "build_ns": 1030958,
+              "first_ns": 134500
+            }
+          ]
+        },
+        "plain": {
+          "counts": {
+            "banded": 0,
+            "bit_parallel": 524288,
+            "candidates": 524288,
+            "fallback": 0,
+            "index_candidates": 0,
+            "index_scored": 0,
+            "length_eligible": 524288,
+            "postings": 0,
+            "probes": 0,
+            "rejected": 0,
+            "scored": 524288,
+            "used_index": 0
+          },
+          "index_bytes": 0,
+          "medians": {
+            "batch_ns": 28990833.5,
+            "build_and_batch_ns": 30089104.5,
+            "build_and_one_ns": 1199396.0,
+            "build_ns": 741854.0,
+            "first_ns": 458479.5
+          },
+          "nonempty": 64,
+          "returned": 67,
+          "samples": [
+            {
+              "batch_ns": 28846333,
+              "build_and_batch_ns": 31379167,
+              "build_and_one_ns": 1491333,
+              "build_ns": 906958,
+              "first_ns": 584375
+            },
+            {
+              "batch_ns": 30852250,
+              "build_and_batch_ns": 30501125,
+              "build_and_one_ns": 1213959,
+              "build_ns": 754250,
+              "first_ns": 459709
+            },
+            {
+              "batch_ns": 28992459,
+              "build_and_batch_ns": 29602208,
+              "build_and_one_ns": 1249333,
+              "build_ns": 771500,
+              "first_ns": 477833
+            },
+            {
+              "batch_ns": 29256208,
+              "build_and_batch_ns": 30297250,
+              "build_and_one_ns": 1148208,
+              "build_ns": 704791,
+              "first_ns": 443417
+            },
+            {
+              "batch_ns": 28989208,
+              "build_and_batch_ns": 29880959,
+              "build_and_one_ns": 1175375,
+              "build_ns": 718125,
+              "first_ns": 457250
+            },
+            {
+              "batch_ns": 28894625,
+              "build_and_batch_ns": 29273875,
+              "build_and_one_ns": 1184833,
+              "build_ns": 729458,
+              "first_ns": 455375
+            }
+          ]
+        },
+        "scan": {
+          "counts": {
+            "banded": 0,
+            "bit_parallel": 29431,
+            "candidates": 524288,
+            "fallback": 0,
+            "index_candidates": 0,
+            "index_scored": 0,
+            "length_eligible": 524288,
+            "postings": 0,
+            "probes": 0,
+            "rejected": 494857,
+            "scored": 29431,
+            "used_index": 0
+          },
+          "index_bytes": 0,
+          "medians": {
+            "batch_ns": 5238791.5,
+            "build_and_batch_ns": 5906208.5,
+            "build_and_one_ns": 835250.0,
+            "build_ns": 722750.5,
+            "first_ns": 110646.0
+          },
+          "nonempty": 64,
+          "returned": 67,
+          "samples": [
+            {
+              "batch_ns": 5112250,
+              "build_and_batch_ns": 5771375,
+              "build_and_one_ns": 834417,
+              "build_ns": 722709,
+              "first_ns": 111708
+            },
+            {
+              "batch_ns": 5259708,
+              "build_and_batch_ns": 6213583,
+              "build_and_one_ns": 859625,
+              "build_ns": 748708,
+              "first_ns": 110917
+            },
+            {
+              "batch_ns": 5217875,
+              "build_and_batch_ns": 5820083,
+              "build_and_one_ns": 836083,
+              "build_ns": 726708,
+              "first_ns": 109375
+            },
+            {
+              "batch_ns": 5508500,
+              "build_and_batch_ns": 5964917,
+              "build_and_one_ns": 830042,
+              "build_ns": 719667,
+              "first_ns": 110375
+            },
+            {
+              "batch_ns": 5154666,
+              "build_and_batch_ns": 6380250,
+              "build_and_one_ns": 858458,
+              "build_ns": 721666,
+              "first_ns": 136792
+            },
+            {
+              "batch_ns": 5384584,
+              "build_and_batch_ns": 5847500,
+              "build_and_one_ns": 832875,
+              "build_ns": 722792,
+              "first_ns": 110083
+            }
+          ]
+        }
+      },
+      "name": "shared",
+      "operation": "within",
+      "queries": 64
+    }
+  ],
+  "load_library_ns": 269303292,
+  "machine": "arm64",
+  "orders": [
+    [
+      "plain",
+      "scan",
+      "auto"
+    ],
+    [
+      "plain",
+      "auto",
+      "scan"
+    ],
+    [
+      "scan",
+      "plain",
+      "auto"
+    ],
+    [
+      "scan",
+      "auto",
+      "plain"
+    ],
+    [
+      "auto",
+      "plain",
+      "scan"
+    ],
+    [
+      "auto",
+      "scan",
+      "plain"
+    ]
+  ],
+  "os": "Darwin",
+  "python": "3.15.3",
+  "repeat": 6,
+  "schema": 1,
+  "seed": 77061
+}

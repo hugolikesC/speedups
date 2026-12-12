@@ -1,0 +1,1490 @@
+{
+  "python": "3.13.18",
+  "architecture": "arm64",
+  "system": "Darwin",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "numpy": "2.5.5",
+  "reference_index": true,
+  "samples": 32768,
+  "trials": 7,
+  "seed": 1388,
+  "setup_ms": {
+    "numpy_import": 126.278041,
+    "reference_import": 64.205375,
+    "compile": 692.19175,
+    "load": 224.041041,
+    "compile_controls": 720.673375,
+    "load_controls": 219.142958
+  },
+  "cases": [
+    {
+      "shape": "wide",
+      "queries": 1,
+      "lengths": [
+        23377,
+        23377
+      ],
+      "window_elements": 23377,
+      "distinct": 1316,
+      "routing_bytes": 328704,
+      "reference_routing_bytes": 67716,
+      "checked_answers_sha256": "a2cb382e59002d59916ea6b36e2b8e8c114c9a6859b9b1ba128207f7475fe2a6",
+      "median_ms": {
+        "sort_total": 1.733459,
+        "native_sample_pack": 0.2765,
+        "native_query_pack": 0.0015,
+        "native_build": 0.362667,
+        "native_reuse": 0.002208,
+        "native_total": 0.393208,
+        "native_buffer_build": 0.108083,
+        "native_buffer_reuse": 0.002833,
+        "native_buffer": 0.105458,
+        "partition_total": 0.409917,
+        "partition_buffer": 0.142959,
+        "histogram_total": 0.287291,
+        "histogram_buffer": 0.024167,
+        "banked_total": 0.291875,
+        "banked_buffer": 0.022291,
+        "blocked_total": 0.317416,
+        "blocked_buffer": 0.037708,
+        "partition_slice_total": 0.373458,
+        "histogram_slice_total": 0.255834,
+        "banked_slice_total": 0.263292,
+        "numpy_partition_total": 0.646833,
+        "numpy_partition_buffer": 0.150417,
+        "numpy_histogram_total": 0.525875,
+        "numpy_histogram_buffer": 0.037625,
+        "numpy_partition_slices_total": 0.543,
+        "numpy_histogram_slices_total": 0.429542,
+        "ref_numpy_build": 2.57925,
+        "ref_numpy_reuse": 0.009459,
+        "ref_numpy_total": 2.650917,
+        "ref_numpy_buffer": 2.159458
+      },
+      "comparisons": {
+        "total": {
+          "fastest_control": "histogram_slice_total",
+          "control_over_native": 0.6506,
+          "all_over_native": {
+            "sort_total": 4.4085,
+            "partition_total": 1.0425,
+            "histogram_total": 0.7306,
+            "banked_total": 0.7423,
+            "blocked_total": 0.8072,
+            "partition_slice_total": 0.9498,
+            "histogram_slice_total": 0.6506,
+            "banked_slice_total": 0.6696,
+            "numpy_partition_total": 1.645,
+            "numpy_histogram_total": 1.3374,
+            "numpy_partition_slices_total": 1.3809,
+            "numpy_histogram_slices_total": 1.0924,
+            "ref_numpy_total": 6.7418
+          }
+        },
+        "buffer": {
+          "fastest_control": "banked_buffer",
+          "control_over_native": 0.2114,
+          "all_over_native": {
+            "partition_buffer": 1.3556,
+            "histogram_buffer": 0.2292,
+            "banked_buffer": 0.2114,
+            "blocked_buffer": 0.3576,
+            "numpy_partition_buffer": 1.4263,
+            "numpy_histogram_buffer": 0.3568,
+            "ref_numpy_buffer": 20.4769
+          }
+        }
+      },
+      "samples_ns": {
+        "sort_total": [
+          1710333,
+          1748041,
+          1733459,
+          1873666,
+          1706166,
+          1790709,
+          1713250
+        ],
+        "native_sample_pack": [
+          347292,
+          276500,
+          267209,
+          273125,
+          280625,
+          271667,
+          369958
+        ],
+        "native_query_pack": [
+          1333,
+          2417,
+          1042,
+          1667,
+          1041,
+          1583,
+          1500
+        ],
+        "native_build": [
+          384333,
+          362667,
+          368625,
+          355083,
+          359292,
+          357750,
+          399250
+        ],
+        "native_reuse": [
+          2000,
+          2375,
+          2083,
+          2083,
+          2208,
+          2625,
+          2500
+        ],
+        "native_total": [
+          410292,
+          369500,
+          408417,
+          393208,
+          359000,
+          433084,
+          374041
+        ],
+        "native_buffer_build": [
+          112708,
+          93167,
+          90458,
+          93458,
+          108083,
+          112458,
+          111000
+        ],
+        "native_buffer_reuse": [
+          2833,
+          2167,
+          2291,
+          2583,
+          3750,
+          3833,
+          4083
+        ],
+        "native_buffer": [
+          107708,
+          105458,
+          112375,
+          100792,
+          101459,
+          117834,
+          101917
+        ],
+        "partition_total": [
+          410000,
+          404583,
+          408625,
+          413833,
+          409917,
+          401833,
+          433541
+        ],
+        "partition_buffer": [
+          142959,
+          137125,
+          132667,
+          138625,
+          149709,
+          178875,
+          155042
+        ],
+        "histogram_total": [
+          290291,
+          286875,
+          311583,
+          287291,
+          286375,
+          286125,
+          288084
+        ],
+        "histogram_buffer": [
+          25083,
+          24167,
+          22000,
+          27791,
+          22875,
+          22958,
+          26000
+        ],
+        "banked_total": [
+          352292,
+          325417,
+          291833,
+          282167,
+          285541,
+          291875,
+          347417
+        ],
+        "banked_buffer": [
+          24250,
+          20417,
+          22000,
+          21916,
+          22291,
+          25292,
+          23125
+        ],
+        "blocked_total": [
+          353709,
+          348250,
+          303333,
+          317416,
+          310209,
+          351083,
+          306250
+        ],
+        "blocked_buffer": [
+          37375,
+          37708,
+          37583,
+          37917,
+          37583,
+          42041,
+          41500
+        ],
+        "partition_slice_total": [
+          548167,
+          401333,
+          369000,
+          369083,
+          373458,
+          373083,
+          384250
+        ],
+        "histogram_slice_total": [
+          257458,
+          255834,
+          255458,
+          252041,
+          251458,
+          265417,
+          270542
+        ],
+        "banked_slice_total": [
+          302875,
+          249333,
+          249167,
+          263292,
+          251084,
+          320166,
+          265000
+        ],
+        "numpy_partition_total": [
+          646833,
+          750292,
+          664542,
+          644500,
+          635875,
+          644750,
+          718167
+        ],
+        "numpy_partition_buffer": [
+          150417,
+          149625,
+          140792,
+          151541,
+          150667,
+          154250,
+          144084
+        ],
+        "numpy_histogram_total": [
+          525875,
+          526667,
+          538208,
+          524708,
+          523959,
+          524041,
+          525875
+        ],
+        "numpy_histogram_buffer": [
+          42917,
+          37541,
+          35667,
+          39791,
+          37667,
+          37625,
+          36167
+        ],
+        "numpy_partition_slices_total": [
+          566042,
+          543000,
+          553542,
+          537250,
+          537959,
+          542750,
+          563500
+        ],
+        "numpy_histogram_slices_total": [
+          428958,
+          431583,
+          432042,
+          429041,
+          429875,
+          429542,
+          428625
+        ],
+        "ref_numpy_build": [
+          2627958,
+          2579250,
+          2897666,
+          2550875,
+          2554917,
+          2732541,
+          2532417
+        ],
+        "ref_numpy_reuse": [
+          9459,
+          8583,
+          10291,
+          10375,
+          7583,
+          9459,
+          8959
+        ],
+        "ref_numpy_total": [
+          2555292,
+          2615625,
+          2586334,
+          2697292,
+          2844916,
+          2650917,
+          2747541
+        ],
+        "ref_numpy_buffer": [
+          2159458,
+          2229542,
+          2173000,
+          2064250,
+          2092291,
+          2198291,
+          2157625
+        ]
+      }
+    },
+    {
+      "shape": "short",
+      "queries": 256,
+      "lengths": [
+        8,
+        32
+      ],
+      "window_elements": 5178,
+      "distinct": 1316,
+      "routing_bytes": 328704,
+      "reference_routing_bytes": 67716,
+      "checked_answers_sha256": "2aa956c679baf24dbeac4d134bfa240b7cdac03ec5d16949261ff2aaea150ece",
+      "median_ms": {
+        "sort_total": 0.193625,
+        "native_sample_pack": 0.279958,
+        "native_query_pack": 0.018625,
+        "native_build": 0.377583,
+        "native_reuse": 0.06475,
+        "native_total": 0.427625,
+        "native_buffer_build": 0.10175,
+        "native_buffer_reuse": 0.046958,
+        "native_buffer": 0.154791,
+        "partition_total": 0.340875,
+        "partition_buffer": 0.052792,
+        "histogram_total": 0.37425,
+        "histogram_buffer": 0.077333,
+        "banked_total": 0.449167,
+        "banked_buffer": 0.163291,
+        "blocked_total": 0.389584,
+        "blocked_buffer": 0.1055,
+        "numpy_partition_total": 0.757792,
+        "numpy_partition_buffer": 0.269667,
+        "numpy_histogram_total": 1.298667,
+        "numpy_histogram_buffer": 0.822375,
+        "numpy_partition_slices_total": 0.413292,
+        "numpy_histogram_slices_total": 0.971291,
+        "ref_numpy_build": 2.632541,
+        "ref_numpy_reuse": 0.188459,
+        "ref_numpy_total": 2.861792,
+        "ref_numpy_buffer": 2.29075
+      },
+      "comparisons": {
+        "total": {
+          "fastest_control": "sort_total",
+          "control_over_native": 0.4528,
+          "all_over_native": {
+            "sort_total": 0.4528,
+            "partition_total": 0.7971,
+            "histogram_total": 0.8752,
+            "banked_total": 1.0504,
+            "blocked_total": 0.911,
+            "numpy_partition_total": 1.7721,
+            "numpy_histogram_total": 3.0369,
+            "numpy_partition_slices_total": 0.9665,
+            "numpy_histogram_slices_total": 2.2714,
+            "ref_numpy_total": 6.6923
+          }
+        },
+        "buffer": {
+          "fastest_control": "partition_buffer",
+          "control_over_native": 0.3411,
+          "all_over_native": {
+            "partition_buffer": 0.3411,
+            "histogram_buffer": 0.4996,
+            "banked_buffer": 1.0549,
+            "blocked_buffer": 0.6816,
+            "numpy_partition_buffer": 1.7421,
+            "numpy_histogram_buffer": 5.3128,
+            "ref_numpy_buffer": 14.799
+          }
+        }
+      },
+      "samples_ns": {
+        "sort_total": [
+          225792,
+          194333,
+          193125,
+          193625,
+          192083,
+          193083,
+          197917
+        ],
+        "native_sample_pack": [
+          272625,
+          272250,
+          322416,
+          292959,
+          279958,
+          301209,
+          272875
+        ],
+        "native_query_pack": [
+          21333,
+          17833,
+          23625,
+          18333,
+          18625,
+          17042,
+          19500
+        ],
+        "native_build": [
+          438917,
+          362208,
+          377583,
+          360375,
+          410541,
+          365666,
+          378542
+        ],
+        "native_reuse": [
+          83292,
+          58458,
+          70458,
+          64750,
+          57666,
+          72375,
+          63667
+        ],
+        "native_total": [
+          512500,
+          436834,
+          423417,
+          427625,
+          421291,
+          423166,
+          442583
+        ],
+        "native_buffer_build": [
+          106542,
+          93333,
+          114459,
+          91125,
+          101750,
+          101750,
+          100583
+        ],
+        "native_buffer_reuse": [
+          43875,
+          54625,
+          49417,
+          42791,
+          56667,
+          46958,
+          42958
+        ],
+        "native_buffer": [
+          165083,
+          131875,
+          164792,
+          132625,
+          144709,
+          170584,
+          154791
+        ],
+        "partition_total": [
+          352084,
+          360708,
+          338000,
+          334334,
+          336167,
+          400625,
+          340875
+        ],
+        "partition_buffer": [
+          59333,
+          52792,
+          59625,
+          50959,
+          56125,
+          52167,
+          46209
+        ],
+        "histogram_total": [
+          357000,
+          465292,
+          374250,
+          398833,
+          411625,
+          358291,
+          373292
+        ],
+        "histogram_buffer": [
+          95000,
+          81875,
+          77000,
+          148875,
+          76667,
+          75875,
+          77333
+        ],
+        "banked_total": [
+          437167,
+          432875,
+          453084,
+          443292,
+          494458,
+          474083,
+          449167
+        ],
+        "banked_buffer": [
+          150875,
+          180583,
+          157459,
+          198792,
+          163291,
+          166833,
+          160167
+        ],
+        "blocked_total": [
+          404834,
+          389584,
+          387375,
+          388792,
+          389542,
+          392666,
+          397834
+        ],
+        "blocked_buffer": [
+          107542,
+          105500,
+          122333,
+          111250,
+          104584,
+          104291,
+          104709
+        ],
+        "numpy_partition_total": [
+          761291,
+          746333,
+          787833,
+          741417,
+          757792,
+          745417,
+          957000
+        ],
+        "numpy_partition_buffer": [
+          300083,
+          269667,
+          264625,
+          262833,
+          339584,
+          267917,
+          308167
+        ],
+        "numpy_histogram_total": [
+          1358417,
+          1306458,
+          1298667,
+          1265125,
+          1279042,
+          1257917,
+          1467833
+        ],
+        "numpy_histogram_buffer": [
+          849083,
+          780708,
+          812208,
+          943208,
+          822541,
+          788625,
+          822375
+        ],
+        "numpy_partition_slices_total": [
+          450375,
+          413292,
+          433791,
+          411292,
+          404500,
+          397250,
+          468666
+        ],
+        "numpy_histogram_slices_total": [
+          1030625,
+          994125,
+          1146958,
+          931916,
+          932000,
+          930083,
+          971291
+        ],
+        "ref_numpy_build": [
+          2591125,
+          2632541,
+          2619833,
+          2568625,
+          2645542,
+          2649667,
+          2647208
+        ],
+        "ref_numpy_reuse": [
+          202333,
+          188459,
+          185709,
+          180917,
+          182750,
+          234584,
+          204084
+        ],
+        "ref_numpy_total": [
+          2933084,
+          2940958,
+          2822708,
+          2861792,
+          2923125,
+          2774125,
+          2781333
+        ],
+        "ref_numpy_buffer": [
+          2290750,
+          2444625,
+          2277083,
+          2245250,
+          2228708,
+          2538084,
+          2398625
+        ]
+      }
+    },
+    {
+      "shape": "wide",
+      "queries": 256,
+      "lengths": [
+        8266,
+        24433
+      ],
+      "window_elements": 4274010,
+      "distinct": 1316,
+      "routing_bytes": 328704,
+      "reference_routing_bytes": 67716,
+      "checked_answers_sha256": "38e18f47e406656ae03d77db7e2e2c7f9fc41d421a1caefc7f06bfbb33013d46",
+      "median_ms": {
+        "sort_total": 339.07875,
+        "native_sample_pack": 0.300834,
+        "native_query_pack": 0.023291,
+        "native_build": 0.414667,
+        "native_reuse": 0.120333,
+        "native_total": 0.490417,
+        "native_buffer_build": 0.126875,
+        "native_buffer_reuse": 0.067417,
+        "native_buffer": 0.195417,
+        "partition_total": 25.076208,
+        "partition_buffer": 24.519833,
+        "histogram_total": 2.028083,
+        "histogram_buffer": 1.756375,
+        "banked_total": 1.860833,
+        "banked_buffer": 1.474708,
+        "blocked_total": 0.5665,
+        "blocked_buffer": 0.251542,
+        "numpy_partition_total": 26.706959,
+        "numpy_partition_buffer": 25.295542,
+        "numpy_histogram_total": 7.811916,
+        "numpy_histogram_buffer": 7.387083,
+        "ref_numpy_build": 2.929875,
+        "ref_numpy_reuse": 0.260958,
+        "ref_numpy_total": 3.072208,
+        "ref_numpy_buffer": 2.512792
+      },
+      "comparisons": {
+        "total": {
+          "fastest_control": "blocked_total",
+          "control_over_native": 1.1551,
+          "all_over_native": {
+            "sort_total": 691.409,
+            "partition_total": 51.1324,
+            "histogram_total": 4.1354,
+            "banked_total": 3.7944,
+            "blocked_total": 1.1551,
+            "numpy_partition_total": 54.4577,
+            "numpy_histogram_total": 15.9291,
+            "ref_numpy_total": 6.2645
+          }
+        },
+        "buffer": {
+          "fastest_control": "blocked_buffer",
+          "control_over_native": 1.2872,
+          "all_over_native": {
+            "partition_buffer": 125.4744,
+            "histogram_buffer": 8.9878,
+            "banked_buffer": 7.5465,
+            "blocked_buffer": 1.2872,
+            "numpy_partition_buffer": 129.4439,
+            "numpy_histogram_buffer": 37.8016,
+            "ref_numpy_buffer": 12.8586
+          }
+        }
+      },
+      "samples_ns": {
+        "sort_total": [
+          342005917,
+          326032667,
+          335743875,
+          339078750,
+          346190708,
+          339418917,
+          338757541
+        ],
+        "native_sample_pack": [
+          291500,
+          327792,
+          287416,
+          323083,
+          300834,
+          325875,
+          296833
+        ],
+        "native_query_pack": [
+          19583,
+          23291,
+          30583,
+          25125,
+          19500,
+          18917,
+          27458
+        ],
+        "native_build": [
+          454583,
+          415167,
+          408375,
+          414541,
+          433084,
+          414667,
+          382209
+        ],
+        "native_reuse": [
+          120333,
+          77417,
+          95166,
+          138791,
+          137708,
+          130667,
+          102250
+        ],
+        "native_total": [
+          620875,
+          490417,
+          479583,
+          540459,
+          488500,
+          655000,
+          451417
+        ],
+        "native_buffer_build": [
+          103792,
+          100834,
+          138292,
+          150708,
+          229458,
+          121917,
+          126875
+        ],
+        "native_buffer_reuse": [
+          101042,
+          67417,
+          61250,
+          59291,
+          121500,
+          96959,
+          64833
+        ],
+        "native_buffer": [
+          168791,
+          198333,
+          170542,
+          197833,
+          621458,
+          195417,
+          194334
+        ],
+        "partition_total": [
+          25076208,
+          24722916,
+          24484042,
+          25981583,
+          25939791,
+          25618250,
+          24948209
+        ],
+        "partition_buffer": [
+          23975042,
+          25816833,
+          24457583,
+          25221959,
+          25128208,
+          24519833,
+          24405208
+        ],
+        "histogram_total": [
+          2028083,
+          1992250,
+          1950084,
+          2628042,
+          2147250,
+          2100959,
+          1979208
+        ],
+        "histogram_buffer": [
+          2106875,
+          1657292,
+          1687208,
+          1756375,
+          1769000,
+          2098750,
+          1723125
+        ],
+        "banked_total": [
+          1860833,
+          2047875,
+          1756166,
+          1936834,
+          3092458,
+          1733958,
+          1708250
+        ],
+        "banked_buffer": [
+          1441791,
+          1503041,
+          1436416,
+          1468042,
+          1489416,
+          1493250,
+          1474708
+        ],
+        "blocked_total": [
+          566500,
+          524958,
+          599584,
+          600083,
+          576917,
+          524917,
+          523583
+        ],
+        "blocked_buffer": [
+          233125,
+          251542,
+          231583,
+          252042,
+          279375,
+          254875,
+          230084
+        ],
+        "numpy_partition_total": [
+          27028625,
+          29048791,
+          27054584,
+          26199417,
+          26706959,
+          26208042,
+          25614833
+        ],
+        "numpy_partition_buffer": [
+          25855791,
+          24835417,
+          24768208,
+          25295542,
+          25945125,
+          26407209,
+          25252416
+        ],
+        "numpy_histogram_total": [
+          7857125,
+          7811916,
+          7943834,
+          7599666,
+          10914791,
+          7580541,
+          7329500
+        ],
+        "numpy_histogram_buffer": [
+          7387083,
+          7353667,
+          7583500,
+          8953834,
+          7676834,
+          7257959,
+          6947291
+        ],
+        "ref_numpy_build": [
+          2940666,
+          2795375,
+          2806042,
+          3117917,
+          2894916,
+          2929875,
+          2935000
+        ],
+        "ref_numpy_reuse": [
+          259334,
+          269208,
+          228084,
+          260958,
+          259041,
+          273667,
+          321500
+        ],
+        "ref_numpy_total": [
+          3072208,
+          3103500,
+          3001541,
+          3218167,
+          3419667,
+          3015458,
+          3038750
+        ],
+        "ref_numpy_buffer": [
+          2413667,
+          2660500,
+          2512792,
+          2508208,
+          2597750,
+          2324667,
+          2670167
+        ]
+      }
+    },
+    {
+      "shape": "signed",
+      "queries": 256,
+      "lengths": [
+        8210,
+        24561
+      ],
+      "window_elements": 4182677,
+      "distinct": 32768,
+      "routing_bytes": 493056,
+      "reference_routing_bytes": 92340,
+      "checked_answers_sha256": "e8a9a934b2fd0a7367d5698a341826d0322416079b109e5b53ae4fa62e836f22",
+      "median_ms": {
+        "sort_total": 678.489209,
+        "native_sample_pack": 0.751834,
+        "native_query_pack": 0.027417,
+        "native_build": 1.342958,
+        "native_reuse": 0.133875,
+        "native_total": 1.485875,
+        "native_buffer_build": 0.643958,
+        "native_buffer_reuse": 0.104458,
+        "native_buffer": 0.709083,
+        "partition_total": 26.195,
+        "partition_buffer": 23.951125,
+        "numpy_partition_total": 26.914375,
+        "numpy_partition_buffer": 24.96875,
+        "ref_numpy_build": 4.72825,
+        "ref_numpy_reuse": 0.278084,
+        "ref_numpy_total": 4.78375,
+        "ref_numpy_buffer": 4.200375
+      },
+      "comparisons": {
+        "total": {
+          "fastest_control": "ref_numpy_total",
+          "control_over_native": 3.2195,
+          "all_over_native": {
+            "sort_total": 456.626,
+            "partition_total": 17.6293,
+            "numpy_partition_total": 18.1135,
+            "ref_numpy_total": 3.2195
+          }
+        },
+        "buffer": {
+          "fastest_control": "ref_numpy_buffer",
+          "control_over_native": 5.9237,
+          "all_over_native": {
+            "partition_buffer": 33.7776,
+            "numpy_partition_buffer": 35.2127,
+            "ref_numpy_buffer": 5.9237
+          }
+        }
+      },
+      "samples_ns": {
+        "sort_total": [
+          658609375,
+          678489209,
+          703802209,
+          681584042,
+          655038125,
+          703797292,
+          668647333
+        ],
+        "native_sample_pack": [
+          701458,
+          849417,
+          751834,
+          755750,
+          678583,
+          774125,
+          717416
+        ],
+        "native_query_pack": [
+          27417,
+          22083,
+          30000,
+          59250,
+          20167,
+          30959,
+          19750
+        ],
+        "native_build": [
+          1300792,
+          1323417,
+          1400708,
+          1338958,
+          1779125,
+          1958541,
+          1342958
+        ],
+        "native_reuse": [
+          158292,
+          175875,
+          119375,
+          133875,
+          134000,
+          123541,
+          95250
+        ],
+        "native_total": [
+          1654125,
+          1500000,
+          1323709,
+          1391000,
+          1485875,
+          2992500,
+          1303833
+        ],
+        "native_buffer_build": [
+          1144708,
+          606750,
+          643958,
+          651458,
+          644250,
+          620833,
+          594500
+        ],
+        "native_buffer_reuse": [
+          155083,
+          76375,
+          106875,
+          80792,
+          83625,
+          114541,
+          104458
+        ],
+        "native_buffer": [
+          935583,
+          709083,
+          770250,
+          908542,
+          628083,
+          698875,
+          679458
+        ],
+        "partition_total": [
+          28821667,
+          25871875,
+          27749792,
+          28082292,
+          24601667,
+          23949959,
+          26195000
+        ],
+        "partition_buffer": [
+          26073042,
+          26352625,
+          23337917,
+          23951125,
+          24886250,
+          23663625,
+          23354791
+        ],
+        "numpy_partition_total": [
+          26629375,
+          26914375,
+          27031000,
+          30736208,
+          24431917,
+          28304291,
+          25149166
+        ],
+        "numpy_partition_buffer": [
+          24613417,
+          29610375,
+          23910917,
+          25745125,
+          26669708,
+          24968750,
+          24944792
+        ],
+        "ref_numpy_build": [
+          4285541,
+          5110959,
+          4837666,
+          4899625,
+          4483709,
+          4588250,
+          4728250
+        ],
+        "ref_numpy_reuse": [
+          444375,
+          278084,
+          260792,
+          253500,
+          248125,
+          335333,
+          345084
+        ],
+        "ref_numpy_total": [
+          5280208,
+          4974125,
+          4608250,
+          4918750,
+          4642792,
+          4783750,
+          4495333
+        ],
+        "ref_numpy_buffer": [
+          5979666,
+          4732000,
+          4118500,
+          3962500,
+          4368250,
+          3925958,
+          4200375
+        ]
+      }
+    },
+    {
+      "shape": "wide",
+      "queries": 1024,
+      "lengths": [
+        8203,
+        24471
+      ],
+      "window_elements": 16771554,
+      "distinct": 1316,
+      "routing_bytes": 328704,
+      "reference_routing_bytes": 67716,
+      "checked_answers_sha256": "6edf619daef612200235bbcb24551948b99b09e7b7ad9686d9028bebdfb64a5d",
+      "median_ms": {
+        "sort_total": 1283.054209,
+        "native_sample_pack": 0.288125,
+        "native_query_pack": 0.107125,
+        "native_build": 0.405042,
+        "native_reuse": 0.276584,
+        "native_total": 0.646792,
+        "native_buffer_build": 0.146709,
+        "native_buffer_reuse": 0.176375,
+        "native_buffer": 0.3,
+        "partition_total": 93.03925,
+        "partition_buffer": 92.429167,
+        "histogram_total": 6.817625,
+        "histogram_buffer": 6.388125,
+        "banked_total": 6.121417,
+        "banked_buffer": 5.498,
+        "blocked_total": 1.181708,
+        "blocked_buffer": 0.800292,
+        "numpy_partition_total": 103.420542,
+        "numpy_partition_buffer": 102.61125,
+        "numpy_histogram_total": 28.305666,
+        "numpy_histogram_buffer": 28.90075,
+        "ref_numpy_build": 2.687791,
+        "ref_numpy_reuse": 0.412,
+        "ref_numpy_total": 3.285416,
+        "ref_numpy_buffer": 2.561666
+      },
+      "comparisons": {
+        "total": {
+          "fastest_control": "blocked_total",
+          "control_over_native": 1.827,
+          "all_over_native": {
+            "sort_total": 1983.72,
+            "partition_total": 143.8472,
+            "histogram_total": 10.5407,
+            "banked_total": 9.4643,
+            "blocked_total": 1.827,
+            "numpy_partition_total": 159.8977,
+            "numpy_histogram_total": 43.7632,
+            "ref_numpy_total": 5.0796
+          }
+        },
+        "buffer": {
+          "fastest_control": "blocked_buffer",
+          "control_over_native": 2.6676,
+          "all_over_native": {
+            "partition_buffer": 308.0972,
+            "histogram_buffer": 21.2937,
+            "banked_buffer": 18.3267,
+            "blocked_buffer": 2.6676,
+            "numpy_partition_buffer": 342.0375,
+            "numpy_histogram_buffer": 96.3358,
+            "ref_numpy_buffer": 8.5389
+          }
+        }
+      },
+      "samples_ns": {
+        "sort_total": [
+          1283054209,
+          1305532750,
+          1254634875,
+          1298305500,
+          1261329833,
+          1264283708,
+          1290121292
+        ],
+        "native_sample_pack": [
+          295750,
+          288125,
+          288500,
+          305083,
+          283167,
+          282750,
+          285084
+        ],
+        "native_query_pack": [
+          66291,
+          84666,
+          110750,
+          107583,
+          107125,
+          66542,
+          123084
+        ],
+        "native_build": [
+          600000,
+          392333,
+          414875,
+          379500,
+          405042,
+          400958,
+          421166
+        ],
+        "native_reuse": [
+          233916,
+          294208,
+          306875,
+          294459,
+          246708,
+          224959,
+          276584
+        ],
+        "native_total": [
+          623709,
+          578958,
+          667083,
+          646792,
+          686792,
+          633917,
+          686834
+        ],
+        "native_buffer_build": [
+          135542,
+          146709,
+          140750,
+          152625,
+          161625,
+          137833,
+          173542
+        ],
+        "native_buffer_reuse": [
+          287583,
+          185125,
+          172750,
+          141667,
+          176708,
+          170583,
+          176375
+        ],
+        "native_buffer": [
+          258750,
+          300000,
+          544959,
+          332416,
+          274459,
+          303542,
+          252167
+        ],
+        "partition_total": [
+          93053500,
+          93039250,
+          92040208,
+          106711666,
+          92490875,
+          91572792,
+          93448333
+        ],
+        "partition_buffer": [
+          92091125,
+          95876209,
+          92429167,
+          94539917,
+          91104750,
+          92021209,
+          93726500
+        ],
+        "histogram_total": [
+          7374375,
+          6817625,
+          6635417,
+          6998291,
+          6737084,
+          7193375,
+          6813750
+        ],
+        "histogram_buffer": [
+          6357709,
+          6388125,
+          6252625,
+          6758416,
+          6300250,
+          6614708,
+          6399334
+        ],
+        "banked_total": [
+          5811583,
+          6218042,
+          8006125,
+          7414417,
+          6017834,
+          6094500,
+          6121417
+        ],
+        "banked_buffer": [
+          5542209,
+          5860792,
+          5451875,
+          5742792,
+          5441959,
+          5446250,
+          5498000
+        ],
+        "blocked_total": [
+          1552833,
+          1234791,
+          1276500,
+          1135084,
+          1181708,
+          1181292,
+          1154708
+        ],
+        "blocked_buffer": [
+          824250,
+          785333,
+          772834,
+          846167,
+          773708,
+          816750,
+          800292
+        ],
+        "numpy_partition_total": [
+          97992875,
+          111722000,
+          105689250,
+          104881667,
+          103420542,
+          98558167,
+          99373959
+        ],
+        "numpy_partition_buffer": [
+          98957917,
+          107218667,
+          104766166,
+          102611250,
+          99879667,
+          100530708,
+          120895333
+        ],
+        "numpy_histogram_total": [
+          27951000,
+          28255666,
+          28309459,
+          27898500,
+          28352417,
+          28305666,
+          28952292
+        ],
+        "numpy_histogram_buffer": [
+          29476250,
+          28900750,
+          30966791,
+          27860375,
+          28065166,
+          29688083,
+          27666292
+        ],
+        "ref_numpy_build": [
+          2711625,
+          2686041,
+          2687791,
+          2663375,
+          2670625,
+          2735417,
+          3708958
+        ],
+        "ref_numpy_reuse": [
+          383833,
+          351792,
+          412000,
+          801667,
+          421417,
+          361917,
+          420459
+        ],
+        "ref_numpy_total": [
+          3332750,
+          3285416,
+          3092083,
+          3346666,
+          3243083,
+          2965709,
+          4977458
+        ],
+        "ref_numpy_buffer": [
+          3045500,
+          2561666,
+          2571292,
+          2537334,
+          2480333,
+          2467625,
+          2575625
+        ]
+      }
+    }
+  ]
+}

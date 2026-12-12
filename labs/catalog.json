@@ -102,6 +102,16 @@
       "session"
     ]
   },
+  "edit_search": {
+    "description": "Exact edit-distance lookup in catalogs and spelling dictionaries",
+    "requires": "64-bit POSIX, Python 3.9+, C++17",
+    "bench": [
+      "--quick",
+      "--repeat",
+      "2"
+    ],
+    "native": true
+  },
   "evaluation": {
     "description": "Incremental scores, ranked measures and text comparisons",
     "requires": "Python 3.10+",
@@ -152,6 +162,19 @@
       "--repeats",
       "1"
     ]
+  },
+  "range_native": {
+    "description": "Batched rank selection on signed 64-bit observations",
+    "requires": "Python 3.9+, C++17 on macOS or Linux",
+    "bench": [
+      "--n",
+      "4096",
+      "--queries",
+      "32",
+      "--trials",
+      "2"
+    ],
+    "native": true
   },
   "records": {
     "description": "Searching, hashing and storing records with shared prefixes",

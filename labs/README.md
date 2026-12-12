@@ -14,11 +14,13 @@ Each folder includes its own implementation, correctness checks, workload genera
 | [delta](delta/README.md) | Exact versioned log updates and binary document patches | Python 3.10+ |
 | [dependencies](dependencies/README.md) | Async pipelines that start a job when its own inputs are ready | Python 3.10+ |
 | [documents](documents/README.md) | Reusing computations across edited UTF-8 files | Python 3.10+ with SQLite |
+| [edit_search](edit_search/README.md) | Exact edit-distance lookup in catalogs and spelling dictionaries | 64-bit POSIX, Python 3.9+, C++17 |
 | [evaluation](evaluation/README.md) | Incremental scores, ranked measures and text comparisons | Python 3.10+ |
 | [grammar](grammar/README.md) | Lossless compression, indexed reads and search over repeated byte records | Python 3.10+ |
 | [image_windows](image_windows/README.md) | Sliding rectangular minimum and maximum on images and grids | Python 3.9+, optional C99 |
 | [means](means/README.md) | Memory-constrained arithmetic–geometric mean with resumption | 64-bit POSIX, Python 3.9+, C11 and GMP 6.2+ |
 | [orbits](orbits/README.md) | Iterated integer maps and summaries of packed bit sequences | Python 3.9+ |
+| [range_native](range_native/README.md) | Batched rank selection on signed 64-bit observations | Python 3.9+, C++17 on macOS or Linux |
 | [records](records/README.md) | Searching, hashing and storing records with shared prefixes | Python 3.10+ |
 | [replay](replay/README.md) | Reusing unchanged steps in local data pipelines | Python 3.10+ |
 | [retrieval](retrieval/README.md) | Local BM25 text search with exact ranking and score checks | Python 3.10+, optional C++ |
