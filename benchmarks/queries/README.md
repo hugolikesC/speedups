@@ -1,5 +1,7 @@
 # When should a query engine prepare an index?
 
+A [separate parcel-log test](SENSITIVITY.md) compares 64-event windows with 32,768-event windows. It includes measured break-even points and the cost of calibrating the quotes.
+
 A direct query is often cheap once. Preparing an index can make later queries much cheaper. The hard decision comes when a caller cannot know how many more requests will arrive.
 
 This adapts the deterministic [ski rental rule](https://www2.mathematik.tu-darmstadt.de/~disser/pdfs/scripts/OnlineOptimization.pdf#page=9), allowing different direct and prepared costs on every request. It spends at most a limited amount on the wrong choice. The bound is on a stated cost model. It cannot promise faster wall time on every input.
