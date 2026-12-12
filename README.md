@@ -1,0 +1,51 @@
+# Speedups
+
+Reusable algorithms for ordinary software, with differential tests and measured baselines. The examples run locally on generated data. No service account or model is required.
+
+## Avoid repeated work
+
+Use [SingleFlight](speedups/flight.py) when multiple callers can safely share the result of the same read. It limits simultaneous loads and keeps one request in progress for each key. A finite batch also removes duplicates before scheduling and restores the original order.
+
+~~~python
+import asyncio
+from pathlib import Path
+from speedups import SingleFlight
+
+async def read(name):
+    return await asyncio.to_thread(Path(name).read_bytes)
+
+async def main():
+    async with SingleFlight(read, concurrency=4) as files:
+        first, second, third = await files.get_many(
+            ["README.md", "pyproject.toml", "README.md"]
+        )
+        assert first == third
+        print(files.stats.started)  # 2
+
+asyncio.run(main())
+~~~
+
+From the repository root, Python 3.10 or later is enough to run this example. Install the package into a project with `python -m pip install .` or copy the [module](speedups/flight.py). See the [usage guide](docs/flight.md) for sharing boundaries, cancellation and caching.
+
+## What changed in a real workload
+
+The [benchmark](benchmarks/flight.py) decompresses local zlib blocks and hashes the original data with SHA-256. Each method receives the same 256 keys in the same order and has four workers. Every digest is checked. Here are median speed ratios relative to a bounded parallel worker pool that performs one load per request.
+
+| Distinct keys | Independent loads | Shared loads | Group once with a dictionary | Join in flight | SingleFlight batch |
+|---:|---:|---:|---:|---:|---:|
+| 8 | 256 | 8 | 28.00× | 7.29× | 20.51× |
+| 64 | 256 | 64 | 2.86× | 2.76× | 3.52× |
+| 256 | 256 | 256 | 1.03× | 0.68× | 0.81× |
+
+When the whole batch is known, grouping keys with a dictionary is a strong baseline and was fastest on the most repetitive input. In-flight sharing also works for callers that arrive separately. **For unique reads, prefer a plain worker pool.** The coordination costs extra time in that case.
+
+[Recorded measurements](benchmarks/flight.json) include the platform, work counts and times. Each input block contains 131,080 bytes before compression. The script excludes input generation, warms each method, randomizes execution order and uses five timed trials. The results describe one host and workload.
+
+## Run it yourself
+
+~~~sh
+python3 -B -m unittest discover -s tests -v
+python3 -B benchmarks/flight.py
+~~~
+
+Timing varies with hardware and system load. The tests check the work and output independently of elapsed time.

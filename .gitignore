@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.so
+*.dylib
+*.dll
+*.o
+*.dSYM/
+.venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.work/
+.DS_Store
