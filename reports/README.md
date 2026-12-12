@@ -76,6 +76,7 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 
 - [Before changing the algorithm, check the seventeenth key](../benchmarks/batched-cache/cycle/SUMMARY.md)
 - [When a compiled cache beats the built-in one](../benchmarks/batched-cache/native/SUMMARY.md)
+- [When the bigger cache wins](../benchmarks/batched-cache/native/confirmation/SUMMARY.md)
 - [Which edits justify checking previous work?](../benchmarks/changes/retest/SUMMARY.md)
 - [When keeping the previous answer pays](../benchmarks/changes/validated/SUMMARY.md)
 - [How much repeated work is hiding in an import?](../benchmarks/confirmation/G/SUMMARY.md)

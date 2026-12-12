@@ -152,6 +152,15 @@ def main():
         run(native_cache + "/runner.py", "--screen", "--check-roster")
         run("-I", native_cache + "/install/check.py")
         run("-bb", "-X", "dev", native_cache + "/tax/check.py")
+    confirmed = native_cache + "/confirmation"
+    for part in "ABCDEFGHIJKLMNOPQRS":
+        run(f"{confirmed}/{part}/check.py")
+    run(confirmed + "/drive.py", "--check")
+    run(confirmed + "/check.py")
+    generated_report(confirmed, "report.py", "RESULTS.md")
+    generated_report(confirmed, "memory.py", "MEMORY.md")
+    if args.native:
+        run(confirmed + "/drive.py", "--replay")
     run("benchmarks/changes/check.py")
     run("benchmarks/changes/Q/check.py")
     run("benchmarks/changes/check_dashboard.py")

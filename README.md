@@ -56,7 +56,7 @@ A [second test with seven fixed methods](benchmarks/confirmation/SUMMARY.md) loc
 
 [map_batches](docs/batched.md) keeps at most K reusable answers between lists and temporarily holds each distinct answer a list needs. In a [17-ID cycle](benchmarks/batched-cache/cycle/SUMMARY.md) of JSON computations, grouping 64 requests at a time reduced 16.42 ms to 0.76 ms. A seventeenth permanent cache slot took only 0.20 ms. The [broader application test](benchmarks/batched-cache/SUMMARY.md) favored Python's built-in LRU. Use it as the first baseline.
 
-An optional [compiled implementation](benchmarks/batched-cache/native/SUMMARY.md) cut the same 12-application mix from 19.74 ms with the built-in cache to 17.14 ms on Python 3.15 in a separate comparison at 16 entries. You can [try it locally](benchmarks/batched-cache/native/install/README.md) without changing your Python environment. It can temporarily hold more entries while serving a list. Plain computation won eight of the 24 comparisons against it.
+An optional [compiled implementation](benchmarks/batched-cache/native/SUMMARY.md) beat the built-in cache in 143 of 144 comparisons on [24 new tasks](benchmarks/batched-cache/native/confirmation/SUMMARY.md) at 16 permanent entries. Across both seeds on Python 3.15, the sum of medians fell from 34.58 ms to 27.35 ms. An ordinary cache allowed to keep as many answers permanently as the compiled method holds temporarily won at 25.36 ms. Check [allocation peaks and retained memory](benchmarks/batched-cache/native/confirmation/MEMORY.md) before [trying it locally](benchmarks/batched-cache/native/install/README.md).
 
 ## Reuse answers after edits
 

@@ -23,6 +23,7 @@ Run these from a source checkout. The tables below link to raw measurements. Sev
 | Setup cost versus number of queries | `python3 -B benchmarks/interval_grid.py` | [Original query grid](interval_grid.json) |
 | Reuse answers within a batch | `python3 -B benchmarks/batched-cache/report.py` | [Ten methods](batched-cache/README.md) · [Certified bounds](batched-cache/BOUNDS.md) · [Release fix](batched-cache/package/RESULTS.md) |
 | Test compiled batch loops | `python3 -B benchmarks/batched-cache/native/report.py` | [Methods](batched-cache/native/README.md) · [Comparison](batched-cache/native/RESULTS.md) · [Sensitivity](batched-cache/native/sensitivity/RESULTS.md) |
+| Test against a larger cache | `python3 -B benchmarks/batched-cache/native/confirmation/report.py` | [24 new tasks](batched-cache/native/confirmation/SUMMARY.md) · [All controls](batched-cache/native/confirmation/RESULTS.md) · [Memory](batched-cache/native/confirmation/MEMORY.md) |
 | Group a 17-ID cycle | `python3 -B benchmarks/batched-cache/cycle/report.py` | [Methods](batched-cache/cycle/README.md) · [Eight widths](batched-cache/cycle/WIDTH.md) · [Memory](batched-cache/O/README.md) |
 | Set cache limits after edits | `python3 -B benchmarks/changes/package/report.py` | [Default and small caches](changes/package/RESULTS.md) · [API](../docs/tracked.md) |
 | Check the installed validator | `python3 -B benchmarks/changes/validated/report.py` | [Five methods on four suites](changes/validated/README.md) |

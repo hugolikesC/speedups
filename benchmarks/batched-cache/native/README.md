@@ -2,6 +2,8 @@
 
 [Study plan](PLAN.md) · [Interpretation](SUMMARY.md) · [All measurements](RESULTS.md) · [Application sensitivity](sensitivity/README.md)
 
+The [follow-up on fresh applications](confirmation/SUMMARY.md) compares
+chain with a larger LRU that gets the peak entry count permanently.
 [Try chain locally](install/README.md) with an isolated build. The
 [matched native controls](tax/README.md) also offer direct and immediate
 LRU versions of the list loop for comparison.
