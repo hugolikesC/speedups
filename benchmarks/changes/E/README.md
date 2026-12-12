@@ -1,8 +1,12 @@
 # Adaptive incremental evaluation
 
+**Failed correctness.** This frozen experimental method can show a stale
+value after an edit, detail view and panel refresh. See the [four frames](../check_dashboard.py)
+and [explanation](../README.md#later-failure-of-e). Do not rely on its results.
+
 `candidate.run(evaluate, initial, frames)` yields a fresh list per frame. Supply a complete edit dictionary and an ordered list of request IDs in each frame. A deletion uses `None`. The evaluator must be deterministic and depend exclusively on the request and the results of positional `read(key)` calls. The implementation uses Python 3.10+ and the standard library.
 
-## Why reuse is exact
+## Intended reuse rule
 
 Each indexed evaluation registers its request under every key it reads, including absent keys. A real edit removes the cached results of all registered readers before requests run. If all previous reads still agree, determinism forces the same next read at each step and ultimately the same answer. A branch change therefore triggers a new trace. Obsolete registrations can cause extra invalidations. The index is periodically rebuilt to limit their accumulation.
 

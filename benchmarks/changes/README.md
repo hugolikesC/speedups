@@ -63,3 +63,48 @@ PYTHONHASHSEED=280173 python3 -B benchmarks/changes/measure.py --eligibility
 python3 -B benchmarks/changes/Q/check.py
 PYTHONHASHSEED=280173 python3 -B benchmarks/changes/space/check.py
 ~~~
+
+## The twelve application workloads
+
+The [frozen comparison](https://github.com/hugolikesC/speedups/commit/10fabefbf606f92dfde8e37cb946a373a040a4f4)
+preceded opening [shop navigation](F/README.md), [telemetry](G/README.md),
+[transit](H/README.md), [production reports](J/README.md),
+[documentation](O/README.md) and [resource quotes](P/README.md).
+Two [editor views across 37 Git revisions](N/README.md) provide a
+supplementary test using source data.
+
+The index cut total evaluations by 56% on the twelve streams across two
+seeds. Its total time increased by 35% on CPython 3.15.3. Verifying the
+previous reads was the best of the three simpler controls by total time
+on all three Python versions. It also won every source observation against
+the other controls. Read the [summary](SUMMARY.md) and [tables](RESULTS.md).
+
+## Later failure of E
+
+A [four-frame check](check_dashboard.py) exposed a stale value in
+[E](E/README.md). A panel has 24 tiles. Update the first one from missing
+to 5 without rendering anything. Read that one tile, then change the last
+21 tiles and request the panel again. E returns the original missing
+value for the first tile. The single-tile lookup repopulated its cache
+entry without updating the saved panel. A later shortcut treated that
+slot as clean. The other seven methods return 5.
+
+This defect is reproducible on all three Python versions. The original
+outputs matched direct evaluation on the recorded inputs. The timing data
+remain available for audit. **E is disqualified under the full contract.**
+Its speed cannot support a recommendation. The [next test](retest/PLAN.md)
+specified no replacement for a failed primary method. All surviving
+methods in that test are secondary comparisons.
+
+~~~sh
+python3 -B benchmarks/changes/check_dashboard.py
+python3 -B benchmarks/changes/report.py
+PYTHONHASHSEED=280173 python3 -B benchmarks/changes/measure.py --stage streams > run-one.json
+PYTHONHASHSEED=280173 python3 -B benchmarks/changes/measure.py --stage streams --repeat > run-two.json
+python3 -B benchmarks/changes/measure.py --verify run-one.json
+~~~
+
+Use `--stage source` to repeat the supplemental comparison in a repository
+with the named Git history. Rebuilding the published report requires only
+the checkout. It checks the original source hashes, schedule, raw samples
+and agreement with the [independent score audit](Q/README.md).
