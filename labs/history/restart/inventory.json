@@ -1,0 +1,342 @@
+{
+  "changes": [
+    [
+      775,
+      0,
+      0
+    ],
+    [
+      7,
+      0,
+      0
+    ],
+    [
+      17,
+      0,
+      1
+    ],
+    [
+      3,
+      0,
+      1
+    ],
+    [
+      3,
+      0,
+      0
+    ],
+    [
+      7,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      6,
+      0,
+      1
+    ],
+    [
+      12,
+      0,
+      0
+    ],
+    [
+      31,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      4
+    ]
+  ],
+  "listings_sha256": "c0cfcfc358b0be3a3ef799ceacb061dd63dd434b0ac85b55c390b874423e4204",
+  "revisions": [
+    "effe1b37f62a5d742114db7172f30fd2a70435e9",
+    "5f7f04ad2c66c6651d0eef447d1522966ac4b613",
+    "3f5c05162926289374db9596da942441f77dd7b4",
+    "be61fcf2c86ff6b72c67135c32e08bf021c36222",
+    "4fe821aebf34134afa9353239bd95991b860363b",
+    "a82db9c77c26126801e6f6b096665990750008e8",
+    "c6eadfeaa46858cf1919195e2948a66fb5b25358",
+    "718652ee53122718a48e4d863b79cdbb31672bcc",
+    "54e8c5d6a063ed1ab12ac9f2eb207a6107fbb514",
+    "ad939fe01f3e164c5b6937859bfe36e806c101d8",
+    "06df74f56cdac1501502304c1b9392d80249352f",
+    "3e5715a656f2ad86e3760850cd7811b0000f0519",
+    "8a332c5c3cd16960f004a4e8f821d129e4bed5e8",
+    "5314f4e70ee232326e8b5edcebf01af3a9145ebe",
+    "8727cabe35b33e2f3d2b360bd7782e0a157a94e1",
+    "d7d6519bd0535bf259ce69caa5f40f9866b8420a"
+  ],
+  "stats": {
+    "fresh": [
+      {
+        "checks": 775,
+        "entries": 775,
+        "git_calls": 2,
+        "paths": 775,
+        "payload_bytes": 5276961
+      },
+      {
+        "checks": 782,
+        "entries": 782,
+        "git_calls": 2,
+        "paths": 782,
+        "payload_bytes": 5307827
+      },
+      {
+        "checks": 799,
+        "entries": 799,
+        "git_calls": 2,
+        "paths": 799,
+        "payload_bytes": 5386455
+      },
+      {
+        "checks": 802,
+        "entries": 802,
+        "git_calls": 2,
+        "paths": 802,
+        "payload_bytes": 5400792
+      },
+      {
+        "checks": 805,
+        "entries": 805,
+        "git_calls": 2,
+        "paths": 805,
+        "payload_bytes": 5405764
+      },
+      {
+        "checks": 812,
+        "entries": 812,
+        "git_calls": 2,
+        "paths": 812,
+        "payload_bytes": 5444262
+      },
+      {
+        "checks": 815,
+        "entries": 815,
+        "git_calls": 2,
+        "paths": 815,
+        "payload_bytes": 5455128
+      },
+      {
+        "checks": 815,
+        "entries": 815,
+        "git_calls": 2,
+        "paths": 815,
+        "payload_bytes": 5455580
+      },
+      {
+        "checks": 821,
+        "entries": 821,
+        "git_calls": 2,
+        "paths": 821,
+        "payload_bytes": 5475323
+      },
+      {
+        "checks": 833,
+        "entries": 833,
+        "git_calls": 2,
+        "paths": 833,
+        "payload_bytes": 5519973
+      },
+      {
+        "checks": 864,
+        "entries": 864,
+        "git_calls": 2,
+        "paths": 864,
+        "payload_bytes": 5656504
+      },
+      {
+        "checks": 865,
+        "entries": 865,
+        "git_calls": 2,
+        "paths": 865,
+        "payload_bytes": 5661587
+      },
+      {
+        "checks": 866,
+        "entries": 866,
+        "git_calls": 2,
+        "paths": 866,
+        "payload_bytes": 5670069
+      },
+      {
+        "checks": 866,
+        "entries": 866,
+        "git_calls": 2,
+        "paths": 866,
+        "payload_bytes": 5670462
+      },
+      {
+        "checks": 867,
+        "entries": 867,
+        "git_calls": 2,
+        "paths": 867,
+        "payload_bytes": 5676414
+      },
+      {
+        "checks": 867,
+        "entries": 867,
+        "git_calls": 2,
+        "paths": 867,
+        "payload_bytes": 5679767
+      }
+    ],
+    "resume": [
+      {
+        "checks": 775,
+        "entries": 775,
+        "git_calls": 2,
+        "paths": 775,
+        "payload_bytes": 5276961
+      },
+      {
+        "checks": 7,
+        "entries": 782,
+        "git_calls": 2,
+        "paths": 782,
+        "payload_bytes": 30866
+      },
+      {
+        "checks": 18,
+        "entries": 799,
+        "git_calls": 2,
+        "paths": 799,
+        "payload_bytes": 87472
+      },
+      {
+        "checks": 4,
+        "entries": 802,
+        "git_calls": 2,
+        "paths": 802,
+        "payload_bytes": 23516
+      },
+      {
+        "checks": 3,
+        "entries": 805,
+        "git_calls": 2,
+        "paths": 805,
+        "payload_bytes": 4972
+      },
+      {
+        "checks": 7,
+        "entries": 812,
+        "git_calls": 2,
+        "paths": 812,
+        "payload_bytes": 38498
+      },
+      {
+        "checks": 3,
+        "entries": 815,
+        "git_calls": 2,
+        "paths": 815,
+        "payload_bytes": 10866
+      },
+      {
+        "checks": 1,
+        "entries": 815,
+        "git_calls": 2,
+        "paths": 815,
+        "payload_bytes": 10183
+      },
+      {
+        "checks": 7,
+        "entries": 821,
+        "git_calls": 2,
+        "paths": 821,
+        "payload_bytes": 29926
+      },
+      {
+        "checks": 12,
+        "entries": 833,
+        "git_calls": 2,
+        "paths": 833,
+        "payload_bytes": 44650
+      },
+      {
+        "checks": 31,
+        "entries": 864,
+        "git_calls": 2,
+        "paths": 864,
+        "payload_bytes": 136531
+      },
+      {
+        "checks": 1,
+        "entries": 865,
+        "git_calls": 2,
+        "paths": 865,
+        "payload_bytes": 5083
+      },
+      {
+        "checks": 1,
+        "entries": 866,
+        "git_calls": 2,
+        "paths": 866,
+        "payload_bytes": 8482
+      },
+      {
+        "checks": 1,
+        "entries": 866,
+        "git_calls": 2,
+        "paths": 866,
+        "payload_bytes": 10694
+      },
+      {
+        "checks": 1,
+        "entries": 867,
+        "git_calls": 2,
+        "paths": 867,
+        "payload_bytes": 5952
+      },
+      {
+        "checks": 4,
+        "entries": 867,
+        "git_calls": 2,
+        "paths": 867,
+        "payload_bytes": 21853
+      }
+    ],
+    "together": [
+      {
+        "checks": 876,
+        "entries": 876,
+        "git_calls": 3,
+        "paths": 13254,
+        "payload_bytes": 5746505
+      }
+    ]
+  }
+}
