@@ -145,3 +145,18 @@ file search. The 512-job family uses exponentially increasing integer costs.
 
 Run `python3 -B check_planning_times.py` in this directory to check all three
 tables, source hashes, orders, witnesses and timing schedules offline.
+
+## Changing the cap or protecting several orders
+
+An [independent derivation](frontier/README.md) verifies the full tradeoff
+as the cap varies. Even two supplied orders can create a quadratic number
+of distinct pieces. Mixing the two endpoint plans can cost arbitrarily
+more work than optimizing at the requested cap.
+
+For [simultaneous limits](multicap/README.md), the solver accepts caps
+on several orders and optional absolute per-job limits. It returns
+separate optima or verifiable infeasibility witnesses for the fixed and
+expected problems. The [proof](multicap/BOUNDS.md) explains the reverse
+scan for the fixed order and the upper envelope for expected work.
+The [file example](../../../benchmarks/weighted-search/multiple/README.md)
+shows how to calculate the minimum allowance for two competing priorities.

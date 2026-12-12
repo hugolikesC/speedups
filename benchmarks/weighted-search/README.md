@@ -52,3 +52,14 @@ python3 -B check.py --repo REPO
 The builder checks the declared inventory before requesting any blobs, verifies object IDs and scans literal bytes. The optional check also reads a Git tar archive in memory to verify the hit sets independently. Without Git, checks cover saved digests, metadata, order construction, synthetic matching and independent byte totals. They cannot rediscover matches from the archived IDs alone.
 
 The query weights reflect selected maintenance questions. Actual query frequencies were unavailable. A substring can occur in an example or comment, and absence of an exact spelling cannot rule out use of a library. Indexes, early stopping within a file, compression, caching, setup costs and concurrent reads can change actual work or latency. Results are specific to the declared whole-file model.
+
+## Can two orders have protection at once?
+
+On these 338 files, the smallest common allowance for a fixed order is
+22,409 / 11,306, about 1.982×. This protects path order and increasing
+file size on every possible query. The sharp
+expected factor is about 1.8621×. A 10% allowance is infeasible even in
+expectation. The [application](multiple/README.md) and [tables](multiple/RESULTS.md)
+derive both thresholds and test tradeoffs against the eight orders.
+These figures concern charged bytes. The [planning benchmark](../../labs/ranked_search/weighted/GUARDED.md#how-much-planning-costs)
+separately measures the cost to set up a one-order guarantee.

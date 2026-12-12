@@ -100,6 +100,9 @@ def main():
     run("labs/ranked_search/weighted/check_fast.py", "--quick")
     run("labs/ranked_search/weighted/check_planners.py")
     run("labs/ranked_search/weighted/check_planning_times.py")
+    run("labs/ranked_search/weighted/frontier/oracle.py")
+    run("labs/ranked_search/weighted/multicap/check.py", "--quick")
+    generated_report("benchmarks/weighted-search/multiple", "policies.py", "RESULTS.md")
     generated_report("benchmarks/weighted-search/time", "report.py", "RESULTS.md",
                      "benchmarks/weighted-search/time/result.json")
     run("labs/ranked_search/weighted/check_guarded.py", "--quick")
