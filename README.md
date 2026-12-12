@@ -46,7 +46,7 @@ A [wider comparison](benchmarks/universal/README.md) chose an experimental metho
 
 ## Skip unchanged source files
 
-A [scan of 16 Git revisions](labs/history/SUMMARY.md) produced 6,454 Python file outlines. Reading everything and parsing each occurrence took 7.60 s. Caching by Git blob ID took 0.759 s. Reusing content and asking Git for changed paths in one batch took 0.548 s, including startup, lookups and complete output. Most files were unchanged. In generated snapshots where every file changed, direct execution won the cheap line-count test.
+A [scan of 16 Git revisions](labs/history/SUMMARY.md) produced 6,454 Python file outlines. Reading everything and parsing each occurrence took 7.60 s. Caching by Git blob ID took 0.759 s. Reusing content and asking Git for changed paths in one batch took 0.548 s, including startup, lookups and complete output. Most files were unchanged. Once [both methods batched Git operations and reused results](labs/history/strong/README.md), skipping unchanged paths gave 1.095× on that history and 1.022× on an earlier history. In generated snapshots where every file changed, direct execution won the cheap line-count test.
 
 ## Try two approaches on a single request
 
