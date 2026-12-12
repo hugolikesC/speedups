@@ -1,6 +1,6 @@
 """Check the compiled text comparator against simple multiset definitions."""
 
-from collections import Counter
+from collections import Counter, UserString
 from decimal import Inexact, ROUND_UP, localcontext
 from fractions import Fraction
 from itertools import product
@@ -34,7 +34,58 @@ def brute(value, alternatives):
     return exact, best
 
 
+class ProductCode(str):
+    """Inventory codes compare and display without their hyphens."""
+
+    def __str__(self):
+        return self.replace("-", "")
+
+    def __hash__(self):
+        return hash(str(self))
+
+    def __eq__(self, other):
+        return isinstance(other, ProductCode) and str(self) == str(other)
+
+    def __ne__(self, other):
+        return not self == other
+
+
 class TextScoreTests(unittest.TestCase):
+    def test_nonstring_cannot_reuse_a_cached_string(self):
+        bad = UserString("A-B")
+        with self.assertRaises(TypeError):
+            score_answer(bad, "A-B")
+        with self.assertRaises(TypeError):
+            score_answer("A-B", [bad])
+        for capacity in (0, 1, 2):
+            # Two keys exercise uncached, shared LRU and per-key FIFO paths.
+            scorer = TextScorer(["A-B", "other"], cache_size=capacity)
+            scorer.score(0, "A-B")
+            with self.assertRaises(TypeError):
+                scorer.score(0, bad)
+            for rows in ([bad, "other"], (bad, "other"), iter([bad, "other"])):
+                scorer.score(0, "A-B")
+                with self.assertRaises(TypeError):
+                    scorer.score_many(rows)
+            with self.assertRaises(TypeError):
+                TextScorer([["A-B"], [bad]], cache_size=capacity)
+            self.assertEqual(scorer.mean(["A-B", "other"]), (1, 1))
+
+    def test_subclass_equality_does_not_hide_punctuation(self):
+        a, b = ProductCode("A-B"), ProductCode("AB")
+        self.assertEqual(a, b)
+        self.assertEqual(normalize(a), "a-b")
+        self.assertEqual(score_answer(a, b), (0, 0))
+        for capacity in (0, 1, 2):
+            # Both raw strings and tuples of references can be cache keys.
+            for keys in ([a, b], [[a, "other"], [b, "other"]]):
+                scorer = TextScorer(keys, cache_size=capacity)
+                self.assertEqual(scorer.score(0, a), (1, 1))
+                self.assertEqual(scorer.score(0, b), (0, 0))
+                self.assertEqual(scorer.score_many([a, b]), [(1, 1), (1, 1)])
+                self.assertEqual(scorer.score_many((b, a)), [(0, 0), (0, 0)])
+                self.assertEqual(list(scorer.iter_scores(iter([b, b]))), [(0, 0), (1, 1)])
+
     def test_normalization(self):
         labels = [
             ("  The\tA  an  ", "the a an"),

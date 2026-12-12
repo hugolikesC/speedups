@@ -200,6 +200,8 @@ class NativeBM25:
         return self._many(queries, k, True)
 
     def _many(self, queries: Iterable[str], k: int, scan: bool) -> list[list[Hit]]:
+        if isinstance(queries, (str, bytes)):
+            raise TypeError("expected an iterable of query strings")
         k = self._limit(k)
         if not k:
             # Match search() validation even on empty corpora.

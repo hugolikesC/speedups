@@ -77,7 +77,9 @@ assert list(iter_ndjson([b'{"ok":', b'true}\n42\n'])) == [{"ok": True}, 42]
 
 - A `metric` record needs a string `sensor` and a numeric `value`. The `unit` is optional. Accumulators are keyed by sensor and unit. Integer-only sums stay integral. Mixed sums track the exact binary values of the parsed numbers and round the total on output. The running total must stay in finite floating-point range.
 - A `log` record needs string `text`. Only the newest suffix within both retention limits is kept. Other event kinds pass through and contribute to channel counts. An optional nonnegative `seq` is exposed without reordering.
-- Defaults are 128 retained logs, 65,536 retained raw JSON characters, 1,024 channels, 1,024 metric series and 1,048,576 Unicode characters per record. Use `max_logs=0` to disable history. Labels have a 256-character limit.
+- Defaults are 128 retained logs, 65,536 original JSON characters across retained records, 1,024 channels, 1,024 metric series and 1,048,576 Unicode characters per record. Use `max_logs=0` to disable history. Labels have a 256-character limit.
+
+The consumer decodes each record once. Retained logs and returned snapshots get separate copies of every JSON object and array. Mutating one leaves the others unchanged. This adds work when accepting a log and can use more memory than storing the input text. The character limit counts the original string, including escapes and surrounding whitespace. It does not cap heap bytes.
 
 ## Optional native SSE parser
 

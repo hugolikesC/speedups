@@ -123,6 +123,18 @@ def run(library_path: Path) -> dict:
         _check(full, target)
         batched += 1
     for many in (fast.search_many, fast.search_many_scan):
+        # Match search_batch even when no query would be evaluated.
+        for scalar in ("ab", "", b"ab", b""):
+            for k in (0, 1):
+                try:
+                    many(scalar, k)
+                except TypeError:
+                    pass
+                else:
+                    raise AssertionError(("scalar batch accepted", scalar, k))
+        for requests in (["unique0"], ["unique0", "unique1"]):
+            if many(iter(requests), 1) != [ref.search(q, 1) for q in requests]:
+                raise AssertionError(("valid batch", requests))
         if many(iter(())) != []:
             raise AssertionError("empty batch")
         zeros = many(["", "unseen", "?!"])

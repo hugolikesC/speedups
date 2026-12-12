@@ -115,6 +115,23 @@ class PackedTests(unittest.TestCase):
         obj = PackedScores([0, 1 << 900], {"huge": [0, 1]}, choices=1 << 1000)
         self.assertEqual(obj.counts(), {"huge": (1, 2)})
 
+    def test_hashable_names_need_no_printable_representation(self):
+        class Opaque:
+            def __repr__(self):
+                raise RuntimeError("cannot format this name")
+
+        name = Opaque()
+        columns = {name: [1, 1], 10**5000: [0, 1]}
+        for k in (2, 12, 300):
+            expected = {name: (1, 2), 10**5000: (2, 2)}
+            self.assertEqual(PackedScores([0, 1], columns, choices=k).counts(), expected)
+            self.assertEqual(agreement_counts([0, 1], columns, choices=k), expected)
+            for build in (PackedScores, agreement_counts):
+                with self.assertRaises(ValueError):
+                    build([0], {name: [k]}, choices=k)
+                with self.assertRaisesRegex(ValueError, "column 'west'"):
+                    build([0], {"west": [k]}, choices=k)
+
     def test_no_rows_or_columns(self):
         obj = PackedScores([], {"empty": []})
         self.assertEqual(obj.all_mask, 0)

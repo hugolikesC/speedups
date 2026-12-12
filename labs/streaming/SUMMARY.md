@@ -1,14 +1,14 @@
-# Deliver the first useful record sooner
+# When does a streaming parser pay off?
 
-A live dashboard might need only the alarms in a stream of ordinary samples. On a synthetic feed of 4,096 Server-Sent Events (SSE), 41 were alarms. Reading all 105,345 bytes and returning those 41 records took **0.392 ms with the optional C extension**, 1.015 ms with the Python parser and 1.746 ms with the incremental reference. That is 4.45× and 1.72× the reference throughput. The native reader processed 256 MiB/s on this input.
+A dashboard needs the alarms in a feed of ordinary samples. In a local test, just 41 of 4,096 Server-Sent Events (SSE) were alarms. Reading the full 105,345 bytes and returning those 41 took **0.392 ms with the optional C extension**, 1.015 ms with the Python parser and 1.746 ms with the incremental reference. That gives the extension 4.45× the reference throughput, or 256 MiB/s. Python reached 1.72×.
 
-All three readers filter before constructing output events. The reference uses an incremental UTF-8 codec and built-in text splitting. The Python parser recognizes runs of simple frames and uses them only if every newline is accounted for. Irregular blocks go through the full field parser. The C extension scans bytes directly, grows a buffer for unfinished lines and builds a list of data values only when a second data line arrives. Both candidates enforce line, block and data field limits. The reference has no such limits.
+All three filter events before creating output records. The reference uses an incremental UTF-8 codec and built-in text splitting. Python batches simple frames only when it can account for every newline. Other blocks go through the full field parser. The extension scans bytes directly, buffers incomplete lines and allocates a list of data values only when a second data line arrives. Both candidates limit line bytes, block bytes and data field counts. The reference has no such limits.
 
-Skipped events still update the last ID and retry delay. Even an ignored comment is checked for malformed UTF-8. A blank line completes the event, so a partial record at EOF is discarded.
+Skipped events can change the last ID and retry delay. Even comments undergo UTF-8 checks. A blank line dispatches only blocks with a data field. The parser discards an unfinished event at the end of the stream.
 
-## Measured parsing cost
+## What the work costs
 
-These are median wall times in milliseconds on CPython 3.15.3, macOS Arm, with Apple Clang 21.0.0. Each row has 4,096 input events except the eight 64 KiB payloads. The last column divides reference time by native time.
+The table gives median wall times in milliseconds on CPython 3.15.3, macOS Arm, with Apple Clang 21.0.0. Each feed contains 4,096 events except the eight 64 KiB payloads. The ratio divides reference time by native time.
 
 | Feed | Chunk bytes | Reference | Python | Native | Ratio |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -21,13 +21,13 @@ These are median wall times in milliseconds on CPython 3.15.3, macOS Arm, with A
 | 64 KiB payloads | 113 | 3.586 | 1.738 | 1.248 | 2.87× |
 | Metrics with JSON | 4096 | 14.105 | 13.843 | 12.118 | 1.16× |
 
-The Python path was slower for multiline events with IDs and for named LF events. JSON validation and aggregation reduced the native advantage to 1.16×. Compiling and loading the extension cost 446.66 ms separately. At the measured savings over Python, it would take about 718 alarm feeds of this size to recover that cost. A reusable local build avoids recompiling for each run.
+Python lost to the reference on multiline events with IDs and on named LF events in this run. Adding JSON validation and aggregation cut the native advantage to 1.16×. Building and loading the extension separately took 446.66 ms. Saving about 0.623 ms per alarm feed over Python would recover that cost after roughly 720 such feeds. Keep a local build to reuse it across runs.
 
-## First output, memory and full scans
+## Earlier output and lower memory
 
-On 256 multilingual log lines in 4,096-byte chunks, the lazy reader yielded the first line in **1.208 µs**. The incremental codec took 17.708 µs to translate newlines and split the first chunk. Both had the same bytes in memory. Peak Python allocations fell from 61,388 to 14,028 bytes, measured separately with `tracemalloc` excluding inputs and retained output. The full scan was slightly slower at 49.166 versus 47.958 µs. Adding 8,192 bytes to the middle line changed that to 55.625 versus 65.167 µs.
+On 256 multilingual log lines in 4,096-byte chunks, the lazy reader yielded the first line in **1.208 µs**. The incremental codec took 17.708 µs to translate newlines and split the first chunk. With the same bytes already in memory, the full scan took slightly longer at 49.166 versus 47.958 µs. Adding 8,192 bytes to the middle line reversed the order at 55.625 versus 65.167 µs. A separate `tracemalloc` run showed peak Python allocations falling from 61,388 to 14,028 bytes, excluding input and retained output.
 
-A separate **simulation** released 128 measurements at one per millisecond in groups of four. The first eight were available at 7 ms. Processing on arrival gave their mean at 7.020 ms, close to the streaming reference at 7.016 ms. Waiting for the last group gave it at 127.031 ms. The 120 ms gain comes from the release schedule. Local processing actually rose from 0.455 to 0.618 ms. With all bytes available immediately, both Python strategies took about 0.033 ms to that first mean.
+A **simulation** released 128 measurements in groups of four at an average rate of one per millisecond. The first eight arrived by 7 ms. Their mean was available at 7.020 ms with the Python parser, 7.016 ms with the streaming reference and 127.031 ms when waiting for the last group. The release schedule explains the 120 ms difference. No network I/O was involved. Local processing rose from 0.455 to 0.618 ms. With all bytes available immediately, both Python strategies took about 0.033 ms to produce that first mean.
 
 ## Reproduce
 
@@ -38,4 +38,4 @@ python3 -B bench_lines.py --repeats 11 --extra-payload-bytes 0 --json
 python3 -B bench_lines.py --repeats 11 --extra-payload-bytes 8192 --json
 ```
 
-Input generation and chunking happen before timing. The SSE benchmark checks full outputs against an independent decoder, warms each method once and rotates execution order over eleven runs. Timing includes a fresh parser and finalization. All data stays local. Omit `--native` to run with the standard library alone.
+The SSE benchmark checks complete outputs against an independent decoder, warms each method once and rotates the order over eleven runs. Timing includes fresh parser setup and finalization. Input generation and chunking happen beforehand. All data is synthetic and stays local. Omit `--native` to use only the standard library.

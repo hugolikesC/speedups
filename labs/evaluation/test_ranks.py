@@ -171,6 +171,19 @@ class RankTests(unittest.TestCase):
         t.adjust(changes())
         self.assertEqual(t.at(1), (102, 0))
 
+    def test_interrupted_batch_preserves_separate_edits(self):
+        table = RankTable(3)
+
+        def changes():
+            yield 0, True, 1
+            table.adjust([(1, False, 2)])
+            raise RuntimeError("interrupted stream")
+
+        with self.assertRaises(RuntimeError):
+            table.adjust(changes())
+        self.assertEqual(table.at(0), (0, 2))
+        self.assertEqual(table.at(1), (0, 2))
+
     def test_bad_input_does_not_change_data(self):
         table = RankTable(9, [(1, True), (4, False)])
         old = table.report()

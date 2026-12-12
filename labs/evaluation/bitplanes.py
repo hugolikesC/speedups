@@ -65,6 +65,11 @@ def _encode(column, k, lookup, name):
         raise ValueError(f"invalid category in {name}") from exc
 
 
+def _column_name(key):
+    # An arbitrary mapping key can be hashable without a usable repr().
+    return f"column {key!r}" if type(key) is str else "column"
+
+
 def _check_length(actual, expected, name):
     if actual != expected:
         raise ValueError(f"{name} has {actual} rows, expected {expected}")
@@ -123,7 +128,7 @@ class PackedScores:
 
             target = lanes(ref, 'reference')
             for key, column in columns.items():
-                name = f"column {key!r}"
+                name = _column_name(key)
                 other = lanes(_encode(column, k, lookup, name), name)
                 different = 0
                 for i, (left, right) in enumerate(zip(target, other)):
@@ -149,7 +154,7 @@ class PackedScores:
 
             check(ref, 'reference')
             for key, column in columns.items():
-                name = f"column {key!r}"
+                name = _column_name(key)
                 other = _encode(column, k, lookup, name)
                 check(other, name)
                 masks[key] = _pack(bytes(map(eq, ref, other)))
@@ -241,7 +246,7 @@ def agreement_counts(reference, columns, *, choices=4):
     target = lanes(ref, 'reference')
     result = {}
     for key, column in columns.items():
-        name = f"column {key!r}"
+        name = _column_name(key)
         raw = _encode(column, k, lookup, name)
         _check_length(len(raw), n, name)
         result[key] = (target & lanes(raw, name)).bit_count(), n

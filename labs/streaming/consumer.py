@@ -73,6 +73,22 @@ def _finite(token):
 _DECODER = json.JSONDecoder(object_pairs_hook=_object, parse_constant=_finite, parse_float=_finite)
 
 
+def _copy_log(obj: dict) -> dict:
+    """Copy the mutable parts of a decoded JSON tree without recursion."""
+    root = obj.copy()
+    pending = [root]
+    while pending:
+        node = pending.pop()
+        children = node.items() if type(node) is dict else enumerate(node)
+        for key, child in children:
+            # JSON has only two container types. Scalars can safely be shared.
+            if type(child) is dict or type(child) is list:
+                clone = child.copy()
+                node[key] = clone
+                pending.append(clone)
+    return root
+
+
 def _label(value, field, allow_empty=False):
     if not isinstance(value, str) or len(value) > 256 or (not allow_empty and not value):
         raise FeedError(f"invalid {field} label")
@@ -143,7 +159,7 @@ class FeedConsumer:
         self._record_limit = max_record_chars
         self._channels: dict[str, int] = {}
         self._metrics: dict[tuple[str, str], _Running] = {}
-        self._logs: deque[tuple[str, int | None, str]] = deque()
+        self._logs: deque[tuple[str, int | None, dict, int]] = deque()
         self._count = self._log_count = self._log_chars = 0
 
     def accept(self, event: Event) -> Update:
@@ -186,13 +202,18 @@ class FeedConsumer:
         elif kind == "log":
             if not isinstance(obj.get("text"), str):
                 raise FeedError("log text must be a string")
-            self._log_count += 1
             if self._max_logs and self._log_budget:
-                # Raw JSON isolates retained data from callers changing Update.data.
-                self._logs.append((channel, seq, data))
-                self._log_chars += len(data)
-                while len(self._logs) > self._max_logs or self._log_chars > self._log_budget:
-                    self._log_chars -= len(self._logs.popleft()[2])
+                size = len(data)
+                if size > self._log_budget:
+                    self._logs.clear()
+                    self._log_chars = 0
+                else:
+                    # Preserve wire character accounting, even for escaped strings.
+                    self._logs.append((channel, seq, _copy_log(obj), size))
+                    self._log_chars += size
+                    while len(self._logs) > self._max_logs or self._log_chars > self._log_budget:
+                        self._log_chars -= self._logs.popleft()[3]
+            self._log_count += 1
 
         self._channels[channel] = self._channels.get(channel, 0) + 1
         self._count += 1
@@ -201,5 +222,5 @@ class FeedConsumer:
     def finish(self) -> Summary:
         """Copy bounded state. Subsequent accepts do not change this summary."""
         metrics = {key: value.snapshot() for key, value in self._metrics.items()}
-        logs = tuple(Update("log", seq, ch, _DECODER.decode(raw)) for ch, seq, raw in self._logs)
+        logs = tuple(Update("log", seq, ch, _copy_log(obj)) for ch, seq, obj, _ in self._logs)
         return Summary(self._count, self._log_count, self._channels.copy(), metrics, logs)

@@ -198,8 +198,9 @@ class RankTable:
         """Apply net count changes after validating the entire batch.
 
         Triples are (score, positive, signed count). Coalescing before checking
-        underflow allows arbitrary order within one batch. Invalid input,
-        including a failing iterator, leaves the previous report intact.
+        underflow allows arbitrary order within one batch. Invalid input or a
+        failing iterator discards this batch. If the iterator independently
+        edits the table, those successful edits remain in effect.
         """
         bins, tree = self._bins, self._tree
         reward, penalty = self._reward, self._penalty

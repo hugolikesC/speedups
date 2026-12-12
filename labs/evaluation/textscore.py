@@ -46,10 +46,14 @@ _MATCH = (_ONE, _ONE)
 _REORDERED = (_ZERO, _ONE)
 _INDEX_AT = 12
 
+# Validate before any cache lookup. The built-in descriptor returns an
+# ordinary string with the same contents, including for subclasses with
+# custom equality, hashing or display. It rejects non-string arguments.
+_plain = str.__str__
+
 
 def _tokens(text: str) -> tuple[str, ...]:
-    if not isinstance(text, str):
-        raise TypeError("each text must be a string")
+    text = _plain(text)
     if text.isascii():
         return tuple(text.casefold().split())
     folded = _unicode_normalize("NFC", text).casefold()
@@ -118,7 +122,8 @@ def _compile(keys: Iterable[References], cache_size: int) -> tuple[_Key, ...]:
 
     if isinstance(keys, (str, bytes)):
         raise TypeError("keys must contain one reference or reference group per row")
-    return tuple(reference(k) if isinstance(k, str) else group(tuple(k)) for k in keys)
+    return tuple(reference(_plain(k)) if isinstance(k, str)
+                 else group(tuple(map(_plain, k))) for k in keys)
 
 
 def _overlap(left: dict[str, int], right: dict[str, int]) -> int:
@@ -309,7 +314,7 @@ class TextScorer:
             raise TypeError("index must be an integer")
         if index < 0:
             raise IndexError("negative row index")
-        result = self._compare(self._keys[index], answer)
+        result = self._compare(self._keys[index], _plain(answer))
         if self._queue is not None:
             self._calls += 1
         return result
@@ -320,7 +325,7 @@ class TextScorer:
             raise TypeError("answers must contain one string per row")
         compare = self._compare
         for key, text in zip(self._keys, answers, strict=True):
-            value = compare(key, text)
+            value = compare(key, _plain(text))
             if self._queue is not None:
                 self._calls += 1
             yield value
@@ -335,7 +340,7 @@ class TextScorer:
         # For arbitrary iterables the strict zip in iter_scores checks both ends.
         results = []
         try:
-            results.extend(map(self._compare, self._keys, answers))
+            results.extend(map(self._compare, self._keys, map(_plain, answers)))
         finally:
             if self._queue is not None:
                 self._calls += len(results)
