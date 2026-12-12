@@ -150,6 +150,8 @@ def main():
     generated_report(native_cache + "/sensitivity", "sensitivity.py", "RESULTS.md")
     if args.native:
         run(native_cache + "/runner.py", "--screen", "--check-roster")
+        run("-I", native_cache + "/install/check.py")
+        run("-bb", "-X", "dev", native_cache + "/tax/check.py")
     run("benchmarks/changes/check.py")
     run("benchmarks/changes/Q/check.py")
     run("benchmarks/changes/check_dashboard.py")

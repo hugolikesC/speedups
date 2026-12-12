@@ -2,6 +2,10 @@
 
 [Study plan](PLAN.md) · [Interpretation](SUMMARY.md) · [All measurements](RESULTS.md) · [Application sensitivity](sensitivity/README.md)
 
+[Try chain locally](install/README.md) with an isolated build. The
+[matched native controls](tax/README.md) also offer direct and immediate
+LRU versions of the list loop for comparison.
+
 An evaluator maps a plain string to a shareable answer. Its caller supplies
 complete lists in sequence and needs an ordered result list for each.
 When a list is active, retaining its answers until the end can prevent
