@@ -19,3 +19,15 @@ An automatic entry exports `run(predicates, rows)`. It can choose blocks or test
 * Use CPython with `PYTHONHASHSEED=280173` and primary seed 431203. Repeat with seed 913439 without changing the selection. The input builders and automatic methods are developed in separate directories, using the same project, hardware and model family. These are internal tests.
 
 The point of this comparison is to discover when independent work can be skipped even if no records repeat. A good result would still require interchangeable, safe-to-reorder tests and workloads with enough avoidable work.
+
+## Fixed inputs and controls
+
+The [plan](plan.json) contains all six input generator digests, the [fixed methods](controls.py), two independent correctness suites and the [source workload](source.py). The source workload operates on 70,313 nonempty lines from 369 Python and 110 Markdown files in an [earlier public tree](https://github.com/hugolikesC/speedups/commit/7dcd5d357cf0e5ba598617a386a899664e44ed0a). It selects annotated function signatures, Markdown table rows quoting execution time, and long lines with several words. Only the text tests are timed. It reads Git objects as data and requires the named revision locally.
+
+The [position checks](contract.py) challenge each method on 134 batches. A [second audit](QA/README.md) checks 311 batches both with repeated objects and with individual positions distinguished. The independent audit includes 14 deliberately broken examples. Run the first two commands without Git. The last command checks the source snapshot.
+
+~~~sh
+python3 -B benchmarks/filter-order/check.py
+python3 -B benchmarks/filter-order/QA/check.py
+python3 -B benchmarks/filter-order/source.py
+~~~

@@ -1,0 +1,28 @@
+{
+  "selection": "CGNR",
+  "final": "HO",
+  "seeds": [
+    431203,
+    913439
+  ],
+  "hash_seed": "280173",
+  "cycles": 2,
+  "warmups": 2,
+  "entry_points": "ABF",
+  "workloads": {
+    "C": "8feddc6ef646ee1b1955a0410b57f99e56dc03e32bda77b44a600ceffb4f13b3",
+    "G": "98c817045c94a663cc0f52519fd62bdb48698ed4140e58ca77380069579a9337",
+    "H": "b21b3a81a179f60f5c35d3adc38e2459983391ccb5975d17b76c86c2bdd34d1f",
+    "N": "787f6dab03b7aa2ce215520a78800f1318abac3182d488a28a1ac85921497209",
+    "O": "5ae61836a8413852d700c7270d16c8f2d44a8abb5eedf4bd7216a5e70e3d83fa",
+    "R": "09cec74051c95b99a61641f119665fdb73f81e167d5acdab4c27b5ebc9b1fe5c"
+  },
+  "sources": {
+    "source.py": "589f17f36ec7f1fe54fc0c675e9a6a769bc9341e88dcf485034dd4d808a299a0",
+    "controls.py": "949b0e36e6ce09e76481101f4440ae0b8eba9385961cc0c843278819fe626cda",
+    "contract.py": "ecdfadc3afbb590c320583baff85c0f39c9e39fd01a4d027a85d62211f4f26d3",
+    "check.py": "a989c2f543e167ce538174ece8f647e337baa4759c39b3dd551fc1910cee454b",
+    "QA/extra.py": "ef33858b0384cbb55c59113d6aed52bd597160c4296f94de833e3e058f8b16e2",
+    "QA/check.py": "18d104e1c048d1e22b28c5d0257671b7b128f6d9a8f9c0a95b690ec2a5e70348"
+  }
+}
