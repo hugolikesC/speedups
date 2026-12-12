@@ -326,10 +326,21 @@ class Pool(Generic[T, U]):
                 future.cancel()
             await asyncio.gather(feeder, return_exceptions=True)
 
+    async def _invoke(self, job: Job[T]) -> U:
+        try:
+            return await self._operation(job)
+        except asyncio.CancelledError as exc:
+            # A worker can reuse one exception across jobs. Some event loops
+            # return a different CancelledError at the task boundary. Detach
+            # the original traceback here, before either task or wait_for can
+            # retain the job frames, and propagate cancellation independently.
+            BaseException.with_traceback(exc, None)
+            raise asyncio.CancelledError() from None
+
     async def _attempt(self, entry: _Entry[T, U]) -> U:
         if entry.handle.cancelled():
             raise asyncio.CancelledError
-        work = self._operation(entry.job)
+        work = self._invoke(entry.job)
         if self._timeout is None:
             return await work
         return await asyncio.wait_for(work, self._timeout)

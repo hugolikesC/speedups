@@ -331,6 +331,11 @@ class CancellationTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(lengths, [lengths[0]] * 4)
 
     async def test_reused_worker_cancellation_releases_payloads(self):
+        for timeout in (None, 1):
+            with self.subTest(timeout=timeout):
+                await self._check_reused_cancellation(timeout)
+
+    async def _check_reused_cancellation(self, timeout):
         stopped = asyncio.CancelledError("device stopped")
 
         async def work(job):
@@ -338,7 +343,7 @@ class CancellationTests(unittest.IsolatedAsyncioTestCase):
 
         refs = []
         control = Controller(100, 100)
-        async with Pool(work, control, capacity=1) as pool:
+        async with Pool(work, control, capacity=1, timeout=timeout) as pool:
             for i in range(20):
                 payload = _Payload()
                 refs.append(weakref.ref(payload))
