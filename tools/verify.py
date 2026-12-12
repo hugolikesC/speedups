@@ -106,6 +106,7 @@ def main():
     run("benchmarks/sampling/check.py")
     run("benchmarks/sampling/review/fees.py")
     run("benchmarks/sampling/review/pairs.py")
+    run("benchmarks/check_balance.py")
     run("benchmarks/changes/check.py")
     run("benchmarks/changes/trie/check.py")
     run("benchmarks/confirmation/check_cached.py")

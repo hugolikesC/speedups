@@ -24,6 +24,10 @@ The second step reruns only Perth. Deleting the override at the third step makes
 
 The [six input generator hashes](inputs.json) were recorded before running the joint study. A [secondary strategy](trie/README.md) remembers past branches even after they are retired by the index. This gives the exact minimum number of evaluations in the read-only model with unlimited history. Checks and storage still have costs.
 
+An [independent check](D/README.md) covers stale reads, type changes and dormant requests. The [timing driver](measure.py) gives every method every position twice, with equally many immediate predecessors of each other kind.
+
+The idea of retaining records of previous computations has a long history. [Build Systems à la Carte](https://www.microsoft.com/en-us/research/wp-content/uploads/2018/03/build-systems-final.pdf) describes verifying and constructive traces, including multiple prior results for the same key. Here each request observes only the underlying editable values, and the [read-path proof](trie/README.md) asks how many calls those observations alone can justify skipping.
+
 ## The fixed methods
 
 * **direct** evaluates every request, even a duplicate.
