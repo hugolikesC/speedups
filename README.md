@@ -120,9 +120,11 @@ When the whole batch is known, grouping keys with a dictionary is a strong basel
 Use Python 3.10 or later. From a checkout, the core package runs directly with the standard library. To install it in a virtual environment, use `python3 -m pip install .`. The NumPy extension is optional and installs with `python3 -m pip install '.[numpy]'`.
 
 ~~~sh
-python3 -B -m unittest discover -s tests -v
+python3 -B tools/verify.py
 python3 -B benchmarks/flight.py
 ~~~
+
+The [verification command](tools/verify.py) checks the package, the report index, local links, scheduling bounds and records from both sealed runs. Add `--labs` for the standalone checks or `--bench` to include their benchmarks and independent challenges too. Add `--native` to include [labs requiring a compiler or development libraries](labs/README.md).
 
 Timing varies with hardware and system load. The tests check the work and output independently of elapsed time.
 

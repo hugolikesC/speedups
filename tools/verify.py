@@ -1,0 +1,82 @@
+"""Verify the repository from a source checkout with no network access."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+from urllib.parse import unquote
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def documents():
+    """Check published summaries and links without fetching remote pages."""
+    catalog = json.loads((ROOT / "labs/catalog.json").read_bytes())
+    reports = ROOT / "reports"
+    index = (reports / "README.md").read_text(encoding="utf-8")
+    summaries = [p for p in reports.glob("*.md") if p.name != "README.md"]
+    summaries.extend(ROOT / "labs" / name / "SUMMARY.md" for name in catalog)
+    summaries.append(ROOT / "benchmarks/map-limits/REPORT.md")
+    for p in summaries:
+        count = len(p.read_text(encoding="utf-8"))
+        if count != 4000:
+            raise ValueError(f"Unexpected report length at {p.relative_to(ROOT)}: {count}")
+        link = os.path.relpath(p, reports).replace(os.sep, "/")
+        if f"]({link})" not in index:
+            raise ValueError(f"Missing index entry for {link}")
+    links = 0
+    for folder in ("reports", "docs", "labs", "benchmarks", "examples", "tools", "speedups", ""):
+        source = ROOT / folder
+        pages = source.rglob("*.md") if folder else source.glob("*.md")
+        for page in pages:
+            if any(piece.startswith(".") for piece in page.relative_to(ROOT).parts):
+                continue
+            text = page.read_text(encoding="utf-8")
+            for link in re.findall(r"(?<!!)\]\(([^#()\s]*)(?:#[^)]*)?\)", text):
+                if not link or ":" in link:
+                    continue
+                target = (page.parent / unquote(link)).resolve()
+                if not target.is_relative_to(ROOT) or not target.exists():
+                    raise ValueError(f"Broken link from {page.relative_to(ROOT)} to {link}")
+                links += 1
+    print(f"Checked {len(summaries)} short reports and {links} local links", flush=True)
+
+
+def run(*args):
+    print("+ python -B", *args, flush=True)
+    env = os.environ.copy()
+    env.pop("PYTHONOPTIMIZE", None)
+    env.pop("PYTHONPATH", None)
+    subprocess.run([sys.executable, "-B", *args], cwd=ROOT, env=env, check=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--labs", action="store_true", help="include standalone lab checks")
+    parser.add_argument("--bench", action="store_true", help="also run lab benchmarks and challenges")
+    parser.add_argument("--native", action="store_true", help="include native-only labs")
+    args = parser.parse_args()
+    if args.native and not (args.labs or args.bench):
+        parser.error("use --native with --labs or --bench")
+    if sys.version_info < (3, 10):
+        parser.error("Python 3.10 or newer required")
+    documents()
+    run("-m", "unittest", "discover", "-s", "tests")
+    run("benchmarks/queries/check.py", "--quick")
+    run("benchmarks/race/verify.py")
+    run("benchmarks/race/check_timed.py", "--quick")
+    h = "benchmarks/holdout2"
+    for extra in ([], ["--rerun", h + "/replay.json"]):
+        run(h + "/audit.py", "--source", h + "/frozen/speedups/adaptive.py", *extra)
+    if args.labs or args.bench:
+        for action in (("check", "bench", "challenge") if args.bench else ("check",)):
+            run("tools/labs.py", action, *([] if args.native else ["--portable"]))
+    print("All selected checks passed")
+
+
+if __name__ == "__main__":
+    main()
