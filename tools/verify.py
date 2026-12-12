@@ -264,6 +264,7 @@ def main():
                      order + "/py313.json", order + "/py315.json")
     run("-bb", graph + "/builder/check.py")
     run("-bb", graph + "/verification/check.py")
+    run("-bb", graph + "/package/check.py")
     if shutil.which("git"):
         run(graph + "/catalog/check.py")
     generated_report(graph + "/catalog", "tables.py", "RESULTS.md")
@@ -271,6 +272,8 @@ def main():
     for sub in ("A", "H", "verification", "package"):
         run("-bb", pipeline + "/" + sub + "/check.py")
     generated_report(pipeline, "tables.py", "RESULTS.md", "--replay")
+    generated_report(pipeline + "/package", "tables.py", "RESULTS.md")
+    run("-I", "-S", pipeline + "/package/real/check.py")
     run("benchmarks/universal/check.py")
     run("benchmarks/universal/S/check.py")
     generated_report("benchmarks/universal", "evidence.py", "RESULTS.md")

@@ -44,3 +44,22 @@ U+D800 U+DC00 sort on opposite sides of U+E000 in Python.
 The expected counts are 2,840 checked replies, 2,472 trusted replies
 and 868 rejections. The checks cover observable behavior. They do not
 assume a cache layout, enforce allocation limits or measure speed.
+
+## Measure complete applications
+
+The [recorded package comparison](RESULTS.md) applies the [plan](PLAN.md)
+to both the public writer and the graph engine. The input programs and
+both seeds are the same as in the [original trial](../PLAN.md). Recheck
+the clocks and every full answer from this directory without measuring
+new times.
+
+~~~sh
+python3 -B tables.py
+python3 -B compare.py --verify py313.json
+~~~
+
+For a new recording choose an unused output path.
+
+~~~sh
+PYTHONHASHSEED=280173 python3 -B compare.py --out local.json
+~~~
