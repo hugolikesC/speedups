@@ -13,3 +13,12 @@ For each stream run one excluded warm pass then eight rounds using the [position
 ## Familiar and transferred data
 
 Revisit the 22 known applications separately, with hand-written calculations and the two graph paths. Also compare the writers on [eight dashboard views](../package/real/README.md) derived from measured file histories. Use Whole as a repeated control for the missing specialist in those views. These supplementary workloads do not affect the primary comparison. The dashboard timings describe preparing replies from available values. They exclude Git and analysis.
+
+For the complete application follow-up use Fast and Whole from the
+[matched comparison](../matched/PLAN.md), the checked and trusted FixedRows
+interfaces, the checked template and the checked extension, all with the
+hand-written calculator. Also test the packaged EditGraph calculator with
+the checked FixedRows and extension writers. Predeclare the programs and
+supply edits before timing. Compare both the specialized calculator and
+the graph with the same writers. Keep this follow-up separate from the
+new writer-only results.
