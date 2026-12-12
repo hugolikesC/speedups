@@ -1,0 +1,13 @@
+# Does the small difference survive new processes?
+
+The [chosen method](../CHOICE.md) took about 6% less time overall than direct orjson in the [new group](../test.json) and about 37% less time in the [project exports](../project.json). One measured pass lasts a few milliseconds. This follow-up measures stability and changes how data reach the two methods. These cases are now known. Keep the two groups separate and do not select a new winner.
+
+## Work and data
+
+Run CPython 3.13 with orjson 3.13.0 and the same prebuilt [writer A](../A/README.md). Start 16 fresh processes sequentially. Assign them different hash seeds. Each process loads both implementations before timing. The parent checks and prepares each stream as one compact JSON array containing all its reference objects. Each process receives those arrays and uses the standard JSON decoder to create a new list of plain dictionaries before each measured pass. Confirm that each complete reply exactly matches the corresponding original reference. Rebuilding dictionaries changes their sharing patterns and removes the need for prior application-generator calls inside workers.
+
+Run three clocks on each sample. For Fresh, load each dictionary list once outside timing and use it without prior serialization. For Warm, call the same method once on all frames outside timing before timing a new binding on the same objects. For Pipeline, start before reading the in-memory array with orjson.loads, then encode every resulting dictionary with the method under test. The two pipeline arms use the same decoder. All clocks include getting a callable and retaining complete bytes until timing ends. No clock includes compilation, import, process startup, disk I/O or the final comparison. Pipeline includes decoding and dictionary disposal. Check the intact input and exact full byte list after each run as applicable.
+
+## Balance and summary
+
+Each worker measures every case and clock. One unscored pair precedes a four-pass order of A, orjson, orjson, A or its reverse. Balance the first position across workers. Rotate stream order, alternate group order and rotate the order of clocks. Compute the mean of each method's two scored times per case, clock and worker. Within each group and clock, sum those means per method and worker. The primary comparison is the median worker ratio of total orjson time to A time on Fresh in the 22 application streams. Also report how many workers favor A and the full range of paired ratios. Show all clocks, groups and per-stream results. Workers are repeated measurements on a single host. They cannot establish general superiority or performance across deployments.
