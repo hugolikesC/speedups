@@ -22,6 +22,8 @@ A candidate must evaluate the first occurrence of each key, use original inputs 
 
 These constraints deliberately exclude side effects and workloads where correctness depends on fresh object identities. Even a method that wins every case here could lose elsewhere.
 
+The [independent contract audit](S/README.md) checks output identity requirements, order of actual evaluations and error handling. Its self-test includes deliberately broken policies. Run `python3 -B benchmarks/universal/S/check.py` from the repository root.
+
 ## Sealed workloads
 
 The [source digests](seals.json) fix all nine sets of generated workloads and the independent statistical analysis before any joint execution. The random seeds and hash seed are recorded there too. The automatic reference uses the [preserved 0.6 implementation](../holdout2/frozen/speedups/adaptive.py). Later versions of the installable package can change without altering the reference.
