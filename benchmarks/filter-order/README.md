@@ -31,3 +31,24 @@ python3 -B benchmarks/filter-order/check.py
 python3 -B benchmarks/filter-order/QA/check.py
 python3 -B benchmarks/filter-order/source.py
 ~~~
+
+## Implementations and selection inputs
+
+All ten methods passed both [eligibility screens](eligibility.json). We fixed the [implementation digests](implementations.json) before timing any joint comparison. The pilot and three other automatic methods compete on the same first twelve batches.
+
+* [A · A short pilot for three filters](A/README.md) · [Implementation](A/order.py)
+* [B · Choosing the order of three filters](B/README.md) · [Implementation](B/order.py)
+* [F · Choosing an order for three Boolean tests](F/README.md) · [Implementation](F/order.py)
+
+* [Three synthetic alert searches](C/README.md) · [Workloads](C/cases.py)
+* [Filtering waveforms, service notes and printed stripes](G/README.md) · [Workloads](G/cases.py)
+* [Measurement records with three filters](N/README.md) · [Workloads](N/cases.py)
+* [Three text filters](R/README.md) · [Workloads](R/cases.py)
+
+~~~sh
+PYTHONHASHSEED=280173 python3 -B benchmarks/filter-order/study.py --eligibility
+PYTHONHASHSEED=280173 python3 -B benchmarks/filter-order/study.py --split selection > selection-local.json
+python3 -B benchmarks/filter-order/study.py --verify selection-local.json
+~~~
+
+Use `--repeat` for the second seed. All implementations and input families include separate local checks.
