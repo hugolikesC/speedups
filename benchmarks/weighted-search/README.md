@@ -2,6 +2,8 @@
 
 [Precommitted design](https://github.com/hugolikesC/speedups/commit/b980464429531089f730a0c49a1b655b9bbb1877) · [Weighted algorithm](../../labs/ranked_search/weighted/WEIGHTED.md) · [All results](RESULTS.md)
 
+A [follow-up on cost uncertainty](uncertain/README.md) checks how independent variation and shared per-file charges affect a fixed search plan.
+
 The optimal deterministic order guarantees at most 6.3802 times the cheapest supplied order on any match set. Randomizing reduces that limit to 5.8931 in expectation. On the actual 32 queries the deterministic order read 24.50 MB. The lottery averaged 24.31 MB, against 23.44 MB for ordinary path order and 21.33 MB for small files first. An optimal worst-case bound can still leave an order poorly suited to the searches people run.
 
 Run `python3 -B report.py` in this directory to score all 253 outcomes using rational arithmetic. It checks the total probability, every singleton expectation, the supplied baselines and both upper bounds for each actual hit set.

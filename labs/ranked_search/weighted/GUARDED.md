@@ -2,6 +2,8 @@
 
 Suppose we know an order that usually works well and several alternatives that might find the answer much sooner. We want to limit the extra work relative to our favorite on **every input**, then obtain the best possible protection relative to whichever alternative happens to win. This is possible for the [known-cost model](WEIGHTED.md). Planning time, random draws, file opening and variable per-byte costs are outside that model.
 
+For changing costs use the fixed-order solvers for [independent intervals](uncertain/README.md) or [shared scenarios](scenarios/README.md). The [archive replay](../../../benchmarks/weighted-search/uncertain/README.md) compares their guarantees.
+
 The [implementation](guarded.py) accepts positive integer costs, complete permutations and a cap of at least one given as an integer or a fraction. The first permutation is the favorite. The returned order satisfies both limits deterministically. The lottery satisfies both in expectation, for an input fixed before the draw. A single random draw can exceed the cap.
 
 ~~~python

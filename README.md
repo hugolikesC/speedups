@@ -97,6 +97,8 @@ A [scan of 16 Git revisions](labs/history/SUMMARY.md) produced 6,454 Python file
 
 When files have known costs, [an exact planner](labs/ranked_search/weighted/GUARDED.md) can protect a preferred search order and limit the work relative to the fastest of several orders. On a 338-file archive, [integer arithmetic](reports/planning.md) cut complete planning from 12.42 ms to 1.62 ms on CPython 3.15. The guarantees count bytes charged. The [search measurements](benchmarks/weighted-search/time/RESULTS.md) include a simpler method that was quicker on the actual queries.
 
+What if the costs change? The [uncertainty audit](reports/uncertainty.md) shows why a common multiplier preserves a search guarantee while independent doubling can turn 9.14% extra work into 18.28%.
+
 ## Try two approaches on a single request
 
 [race](benchmarks/race/README.md) alternates between equivalent generators. Giving the first method nine turns for every turn spent on the second limits extra generator advances to at most one per nine steps of the first method. Step lengths can vary, so elapsed time has no such bound. On a generated log with a marker near the end, equal turns took 82 µs against 993 µs for ordinary byte containment. With no marker, the same policy took 2.22 ms against 1.02 ms for containment.

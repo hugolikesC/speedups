@@ -28,6 +28,7 @@ Run these from a source checkout. The tables below link to raw measurements. Sev
 | Compare a locked batch policy with seven fixed methods | `python3 -B benchmarks/confirmation/report.py` | [Three Python versions](confirmation/RESULTS.md) · [Summary](confirmation/SUMMARY.md) |
 | Match the filter loop before reordering | `python3 -B benchmarks/filter-order/matched/report.py` | [Twelve fixed loops](filter-order/matched/RESULTS.md) |
 | Order three Boolean checks | `python3 -B benchmarks/filter-order/report.py` | [All rotations](filter-order/RESULTS.md) · [Summary](filter-order/SUMMARY.md) |
+| Search under uncertain costs | `python3 -B benchmarks/weighted-search/uncertain/archive.py` | [Thirty certified optima](weighted-search/uncertain/README.md) |
 | Bound work across eight file priorities | `python3 -B benchmarks/weighted-search/report.py` | [Results](weighted-search/RESULTS.md) · [Frozen plan](weighted-search/plan.json) |
 | Choose a time-window index as requests arrive | `python3 -B benchmarks/interval-transfer/check.py` | [Summary](interval-transfer/SUMMARY.md) · [Measurements](interval-transfer/sample.csv) |
 | Compare two versions back to back | `python3 -B benchmarks/paired.py --suites batch array interval` | [Raw paired trials](paired.json) |

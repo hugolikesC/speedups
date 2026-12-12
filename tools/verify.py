@@ -101,6 +101,9 @@ def main():
     run("labs/ranked_search/weighted/check_planners.py")
     run("labs/ranked_search/weighted/check_planning_times.py")
     weighted = "labs/ranked_search/weighted"
+    run(weighted + "/uncertain/check.py", "--quick")
+    run(weighted + "/scenarios/check.py", "--quick")
+    generated_report("benchmarks/weighted-search/uncertain", "archive.py", "RESULTS.md")
     run(weighted + "/check_integer_lottery.py", "--quick")
     for suffix in ("315", "310", "313"):
         generated_report(weighted, "bench_integer_lottery.py", f"INTEGER-{suffix}.md",
