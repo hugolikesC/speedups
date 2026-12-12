@@ -13,6 +13,7 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 | Workload | Start here | When to skip it |
 |---|---|---|
 | A batch of pure function calls with unknown repetition | [AdaptiveMap](docs/adaptive.md) | Calls have side effects or equal keys can give different answers |
+| Many repeated IDs within complete lists | [map_batches](docs/batched.md) | You cannot temporarily hold every distinct answer in a list |
 | Recurring requests over a finite set of fields | [map_edits](docs/validated.md) | The set of IDs grows without bound or callback inputs are hidden |
 | Repeated requests after sparse edits | [TrackedMap](docs/tracked.md) | Edits can go unreported, callbacks are cheap or most requests change |
 | Unknown number of future queries on the same data | [AdaptiveQuery](benchmarks/queries/README.md) | You already know which method is cheaper |
