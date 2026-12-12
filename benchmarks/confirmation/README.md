@@ -65,3 +65,20 @@ The [first development run](development-149297.json) and [second development run
 | T | 0.917093 | 22.632 |
 
 The comparator is the minimum median over seven fixed methods for each batch. A ratio above one favors the candidate. Totals weight expensive batches more heavily and play no part in selection.
+
+## Opening the sixteen batches
+
+The [published decision](https://github.com/hugolikesC/speedups/commit/1feed3b0b195bc7a7859b834435f608205b9fa2b) fixes K. After that commit we opened the four generators and verified their stored digests. Each family has four batches and separate reference checks. Any local measurements in these descriptions are illustrative and do not count toward selection or confirmation.
+
+* [Structured imports and label normalization](G/README.md)
+* [Numerical operations](H/README.md)
+* [Offline media](N/README.md)
+* [File synchronization and document processing](O/README.md)
+
+Use `--stage confirmation` for these workloads or `--stage source` for the [earlier source queries](../universal/real_cases.py). The latter require Git and the stated older revision in the local object database. Both stages verify the stored selection before measuring.
+
+## Primary result on CPython 3.15
+
+Across [seed 149297](confirmation-315-149297.json) and [seed 864517](confirmation-315-864517.json), K scored **0.9223** against the best fixed control per case. In each run it beat both direct loops by more than 10% on eight batches out of sixteen. It beat the fastest of seven fixed methods on zero. The two seeds cover related instances of the same sixteen workloads.
+
+Over 32 observations, summing one median per case gives 30.006 ms for the faster direct loop per case, 27.492 ms for the best single fixed policy throughout (bulk), 18.297 ms for K and 17.426 ms when a different fixed policy can be chosen for each case with hindsight. K provided 1.64× the direct throughput on this mix and 1.50× the best single fixed policy. Its worst elapsed time was 1.42 times the faster direct loop. Three automatic methods were close in geometric score. Timing noise can change their ordering.

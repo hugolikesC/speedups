@@ -27,3 +27,5 @@ A transition never discards completed answers. The number of extra pilot calls e
 This design was informed by [stress tests](../../map-stress/SUMMARY.md). Success on those particular cases is regression evidence. Sampling can miss a costly change or mistake a harmless width increase for a problem. Slowdowns are possible between checks. A single callback, key computation, equality comparison or hash may take arbitrarily long. Finishing directly can throw away profitable reuse. The timer constants and block sizes are heuristics.
 
 Run `python3 -B check.py` from this directory for clock-controlled tests, projected inputs, collisions, shape changes and exceptions.
+
+In a [subsequent stress test](../../map-stress/FOLLOWUP.md), placing a single expensive callback first in a batch of otherwise cheap work made T take 139 times as long as direct evaluation. The inputs were distinct and all had the same byte length.

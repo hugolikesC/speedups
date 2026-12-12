@@ -33,3 +33,7 @@ After timing, a separate `tracemalloc` pass reports peak traced bytes and its ow
 The remaining cases use exact integer keys. CPython reduces a positive integer's hash modulo `sys.hash_info.modulus`. Distinct keys separated by multiples of that modulus can share a hash. Equal hashes alone never justify reuse. The tests include all-colliding keys, one-third collisions at three sizes, and a paired set of 384 runs of width 12. The callback for the runs computes roots up to 4,096 bits and immediately returns `None` above that limit.
 
 The original design had 15 cases. A seven-case smoke test motivated two additional cases, `isolated_plain` and `isolated_third`. They keep the same 16 expensive starting items but replace runs with 1,536 distinct wide integers. Their bit lengths, order of callback outcomes and number of distinct keys agree. Only the latter has a group of 512 keys sharing a hash. These targeted tests establish possible costs and give no estimate of their frequency in ordinary applications.
+
+## Could a guard prevent these slowdowns?
+
+A [follow-up on T](FOLLOWUP.md) found smaller costs on these known stresses, then broke the guard with same-width records differing in evaluation cost. The fastest direct loop took 0.026 ms. T took 3.605 ms when the expensive call was first and 0.027 ms when it was last. See the [raw observations](followup.json) and [script](followup.py).

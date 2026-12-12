@@ -94,6 +94,9 @@ def main():
     for probe in ("check.py", "check_review.py"):
         run("benchmarks/map-guard/" + probe, *(["--native"] if args.native else []))
     run("benchmarks/weighted-search/check.py")
+    run("labs/ranked_search/weighted/check_scans.py", "--quick")
+    generated_report("benchmarks/weighted-search/time", "report.py", "RESULTS.md",
+                     "benchmarks/weighted-search/time/result.json")
     run("labs/ranked_search/weighted/check_guarded.py", "--quick")
     generated_report("benchmarks/weighted-search", "guarded_report.py", "GUARDED.md")
     generated_report("benchmarks/weighted-search", "report.py", "RESULTS.md")

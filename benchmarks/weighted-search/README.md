@@ -18,6 +18,8 @@ The [follow-up](GUARDED.md) uses a [second bound](../../labs/ranked_search/weigh
 
 Run `python3 -B guarded_report.py` to reproduce the two comparisons and every cap. These tests reuse the original input after opening it.
 
+The [timing follow-up](time/RESULTS.md) found a 2.1% shorter warm sweep for the guard on this source tree. Its setup took longer than an entire sweep, and a single prepared byte string was faster on the warm mix.
+
 ## Use without Git
 
 Run these commands from this directory with Python 3.10+ and its standard library.
