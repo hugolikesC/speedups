@@ -41,9 +41,10 @@ class Cutoff(Dirty):
     def apply(self, replacements):
         if not self.outputs:
             return super().apply(replacements)
+        pending = []
         for node in replacements:
             self.nodes[node.name] = node
-        pending = [(self.order[node.name], node.name) for node in replacements]
+            pending.append((self.order[node.name], node.name))
         heapify(pending)
         scheduled = {name for _, name in pending}
         visited = []

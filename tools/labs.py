@@ -1,4 +1,4 @@
-"""Run checks or benchmarks in a fresh interpreter for each standalone lab."""
+"""Run checks, benchmarks or independent challenges for standalone labs."""
 from __future__ import annotations
 
 import argparse
@@ -21,7 +21,9 @@ def catalog():
         for file in ("check.py", "bench.py", "README.md"):
             if not (LABS / name / file).is_file():
                 raise FileNotFoundError(f"{name}/{file}")
-        for key in ("check", "bench"):
+        if (LABS / name / "challenge.py").is_file() != (LABS / name / "CHALLENGE.md").is_file():
+            raise ValueError(f"incomplete challenge for {name}")
+        for key in ("check", "bench", "challenge"):
             args = info.get(key, [])
             if not isinstance(args, list) or not all(isinstance(x, str) for x in args):
                 raise ValueError(f"invalid {name} {key} arguments")
@@ -30,8 +32,8 @@ def catalog():
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("list", "check", "bench"))
-    parser.add_argument("names", nargs="*", help="lab names (default all)")
+    parser.add_argument("action", choices=("list", "check", "bench", "challenge"))
+    parser.add_argument("names", nargs="*", help="lab names (default all offering the action)")
     parser.add_argument("--portable", action="store_true",
                         help="omit experiments that require a native toolchain")
     parser.add_argument("--timeout", type=int, default=300, help="seconds per lab")
@@ -43,6 +45,13 @@ def main() -> int:
     unknown = sorted(set(names) - set(index))
     if unknown:
         parser.error("Unknown labs " + ", ".join(unknown))
+    if args.action == "challenge":
+        missing = [name for name in names if not (LABS / name / "challenge.py").is_file()]
+        if args.names and missing:
+            parser.error("No challenge for " + ", ".join(missing))
+        names = [name for name in names if name not in missing]
+        if not names:
+            parser.error("No challenges available")
     if args.portable:
         excluded = [name for name in names if index[name].get("native")]
         if excluded:

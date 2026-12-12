@@ -14,19 +14,19 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 
 ## Standalone experiments
 
-- [An exact threshold test using the low 64 bits of a large product](../labs/arithmetic/SUMMARY.md) · [Code and commands](../labs/arithmetic/README.md)
+- [Testing a rounding tolerance with 64 low bits](../labs/arithmetic/SUMMARY.md) · [Code and commands](../labs/arithmetic/README.md)
 - [Counting and scoring many groups of records](../labs/bulk/SUMMARY.md) · [Code and commands](../labs/bulk/README.md)
 - [Find records without storing every line position](../labs/byte_scan/SUMMARY.md) · [Code and commands](../labs/byte_scan/README.md)
 - [Cascade speeds up repeated queries on ordinary Python rows](../labs/cascade/SUMMARY.md) · [Code and commands](../labs/cascade/README.md)
 - [Advancing a simulation without replaying every step](../labs/clock/SUMMARY.md) · [Code and commands](../labs/clock/README.md)
 - [Choosing how many I/O jobs to run at once](../labs/concurrency/SUMMARY.md) · [Code and commands](../labs/concurrency/README.md)
 - [A faster way to answer route questions](../labs/connectivity/SUMMARY.md) · [Code and commands](../labs/connectivity/README.md)
-- [Sending just the changes to a document](../labs/delta/SUMMARY.md) · [Code and commands](../labs/delta/README.md)
+- [Sending the changes to a document](../labs/delta/SUMMARY.md) · [Code and commands](../labs/delta/README.md)
 - [A 4.69× speedup on a pipeline with synthetic delays](../labs/dependencies/SUMMARY.md) · [Code and commands](../labs/dependencies/README.md)
-- [Reuse unchanged records across document edits](../labs/documents/SUMMARY.md) · [Code and commands](../labs/documents/README.md)
+- [Reuse Unicode records when a document changes](../labs/documents/SUMMARY.md) · [Code and commands](../labs/documents/README.md)
 - [Faster exact spelling and catalog searches](../labs/edit_search/SUMMARY.md) · [Code and commands](../labs/edit_search/README.md)
 - [Choosing exact thresholds for a changing inspection queue](../labs/evaluation/SUMMARY.md) · [Code and commands](../labs/evaluation/README.md)
-- [Count each shared prefix once](../labs/grammar/SUMMARY.md) · [Code and commands](../labs/grammar/README.md)
+- [Count shared bytes once, then test the shortcut](../labs/grammar/SUMMARY.md) · [Code and commands](../labs/grammar/README.md)
 - [Minimum and maximum filters for wide image windows](../labs/image_windows/SUMMARY.md) · [Code and commands](../labs/image_windows/README.md)
 - [Fitting a high-precision mean into less memory](../labs/means/SUMMARY.md) · [Code and commands](../labs/means/README.md)
 - [Jump through long integer recurrences](../labs/orbits/SUMMARY.md) · [Code and commands](../labs/orbits/README.md)
@@ -39,7 +39,7 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 - [Group repeating records without expanding their joint period](../labs/structured/SUMMARY.md) · [Code and commands](../labs/structured/README.md)
 - [Fast-forwarding a binary tape program](../labs/tape/SUMMARY.md) · [Code and commands](../labs/tape/README.md)
 - [Do the work once, deliver every result](../labs/tools/SUMMARY.md) · [Code and commands](../labs/tools/README.md)
-- [Faster validation when most of a record stays the same](../labs/validation/SUMMARY.md) · [Code and commands](../labs/validation/README.md)
+- [Faster JSON validation when most of a record stays the same](../labs/validation/SUMMARY.md) · [Code and commands](../labs/validation/README.md)
 - [When a vector search can skip 99% of the rows](../labs/vectors/SUMMARY.md) · [Code and commands](../labs/vectors/README.md)
 
-The [experiment catalog](../labs/README.md) lists the prerequisites and commands for running all checks.
+The [independent tests](../labs/CHALLENGES.md) include follow-up experiments and counterexamples. The [experiment catalog](../labs/README.md) lists the prerequisites and commands for running all checks.

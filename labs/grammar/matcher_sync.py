@@ -2,6 +2,11 @@
 
 from collections import OrderedDict
 
+if __package__:
+    from ._byte_inputs import exact_bytes
+else:
+    from _byte_inputs import exact_bytes
+
 
 class Literal:
     """Compile a repeated literal of at least the longest pattern length.
@@ -13,8 +18,8 @@ class Literal:
     __slots__ = ('_matcher', '_front', '_entry', '_first', '_tail_hits')
 
     def __init__(self, matcher, data: bytes, *, entry: int = 0):
-        if not isinstance(data, bytes):
-            raise TypeError("data must be bytes")
+        if type(data) is not bytes:
+            data = exact_bytes(data, "data must be bytes")
         if len(data) < matcher._longest:
             raise ValueError("literal shorter than the longest pattern")
         self._matcher = matcher
@@ -58,8 +63,8 @@ class SharedLiterals:
         self.hits = self.misses = self.stored_bytes = 0
 
     def step(self, state: int, data: bytes) -> tuple[int, int]:
-        if not isinstance(data, bytes):
-            raise TypeError("data must be bytes")
+        if type(data) is not bytes:
+            data = exact_bytes(data, "data must be bytes")
         size = len(data) + self._front
         if (len(data) < self._minimum or size > self._max_bytes
                 or not self._max_entries or not self._matcher._longest):

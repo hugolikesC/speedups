@@ -53,7 +53,22 @@ def core():
     def worker(x):
         calls.append(x)
         return b"" if x == b"wxyz" else x.upper()
+
+    # A mapping may expose normalized bytes over different stored bytes.
+    class Lines(dict):
+        def __getitem__(self, key):
+            return super().__getitem__(key).replace(b"\r\n", b"\n")
+
+        def items(self):
+            return ((k, self[k]) for k in self)
+
     for cache in (MemoryCache(), SQLiteCache(":memory:")):
+        cache.put_many(b"lines", {b"k": b"line\n"})
+        cache.put_many(b"lines", Lines({b"k": b"line\r\n"}))
+        rejects(CacheConflict, lambda: cache.put_many(
+            b"lines", Lines({b"extra": b"new", b"k": b"other\r\n"})))
+        assert cache.get_many(b"lines", [b"k", b"extra"]) == {b"k": b"line\n"}
+
         calls.clear()
         rev = process(raw, worker, policy=p, namespace=b"caps", cache=cache)
         assert calls == [b"abcd", b"wxyz"]

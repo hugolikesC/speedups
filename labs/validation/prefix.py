@@ -96,6 +96,23 @@ class PrefixGuard:
         self._state = 'value'
         self._failed = False
 
+    @classmethod
+    def _check_complete(cls, schema, text):
+        """Validate one complete, strictly decoded input with an explicit stack.
+
+        This rare fallback starts at byte zero with no horizon or stream
+        state. Whitespace commits a terminal number, including its bounds.
+        No other incomplete token can reach the done state by adding a space.
+        """
+        guard = cls(schema)
+        try:
+            guard._parse(text)
+            if guard._state == 'number':
+                guard._parse(' ')
+        except _Invalid:
+            return False
+        return guard._state == 'done' and not guard._frames
+
     @property
     def exhausted(self) -> bool:
         """An owner can drop the guard after a successful bounded prefix."""

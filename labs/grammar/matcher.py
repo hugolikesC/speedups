@@ -8,6 +8,11 @@ from collections import deque
 from collections.abc import Iterator
 from heapq import heapify, heappop, heappush
 
+if __package__:
+    from ._byte_inputs import exact_bytes
+else:
+    from _byte_inputs import exact_bytes
+
 
 class Matcher:
     """Reusable byte Aho-Corasick machine. Empty patterns are not allowed."""
@@ -21,14 +26,18 @@ class Matcher:
     def __init__(self, patterns: list[bytes]):
         if isinstance(patterns, (bytes, bytearray, str)):
             raise TypeError("expected a collection of byte patterns")
-        self.patterns = tuple(patterns)
+        patterns = tuple(patterns)
+        normalized = None
         edges = [{}]
         ends = [[]]
         widths = [0]
         unique = {}
-        for i, word in enumerate(self.patterns):
-            if not isinstance(word, bytes):
-                raise TypeError("each pattern must be bytes")
+        for i, word in enumerate(patterns):
+            if type(word) is not bytes:
+                word = exact_bytes(word, "each pattern must be bytes")
+                if normalized is None:
+                    normalized = list(patterns)
+                normalized[i] = word
             if not word:
                 raise ValueError("empty patterns are not supported")
             at = unique.get(word)
@@ -47,6 +56,7 @@ class Matcher:
                 unique[word] = at
             ends[at].append(i)
 
+        self.patterns = patterns if normalized is None else tuple(normalized)
         n = len(edges)
         fail = [0] * n
         link = [0] * n
@@ -180,8 +190,7 @@ class Matcher:
             raise TypeError("state must be an integer")
         if not 0 <= state < self.state_count:
             raise ValueError("invalid matcher state")
-        if not isinstance(data, bytes):
-            raise TypeError("data must be bytes")
+        return data if type(data) is bytes else exact_bytes(data, "data must be bytes")
 
     def _scan(self, state, data):
         """Automaton scan, including counts on terminal failure links."""
@@ -249,7 +258,7 @@ class Matcher:
 
     def count(self, data: bytes) -> int:
         """Number of all occurrences, counting duplicates and overlaps."""
-        self._check(0, data)
+        data = self._check(0, data)
         if len(data) < self._longest and len(self._unique) == 1:
             return 0
         if not data or not self._unique:
@@ -262,7 +271,7 @@ class Matcher:
 
     def step(self, state: int, data: bytes) -> tuple[int, int]:
         """Return next state and count of matches ending anywhere in data."""
-        self._check(state, data)
+        data = self._check(state, data)
         if not data or not self._unique:
             return state, 0
         width = self._longest
@@ -279,7 +288,7 @@ class Matcher:
 
     def repeat(self, state: int, data: bytes, copies: int) -> tuple[int, int]:
         """Apply a chunk repeatedly without constructing the repeated bytes."""
-        self._check(state, data)
+        data = self._check(state, data)
         if type(copies) is not int:
             raise TypeError("copies must be an integer")
         if copies < 0:
@@ -380,7 +389,7 @@ class Matcher:
     def find_from(self, state: int, data: bytes, *, offset: int = 0
                   ) -> Iterator[tuple[int, int, int]]:
         """Matches ending in data. Crossing starts can be less than offset."""
-        self._check(state, data)
+        data = self._check(state, data)
         if type(offset) is not int:
             raise TypeError("offset must be an integer")
         if not data or not self._unique:

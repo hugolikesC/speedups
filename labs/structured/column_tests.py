@@ -6,6 +6,7 @@ All file operations use seekable in-memory byte streams.
 """
 from collections import Counter
 from io import BytesIO
+from itertools import islice
 import json
 import random
 import sys
@@ -283,12 +284,37 @@ def _indexed():
         _raises(ValueError, indexed.inflate, bad)
 
 
+def _virtual_prefix():
+    """Read two rows even when a count cannot fit in a platform index."""
+    n = sys.maxsize + 1
+    wire = [n, {"periodic": ["p", 1, "A", "B"],
+                "constant": ["=", {"k": [True]}],
+                "run": ["r", n, 3],
+                "sparse": ["m", [], n-1, 12],
+                "bits": ["b", "1"],
+                "slope": ["+", 7, 0],
+                "serial": ["s", "id", 0, 1, 2, ""]}]
+    for table in (cp.Table(wire), indexed.IndexedTable(indexed.frame(wire))):
+        assert table.n == n
+        first, second = islice(table.records(), 2)
+        assert first == table.row(0) and second == table.row(1)
+        assert first["periodic"] == "A" and second["periodic"] == "B"
+        assert first["bits"] is True and second["bits"] is False
+        first["constant"]["k"].clear()
+        first["sparse"].append(1)
+        assert second["constant"] == table.row(0)["constant"] == {"k": [True]}
+        assert second["sparse"] == table.row(0)["sparse"] == []
+        assert table.row(n-1, ["periodic", "sparse", "serial"]) == {
+            "periodic": "B", "sparse": 12, "serial": "id" + str(n-1)}
+
+
 def run_tests():
     if not __debug__:
         raise RuntimeError("enable assertions")
     _direct()
     _flags()
     _integer_boundary()
+    _virtual_prefix()
     _deep_cells()
     _malformed()
     _indexed()

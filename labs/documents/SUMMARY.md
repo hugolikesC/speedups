@@ -1,20 +1,20 @@
-# Reuse unchanged records across document edits
+# Reuse Unicode records when a document changes
 
-On 25 versions of a multilingual document, rebuilding a Unicode category index took **98.308 ms**. Keeping the text and its category records in pieces and applying known edits took **4.572 ms including setup**, a 21.50× speedup. These are measured local times for a real operation on synthetic text.
+A multilingual editing session produced 25 complete Unicode category indexes. Rebuilding from scratch took **98.308 ms**. Given each edit’s byte offsets, a piece index took **4.572 ms including setup**, a **21.50× speedup**. The text is synthetic. Both timings cover classification and full output assembly.
 
-A simpler algorithm given the same edit offsets took 4.729 ms. It splices the changed records into one flat output. The two approaches were close over the full history because building the first version dominated both. For the 24 updates alone, the piece index ran 1.71× as fast as this splice and 185.90× as fast as rebuilding. The larger ratio applies only after setup and assumes small, localized edits.
+A flat splice with the same edit offsets took 4.729 ms. Most of the time in both methods went into building the first version. Over the next 24 edits alone, the piece index was 1.71× as fast as the flat splice and about 186× as fast as rebuilding. That last comparison excludes setup and depends on how little text changed.
 
-## How a byte edit becomes a record edit
+## Mapping a text edit to its records
 
-The category of each Unicode scalar occupies two output bytes. For example, `Aé9` produces `LuLlNd`. The text takes four UTF-8 bytes and its records take six. Replacing `é` means changing input bytes 1 through 2 and output bytes 2 through 3, counting from zero.
+Each Unicode scalar contributes two ASCII bytes. The three scalars in `Aé9` occupy four UTF-8 bytes and produce six output bytes, `LuLlNd`. Replacing `é` changes input bytes 1 and 2 and output bytes 2 and 3, counting from zero.
 
-[ScalarIndex](indexed.py) stores cumulative input offsets for pieces of at most 4,096 bytes. Binary search finds the pieces containing each cut. Counting scalars on the shorter side of each cut gives the output offset within that piece. Invalid UTF-8 cuts raise an error. The index retains unchanged slices in order and transforms only the inserted text. Here the original occupied 98,450 bytes and the insertions totaled 422 bytes. Rebuilding processed 2,462,547 input bytes.
+[ScalarIndex](indexed.py) stores text and records in matching pieces of at most 4,096 input bytes. A binary search on cumulative byte offsets locates each cut. Counting scalars on the shorter side of a cut finds its output offset within the piece. A cut inside a scalar is invalid. The index retains unchanged slices in order and classifies only the insertion. Here the worker saw 98,450 bytes initially and 422 more across all edits. Rebuilding processed 2,462,547 bytes.
 
-The method requires independent, fixed-width records per scalar. Given full snapshots, the index can also match exact old pieces and splice each intervening gap separately. For variable-length output, the [block runner](reuse.py) can recover alignment after insertions using content-defined boundaries. It verifies full byte equality before reuse. Joining block results requires a transform that distributes over the chosen cuts.
+This works when each scalar produces a fixed number of bytes independently of its neighbors. Given complete snapshots, the index can match old pieces and splice each gap separately. For variable output lengths, the [block runner](reuse.py) uses exact byte equality to reuse previous results. Joining them is valid only when transforming the pieces separately gives the same result as transforming their concatenation.
 
-## Measurements
+## What the timings include
 
-Every method returned a complete result for each version. The first five rows receive whole snapshots. The last two receive edit offsets. The direct worker uses the Unicode database and fast byte translation for ASCII. The splice baseline measures the two shortest of the prefix, removed interval and suffix to infer all three output lengths. It keeps a contiguous copy of the revised input. The index keeps pieces instead.
+Every method returns a complete category index for every version. The first five rows receive whole snapshots. The last two receive edits. Direct classification uses the Unicode database and a fast byte translation for ASCII. The flat splice measures the two shortest spans among the prefix, deleted text and suffix, then infers the third length from the old output. It also builds a contiguous revised input. The piece index leaves that input in pieces.
 
 | Method | First version, ms | 24 updates, ms | All 25, ms |
 |---|---:|---:|---:|
@@ -26,15 +26,15 @@ Every method returned a complete result for each version. The first five rows re
 | Known-edit splice | 3.860 | 0.869 | 4.729 |
 | Known-edit index | 4.123 | 0.508 | 4.572 |
 
-Each column shows the median of five runs in one process on CPython 3.15.3, macOS arm64. Separate medians may not add exactly. Timing includes cache or index setup and full output assembly. Input generation and byte-for-byte checks against fresh whole-document results happen outside the timer. Machine load affects timings.
+Each column is the median of five runs in one process on CPython 3.15, macOS arm64. Separate medians need not add exactly. Timings include setup and result assembly. Generating inputs, flattening the indexed source for verification and comparing every output byte against a fresh result took place outside the timer. Peak memory was not measured.
 
-## Where the trade-off changes
+## Where the choice changes
 
-One splice can span almost the entire input when edits are far apart. Across 12 gallery snapshots with three distant schedule changes per update, the multi-range index took 6.174 ms versus 41.103 ms for single-range splicing. Paragraph caching took 7.943 ms while sending only 10,689 of 1,142,928 bytes to the worker. Peak memory was not measured.
+A single splice can span nearly a whole document when edits are far apart. Across 12 gallery snapshots with three distant schedule changes per update, the multi-range index took 6.174 ms and a single splice took 41.103 ms. Paragraph caching took 7.943 ms while sending only 10,689 of 1,142,928 input bytes to the worker.
 
-On four unrelated ASCII documents, direct processing won at 0.836 ms versus 2.174 ms for the index. Comparisons and piece management cost time. Many small edits grow the piece arrays, so periodic rebuilding can help. Joining many pieces copies the full output.
+Direct classification won on four unrelated ASCII documents, taking 0.836 ms against 2.174 ms for the index. Small edits can also leave many pieces to manage. Joining them still copies the output. See the [independent comparison](CHALLENGE.md) for the effect of switching between two typing locations.
 
-Run from this folder with Python 3.10+ and the standard library. See the [usage guide](README.md) for contracts and cache limits.
+Run from this folder with Python 3.10+ and the standard library. The [usage guide](README.md) describes the cache and its limits.
 
 ```sh
 python3 -B check.py

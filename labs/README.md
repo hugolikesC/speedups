@@ -32,6 +32,8 @@ Each folder includes its own implementation, correctness checks, workload genera
 | [validation](validation/README.md) | Reuse validation work on repeated JSON records and sliding arrays | Python 3.10+ |
 | [vectors](vectors/README.md) | Exact ordered top-k search on dense, sparse and integer data | Python 3.10+, optional C11 |
 
+The [independent tests](CHALLENGES.md) put a subset of these methods through additional workloads and document where shortcuts lose.
+
 From the repository root, run a single experiment or omit its name to run all of them.
 
 ~~~sh
@@ -39,6 +41,7 @@ python3 -B tools/labs.py list
 python3 -B tools/labs.py check --portable
 python3 -B tools/labs.py check clock
 python3 -B tools/labs.py bench clock
+python3 -B tools/labs.py challenge --portable
 ~~~
 
 Add `--portable` to omit labs that require a native compiler or native development libraries. A run with no filters includes these labs. Check their individual prerequisites in the table before starting.

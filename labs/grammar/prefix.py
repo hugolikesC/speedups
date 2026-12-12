@@ -6,15 +6,15 @@ from struct import Struct
 import sys
 from zlib import crc32
 
+if __package__:
+    from ._byte_inputs import exact_bytes
+else:
+    from _byte_inputs import exact_bytes
+
 _HEADER = Struct("<4sIII")
 _CRC = Struct("<I")
 _U32 = (1 << 32) - 1
 _MAGIC = b"PFX1"
-
-
-def _binary(x):
-    if not isinstance(x, bytes):
-        raise TypeError("expected bytes")
 
 
 def _valid(ok):
@@ -61,8 +61,9 @@ def encode(records):
     n = len(data)
     if n > _U32 or array("I").itemsize != 4:
         raise OverflowError("PFX1 requires 32-bit unsigned indices")
-    for item in data:
-        _binary(item)
+    for i, item in enumerate(data):
+        if type(item) is not bytes:
+            data[i] = exact_bytes(item)
     order = sorted(range(n), key=data.__getitem__)
     ordered = [data[i] for i in order]
     nodes = array("I")
@@ -113,7 +114,7 @@ class Archive:
     """Validated, read-only index. Offsets, labels and ordinals share the blob."""
 
     def __init__(self, blob):
-        _binary(blob)
+        blob = exact_bytes(blob)
         if array("I").itemsize != 4:
             raise RuntimeError("PFX1 requires a 32-bit unsigned int")
         _valid(len(blob) >= _HEADER.size + _CRC.size)
@@ -231,7 +232,7 @@ class Archive:
 
     def lookup(self, record):
         """Original zero-based indices whose entire record equals record."""
-        _binary(record)
+        record = exact_bytes(record)
         node = self._descend(0, record, exact=True)
         if node is None:
             return []
@@ -240,7 +241,7 @@ class Archive:
 
     def starts(self, prefix):
         """Original indices of all records beginning with prefix, in order."""
-        _binary(prefix)
+        prefix = exact_bytes(prefix)
         node = self._descend(0, prefix)
         if node is None:
             return []
@@ -292,7 +293,7 @@ class Archive:
 
     def contains(self, needle):
         """Original indices with at least one exact byte substring match."""
-        _binary(needle)
+        needle = exact_bytes(needle)
         if not needle:
             return list(range(len(self)))
         if len(needle) > self.max_length:

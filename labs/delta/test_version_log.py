@@ -286,6 +286,43 @@ class VersionLogTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             restore(cursor, impossible)
 
+    def test_nested_record_rebuild(self):
+        # Some runtimes impose a lower limit in the JSON codec itself.
+        raw = b'{"x":' + b'[' * 1100 + b'0' + b']' * 1100 + b'}\n'
+        try:
+            self.assertEqual(encode(json.loads(raw)), raw)
+        except RecursionError:
+            self.skipTest("The standard JSON codec limits nesting on this runtime")
+        cursor = load(raw)
+        self.assertEqual(ROOT.extend(cursor.items()).dump(), raw)
+        self.assertEqual(restore(ROOT, diff(ROOT, cursor)).dump(), raw)
+
+    def test_nested_validation_paths(self):
+        # Shared containers are legal outside the current ancestry path.
+        leaf = {"v": [None, False, 1, -0.0, "text"]}
+        row = {"x": [leaf, {"next": leaf}], "y": leaf}
+        self.assertEqual(ROOT.append(row).dump(), encode(row))
+        leaf["back"] = row
+        with self.assertRaisesRegex(ValueError, "Cyclic"):
+            ROOT.append(row)
+        # Invalid Python values must still fail before JSON can coerce them.
+        for invalid in ({3: "number key"}, (1, 2), b"bytes"):
+            for _ in range(1100):
+                invalid = [invalid]
+            with self.assertRaises(TypeError):
+                ROOT.append({"child": invalid})
+
+    def test_exact_type_validation(self):
+        class Similar(type):
+            def __eq__(cls, other):
+                return other is int
+
+        class ForeignTuple(tuple, metaclass=Similar):
+            pass
+
+        with self.assertRaises(TypeError):
+            ROOT.append({"v": ForeignTuple([1, 2])})
+
     def test_malformed_input_and_noncanonical_wire(self):
         cyclic = []
         cyclic.append(cyclic)

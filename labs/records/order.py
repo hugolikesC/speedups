@@ -27,12 +27,15 @@ Row = Sequence[Hashable]
 Rows = Sequence[Row]
 
 _NATIVE = (bytes, str, tuple, list)
+_STABLE_ITEMS = _NATIVE + (bytearray, range)
 _SLICE_LIMIT = 16384
 
 
 def _match_end(a: Row, b: Row, start: int, end: int) -> int:
     """First mismatch in [start, end), or end. Both rows reach end."""
-    if a is b or start >= end:
+    # Identical generic rows can produce distinct unequal tokens on each
+    # read, for example a floating-point array containing a NaN.
+    if start >= end or (a is b and type(a) in _STABLE_ITEMS):
         return end
     if end - start > 8 and type(a) is type(b) and type(a) in _NATIVE:
         x, y = a[start], b[start]

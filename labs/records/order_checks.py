@@ -6,6 +6,7 @@ generation, output validation and formatting stay outside the timed regions.
 """
 from __future__ import annotations
 
+from array import array
 from itertools import permutations, product
 from random import Random
 from statistics import median
@@ -146,6 +147,12 @@ def run():
     ]
     nan = float('nan')
     special.append([(nan, 1), (nan, 2), (float('nan'),), (nan,)])
+    # Arrays and views box each NaN on access. Lists and tuples preserve
+    # the token itself. Exercise the pair shortcut and larger radix buckets.
+    for row in (array('d', [nan]), memoryview(array('f', [7, nan])),
+                [7, nan], (7, nan)):
+        for n in (2, 3):
+            special.append([row] * n)
     for rows in special:
         _test(rows, brute=len(rows) <= 6)
 

@@ -201,8 +201,8 @@ def _outcome(value):
         validate_json(value)
         return _copy_tree(value), None
     except (TypeError, ValueError, RuntimeError):
-        if inspect.iscoroutine(value):
-            value.close()
+        # An invalid value may be a coroutine already owned by another task.
+        # Reject it without taking over its lifecycle.
         return None, "invalid_result"
 
 
@@ -214,7 +214,9 @@ def _run(op, args):
     return _outcome(value)
 
 
-async def _run_async(op, args):
+async def _run_async(op, args, gate=None):
+    if gate is not None and gate.cancelled():
+        raise asyncio.CancelledError
     try:
         value = await op.function(args)
     except Exception:
@@ -376,9 +378,21 @@ async def dispatch_async(
                 # Always isolate a handler from the caller's cancellation.
                 # Even if a sole handler suppresses its own CancelledError,
                 # a cancelled coordinator must never proceed to later writes.
-                task = asyncio.create_task(_run_async(state.ops[i], state.args[i]))
+                # A barrier runs alone. Await its gate directly, so cancellation
+                # immediately marks it closed even before the coordinator resumes.
+                gate = asyncio.get_running_loop().create_future() if state.dag.exclusive[i] else None
+                task = asyncio.create_task(_run_async(state.ops[i], state.args[i], gate))
                 running[task] = i
-                task.add_done_callback(completions.put_nowait)
+                if gate is None:
+                    task.add_done_callback(completions.put_nowait)
+                else:
+                    def release(_, gate=gate):
+                        if not gate.done():
+                            gate.set_result(None)
+
+                    task.add_done_callback(release)
+                    await gate
+                    state.complete(running.pop(task), task.result())
             if not running:
                 break
             task = await completions.get()
@@ -387,5 +401,12 @@ async def dispatch_async(
         if running:
             for task in running:
                 task.cancel()
-            await asyncio.gather(*running, return_exceptions=True)
+            # Further cancellations of the coordinator must not interrupt
+            # already-running child cleanup. The original exception propagates.
+            drain = asyncio.gather(*running, return_exceptions=True)
+            while not drain.done():
+                try:
+                    await asyncio.shield(drain)
+                except asyncio.CancelledError:
+                    continue
     return state.batch()

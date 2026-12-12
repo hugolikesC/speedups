@@ -1,22 +1,22 @@
-# Faster validation when most of a record stays the same
+# Faster JSON validation when most of a record stays the same
 
-Sixteen new inventory snapshots took **1.479 ms** of CPU time to validate after eight earlier snapshots had established the layout. The faster of two full JSON decoders took **67.476 ms** for the same work. That is **45.62× faster** on this input. Moving the edited bin between snapshots still gave **35.75×**. Every snapshot differed from every earlier one. There were zero whole-record cache hits.
+Validating 16 unseen inventory snapshots took **1.479 ms** of CPU time after learning from eight snapshots. Full validation took **67.476 ms**. That gives a **45.62× speedup** for the second batch. A moving edit gave **35.75×**. No complete document appeared twice in either run.
 
-These are local software measurements on synthetic inventory data. Each snapshot describes 1,024 bins, including part numbers, locations, quantities, measurements, labels and lot information. The task is to return a validity decision for each complete UTF-8 document. Applications that need the entire decoded tree will still have to build it.
+Each synthetic snapshot describes 1,024 bins, with part numbers, locations, quantities, labels and lot data. The output is one boolean per UTF-8 document. An application that needs the decoded tree still has to build it.
 
-## What gets reused
+## What the validator reuses
 
-The first checked snapshots establish where complete JSON values begin and end. Each following snapshot must match all fixed keys, punctuation and unchanged text exactly. The validator decodes changed values and checks them against the original child schemas at their original depths. Groups of consecutive fields are compared together. Stable groups between frequently edited positions can be joined into larger literals.
+A fully checked document establishes the boundaries of complete JSON values. Later inputs must match the saved keys, punctuation and unchanged values exactly. The validator checks each changed value under its original schema and depth. It can compare consecutive values as a block and merge stable runs between frequently edited positions. Every byte must be accounted for. A failed comparison can trigger a full parse because a different structure might also be valid.
 
-In the fixed-location run, the validator rechecked **40 child values across 16 documents** containing 2,573,536 input bytes. Capture numbers and audit details changed each time, and the lot status in one bin alternated. In the moving-location run, it rechecked 64 child values. Every input byte still matters. A mismatch that prevents this shortcut sends the document to the full parser. Neither fingerprints nor a guess about field order can establish validity.
+In the fixed case, each document had a new capture number and audit time. One bin alternated between two lot states, so the large array itself had only two versions. The validator rechecked **40 child values** across the 16 new documents, totaling 2,573,536 bytes. In the moving case, a different bin changed status and gained a label each time. The validator rechecked 64 child values. These edits did not accumulate. For these objects, a thirteenth changed slot triggers a full parse.
 
-A separate path handles sliding arrays. It checks the entire retained suffix against known element boundaries, then validates each appended item. For 24 distinct arrays of 96 nested events advancing by one event, the first two arrays were decoded in full. The next 22 updates checked one new event each. That whole cold batch took 1.333 ms versus 6.490 ms for full validation.
+Sliding arrays use a separate check. The validator matches the complete retained suffix at known element boundaries, then checks every appended item. In a [test of 24 distinct arrays](measurements.csv) of 96 nested events, the window moved by one event each time. Two full parses and 22 single-event updates took 1.333 ms from a cold start, compared with 6.490 ms for full validation.
 
 ## Costs and limits
 
-The following [five-round measurements](forward.csv) are median CPU milliseconds per batch. Cold includes schema construction and learning. Forward continues with previously unseen snapshots. The memoized baseline wraps a reused standard decoder and specialized schema checks in a conventional LRU with the same 1.5 MiB source-byte allowance.
+The [five-round results](forward.csv) are median CPU milliseconds per batch. Cold includes schema construction and layout learning. Forward uses the same validator on new snapshots. Full is the faster of two ways of invoking the standard JSON decoder with compiled schema checks. Memoized adds a conventional whole-row LRU to a reused decoder, with the same 1.5 MiB source-byte allowance as the adaptive method.
 
-| Changes | Phase | Rows | Faster full decoder | Memoized | Adaptive |
+| Changes | Phase | Rows | Full | Memoized | Adaptive |
 |---|---|---:|---:|---:|---:|
 | Same bin | Cold | 8 | 35.357 | 35.483 | 12.670 |
 | Same bin | Forward | 16 | 67.476 | 73.508 | 1.479 |
@@ -25,13 +25,13 @@ The following [five-round measurements](forward.csv) are median CPU milliseconds
 | All bins new | Cold | 8 | 33.345 | 33.591 | 34.564 |
 | All bins new | Forward | 16 | 72.390 | 69.068 | 69.192 |
 
-In a [separate setup test](setup.csv) on fixed-location edits, schema construction took 86 µs, the first row 4.906 ms and the second row including layout construction 7.633 ms. The validator can retain up to 1 MiB of row bytes plus 512 KiB for layout text. Python objects, Unicode storage and temporary data cost extra. No memory saving is claimed.
+In a [separate setup test](setup.csv) with fixed edits, schema construction took 86 µs, the first row 4.906 ms and the second row including layout construction 7.633 ms. The default budgets allow 1 MiB of whole rows and 512 KiB of layout text. Python objects, Unicode storage and temporary data cost extra. No memory saving is claimed.
 
-All-new inventories offered little benefit and were slower at startup. On 128 small, distinct telemetry rows, cold validation took 0.551 ms versus 0.441 ms. Full incremental checking also costs extra on valid inputs. It helps most when an early bad field lets the reader discard later chunks. The [stream measurements](streams.csv) include failures at both ends of the record.
+All-new inventories offered little benefit. For 128 small, distinct telemetry rows, cold validation took 0.551 ms versus 0.441 ms for full decoding. On exact batch replays, conventional memoization was faster in 40 of 44 cases. [Incremental checks](streams.csv) help when an early error lets the reader skip later chunks, but they add work on valid records.
 
 ## Reproduce
 
-Run in this directory with Python 3.10 or newer. The measurements used Python 3.15.3 on macOS arm64. Timers exclude data generation and I/O. Each pass uses fresh byte buffers.
+Run from this directory with Python 3.10 or newer. The recorded measurements used Python 3.15.3 on macOS arm64. Each pass uses fresh byte buffers. Timing excludes data generation and I/O.
 
 ~~~sh
 python3 -B check.py --sweep
@@ -39,4 +39,4 @@ python3 -B bench.py --suite forward --rounds 5 --csv
 python3 -B bench.py --suite setup --rounds 5 --csv
 ~~~
 
-The [README](README.md) gives the exact input profile and more workloads. The [correctness notes](CORRECTNESS.md) explain why the shortcuts require complete value boundaries and independent field constraints.
+The [README](README.md) defines the supported profile. The [correctness notes](CORRECTNESS.md) explain the required token boundaries and independent field constraints.

@@ -216,16 +216,19 @@ class MemoryCache:
             return {p: available[p] for p in payloads if p in available}
 
     def put_many(self, namespace, entries):
-        if type(namespace) is not bytes or any(
-            type(k) is not bytes or type(v) is not bytes for k, v in entries.items()
-        ):
+        if type(namespace) is not bytes:
+            raise TypeError("expected byte keys and values")
+        # Capture the same public items for validation, conflict checks and
+        # publication. dict.update can bypass a subclass's items() method.
+        batch = entries.copy() if type(entries) is dict else dict(entries.items())
+        if any(type(k) is not bytes or type(v) is not bytes for k, v in batch.items()):
             raise TypeError("expected byte keys and values")
         with self._lock:
             available = self._values.setdefault(namespace, {})
-            for block, value in entries.items():
+            for block, value in batch.items():
                 if block in available and available[block] != value:
                     raise CacheConflict("different response for an existing document block")
-            available.update(entries)
+            available.update(batch)
 
 
 @dataclass(frozen=True)

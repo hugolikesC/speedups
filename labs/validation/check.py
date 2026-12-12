@@ -9,13 +9,14 @@ import json
 from pathlib import Path
 
 if __package__:
-    from . import adversarial, benchmarks, differential, test_prefix, rows
+    from . import adversarial, benchmarks, differential, test_prefix, test_stack, rows
     from .engine import Validator
 else:
     import adversarial
     import benchmarks
     import differential
     import test_prefix
+    import test_stack
     import rows
     from engine import Validator
 
@@ -143,6 +144,7 @@ def main():
     args = ap.parse_args()
     for label, test in [('LRU sequence',bounded_cache), ('stream verdicts',rows_and_streams),
                         ('concurrent verdicts',concurrent), ('prefix streams',test_prefix.run),
+                        ('stack fallback checks',test_stack.run),
                         ('differential verdicts',differential.run), ('adversarial checks',adversarial.run),
                         ('benchmark rows',workload_checks)]:
         print(label, test())

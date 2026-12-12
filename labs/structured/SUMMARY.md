@@ -12,7 +12,7 @@ Building the index from the dictionaries took **7.40 ms**. Construction followed
 
 ## The arithmetic shortcut
 
-Each label block needs the difference between two running totals of the readings. Instead of visiting every block, the algorithm adds the running totals at matching boundaries across all cycles. A repeated jump in the reading can be expressed as the difference of two clipped linear functions. Summing those functions reduces to an integer lattice sum.
+Each label block needs the difference between two running totals of the readings. The algorithm adds the running totals at matching boundaries across all cycles in one calculation. A repeated jump in the reading can be expressed as the difference of two clipped linear functions. Summing those functions reduces to an integer lattice sum.
 
 Dividing the stride by the period removes a quadratic term whose sum is known exactly. Reverse both axes of the remaining lattice and exchange them. The denominator becomes the Euclidean remainder, so this repeats only logarithmically many times. A final partial cycle uses one ordinary prefix lookup per boundary. The [derivation](PERIODIC.md) covers signed readings, repeated labels, common divisors and truncation.
 
@@ -28,6 +28,8 @@ Two **virtual tables** isolate the effect of much longer periods. Both algorithm
 | 6,000,000,125,331 | 1,000,003 and 1,414,213 | 2,321 µs | 86.60 µs | 26.8× |
 
 A less regular 768-row fixture used 16,493 indexed bytes against 150,093 JSON bytes and 24,824 zlib bytes. The index sped up selective reads against reparsing all the JSON, but summing an irregular price field took 88.78 µs against 45.50 µs for a separate JSON array of prices. Full indexed encoding and decoding were both slower than plain JSON.
+
+A [second test](CHALLENGE.md) folds cycles from either column. It beat a fast sum over flat data at all eight reading widths. On a shorter 457-row batch, scanning dictionaries won.
 
 ## Reproduce
 

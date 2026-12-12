@@ -5,6 +5,11 @@ from struct import Struct
 import sys
 from zlib import crc32
 
+if __package__:
+    from ._byte_inputs import entry_limit, exact_bytes
+else:
+    from _byte_inputs import entry_limit, exact_bytes
+
 _HEADER = Struct("<4sIII")
 _NODE = Struct("<II")
 _CRC = Struct("<I")
@@ -47,8 +52,8 @@ class _Builder:
         return no
 
     def literal(self, data):
-        if not isinstance(data, bytes):
-            raise TypeError("expected bytes")
+        if type(data) is not bytes:
+            data = exact_bytes(data)
         if not data:
             return 0
         node = self.leaves.get(data)
@@ -76,8 +81,8 @@ class _Builder:
         n = index(repetitions)
         if n < 0:
             raise ValueError("negative repetition count")
-        if not isinstance(data, bytes):
-            raise TypeError("expected bytes")
+        if type(data) is not bytes:
+            data = exact_bytes(data)
         if not n or not data:
             return 0
         if n > _MAX // len(data):
@@ -151,8 +156,8 @@ def encode(records, *, width=None):
             raise ValueError("expected a positive byte width")
 
     def chunks(record):
-        if not isinstance(record, bytes):
-            raise TypeError("expected bytes")
+        if type(record) is not bytes:
+            record = exact_bytes(record)
         if width is None:
             return record.splitlines(keepends=True)
         return (record[i:i + width] for i in range(0, len(record), width))
@@ -209,7 +214,7 @@ class _Scan:
         self.step = matcher.step
         self.cache = {}
         self.scanned = self.hits = self.visits = 0
-        self.limit = limit
+        self.limit = entry_limit(limit)
 
     def visit(self, i, state):
         if not i:
@@ -243,8 +248,7 @@ class Archive:
     """An immutable binary-string grammar with signed slicing and exact search."""
 
     def __init__(self, blob, *, max_materialize=64 << 20):
-        if not isinstance(blob, bytes):
-            raise TypeError("expected bytes")
+        blob = exact_bytes(blob)
         self.max_materialize = index(max_materialize)
         if self.max_materialize < 0:
             raise ValueError("negative output limit")
@@ -448,8 +452,9 @@ def encode_shared(records, *, reference=0, minimum=64):
     if minimum < 1:
         raise ValueError("minimum match length must be positive")
     data = list(records)
-    if not all(isinstance(row, bytes) for row in data):
-        raise TypeError("expected bytes")
+    for i, row in enumerate(data):
+        if type(row) is not bytes:
+            data[i] = exact_bytes(row)
     if not data:
         return encode_parts(())
     template = data[index(reference)]

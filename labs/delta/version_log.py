@@ -19,26 +19,33 @@ _EMPTY_ID = sha256(b"JLD1").digest()
 
 
 def _validate(value, active: set[int]) -> None:
-    # json.dumps silently converts integer keys into strings and encodes
-    # tuples as arrays. Restrict the domain so round trips are unambiguous.
-    kind = type(value)
-    if value is None or kind in (str, int, float, bool):
-        return
-    if kind not in (dict, list):
-        raise TypeError("Expected JSON values")
-    marker = id(value)
-    if marker in active:
-        raise ValueError("Cyclic JSON input")
-    active.add(marker)
-    if kind is dict:
-        for key, child in value.items():
-            if type(key) is not str:
-                raise TypeError("A JSON object key must be a string")
-            _validate(child, active)
-    else:
-        for child in value:
-            _validate(child, active)
-    active.remove(marker)
+    # Only string keys and exact JSON types round-trip without coercion.
+    # Keep an iterator per active container. A recursive walk can reject
+    # a record that json.loads and json.dumps both handle on this runtime.
+    stack = [(None, iter((value,)), False)]
+    while stack:
+        marker, children, mapping = stack[-1]
+        for item in children:
+            if mapping:
+                key, item = item
+                if type(key) is not str:
+                    raise TypeError("A JSON object key must be a string")
+            kind = type(item)
+            if item is None or kind is str or kind is int or kind is float or kind is bool:
+                continue
+            if kind is not dict and kind is not list:
+                raise TypeError("Expected JSON values")
+            child = id(item)
+            if child in active:
+                raise ValueError("Cyclic JSON input")
+            active.add(child)
+            nested = iter(item.items()) if kind is dict else iter(item)
+            stack.append((child, nested, kind is dict))
+            break
+        else:
+            stack.pop()
+            if marker is not None:
+                active.remove(marker)
 
 
 def _line(value: dict, *, from_json: bool = False) -> bytes:

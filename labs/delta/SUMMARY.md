@@ -1,34 +1,36 @@
-# Sending just the changes to a document
+# Sending the changes to a document
 
-A warehouse updates a few quantities on a long stock list. Its reporting system already has yesterday's list. How much information must move to reproduce today's version exactly, down to the last byte?
+A warehouse changes quantities and storage locations in a stock list. A second system has the previous file and needs an exact copy of each revision. How many bytes have to move?
 
-In a local benchmark of 14 revisions with four edit sites each and two unchanged versions, the complete target files totalled 1,049,584 bytes. Our binary patches took **2,726 bytes**. An optimized zlib control that gave every 16 KiB block its own matching block of the old file as a dictionary took 25,869 bytes. The patches were **89.5% smaller** than that control. This measures encoded size on synthetic inventory data. Memory use and network throughput were outside the test.
+Across 16 generated inventory updates, the new files totalled 1,049,584 bytes. Fourteen updates changed four separate areas each. Two left the file untouched. The complete BDL1 patches took **2,726 bytes**. A zlib control gave each 16 KiB block the corresponding block of the previous file as a dictionary. Its framed output took 25,869 bytes. The patches saved **89.5%** against that control.
 
-## Where the savings come from
+## Finding the edits
 
-The byte encoder receives the before and after files. It has no list of edits. It first finds identical ends, then looks for unchanged stretches near the position expected from the last match. Long probes distinguish similar rows. Shorter probes catch unchanged fragments. For regularly spaced changes the encoder tries the last pattern of literal and copy lengths again, verifying every copy against the actual bytes.
+The encoder sees two byte strings without any list of edits. It first checks for a common beginning and end. A single contiguous change fits neatly between them. With four distant changes, sending the whole middle would have carried 709,601 bytes including the edge lengths.
 
-If local searches fail, a sparse index of the base helps find moved material. A grid gives regular coverage and an extra marker, often a newline, can resynchronize rows after an insertion. The encoder extends each match in both directions and writes instructions to copy old ranges or insert new bytes. This search can miss good matches. Correctness is independent of finding the smallest patch.
+BDL1 looks for unchanged stretches inside that middle. It checks near the position the last match predicts. Long probes help distinguish similar rows. Short probes find smaller fragments. When the spacing of edits repeats, the encoder tries the last pair of literal and copy lengths again. It verifies every proposed copy against the source bytes.
 
-Each BDL1 patch spends 49 bytes on metadata, including lengths, two shortened SHA-256 digests and a CRC-32. The decoder checks the supplied base, command bounds, final size and output digest. If the instructions would cost as much as the new file, the encoder sends the whole file inside the frame. These checks detect accidental damage. They do not authenticate a sender.
+If local searches fail, the encoder builds a sparse index of the old file. It samples a regular grid and an extra marker, often a newline. The marker helps locate rows displaced by an insertion. Matches can grow in both directions. The search can miss a useful match and still reconstruct the right file.
 
-## What it costs
+Each patch carries 49 bytes of metadata, including lengths, two truncated SHA-256 digests and a CRC-32. The decoder checks the base, command bounds, output length and result digest. These checks catch accidental damage and offer no sender authentication. If copy instructions and literals together would cost at least as much as the target, the encoder stores the target in full.
 
-The 16 four-site cases took 1.812 ms to encode and 1.161 ms to restore. Aligned zlib took 2.677 ms and 0.576 ms respectively. The patch encoder was faster and its decoder was slower. Both timings include fresh per-pair setup, including base hashing and any sparse index for BDL1. The times exclude generating the data, file access and transport. An earlier version of the file must already be available.
+## When it pays
 
-For a single contiguous change, simply recording the unchanged edge lengths and the new middle won. This took 1,702 bytes over 11 edits and five unchanged versions, against 2,058 for the checked patches. On unrelated random files, BDL1 expanded the batch by 784 bytes, exactly 16 headers. Plain copying makes sense there.
+Encoding the four-site batch took 1.812 ms and restoring it took 1.161 ms. Aligned zlib took 2.677 ms and 0.576 ms respectively. BDL1 encoded faster and decoded more slowly. The timings include fresh setup for each pair, including hashing the base and building any needed index.
+
+On 11 single-site changes and five unchanged revisions, the simple splice won at 1,702 bytes against 2,058 for BDL1. The splice omits the integrity checks. On unrelated random files, the checked patches expanded the batch by 784 bytes, exactly 16 headers. Plain copying makes sense there.
 
 ## When the application knows more
 
-A log writer can share immutable history across branches. On 96 updates with 13 branch switches, sending from the latest version required 175 new records and 43,456 bytes. A receiver retaining the named parents needed 96 records and 27,846 bytes. It pays for this flexibility by keeping old versions available. On an ordered append-only stream, continuous zlib on just the new rows was smaller still.
+An event log can keep earlier branches. Across 96 updates with 13 branch switches, a receiver holding only the latest version needed 175 appended records and 43,456 bytes. Keeping the named parents brought that down to 96 records and 27,846 bytes. Both receivers start from the same 32,849-byte checkpoint. Retention costs memory. For an ordered stream of known appends, continuous zlib over the new rows alone took 3,006 bytes in a separate linear run.
 
-A fixed-size editor can update only affected 4,096-byte pages and their paths in a hash tree. On sixteen batches of four known 16-byte writes to a one-MiB document, creating the tree took 0.869 ms. Updating and encoding took 0.656 ms, compared with 10.164 ms when rebuilding and hashing the whole document. A specialized flat page index beat the tree here at 0.404 ms after 1.069 ms setup. Use the simplest representation that fits the edits and retention policy.
+For a fixed one-MiB file, the editor knew the offsets of four 16-byte writes per update. A tree of 4,096-byte pages took 0.869 ms to build and 0.656 ms to update and encode 16 batches. Rebuilding and hashing the entire file took 10.164 ms for the updates. A specialized flat page index was faster still at 0.404 ms after 1.069 ms of setup. The indexes return reusable state. The whole-file control returns complete bytes.
 
-## Reproduce
+## Reproduce the measurements
 
-Run from the directory containing this file with Python 3.10 or later. The measured run used Python 3.15.3, zlib 1.2.12 and medians over five batches after one warm-up. Timings vary with hardware and load. Every method is checked against exact target bytes before timing.
+Use Python 3.10 or later in this directory. The example used Python 3.15.3 and zlib 1.2.12. Times are local batch medians over five rounds after one warm-up. The benchmark checks each reconstruction against the exact target bytes outside the timed loops. It measures neither peak memory nor network throughput. File access and data generation are excluded. Timing depends on the machine and its load.
 
 ```sh
-python3 check.py
-python3 bench.py --seed 7 --versions 96 --pairs 16 --size 65536 --page-mib 1 --rounds 5
+python3 -B check.py
+python3 -B bench.py --seed 7 --versions 96 --pairs 16 --size 65536 --page-mib 1 --rounds 5
 ```

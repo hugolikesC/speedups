@@ -7,9 +7,11 @@ from collections import defaultdict
 
 if __package__:
     from . import phrases, prefix
+    from ._byte_inputs import entry_limit, exact_bytes
 else:
     import phrases
     import prefix
+    from _byte_inputs import entry_limit, exact_bytes
 
 
 class _Histogram:
@@ -142,6 +144,7 @@ class _Product:
 
 def profile(records, matcher, *, max_entries=None):
     """Return per-ID counts and literal byte work. Input records stay independent."""
+    max_entries = entry_limit(max_entries)
     counter = _Histogram(matcher)
     suffix_bytes = entries = 0
     if matcher.patterns:
@@ -154,8 +157,8 @@ def profile(records, matcher, *, max_entries=None):
             counter.tree(records)
         else:
             for row in records:
-                if not isinstance(row, bytes):
-                    raise TypeError("expected bytes")
+                if type(row) is not bytes:
+                    row = exact_bytes(row)
                 counter.scan(0, row, 1)
     return dict(counts=counter.finish(), bytes_scanned=counter.bytes,
                 suffix_bytes=suffix_bytes, entries=entries)

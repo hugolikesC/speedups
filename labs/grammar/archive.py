@@ -8,18 +8,21 @@ import sys
 if __package__:
     from . import frontcode, phrases, prefix, histogram
     from .matcher import Matcher
+    from ._byte_inputs import exact_bytes
 else:
     import frontcode
     import histogram
     import phrases
     import prefix
     from matcher import Matcher
+    from _byte_inputs import exact_bytes
 
 CODECS = {"front": frontcode, "prefix": prefix, "phrases": phrases, "shared": phrases}
 LIMIT = 64 << 20
 
 
 def decode(blob):
+    blob = exact_bytes(blob)
     magic = blob[:4]
     if magic == b"PFX1":
         return prefix.Archive(blob)
@@ -30,6 +33,8 @@ def decode(blob):
 
 def split(data, records):
     """Choose record boundaries. Concatenating those records recovers data."""
+    if type(data) is not bytes and issubclass(type(data), bytes):
+        data = exact_bytes(data)
     if records == "lines":
         return data.splitlines(keepends=True)
     if records == "file":

@@ -6,6 +6,11 @@ from operator import index
 from struct import Struct
 import zlib
 
+if __package__:
+    from ._byte_inputs import exact_bytes
+else:
+    from _byte_inputs import exact_bytes
+
 
 _HEADER = Struct("<4sI")
 _ENTRY = Struct("<IQB")
@@ -140,8 +145,8 @@ def encode(records: list[bytes], *, reverse: bool = False) -> bytes:
     """Archive records in input order. Set reverse=True to share suffixes."""
     if len(records) > 0xffffffff:
         raise ValueError("FCD1 count exceeds 32 bits")
-    if not all(isinstance(x, bytes) for x in records):
-        raise TypeError("expected bytes records")
+    if not all(type(x) is bytes for x in records):
+        records = [exact_bytes(x, "expected bytes records") for x in records]
     if reverse and any(len(x) > _LIMIT for x in records):
         reverse = False  # Preserve oversized records literally, without mirroring them.
     prefix = _common_end(records, reverse)
@@ -263,8 +268,7 @@ class Archive:
     """Read-only records with independently decoded blocks and a one-block cache."""
 
     def __init__(self, blob: bytes):
-        if not isinstance(blob, bytes):
-            raise TypeError("expected a bytes archive")
+        blob = exact_bytes(blob, "expected a bytes archive")
         end = len(blob) - _CRC.size
         _require(end >= _HEADER.size)
         magic, blocks = _HEADER.unpack_from(blob)

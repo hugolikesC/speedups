@@ -14,6 +14,12 @@ The profile counts enclosing containers. A container at depth 63 is the 64th one
 
 The verdict cache in [engine.py](engine.py) belongs to exactly one schema snapshot. Its keys are immutable `bytes` objects. The most recently used key can match by full bytes equality without hashing. Other dictionary hits also require equality, including in case of a hash collision. Negative verdicts and positive verdicts follow the same rules. The cached result is a boolean, so clients cannot mutate a cached parse tree. One lock serializes updates and lookup for a shared validator.
 
+## Interpreter stack headroom
+
+A Python recursion failure depends on the caller and cannot justify a cached negative result. If the standard decoder or the recursive schema walk runs out of interpreter stack, the validator retries the complete strictly decoded text with a fresh explicit stack. It starts at the beginning with no inspection horizon. Each closed container has passed the same member, length, depth and type checks. A final number receives a whitespace delimiter to commit its syntax, numeric bounds and allowed values. Whitespace cannot supply a missing digit or finish an incomplete object, string, literal or escape. Acceptance requires a completed root, no pending token, no open containers and no trailing data besides permitted whitespace.
+
+An interrupted layout probe cannot establish validity. The reference is dropped and the document is checked in full. An interruption during optional learning leaves the already established full verdict intact. If even the explicit-stack retry exhausts Python resources, the exception escapes before a verdict is inserted into the cache. [Regression tests](test_stack.py) cover these paths.
+
 ## Complete child values
 
 The layout learner starts with a fully validated reference. It identifies disjoint complete child values, recording their precise source spellings, child schemas and original depths. Object keys never become replacement slots. A container is either a single slot or is visited for its children. Source offsets count characters of the strictly decoded JSON text, including escapes, before JSON string unescaping. The boundary reader uses the standard scanner only for decoded key names and token ends on this validated text. Its temporary numeric values have no role in any verdict. For a broad container, the recursive visitor returns the position immediately after the matching closing delimiter. Its parent therefore receives the complete child interval even when that child was partitioned further.

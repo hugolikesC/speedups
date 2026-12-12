@@ -177,6 +177,24 @@ class BenchmarkTests(unittest.TestCase):
         for left, right in ((True, 1), (0.0, -0.0), (0, 0.0)):
             self.assertFalse(bench.same_value({"v": [left]}, {"v": [right]}))
 
+    def test_incremental_baselines_accept_one_shot_nodes(self):
+        for cls in (bench.Dirty, sparse.Cutoff):
+            with self.subTest(baseline=cls.__name__):
+                run = cls(iter(sparse.sensors(1, 1)), sparse.HANDLERS)
+                run.apply([])
+                run.apply([Node("0/x", "read", "1", {"reading": 50000})])
+                self.assertEqual(run.outputs["report"], 110049)
+
+    def test_sparse_cutoff_accepts_one_shot_edits(self):
+        cutoff = sparse.Cutoff(sparse.sensors(1, 1), sparse.HANDLERS)
+        cutoff.apply(iter(()))
+        edit = Node("0/x", "read", "1", {"reading": 50000})
+        visited = cutoff.apply(iter([edit]))
+        self.assertEqual(visited, ["0/x", "0/raw", "0/g1", "station0", "report"])
+        self.assertEqual(cutoff.outputs["0/x"], 50000)
+        self.assertEqual(cutoff.outputs["report"], 110049)
+        self.assertEqual(cutoff.apply(iter(())), [])
+
     def test_sparse_integer_baselines(self):
         data = sparse.experiment(2, 7, 1)
         transfer = data["work"]["transfer"]

@@ -103,9 +103,9 @@ class Dirty:
         self.evaluator = evaluator
         self.outputs = {}
         self.nodes = {node.name: node for node in nodes}
-        self.order = {node.name: i for i, node in enumerate(nodes)}
+        self.order = {name: i for i, name in enumerate(self.nodes)}
         self.children = {name: [] for name in self.nodes}
-        for node in nodes:
+        for node in self.nodes.values():
             for source in node.deps.values():
                 self.children[source].append(node.name)
 

@@ -9,6 +9,7 @@ from itertools import accumulate, chain, cycle, islice, pairwise, repeat
 from math import gcd
 from operator import eq, sub
 import re
+import sys
 
 if __package__:
     from .jsonio import dumps, identity
@@ -351,6 +352,10 @@ class Column:
         return _fresh(self._at(i))
 
     def _items(self):
+        # islice and repeat limit counts to sys.maxsize. A range can be
+        # iterated lazily even when its length exceeds that limit.
+        if self.n > sys.maxsize:
+            return (self._at(i) for i in range(self.n))
         t, s = self.tag, self.spec
         if t == 'v':
             return iter(s[1:])

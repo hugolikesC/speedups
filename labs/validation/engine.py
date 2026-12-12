@@ -92,7 +92,12 @@ class Validator:
         if self._layout is not None:
             previous = self._layout.fast_hits
             earlier = self._layout.window_hits
-            changed = self._layout.match(text, self._decoder, len(data))
+            try:
+                changed = self._layout.match(text, self._decoder, len(data))
+            except RecursionError:
+                # An interrupted probe cannot supply a verdict or a reference.
+                self._layout = None
+                changed = -1
             if changed >= 0:
                 self._compact += self._layout.fast_hits - previous
                 self._window += self._layout.window_hits - earlier
@@ -110,10 +115,19 @@ class Validator:
         try:
             value = self._decoder.decode(text)
             valid = self._root.check(value, 0)
+        except RecursionError:
+            # Interpreter stack headroom depends on the caller. A resource
+            # failure is not evidence against the bytes. Retry from the start
+            # and let any second resource failure escape before cache insertion.
+            return PrefixGuard._check_complete(self._schema, text)
         except PARSE_ERRORS:
             return False
         if valid and self._layout is None and self._layout_bytes:
-            self._observe(data, text, value)
+            try:
+                self._observe(data, text, value)
+            except RecursionError:
+                # Learning is optional. Full validation has already succeeded.
+                self._sample = self._layout = None
         return valid
 
     def validate(self, data: bytes) -> bool:

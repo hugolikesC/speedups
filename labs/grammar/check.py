@@ -4,12 +4,12 @@ from pathlib import Path
 
 if __package__:
     from . import archive, bench, phrases
-    from .tests import differential, slp
+    from .tests import differential, inputs, slp
 else:
     import archive
     import bench
     import phrases
-    from tests import differential, slp
+    from tests import differential, inputs, slp
 
 
 def require(ok, reason):
@@ -77,6 +77,7 @@ def benchmark_controls():
 
 
 def main():
+    inputs.run()
     differential.run()
     slp.run()
     round_trips()
