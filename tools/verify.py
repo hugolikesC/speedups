@@ -20,6 +20,7 @@ def documents():
     index = (reports / "README.md").read_text(encoding="utf-8")
     summaries = [p for p in reports.glob("*.md") if p.name != "README.md"]
     summaries.extend(ROOT / "labs" / name / "SUMMARY.md" for name in catalog)
+    summaries.extend((ROOT / "benchmarks").glob("*/SUMMARY.md"))
     summaries.append(ROOT / "benchmarks/map-limits/REPORT.md")
     summaries.append(ROOT / "benchmarks/queries/SENSITIVITY.md")
     for p in summaries:
@@ -68,6 +69,8 @@ def main():
     documents()
     run("-m", "unittest", "discover", "-s", "tests")
     run("benchmarks/queries/check.py", "--quick")
+    for probe in ("check.py", "check_review.py"):
+        run("benchmarks/map-guard/" + probe, *(["--native"] if args.native else []))
     run("benchmarks/race/verify.py")
     run("benchmarks/race/check_timed.py", "--quick")
     h = "benchmarks/holdout2"

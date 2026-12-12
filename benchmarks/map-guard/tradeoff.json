@@ -1,0 +1,175 @@
+{
+  "case": "over_limit_equal_copies",
+  "n": 128,
+  "distinct": 1,
+  "median_ms": {
+    "direct": 64.937584,
+    "grouped": 1.113958,
+    "full": 0.823458,
+    "public": 1.155542,
+    "guard": 0.592708,
+    "trusted": 0.587333
+  },
+  "public_over_guard": 1.95,
+  "public_over_trusted": 1.967,
+  "routes": {
+    "public": {
+      "reuse": 5
+    },
+    "guard": {
+      "signature": 5
+    },
+    "trusted": {
+      "signature": 5
+    }
+  },
+  "samples_ns": {
+    "direct": [
+      68185250,
+      66416833,
+      64612250,
+      64924916,
+      64937584
+    ],
+    "grouped": [
+      1138209,
+      1148417,
+      1113958,
+      1110667,
+      1111875
+    ],
+    "full": [
+      871708,
+      823458,
+      812125,
+      811875,
+      830583
+    ],
+    "public": [
+      1265292,
+      1244917,
+      1139500,
+      1123125,
+      1155542
+    ],
+    "guard": [
+      1109417,
+      612084,
+      574667,
+      572500,
+      592708
+    ],
+    "trusted": [
+      642750,
+      594792,
+      587333,
+      572625,
+      578500
+    ]
+  },
+  "stats": {
+    "public": [
+      {
+        "strategy": "reuse",
+        "inputs": 128,
+        "evaluations": 1,
+        "sampled": 64,
+        "sampled_distinct": 1
+      },
+      {
+        "strategy": "reuse",
+        "inputs": 128,
+        "evaluations": 1,
+        "sampled": 64,
+        "sampled_distinct": 1
+      },
+      {
+        "strategy": "reuse",
+        "inputs": 128,
+        "evaluations": 1,
+        "sampled": 64,
+        "sampled_distinct": 1
+      },
+      {
+        "strategy": "reuse",
+        "inputs": 128,
+        "evaluations": 1,
+        "sampled": 64,
+        "sampled_distinct": 1
+      },
+      {
+        "strategy": "reuse",
+        "inputs": 128,
+        "evaluations": 1,
+        "sampled": 64,
+        "sampled_distinct": 1
+      }
+    ],
+    "guard": [
+      {
+        "strategy": "signature",
+        "inputs": 128,
+        "evaluations": 1,
+        "probes": 0
+      },
+      {
+        "strategy": "signature",
+        "inputs": 128,
+        "evaluations": 1,
+        "probes": 0
+      },
+      {
+        "strategy": "signature",
+        "inputs": 128,
+        "evaluations": 1,
+        "probes": 0
+      },
+      {
+        "strategy": "signature",
+        "inputs": 128,
+        "evaluations": 1,
+        "probes": 0
+      },
+      {
+        "strategy": "signature",
+        "inputs": 128,
+        "evaluations": 1,
+        "probes": 0
+      }
+    ],
+    "trusted": [
+      {
+        "strategy": "signature",
+        "inputs": 128,
+        "evaluations": 1,
+        "probes": 0
+      },
+      {
+        "strategy": "signature",
+        "inputs": 128,
+        "evaluations": 1,
+        "probes": 0
+      },
+      {
+        "strategy": "signature",
+        "inputs": 128,
+        "evaluations": 1,
+        "probes": 0
+      },
+      {
+        "strategy": "signature",
+        "inputs": 128,
+        "evaluations": 1,
+        "probes": 0
+      },
+      {
+        "strategy": "signature",
+        "inputs": 128,
+        "evaluations": 1,
+        "probes": 0
+      }
+    ]
+  },
+  "python": "3.13.18",
+  "source_sha256": "f24c86539555302b1ac6e077242b0c807ae58c4c51380a9a39f43aca1afec22a"
+}

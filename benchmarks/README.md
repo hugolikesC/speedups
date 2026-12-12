@@ -9,6 +9,7 @@ Run these from a source checkout. The tables below link to raw measurements. Sev
 | Sealed test of version 0.6 | `python3 -B benchmarks/holdout2/audit.py` | [Report](holdout2/REPORT.md) · [Raw timings](holdout2/result.json) |
 | Race equivalent one-shot algorithms | `python3 -B benchmarks/race/measure.py` | [Work bound](race/README.md) · [Timings](race/python-315.json) |
 | Check adversarial order and expensive dictionary keys | `python3 -B benchmarks/map-limits/limits.py speedups/adaptive.py --trials 0` | [Limits](map-limits/REPORT.md) · [Timings](map-limits/timings.json) |
+| Avoid hashing very large items | `python3 -B benchmarks/map-guard/bench.py --trials 7` | [Guarded mapping](map-guard/SUMMARY.md) · [Timings](map-guard/timings-315.json) |
 | Schedule by elapsed time | `python3 -B benchmarks/independent-races/compare.py --known` | [Time accounting](independent-races/README.md) · [Raw measurements](independent-races/known.json) |
 | Delay index setup across datasets | `python3 -B benchmarks/queries/groups.py --json` | [Timing grid](queries/mixed.json) · [Proof](queries/README.md) |
 | Simultaneous reads of compressed blocks | `python3 -B benchmarks/flight.py` | [Updated paths](flight-v04.json) · [Original](flight.json) |

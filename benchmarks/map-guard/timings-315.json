@@ -1,0 +1,5356 @@
+{
+  "python": "3.15.3",
+  "system": "Darwin",
+  "machine": "arm64",
+  "trials": 7,
+  "source_sha256": "f24c86539555302b1ac6e077242b0c807ae58c4c51380a9a39f43aca1afec22a",
+  "order_seed": 8841,
+  "probe_seed": 8223,
+  "data_seed": 33018,
+  "native_setup_ms": 190.156416,
+  "public": [
+    {
+      "case": "cheap_unique",
+      "n": 100000,
+      "distinct": 100000,
+      "median_ms": {
+        "direct": 1.333625,
+        "grouped": 5.881291,
+        "full": 4.898333,
+        "public": 1.351375,
+        "guard": 1.351458,
+        "trusted": 1.368417,
+        "native_guard": 1.359791
+      },
+      "public_over_guard": 1.0,
+      "public_over_trusted": 0.988,
+      "public_over_native_guard": 0.994,
+      "routes": {
+        "public": {
+          "direct": 7
+        },
+        "guard": {
+          "direct": 7
+        },
+        "trusted": {
+          "direct": 7
+        },
+        "native_guard": {
+          "direct": 7
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          1384917,
+          1333917,
+          1333625,
+          1330708,
+          1327708,
+          1328125,
+          1520000
+        ],
+        "grouped": [
+          6232000,
+          5881291,
+          5776459,
+          5906167,
+          5727792,
+          5755167,
+          6504000
+        ],
+        "full": [
+          5205666,
+          4878875,
+          4898333,
+          5484500,
+          4902542,
+          4843167,
+          4830042
+        ],
+        "public": [
+          1351375,
+          1329250,
+          1340125,
+          1346208,
+          1355833,
+          1361083,
+          1410625
+        ],
+        "guard": [
+          1419917,
+          1376000,
+          1373292,
+          1343709,
+          1336625,
+          1335042,
+          1351458
+        ],
+        "trusted": [
+          1446000,
+          1345291,
+          1368417,
+          1333209,
+          1346125,
+          1621500,
+          1444666
+        ],
+        "native_guard": [
+          1361958,
+          1364417,
+          1340167,
+          1359791,
+          1347083,
+          1343083,
+          1429125
+        ]
+      },
+      "stats": {
+        "public": [
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "sampled": 64,
+            "sampled_distinct": 64
+          }
+        ],
+        "guard": [
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "probes": 0
+          }
+        ],
+        "trusted": [
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "probes": 0
+          }
+        ],
+        "native_guard": [
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 100000,
+            "probes": 0
+          }
+        ]
+      }
+    },
+    {
+      "case": "cheap_repeated",
+      "n": 100000,
+      "distinct": 16,
+      "median_ms": {
+        "direct": 1.17025,
+        "grouped": 3.16675,
+        "full": 2.749791,
+        "public": 1.151125,
+        "guard": 1.167166,
+        "trusted": 1.153083,
+        "native_guard": 1.168333
+      },
+      "public_over_guard": 0.986,
+      "public_over_trusted": 0.998,
+      "public_over_native_guard": 0.985,
+      "routes": {
+        "public": {
+          "direct": 7
+        },
+        "guard": {
+          "direct": 7
+        },
+        "trusted": {
+          "direct": 7
+        },
+        "native_guard": {
+          "direct": 7
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          1156625,
+          1152208,
+          1141625,
+          1173125,
+          1266792,
+          1170250,
+          1230750
+        ],
+        "grouped": [
+          3138083,
+          3166750,
+          3133333,
+          3203541,
+          3203458,
+          3623667,
+          3114584
+        ],
+        "full": [
+          2734208,
+          2792958,
+          2736250,
+          2770916,
+          2740584,
+          2872833,
+          2749791
+        ],
+        "public": [
+          1150916,
+          1149667,
+          1165000,
+          1151125,
+          1152208,
+          1174625,
+          1142167
+        ],
+        "guard": [
+          1149333,
+          1199584,
+          1162958,
+          1204000,
+          1175834,
+          1167166,
+          1155958
+        ],
+        "trusted": [
+          1152625,
+          1159750,
+          1148667,
+          1147125,
+          1155708,
+          1241625,
+          1153083
+        ],
+        "native_guard": [
+          1148167,
+          1168333,
+          1152125,
+          1171209,
+          1163209,
+          1302709,
+          1169083
+        ]
+      },
+      "stats": {
+        "public": [
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99952,
+            "sampled": 64,
+            "sampled_distinct": 16
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99952,
+            "sampled": 64,
+            "sampled_distinct": 16
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99952,
+            "sampled": 64,
+            "sampled_distinct": 16
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99952,
+            "sampled": 64,
+            "sampled_distinct": 16
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99952,
+            "sampled": 64,
+            "sampled_distinct": 16
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99952,
+            "sampled": 64,
+            "sampled_distinct": 16
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99952,
+            "sampled": 64,
+            "sampled_distinct": 16
+          }
+        ],
+        "guard": [
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99983,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99983,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99983,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99983,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99983,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99983,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99983,
+            "probes": 0
+          }
+        ],
+        "trusted": [
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99983,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99983,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99983,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99983,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99983,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99983,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99983,
+            "probes": 0
+          }
+        ],
+        "native_guard": [
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99983,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99983,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99983,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99983,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99983,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99983,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100000,
+            "evaluations": 99983,
+            "probes": 0
+          }
+        ]
+      }
+    },
+    {
+      "case": "unicode_labels",
+      "n": 16384,
+      "distinct": 16,
+      "median_ms": {
+        "direct": 9.86475,
+        "grouped": 0.563083,
+        "full": 0.488209,
+        "public": 0.32675,
+        "guard": 0.940375,
+        "trusted": 0.312708,
+        "native_guard": 0.307792
+      },
+      "public_over_guard": 0.347,
+      "public_over_trusted": 1.045,
+      "public_over_native_guard": 1.062,
+      "routes": {
+        "public": {
+          "reuse": 7
+        },
+        "guard": {
+          "reuse": 7
+        },
+        "trusted": {
+          "reuse": 7
+        },
+        "native_guard": {
+          "reuse": 7
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          10263834,
+          10204041,
+          9594500,
+          9980458,
+          9864750,
+          9707625,
+          9799000
+        ],
+        "grouped": [
+          539541,
+          547542,
+          554334,
+          566000,
+          580000,
+          564333,
+          563083
+        ],
+        "full": [
+          498792,
+          488209,
+          477750,
+          491250,
+          518250,
+          476584,
+          474333
+        ],
+        "public": [
+          318042,
+          312333,
+          309917,
+          327666,
+          326875,
+          341958,
+          326750
+        ],
+        "guard": [
+          904125,
+          912708,
+          900916,
+          969833,
+          975209,
+          1000666,
+          940375
+        ],
+        "trusted": [
+          303333,
+          314375,
+          294458,
+          309000,
+          312708,
+          345500,
+          318667
+        ],
+        "native_guard": [
+          293708,
+          307792,
+          304917,
+          308583,
+          310958,
+          319791,
+          296084
+        ]
+      },
+      "stats": {
+        "public": [
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "sampled": 64,
+            "sampled_distinct": 16
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "sampled": 64,
+            "sampled_distinct": 16
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "sampled": 64,
+            "sampled_distinct": 16
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "sampled": 64,
+            "sampled_distinct": 16
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "sampled": 64,
+            "sampled_distinct": 16
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "sampled": 64,
+            "sampled_distinct": 16
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "sampled": 64,
+            "sampled_distinct": 16
+          }
+        ],
+        "guard": [
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "probes": 32
+          }
+        ],
+        "trusted": [
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "probes": 32
+          }
+        ],
+        "native_guard": [
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 16384,
+            "evaluations": 16,
+            "probes": 32
+          }
+        ]
+      }
+    },
+    {
+      "case": "timestamps",
+      "n": 4096,
+      "distinct": 256,
+      "median_ms": {
+        "direct": 10.266459,
+        "grouped": 0.786041,
+        "full": 0.774208,
+        "public": 0.764125,
+        "guard": 0.908792,
+        "trusted": 0.773208,
+        "native_guard": 0.77325
+      },
+      "public_over_guard": 0.841,
+      "public_over_trusted": 0.988,
+      "public_over_native_guard": 0.988,
+      "routes": {
+        "public": {
+          "reuse": 7
+        },
+        "guard": {
+          "reuse": 7
+        },
+        "trusted": {
+          "reuse": 7
+        },
+        "native_guard": {
+          "reuse": 7
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          10274083,
+          10226708,
+          10388375,
+          10208291,
+          10478958,
+          10266459,
+          10216292
+        ],
+        "grouped": [
+          787625,
+          786041,
+          785542,
+          797167,
+          785250,
+          784916,
+          788958
+        ],
+        "full": [
+          774208,
+          774167,
+          773000,
+          780250,
+          773500,
+          785959,
+          779583
+        ],
+        "public": [
+          764792,
+          752417,
+          793292,
+          784209,
+          753792,
+          764125,
+          754375
+        ],
+        "guard": [
+          938250,
+          888584,
+          996458,
+          908792,
+          897667,
+          960625,
+          906584
+        ],
+        "trusted": [
+          770791,
+          766417,
+          773208,
+          773584,
+          780666,
+          820333,
+          764625
+        ],
+        "native_guard": [
+          768292,
+          781167,
+          764250,
+          777334,
+          762167,
+          777375,
+          773250
+        ]
+      },
+      "stats": {
+        "public": [
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "sampled": 64,
+            "sampled_distinct": 55
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "sampled": 64,
+            "sampled_distinct": 55
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "sampled": 64,
+            "sampled_distinct": 55
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "sampled": 64,
+            "sampled_distinct": 55
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "sampled": 64,
+            "sampled_distinct": 55
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "sampled": 64,
+            "sampled_distinct": 55
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "sampled": 64,
+            "sampled_distinct": 55
+          }
+        ],
+        "guard": [
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "probes": 144
+          }
+        ],
+        "trusted": [
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "probes": 144
+          }
+        ],
+        "native_guard": [
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4096,
+            "evaluations": 256,
+            "probes": 144
+          }
+        ]
+      }
+    },
+    {
+      "case": "json_totals",
+      "n": 2048,
+      "distinct": 7,
+      "median_ms": {
+        "direct": 32.319,
+        "grouped": 0.171541,
+        "full": 0.183709,
+        "public": 0.154125,
+        "guard": 0.229875,
+        "trusted": 0.151208,
+        "native_guard": 0.15425
+      },
+      "public_over_guard": 0.67,
+      "public_over_trusted": 1.019,
+      "public_over_native_guard": 0.999,
+      "routes": {
+        "public": {
+          "reuse": 7
+        },
+        "guard": {
+          "reuse": 7
+        },
+        "trusted": {
+          "reuse": 7
+        },
+        "native_guard": {
+          "reuse": 7
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          32134375,
+          32190375,
+          32331167,
+          32350750,
+          32304792,
+          32319000,
+          32459541
+        ],
+        "grouped": [
+          169250,
+          189959,
+          168500,
+          175541,
+          171541,
+          170708,
+          186916
+        ],
+        "full": [
+          183709,
+          182708,
+          183666,
+          191041,
+          185500,
+          184042,
+          183000
+        ],
+        "public": [
+          154125,
+          153000,
+          152250,
+          155375,
+          169042,
+          152459,
+          155750
+        ],
+        "guard": [
+          224958,
+          229834,
+          226875,
+          229875,
+          234000,
+          237750,
+          232500
+        ],
+        "trusted": [
+          151417,
+          159166,
+          152167,
+          150666,
+          151208,
+          150333,
+          150542
+        ],
+        "native_guard": [
+          154417,
+          154250,
+          153500,
+          155000,
+          157917,
+          154000,
+          154208
+        ]
+      },
+      "stats": {
+        "public": [
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "sampled": 64,
+            "sampled_distinct": 7
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "sampled": 64,
+            "sampled_distinct": 7
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "sampled": 64,
+            "sampled_distinct": 7
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "sampled": 64,
+            "sampled_distinct": 7
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "sampled": 64,
+            "sampled_distinct": 7
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "sampled": 64,
+            "sampled_distinct": 7
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "sampled": 64,
+            "sampled_distinct": 7
+          }
+        ],
+        "guard": [
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "probes": 32
+          }
+        ],
+        "trusted": [
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "probes": 32
+          }
+        ],
+        "native_guard": [
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 7,
+            "probes": 32
+          }
+        ]
+      }
+    },
+    {
+      "case": "xml_manifest",
+      "n": 2048,
+      "distinct": 64,
+      "median_ms": {
+        "direct": 20.622125,
+        "grouped": 0.714584,
+        "full": 0.713583,
+        "public": 0.716791,
+        "guard": 0.799084,
+        "trusted": 0.717125,
+        "native_guard": 0.728292
+      },
+      "public_over_guard": 0.897,
+      "public_over_trusted": 1.0,
+      "public_over_native_guard": 0.984,
+      "routes": {
+        "public": {
+          "reuse": 7
+        },
+        "guard": {
+          "reuse": 7
+        },
+        "trusted": {
+          "reuse": 7
+        },
+        "native_guard": {
+          "reuse": 7
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          20718750,
+          20577542,
+          20590333,
+          20445750,
+          20657083,
+          20622125,
+          20860584
+        ],
+        "grouped": [
+          720542,
+          713125,
+          708667,
+          707208,
+          728250,
+          714584,
+          723958
+        ],
+        "full": [
+          718084,
+          727125,
+          706709,
+          713583,
+          721625,
+          710916,
+          710833
+        ],
+        "public": [
+          715500,
+          744208,
+          723666,
+          696083,
+          735792,
+          716791,
+          702708
+        ],
+        "guard": [
+          806708,
+          803917,
+          799084,
+          807167,
+          774833,
+          779333,
+          781792
+        ],
+        "trusted": [
+          734625,
+          710709,
+          717125,
+          727792,
+          710083,
+          702458,
+          723667
+        ],
+        "native_guard": [
+          733667,
+          709625,
+          710834,
+          728292,
+          731417,
+          729375,
+          712750
+        ]
+      },
+      "stats": {
+        "public": [
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 40
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 40
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 40
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 40
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 40
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 40
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 40
+          }
+        ],
+        "guard": [
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          }
+        ],
+        "trusted": [
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          }
+        ],
+        "native_guard": [
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          }
+        ]
+      }
+    },
+    {
+      "case": "compressed_blocks",
+      "n": 1024,
+      "distinct": 32,
+      "median_ms": {
+        "direct": 26.036208,
+        "grouped": 2.462375,
+        "full": 1.494542,
+        "public": 1.865291,
+        "guard": 1.454167,
+        "trusted": 1.451583,
+        "native_guard": 1.397416
+      },
+      "public_over_guard": 1.283,
+      "public_over_trusted": 1.285,
+      "public_over_native_guard": 1.335,
+      "routes": {
+        "public": {
+          "reuse": 7
+        },
+        "guard": {
+          "reuse": 7
+        },
+        "trusted": {
+          "reuse": 7
+        },
+        "native_guard": {
+          "reuse": 7
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          25291500,
+          36215500,
+          25660959,
+          26036208,
+          25883375,
+          44353083,
+          31473084
+        ],
+        "grouped": [
+          1922375,
+          2462375,
+          1862458,
+          1869166,
+          2625875,
+          3449083,
+          3636625
+        ],
+        "full": [
+          1439167,
+          1494542,
+          1388750,
+          1380583,
+          2362000,
+          1849250,
+          4128084
+        ],
+        "public": [
+          1681000,
+          2703834,
+          1705542,
+          1674542,
+          1865291,
+          4705625,
+          3446125
+        ],
+        "guard": [
+          1431791,
+          1454167,
+          1403000,
+          1418834,
+          2721875,
+          3482708,
+          3157459
+        ],
+        "trusted": [
+          1451583,
+          2478209,
+          1343125,
+          1341375,
+          1315333,
+          3379959,
+          2999875
+        ],
+        "native_guard": [
+          1397416,
+          1398042,
+          1373417,
+          1328750,
+          1315542,
+          1780583,
+          2999667
+        ]
+      },
+      "stats": {
+        "public": [
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "sampled": 64,
+            "sampled_distinct": 29
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "sampled": 64,
+            "sampled_distinct": 29
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "sampled": 64,
+            "sampled_distinct": 29
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "sampled": 64,
+            "sampled_distinct": 29
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "sampled": 64,
+            "sampled_distinct": 29
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "sampled": 64,
+            "sampled_distinct": 29
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "sampled": 64,
+            "sampled_distinct": 29
+          }
+        ],
+        "guard": [
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "probes": 32
+          }
+        ],
+        "trusted": [
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "probes": 32
+          }
+        ],
+        "native_guard": [
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "probes": 32
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1024,
+            "evaluations": 32,
+            "probes": 32
+          }
+        ]
+      }
+    },
+    {
+      "case": "compressed_unique",
+      "n": 256,
+      "distinct": 256,
+      "median_ms": {
+        "direct": 6.876541,
+        "grouped": 6.452959,
+        "full": 6.721708,
+        "public": 7.23325,
+        "guard": 6.775667,
+        "trusted": 7.050209,
+        "native_guard": 6.469959
+      },
+      "public_over_guard": 1.068,
+      "public_over_trusted": 1.026,
+      "public_over_native_guard": 1.118,
+      "routes": {
+        "public": {
+          "direct": 7
+        },
+        "guard": {
+          "direct": 7
+        },
+        "trusted": {
+          "direct": 7
+        },
+        "native_guard": {
+          "direct": 7
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          6770625,
+          7200209,
+          6775208,
+          6876541,
+          6575166,
+          7199750,
+          9089833
+        ],
+        "grouped": [
+          7589334,
+          6452959,
+          7561959,
+          6822417,
+          6446833,
+          6255875,
+          6375375
+        ],
+        "full": [
+          7306541,
+          6721708,
+          11819042,
+          6935334,
+          6496000,
+          6488416,
+          6501209
+        ],
+        "public": [
+          7233250,
+          7356875,
+          8183250,
+          6482375,
+          7264791,
+          6738000,
+          6411458
+        ],
+        "guard": [
+          6808333,
+          6915416,
+          7198375,
+          6442167,
+          6472791,
+          6775667,
+          6479459
+        ],
+        "trusted": [
+          7898334,
+          7068542,
+          7705625,
+          7050209,
+          6438125,
+          6321875,
+          6412500
+        ],
+        "native_guard": [
+          9476708,
+          6434417,
+          6410584,
+          6575625,
+          6469959,
+          6727250,
+          6468375
+        ]
+      },
+      "stats": {
+        "public": [
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "sampled": 64,
+            "sampled_distinct": 64
+          }
+        ],
+        "guard": [
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "probes": 224
+          },
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "probes": 224
+          },
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "probes": 224
+          },
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "probes": 224
+          },
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "probes": 224
+          },
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "probes": 224
+          },
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "probes": 224
+          }
+        ],
+        "trusted": [
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "probes": 224
+          },
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "probes": 224
+          },
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "probes": 224
+          },
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "probes": 224
+          },
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "probes": 224
+          },
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "probes": 224
+          },
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "probes": 224
+          }
+        ],
+        "native_guard": [
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "probes": 224
+          },
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "probes": 224
+          },
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "probes": 224
+          },
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "probes": 224
+          },
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "probes": 224
+          },
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "probes": 224
+          },
+          {
+            "strategy": "direct",
+            "inputs": 256,
+            "evaluations": 256,
+            "probes": 224
+          }
+        ]
+      }
+    },
+    {
+      "case": "integer_roots",
+      "n": 2048,
+      "distinct": 64,
+      "median_ms": {
+        "direct": 84.478167,
+        "grouped": 4.656292,
+        "full": 3.641583,
+        "public": 4.088375,
+        "guard": 2.8785,
+        "trusted": 2.882,
+        "native_guard": 2.849208
+      },
+      "public_over_guard": 1.42,
+      "public_over_trusted": 1.419,
+      "public_over_native_guard": 1.435,
+      "routes": {
+        "public": {
+          "reuse": 7
+        },
+        "guard": {
+          "identity": 7
+        },
+        "trusted": {
+          "identity": 7
+        },
+        "native_guard": {
+          "identity": 7
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          87073167,
+          83006959,
+          84969208,
+          84597833,
+          81650708,
+          81849208,
+          84478167
+        ],
+        "grouped": [
+          4958417,
+          4848042,
+          4609875,
+          4959792,
+          4656292,
+          4545875,
+          4548459
+        ],
+        "full": [
+          3802666,
+          3627041,
+          4200625,
+          3641583,
+          3631292,
+          3676875,
+          3593792
+        ],
+        "public": [
+          4347958,
+          4102667,
+          4088375,
+          3987125,
+          3887125,
+          3947083,
+          4195333
+        ],
+        "guard": [
+          2963333,
+          2995458,
+          2878500,
+          2797334,
+          2774250,
+          3110166,
+          2829792
+        ],
+        "trusted": [
+          3049667,
+          2792084,
+          2953333,
+          2882000,
+          2880459,
+          2895875,
+          2840042
+        ],
+        "native_guard": [
+          2991250,
+          2975416,
+          2849208,
+          2792250,
+          2820084,
+          2817208,
+          3147709
+        ]
+      },
+      "stats": {
+        "public": [
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 37
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 37
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 37
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 37
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 37
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 37
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 37
+          }
+        ],
+        "guard": [
+          {
+            "strategy": "identity",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "identity",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "identity",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "identity",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "identity",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "identity",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "identity",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 0
+          }
+        ],
+        "trusted": [
+          {
+            "strategy": "identity",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "identity",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "identity",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "identity",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "identity",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "identity",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "identity",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 0
+          }
+        ],
+        "native_guard": [
+          {
+            "strategy": "identity",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "identity",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "identity",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "identity",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "identity",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "identity",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "identity",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 0
+          }
+        ]
+      }
+    },
+    {
+      "case": "unique_then_hot",
+      "n": 2048,
+      "distinct": 64,
+      "median_ms": {
+        "direct": 21.756417,
+        "grouped": 0.74625,
+        "full": 0.755667,
+        "public": 0.742625,
+        "guard": 0.842166,
+        "trusted": 0.739375,
+        "native_guard": 0.758875
+      },
+      "public_over_guard": 0.882,
+      "public_over_trusted": 1.004,
+      "public_over_native_guard": 0.979,
+      "routes": {
+        "public": {
+          "reuse": 7
+        },
+        "guard": {
+          "reuse": 7
+        },
+        "trusted": {
+          "reuse": 7
+        },
+        "native_guard": {
+          "reuse": 7
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          21395084,
+          21756417,
+          21632834,
+          21606792,
+          21776917,
+          23781000,
+          21894750
+        ],
+        "grouped": [
+          746500,
+          744250,
+          740500,
+          714417,
+          772209,
+          746250,
+          768167
+        ],
+        "full": [
+          769042,
+          743000,
+          755000,
+          733750,
+          837708,
+          755667,
+          756333
+        ],
+        "public": [
+          733792,
+          745792,
+          744791,
+          722541,
+          755916,
+          742625,
+          740958
+        ],
+        "guard": [
+          841042,
+          852042,
+          847708,
+          829083,
+          817041,
+          863917,
+          842166
+        ],
+        "trusted": [
+          756041,
+          739375,
+          728167,
+          730583,
+          717958,
+          743000,
+          745459
+        ],
+        "native_guard": [
+          764459,
+          755458,
+          732750,
+          729083,
+          854625,
+          791958,
+          758875
+        ]
+      },
+      "stats": {
+        "public": [
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 64
+          }
+        ],
+        "guard": [
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          }
+        ],
+        "trusted": [
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          }
+        ],
+        "native_guard": [
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 2048,
+            "evaluations": 64,
+            "probes": 144
+          }
+        ]
+      }
+    },
+    {
+      "case": "hot_then_unique",
+      "n": 100064,
+      "distinct": 100001,
+      "median_ms": {
+        "direct": 0.949333,
+        "grouped": 5.499791,
+        "full": 4.547,
+        "public": 0.979792,
+        "guard": 0.96975,
+        "trusted": 0.953417,
+        "native_guard": 0.953959
+      },
+      "public_over_guard": 1.01,
+      "public_over_trusted": 1.028,
+      "public_over_native_guard": 1.027,
+      "routes": {
+        "public": {
+          "direct": 7
+        },
+        "guard": {
+          "direct": 7
+        },
+        "trusted": {
+          "direct": 7
+        },
+        "native_guard": {
+          "direct": 7
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          949333,
+          962458,
+          928416,
+          921958,
+          982583,
+          1003416,
+          935542
+        ],
+        "grouped": [
+          5499791,
+          5539250,
+          5435833,
+          5454500,
+          6505167,
+          5828250,
+          5468292
+        ],
+        "full": [
+          4472375,
+          4454084,
+          4519459,
+          5194625,
+          5292792,
+          4673583,
+          4547000
+        ],
+        "public": [
+          1066250,
+          935542,
+          936250,
+          979792,
+          982334,
+          1036167,
+          959458
+        ],
+        "guard": [
+          1557709,
+          938917,
+          975333,
+          939917,
+          998041,
+          969750,
+          935875
+        ],
+        "trusted": [
+          1007500,
+          950833,
+          936417,
+          947167,
+          1084167,
+          994916,
+          953417
+        ],
+        "native_guard": [
+          2212958,
+          939875,
+          941958,
+          933625,
+          1009750,
+          1430958,
+          953959
+        ]
+      },
+      "stats": {
+        "public": [
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100001,
+            "sampled": 64,
+            "sampled_distinct": 1
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100001,
+            "sampled": 64,
+            "sampled_distinct": 1
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100001,
+            "sampled": 64,
+            "sampled_distinct": 1
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100001,
+            "sampled": 64,
+            "sampled_distinct": 1
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100001,
+            "sampled": 64,
+            "sampled_distinct": 1
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100001,
+            "sampled": 64,
+            "sampled_distinct": 1
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100001,
+            "sampled": 64,
+            "sampled_distinct": 1
+          }
+        ],
+        "guard": [
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100033,
+            "probes": 32
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100033,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100033,
+            "probes": 32
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100033,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100033,
+            "probes": 32
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100033,
+            "probes": 32
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100033,
+            "probes": 0
+          }
+        ],
+        "trusted": [
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100033,
+            "probes": 32
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100033,
+            "probes": 32
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100033,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100033,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100033,
+            "probes": 32
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100033,
+            "probes": 32
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100033,
+            "probes": 0
+          }
+        ],
+        "native_guard": [
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100033,
+            "probes": 32
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100033,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100033,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100033,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100033,
+            "probes": 0
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100033,
+            "probes": 32
+          },
+          {
+            "strategy": "direct",
+            "inputs": 100064,
+            "evaluations": 100033,
+            "probes": 0
+          }
+        ]
+      }
+    }
+  ],
+  "limits": [
+    {
+      "case": "hidden_repeats",
+      "n": 4160,
+      "distinct": 576,
+      "median_ms": {
+        "direct": 6.614667,
+        "grouped": 1.718833,
+        "full": 1.399667,
+        "public": 6.593916,
+        "guard": 1.559375,
+        "trusted": 1.622917,
+        "native_guard": 1.567959
+      },
+      "public_over_guard": 4.229,
+      "public_over_trusted": 4.063,
+      "public_over_native_guard": 4.205,
+      "routes": {
+        "public": {
+          "direct": 7
+        },
+        "guard": {
+          "reuse": 7
+        },
+        "trusted": {
+          "reuse": 7
+        },
+        "native_guard": {
+          "reuse": 7
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          6749666,
+          6179666,
+          6614667,
+          6294542,
+          6703833,
+          7412584,
+          6195625
+        ],
+        "grouped": [
+          1718833,
+          1721917,
+          1685042,
+          1641416,
+          1882875,
+          1752000,
+          1664917
+        ],
+        "full": [
+          2598791,
+          1347416,
+          1352458,
+          1399667,
+          1437750,
+          1820750,
+          1308334
+        ],
+        "public": [
+          8389875,
+          6593916,
+          6469916,
+          6283166,
+          6594042,
+          6685833,
+          6282500
+        ],
+        "guard": [
+          1572417,
+          1558083,
+          1559375,
+          1509334,
+          1697916,
+          1828666,
+          1550125
+        ],
+        "trusted": [
+          1716458,
+          1622917,
+          1543041,
+          1547000,
+          1638667,
+          1670666,
+          1562083
+        ],
+        "native_guard": [
+          1560958,
+          1598792,
+          1567959,
+          1497292,
+          1620459,
+          1689459,
+          1552125
+        ]
+      },
+      "stats": {
+        "public": [
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "sampled": 64,
+            "sampled_distinct": 64
+          }
+        ],
+        "guard": [
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          }
+        ],
+        "trusted": [
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          }
+        ],
+        "native_guard": [
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          }
+        ]
+      }
+    },
+    {
+      "case": "same_tail_shuffled",
+      "n": 4160,
+      "distinct": 576,
+      "median_ms": {
+        "direct": 6.374708,
+        "grouped": 1.9905,
+        "full": 1.439625,
+        "public": 1.550542,
+        "guard": 1.6505,
+        "trusted": 1.633666,
+        "native_guard": 1.641292
+      },
+      "public_over_guard": 0.939,
+      "public_over_trusted": 0.949,
+      "public_over_native_guard": 0.945,
+      "routes": {
+        "public": {
+          "reuse": 7
+        },
+        "guard": {
+          "reuse": 7
+        },
+        "trusted": {
+          "reuse": 7
+        },
+        "native_guard": {
+          "reuse": 7
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          6148833,
+          6374708,
+          6323333,
+          12991667,
+          6285208,
+          6424834,
+          6898041
+        ],
+        "grouped": [
+          1829000,
+          1881000,
+          1815125,
+          2119458,
+          2075291,
+          1990500,
+          2175375
+        ],
+        "full": [
+          1461542,
+          1411375,
+          1434375,
+          1478625,
+          1439625,
+          1396667,
+          2092000
+        ],
+        "public": [
+          1523416,
+          1550542,
+          1540625,
+          1726125,
+          1742000,
+          1545333,
+          2365042
+        ],
+        "guard": [
+          1761791,
+          1610000,
+          1650500,
+          1644208,
+          1631084,
+          1998458,
+          1815667
+        ],
+        "trusted": [
+          1612458,
+          1653250,
+          1605042,
+          1628375,
+          1653416,
+          1633666,
+          2664083
+        ],
+        "native_guard": [
+          1587667,
+          1641292,
+          1608583,
+          1643167,
+          1622291,
+          1687541,
+          1921125
+        ]
+      },
+      "stats": {
+        "public": [
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "sampled": 64,
+            "sampled_distinct": 64
+          }
+        ],
+        "guard": [
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          }
+        ],
+        "trusted": [
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          }
+        ],
+        "native_guard": [
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 576,
+            "probes": 144
+          }
+        ]
+      }
+    },
+    {
+      "case": "reverse_skew",
+      "n": 4160,
+      "distinct": 3648,
+      "median_ms": {
+        "direct": 1.046834,
+        "grouped": 22.689167,
+        "full": 7.839958,
+        "public": 15.273,
+        "guard": 1.084084,
+        "trusted": 1.056459,
+        "native_guard": 1.082416
+      },
+      "public_over_guard": 14.088,
+      "public_over_trusted": 14.457,
+      "public_over_native_guard": 14.11,
+      "routes": {
+        "public": {
+          "reuse": 7
+        },
+        "guard": {
+          "direct": 7
+        },
+        "trusted": {
+          "direct": 7
+        },
+        "native_guard": {
+          "direct": 7
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          1046834,
+          1065125,
+          1248208,
+          1044625,
+          1058375,
+          1019166,
+          1001083
+        ],
+        "grouped": [
+          24134959,
+          22563667,
+          22375500,
+          22689167,
+          22507875,
+          22721333,
+          31648250
+        ],
+        "full": [
+          7842958,
+          7912667,
+          7780292,
+          7727583,
+          7839958,
+          7829666,
+          21189958
+        ],
+        "public": [
+          15158000,
+          15451584,
+          15345333,
+          15311000,
+          15273000,
+          15231833,
+          15105417
+        ],
+        "guard": [
+          1056292,
+          1301292,
+          1084084,
+          1062917,
+          1149333,
+          1184125,
+          1036417
+        ],
+        "trusted": [
+          1206208,
+          1040459,
+          1062334,
+          1120584,
+          1056459,
+          1051625,
+          1033333
+        ],
+        "native_guard": [
+          1473084,
+          1081083,
+          1040417,
+          1227750,
+          1049708,
+          1082416,
+          7419208
+        ]
+      },
+      "stats": {
+        "public": [
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 3648,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 3648,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 3648,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 3648,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 3648,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 3648,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 4160,
+            "evaluations": 3648,
+            "sampled": 64,
+            "sampled_distinct": 64
+          }
+        ],
+        "guard": [
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "probes": 144
+          },
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "probes": 144
+          },
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "probes": 144
+          },
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "probes": 144
+          },
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "probes": 144
+          },
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "probes": 144
+          },
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "probes": 144
+          }
+        ],
+        "trusted": [
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "probes": 144
+          },
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "probes": 144
+          },
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "probes": 144
+          },
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "probes": 144
+          },
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "probes": 144
+          },
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "probes": 144
+          },
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "probes": 144
+          }
+        ],
+        "native_guard": [
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "probes": 144
+          },
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "probes": 144
+          },
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "probes": 144
+          },
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "probes": 144
+          },
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "probes": 144
+          },
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "probes": 144
+          },
+          {
+            "strategy": "direct",
+            "inputs": 4160,
+            "evaluations": 4160,
+            "probes": 144
+          }
+        ]
+      }
+    },
+    {
+      "case": "wide_hash",
+      "n": 64,
+      "distinct": 64,
+      "median_ms": {
+        "direct": 0.001333,
+        "grouped": 2.995584,
+        "full": 1.00275,
+        "public": 2.000291,
+        "guard": 0.002917,
+        "trusted": 0.003083,
+        "native_guard": 0.003375
+      },
+      "public_over_guard": 685.736,
+      "public_over_trusted": 648.813,
+      "public_over_native_guard": 592.679,
+      "routes": {
+        "public": {
+          "sample": 7
+        },
+        "guard": {
+          "bypass": 7
+        },
+        "trusted": {
+          "bypass": 7
+        },
+        "native_guard": {
+          "bypass": 7
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          1417,
+          1333,
+          1167,
+          1167,
+          1500,
+          1334,
+          1292
+        ],
+        "grouped": [
+          2987417,
+          3018292,
+          2995584,
+          3040250,
+          2990125,
+          2995125,
+          3013541
+        ],
+        "full": [
+          1000875,
+          1002750,
+          1002709,
+          1010125,
+          1001875,
+          1035791,
+          1003333
+        ],
+        "public": [
+          1998208,
+          2000709,
+          2001791,
+          1999834,
+          1999917,
+          2000291,
+          2015875
+        ],
+        "guard": [
+          3417,
+          3208,
+          2875,
+          2917,
+          2875,
+          3250,
+          2875
+        ],
+        "trusted": [
+          3583,
+          3083,
+          2875,
+          6791,
+          2916,
+          3083,
+          3167
+        ],
+        "native_guard": [
+          3417,
+          3375,
+          3334,
+          3416,
+          3375,
+          3542,
+          3375
+        ]
+      },
+      "stats": {
+        "public": [
+          {
+            "strategy": "sample",
+            "inputs": 64,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "sample",
+            "inputs": 64,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "sample",
+            "inputs": 64,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "sample",
+            "inputs": 64,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "sample",
+            "inputs": 64,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "sample",
+            "inputs": 64,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "sample",
+            "inputs": 64,
+            "evaluations": 64,
+            "sampled": 64,
+            "sampled_distinct": 64
+          }
+        ],
+        "guard": [
+          {
+            "strategy": "bypass",
+            "inputs": 64,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "bypass",
+            "inputs": 64,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "bypass",
+            "inputs": 64,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "bypass",
+            "inputs": 64,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "bypass",
+            "inputs": 64,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "bypass",
+            "inputs": 64,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "bypass",
+            "inputs": 64,
+            "evaluations": 64,
+            "probes": 0
+          }
+        ],
+        "trusted": [
+          {
+            "strategy": "bypass",
+            "inputs": 64,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "bypass",
+            "inputs": 64,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "bypass",
+            "inputs": 64,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "bypass",
+            "inputs": 64,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "bypass",
+            "inputs": 64,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "bypass",
+            "inputs": 64,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "bypass",
+            "inputs": 64,
+            "evaluations": 64,
+            "probes": 0
+          }
+        ],
+        "native_guard": [
+          {
+            "strategy": "bypass",
+            "inputs": 64,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "bypass",
+            "inputs": 64,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "bypass",
+            "inputs": 64,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "bypass",
+            "inputs": 64,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "bypass",
+            "inputs": 64,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "bypass",
+            "inputs": 64,
+            "evaluations": 64,
+            "probes": 0
+          },
+          {
+            "strategy": "bypass",
+            "inputs": 64,
+            "evaluations": 64,
+            "probes": 0
+          }
+        ]
+      }
+    },
+    {
+      "case": "one_gap",
+      "n": 577,
+      "distinct": 576,
+      "median_ms": {
+        "direct": 19.308625,
+        "grouped": 15.452083,
+        "full": 15.478125,
+        "public": 19.47575,
+        "guard": 15.517042,
+        "trusted": 15.468125,
+        "native_guard": 15.52325
+      },
+      "public_over_guard": 1.255,
+      "public_over_trusted": 1.259,
+      "public_over_native_guard": 1.255,
+      "routes": {
+        "public": {
+          "direct": 7
+        },
+        "guard": {
+          "reuse": 7
+        },
+        "trusted": {
+          "reuse": 7
+        },
+        "native_guard": {
+          "reuse": 7
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          19294166,
+          19308625,
+          19156167,
+          19407375,
+          19433625,
+          19246375,
+          19984125
+        ],
+        "grouped": [
+          15420750,
+          15452083,
+          16470041,
+          15425959,
+          15391083,
+          15684750,
+          15534458
+        ],
+        "full": [
+          15478125,
+          15413667,
+          15656125,
+          15717333,
+          15384666,
+          15574000,
+          15453750
+        ],
+        "public": [
+          19475750,
+          19235167,
+          19543750,
+          19603834,
+          19299625,
+          19203875,
+          20123792
+        ],
+        "guard": [
+          15417917,
+          15459125,
+          15680958,
+          15591917,
+          15585125,
+          15475041,
+          15517042
+        ],
+        "trusted": [
+          15453500,
+          15420084,
+          15486458,
+          15458625,
+          15580000,
+          15468125,
+          15505833
+        ],
+        "native_guard": [
+          15419292,
+          15494417,
+          15479333,
+          15523250,
+          15543917,
+          15543750,
+          16038166
+        ]
+      },
+      "stats": {
+        "public": [
+          {
+            "strategy": "direct",
+            "inputs": 577,
+            "evaluations": 577,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "direct",
+            "inputs": 577,
+            "evaluations": 577,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "direct",
+            "inputs": 577,
+            "evaluations": 577,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "direct",
+            "inputs": 577,
+            "evaluations": 577,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "direct",
+            "inputs": 577,
+            "evaluations": 577,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "direct",
+            "inputs": 577,
+            "evaluations": 577,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "direct",
+            "inputs": 577,
+            "evaluations": 577,
+            "sampled": 64,
+            "sampled_distinct": 64
+          }
+        ],
+        "guard": [
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          }
+        ],
+        "trusted": [
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          }
+        ],
+        "native_guard": [
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          }
+        ]
+      }
+    },
+    {
+      "case": "same_tail_swapped",
+      "n": 577,
+      "distinct": 576,
+      "median_ms": {
+        "direct": 19.91975,
+        "grouped": 15.933709,
+        "full": 15.837458,
+        "public": 16.086583,
+        "guard": 16.332958,
+        "trusted": 16.084041,
+        "native_guard": 16.155375
+      },
+      "public_over_guard": 0.985,
+      "public_over_trusted": 1.0,
+      "public_over_native_guard": 0.996,
+      "routes": {
+        "public": {
+          "reuse": 7
+        },
+        "guard": {
+          "reuse": 7
+        },
+        "trusted": {
+          "reuse": 7
+        },
+        "native_guard": {
+          "reuse": 7
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          19347417,
+          20635208,
+          20925000,
+          19501167,
+          19432750,
+          19919750,
+          20498250
+        ],
+        "grouped": [
+          15320791,
+          15559750,
+          17139375,
+          16196041,
+          15933709,
+          15714250,
+          16041167
+        ],
+        "full": [
+          15417959,
+          17082708,
+          16191916,
+          15837458,
+          15796000,
+          15731500,
+          16332167
+        ],
+        "public": [
+          15267458,
+          15871792,
+          16355417,
+          16086583,
+          17267542,
+          15736875,
+          16118291
+        ],
+        "guard": [
+          15854792,
+          16332958,
+          17239416,
+          16619333,
+          15537542,
+          16155709,
+          17008917
+        ],
+        "trusted": [
+          15327500,
+          16290250,
+          17226041,
+          16084041,
+          15926584,
+          15835542,
+          16380500
+        ],
+        "native_guard": [
+          15291625,
+          16165208,
+          17053167,
+          15905833,
+          15823292,
+          16155375,
+          16376792
+        ]
+      },
+      "stats": {
+        "public": [
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "sampled": 64,
+            "sampled_distinct": 64
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "sampled": 64,
+            "sampled_distinct": 64
+          }
+        ],
+        "guard": [
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          }
+        ],
+        "trusted": [
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          }
+        ],
+        "native_guard": [
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 577,
+            "evaluations": 576,
+            "probes": 545
+          }
+        ]
+      }
+    }
+  ],
+  "extra": [
+    {
+      "case": "equal_large_copies",
+      "n": 1152,
+      "distinct": 48,
+      "median_ms": {
+        "direct": 46.869958,
+        "grouped": 3.516041,
+        "full": 2.770792,
+        "public": 3.184333,
+        "guard": 2.927459,
+        "trusted": 2.976125,
+        "native_guard": 2.973375
+      },
+      "public_over_guard": 1.088,
+      "public_over_trusted": 1.07,
+      "public_over_native_guard": 1.071,
+      "routes": {
+        "public": {
+          "reuse": 7
+        },
+        "guard": {
+          "reuse": 7
+        },
+        "trusted": {
+          "reuse": 7
+        },
+        "native_guard": {
+          "reuse": 7
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          46863458,
+          49384542,
+          48164375,
+          46958833,
+          46556292,
+          46869958,
+          46806291
+        ],
+        "grouped": [
+          3516041,
+          3683167,
+          3631417,
+          3484500,
+          3440125,
+          3678042,
+          3490500
+        ],
+        "full": [
+          2854917,
+          2881666,
+          2728250,
+          2698000,
+          2725792,
+          2821666,
+          2770792
+        ],
+        "public": [
+          3124250,
+          3278334,
+          3303917,
+          3118458,
+          3184333,
+          3238250,
+          3133292
+        ],
+        "guard": [
+          3064000,
+          3083750,
+          2901333,
+          2925542,
+          2927459,
+          2957583,
+          2927083
+        ],
+        "trusted": [
+          3059833,
+          3113833,
+          2974667,
+          2976125,
+          2897541,
+          3043167,
+          2922083
+        ],
+        "native_guard": [
+          2973375,
+          3124875,
+          3013584,
+          2895375,
+          2933791,
+          2921208,
+          2998792
+        ]
+      },
+      "stats": {
+        "public": [
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "sampled": 64,
+            "sampled_distinct": 48
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "sampled": 64,
+            "sampled_distinct": 48
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "sampled": 64,
+            "sampled_distinct": 48
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "sampled": 64,
+            "sampled_distinct": 48
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "sampled": 64,
+            "sampled_distinct": 48
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "sampled": 64,
+            "sampled_distinct": 48
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "sampled": 64,
+            "sampled_distinct": 48
+          }
+        ],
+        "guard": [
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          }
+        ],
+        "trusted": [
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          }
+        ],
+        "native_guard": [
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          }
+        ]
+      }
+    },
+    {
+      "case": "tuple_records",
+      "n": 1152,
+      "distinct": 48,
+      "median_ms": {
+        "direct": 14.065417,
+        "grouped": 0.643208,
+        "full": 0.640958,
+        "public": 0.639791,
+        "guard": 0.764542,
+        "trusted": 0.644833,
+        "native_guard": 0.6535
+      },
+      "public_over_guard": 0.837,
+      "public_over_trusted": 0.992,
+      "public_over_native_guard": 0.979,
+      "routes": {
+        "public": {
+          "reuse": 7
+        },
+        "guard": {
+          "reuse": 7
+        },
+        "trusted": {
+          "reuse": 7
+        },
+        "native_guard": {
+          "reuse": 7
+        }
+      },
+      "samples_ns": {
+        "direct": [
+          13882209,
+          13490708,
+          14078667,
+          14065417,
+          14030750,
+          14203834,
+          14205250
+        ],
+        "grouped": [
+          675458,
+          621666,
+          623500,
+          643208,
+          743916,
+          641125,
+          651583
+        ],
+        "full": [
+          629250,
+          635792,
+          627916,
+          656250,
+          656625,
+          640958,
+          689125
+        ],
+        "public": [
+          639791,
+          609292,
+          606583,
+          708500,
+          641875,
+          636375,
+          648500
+        ],
+        "guard": [
+          720708,
+          720292,
+          719209,
+          764542,
+          766667,
+          935125,
+          866375
+        ],
+        "trusted": [
+          620542,
+          624625,
+          619959,
+          644833,
+          652000,
+          653375,
+          692333
+        ],
+        "native_guard": [
+          689125,
+          628084,
+          622625,
+          653500,
+          646458,
+          665166,
+          700917
+        ]
+      },
+      "stats": {
+        "public": [
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "sampled": 64,
+            "sampled_distinct": 48
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "sampled": 64,
+            "sampled_distinct": 48
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "sampled": 64,
+            "sampled_distinct": 48
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "sampled": 64,
+            "sampled_distinct": 48
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "sampled": 64,
+            "sampled_distinct": 48
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "sampled": 64,
+            "sampled_distinct": 48
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "sampled": 64,
+            "sampled_distinct": 48
+          }
+        ],
+        "guard": [
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          }
+        ],
+        "trusted": [
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          }
+        ],
+        "native_guard": [
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          },
+          {
+            "strategy": "reuse",
+            "inputs": 1152,
+            "evaluations": 48,
+            "probes": 144
+          }
+        ]
+      }
+    }
+  ]
+}
