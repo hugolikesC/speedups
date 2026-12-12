@@ -56,3 +56,18 @@ Use `--repeat` for the second seed. All implementations and input families inclu
 ## Frozen decision
 
 The [primary selection run](selection.json) chose [A](A/README.md) by the exact product rule. The geometric means against the fastest of six orders per case were 0.961103× for A and 0.960768× for B. This difference is too small to establish a reliable advantage. We [keep the choice](selected.json) for the other inputs without retuning.
+
+## How well did the selection transfer?
+
+The [decision](https://github.com/hugolikesC/speedups/commit/4126512f78da6542e5de04e3e5d46baef53f4710) preceded opening [reservations and transport](H/README.md) and [changes in rejection rates](O/README.md). Across the six batches A beat the original order in three on both runs. It lost to the best of the six fixed orders on each individual batch. A single fixed order for the entire set was slower in total, even when chosen with hindsight.
+
+The [short report](SUMMARY.md) interprets the totals. The [full results](RESULTS.md) link every measurement file, including the second selection seed and the source searches. The [independent audit](review/README.md) checks the recorded selection, seeded order and feasible counts of calls. The second eligibility suite also tries empty lists. All ten methods passed, so no entry was excluded by that extra check.
+
+~~~sh
+python3 -B benchmarks/filter-order/report.py
+python3 -B benchmarks/filter-order/review/check_audit.py
+PYTHONHASHSEED=280173 python3 -B benchmarks/filter-order/study.py --split final > final-local.json
+PYTHONHASHSEED=280173 python3 -B benchmarks/filter-order/study.py --split source --repeat > source-local.json
+~~~
+
+The report works offline without Git history. Regenerating the source input needs the named earlier commit locally. New timings can differ. Only the saved first selection run determines the locked choice.

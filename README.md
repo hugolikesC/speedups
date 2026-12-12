@@ -46,6 +46,10 @@ A [wider comparison](benchmarks/universal/README.md) chose an experimental metho
 
 [Stress tests of E and F](benchmarks/map-stress/SUMMARY.md) exposed severe slowdowns with colliding dictionary keys. On one constructed batch, E took 279 times as long as direct evaluation. Test key costs before using either method.
 
+## Reorder checks on new data
+
+If three independent checks must all pass, reject rows cheaply before doing expensive work. On 63,626 lines of Python, [automatic filter ordering](benchmarks/filter-order/SUMMARY.md) cut a search for long annotated function signatures from 20.02 ms to 5.29 ms. A fixed order that checked the length first took 4.83 ms. On six new synthetic batches, the automatic method beat the original order three times and the fastest fixed order per batch zero times in each of two runs. Its [total on the six](benchmarks/filter-order/RESULTS.md) was about 19% lower than sticking with the original order.
+
 ## Skip unchanged source files
 
 A [scan of 16 Git revisions](labs/history/SUMMARY.md) produced 6,454 Python file outlines. Reading everything and parsing each occurrence took 7.60 s. Caching by Git blob ID took 0.759 s. Reusing content and asking Git for changed paths in one batch took 0.548 s, including startup, lookups and complete output. Most files were unchanged. Once [both methods batched Git operations and reused results](labs/history/strong/README.md), skipping unchanged paths gave 1.095× on that history and 1.022× on an earlier history. In generated snapshots where every file changed, direct execution won the cheap line-count test.
