@@ -8,6 +8,7 @@ Start with [the most useful results](highlights.md) for measured improvements an
 
 - [Choosing when to reuse work](adaptive.md) tests one selector across unrelated workloads.
 - [Choosing when to share work on unfamiliar batches](../benchmarks/universal/SUMMARY.md) tests nine policies, including 18 selection batches and nine final batches.
+- [Does one policy beat seven fixed loops?](../benchmarks/confirmation/SUMMARY.md) follows a locked choice onto sixteen new batches and three versions of Python.
 - [How slow can reuse become?](../benchmarks/map-stress/SUMMARY.md) challenges methods E and F with expensive keys and exact hash collisions.
 - [Finding the limits of automatic reuse](../benchmarks/map-limits/REPORT.md) shows how fixed sampling and expensive keys can backfire.
 - [Capping the cost of very large keys](../benchmarks/map-guard/SUMMARY.md) compares a guarded prototype with the package and plain mapping.

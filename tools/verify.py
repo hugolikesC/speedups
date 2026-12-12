@@ -117,6 +117,8 @@ def main():
     run("benchmarks/changes/check.py")
     run("benchmarks/changes/trie/check.py")
     run("benchmarks/confirmation/check_cached.py")
+    run("benchmarks/confirmation/Q/check.py")
+    generated_report("benchmarks/confirmation", "report.py", "RESULTS.md")
     run("benchmarks/confirmation/validation/check.py")
     run("benchmarks/universal/check.py")
     run("benchmarks/universal/S/check.py")

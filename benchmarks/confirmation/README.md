@@ -82,3 +82,23 @@ Use `--stage confirmation` for these workloads or `--stage source` for the [earl
 Across [seed 149297](confirmation-315-149297.json) and [seed 864517](confirmation-315-864517.json), K scored **0.9223** against the best fixed control per case. In each run it beat both direct loops by more than 10% on eight batches out of sixteen. It beat the fastest of seven fixed methods on zero. The two seeds cover related instances of the same sixteen workloads.
 
 Over 32 observations, summing one median per case gives 30.006 ms for the faster direct loop per case, 27.492 ms for the best single fixed policy throughout (bulk), 18.297 ms for K and 17.426 ms when a different fixed policy can be chosen for each case with hindsight. K provided 1.64× the direct throughput on this mix and 1.50× the best single fixed policy. Its worst elapsed time was 1.42 times the faster direct loop. Three automatic methods were close in geometric score. Timing noise can change their ordering.
+
+## Repeat across interpreters
+
+The [plain-language summary](SUMMARY.md) and [full tables](RESULTS.md) include
+the two additional Python versions, developer data and four previously known
+source tasks. K's ratios of direct to selected totals on the new batches ranged
+from 1.51 to 1.65. All 96 observations favored the best fixed method chosen
+separately after each case. That choice can vary per workload and runtime.
+On the source tasks the same policy beat both direct loops on two tasks and
+lost on two in each run. The six runs reuse related data on a single host.
+
+~~~sh
+python3 -B benchmarks/confirmation/report.py
+python3 -B benchmarks/confirmation/Q/check.py
+~~~
+
+These commands read the repository files offline. The [report](report.py)
+checks the input hashes, method list, locked decision, seeds, timing schedule
+and agreement with the [independent auditor](validation/README.md). Raw files
+are linked next to each table.

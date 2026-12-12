@@ -21,6 +21,8 @@ Run these from a source checkout. The tables below link to raw measurements. Sev
 | Percentiles on arbitrary windows | `python3 -B benchmarks/ranges.py --numpy` | [Updated paths](ranges-v04.json) · [Original](ranges.json) |
 | Utilization from overlapping intervals | `python3 -B benchmarks/intervals.py --time-direct` | [Original interval index](intervals.json) |
 | Setup cost versus number of queries | `python3 -B benchmarks/interval_grid.py` | [Original query grid](interval_grid.json) |
+| Compare a locked batch policy with seven fixed methods | `python3 -B benchmarks/confirmation/report.py` | [Three Python versions](confirmation/RESULTS.md) · [Summary](confirmation/SUMMARY.md) |
+| Match the filter loop before reordering | `python3 -B benchmarks/filter-order/matched/report.py` | [Twelve fixed loops](filter-order/matched/RESULTS.md) |
 | Order three Boolean checks | `python3 -B benchmarks/filter-order/report.py` | [All rotations](filter-order/RESULTS.md) · [Summary](filter-order/SUMMARY.md) |
 | Bound work across eight file priorities | `python3 -B benchmarks/weighted-search/report.py` | [Results](weighted-search/RESULTS.md) · [Frozen plan](weighted-search/plan.json) |
 | Choose a time-window index as requests arrive | `python3 -B benchmarks/interval-transfer/check.py` | [Summary](interval-transfer/SUMMARY.md) · [Measurements](interval-transfer/sample.csv) |

@@ -47,6 +47,8 @@ A [wider comparison](benchmarks/universal/README.md) chose an experimental metho
 
 [Stress tests of E and F](benchmarks/map-stress/SUMMARY.md) exposed severe slowdowns with colliding dictionary keys. On one constructed batch, E took 279 times as long as direct evaluation. Test key costs before using either method.
 
+A [second test with seven fixed methods](benchmarks/confirmation/SUMMARY.md) locked a choice before opening sixteen more batches. Across two seeds on CPython 3.15, the selected method K took 18.30 ms in total. The better direct loop per batch took 30.01 ms and the best single fixed method took 27.49 ms. Picking the best fixed method separately per batch with hindsight took 17.43 ms. [Three Python versions](benchmarks/confirmation/RESULTS.md) show the same tradeoff.
+
 ## Reorder checks on new data
 
 If three independent checks must all pass, reject rows cheaply before doing expensive work. On 63,626 lines of Python, [automatic filter ordering](benchmarks/filter-order/SUMMARY.md) cut a search for long annotated function signatures from 20.02 ms to 5.29 ms. A fixed order that checked the length first took 4.83 ms. On six new synthetic batches, the automatic method beat the original order three times and the fastest fixed order per batch zero times in each of two runs. Its [total on the six](benchmarks/filter-order/RESULTS.md) was about 19% lower than sticking with the original order.
