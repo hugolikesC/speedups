@@ -100,6 +100,7 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 - [A complete JSON document after every change](../benchmarks/record-output/SUMMARY.md) · [Methods and results](../benchmarks/record-output/README.md)
 - [How far should an edit travel?](../benchmarks/graph-edits/SUMMARY.md) · [Methods and results](../benchmarks/graph-edits/README.md)
 - [The shortcut was in the reply](../benchmarks/pipeline/SUMMARY.md) · [Methods and results](../benchmarks/pipeline/README.md)
+- [Can yesterday's answer survive an edit?](../benchmarks/requests/SUMMARY.md) · [Methods and results](../benchmarks/requests/README.md)
 - [How far does the 223× result travel?](../labs/arithmetic/TRANSFER_SUMMARY.md)
 - [Exact minimum and maximum filters for image windows](../labs/image_windows/TRANSFER_SUMMARY.md)
 - [When a timetable change can skip route searches](../labs/replay/TRANSFER_SUMMARY.md)
