@@ -17,10 +17,10 @@ from typing import Generic, TypeVar, cast
 
 if __package__:
     from .fair import FairQueue
-    from .limits import Controller
+    from .limits import Controller, _deadline, _seconds
 else:
     from fair import FairQueue
-    from limits import Controller
+    from limits import Controller, _deadline, _seconds
 
 T = TypeVar("T")
 U = TypeVar("U")
@@ -32,13 +32,6 @@ def _positive(name: str, value: int) -> int:
     return value
 
 
-def _seconds(name: str, value: float, *, zero: bool = False) -> float:
-    if (type(value) not in (int, float) or not math.isfinite(value)
-            or value < 0 or (not zero and value == 0)):
-        raise ValueError(f"invalid {name} in seconds")
-    return float(value)
-
-
 class Throttled(Exception):
     """The operation was declined and it is safe to attempt it again.
 
@@ -48,7 +41,7 @@ class Throttled(Exception):
 
     def __init__(self, retry_after: float | None = None):
         self.retry_after = (None if retry_after is None
-                            else _seconds("retry_after", retry_after, zero=True))
+                            else _seconds("retry_after", retry_after, allow_zero=True))
         super().__init__(self.retry_after)
 
 
@@ -132,6 +125,14 @@ class _Entry(Generic[T, U]):
     attempts: int = 0
     ticket: int | None = None
     task: asyncio.Task[U] | None = None
+    stopping: bool = False
+
+    def stop(self) -> bool:
+        """A second cancellation would interrupt the first one's cleanup."""
+        if self.task is None or self.stopping:
+            return False
+        self.stopping = self.task.cancel()
+        return self.stopping
 
 
 class Pool(Generic[T, U]):
@@ -332,18 +333,43 @@ class Pool(Generic[T, U]):
         except asyncio.CancelledError as exc:
             # A worker can reuse one exception across jobs. Some event loops
             # return a different CancelledError at the task boundary. Detach
-            # the original traceback here, before either task or wait_for can
-            # retain the job frames, and propagate cancellation independently.
+            # the original traceback here before it can retain the job frames
+            # and propagate cancellation independently.
             BaseException.with_traceback(exc, None)
             raise asyncio.CancelledError() from None
 
     async def _attempt(self, entry: _Entry[T, U]) -> U:
         if entry.handle.cancelled():
             raise asyncio.CancelledError
-        work = self._invoke(entry.job)
         if self._timeout is None:
-            return await work
-        return await asyncio.wait_for(work, self._timeout)
+            return await self._invoke(entry.job)
+
+        # wait_for can return a value or propagate Throttled if the operation
+        # catches cancellation. Remember which deadline fired independently
+        # of the cleanup outcome. The attempt owns its slot until it exits.
+        expired = False
+        deadline = _deadline(self._loop.time(), self._timeout)
+
+        def expire():
+            nonlocal expired, timer
+            if self._loop.time() < deadline:  # Some timer loops wake slightly early.
+                timer = self._loop.call_at(deadline, expire)
+            else:
+                expired = not entry.handle.cancelled() and entry.stop()
+
+        timer = self._loop.call_at(deadline, expire)
+        try:
+            value = await self._invoke(entry.job)
+        except (asyncio.CancelledError, Exception) as exc:
+            if not expired:
+                raise
+            BaseException.with_traceback(exc, None)
+        else:
+            if not expired:
+                return value
+        finally:
+            timer.cancel()
+        raise asyncio.TimeoutError
 
     def _dispatch(self) -> None:
         while self._ready:
@@ -417,6 +443,10 @@ class Pool(Generic[T, U]):
                 if type(measured) is not int or not 0 <= measured <= entry.job.cost:
                     raise ValueError("actual_cost must be an integer within the reservation")
                 actual = measured
+            except asyncio.CancelledError as exc:
+                # A cancelled measurement future must not cancel the scheduler.
+                BaseException.with_traceback(exc, None)
+                status, value, error = 500, None, RuntimeError("actual_cost was cancelled")
             except Exception as exc:
                 status, value, error = 500, None, exc
         # A caught exception's traceback contains this frame and the pool.
@@ -428,7 +458,7 @@ class Pool(Generic[T, U]):
         now = self._loop.time()
         if not entry.handle.done():
             if cooldown is not None and entry.attempts < self.max_attempts:
-                heapq.heappush(self._delayed, (now + cooldown, key))
+                heapq.heappush(self._delayed, (_deadline(now, cooldown), key))
                 return
             if error is None:
                 self.stats.succeeded += 1
@@ -446,7 +476,7 @@ class Pool(Generic[T, U]):
             if entry is None:
                 continue
             if entry.task is not None:
-                entry.task.cancel()
+                entry.stop()
             else:
                 self._drop(key)
         while self._completed:
@@ -496,8 +526,8 @@ class Pool(Generic[T, U]):
             self._closing = True
             self._cancel_all()
             tasks = [e.task for e in self._entries.values() if e.task is not None]
-            for task in tasks:
-                task.cancel()
+            for entry in self._entries.values():
+                entry.stop()
             if tasks:
                 await asyncio.gather(*tasks, return_exceptions=True)
             for key, entry in list(self._entries.items()):

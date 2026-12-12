@@ -374,8 +374,25 @@ def lower_bound_ms(jobs: Iterable[Job], limits: Limits) -> int:
     return end - origin
 
 
+def _ratio(numerator, denominator):
+    """Keep rates numeric even if the quotient exceeds the float range."""
+    if not denominator:
+        return 0.0
+    try:
+        return numerator / denominator
+    except OverflowError:
+        # At this magnitude one float step already exceeds any fraction
+        # of a unit. Round the exact ratio to the nearest integer instead.
+        from fractions import Fraction
+        return round(Fraction(numerator, denominator))
+
+
 def metrics(runs: Iterable[Run]) -> dict:
-    """Nearest-rank tails per job, duration from first release, weighted rates."""
+    """Nearest-rank tails per job, duration from first release, weighted rates.
+
+    Rates and means use floats, or nearest integers on float overflow.
+    Counts, individual times and bounds always retain integer arithmetic.
+    """
     runs = list(runs)
     span = (max(r.end_ms for r in runs) - min(r.job.arrival_ms for r in runs)) if runs else 0
     jobs = len(runs)
@@ -386,11 +403,11 @@ def metrics(runs: Iterable[Run]) -> dict:
     result = {
         "makespan_ms": span,
         "jobs": jobs, "seats": seats, "work": work,
-        "jobs_per_s": jobs * 1000 / span if span else 0.0,
-        "seats_per_s": seats * 1000 / span if span else 0.0,
-        "work_per_s": work * 1000 / span if span else 0.0,
-        "mean_inflight": seat_ms / span if span else 0.0,
-        "mean_seat_wait_ms": weighted_wait / seats if seats else 0.0,
+        "jobs_per_s": _ratio(jobs * 1000, span),
+        "seats_per_s": _ratio(seats * 1000, span),
+        "work_per_s": _ratio(work * 1000, span),
+        "mean_inflight": _ratio(seat_ms, span),
+        "mean_seat_wait_ms": _ratio(weighted_wait, seats),
     }
     for name, values in (
         ("wait", sorted(r.start_ms - r.job.arrival_ms for r in runs)),

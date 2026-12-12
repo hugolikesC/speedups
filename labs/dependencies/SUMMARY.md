@@ -1,30 +1,32 @@
-# A 4.69× speedup on a pipeline with synthetic delays
+# A ready queue cut pipeline time from 482 ms to 103 ms
 
-A slow task should delay the jobs that need its output. In a graph with many branches, a scheduler that waits for an entire level to finish also delays unrelated work. A ready queue removes those extra waits while keeping a hard limit on the number of active workers.
+A slow job must delay its consumers. Unrelated jobs can also stall if the scheduler waits for a whole level to finish before starting the next. A ready queue removes that extra wait. As soon as a worker slot opens, any job with all its inputs available can start.
 
-## Where the time goes
+## Why the overlap matters
 
-Consider nine short stages in sequence. Each stage unlocks one independent long job. A final join needs all nine results. Each stage and the join take one tick. Each side job takes twelve. With nine workers, a level barrier turns the nine long jobs into a sequence, taking **110 ticks**. A ready queue launches a side job and the next stage together. The last branch starts at tick 9, ends at tick 21 and leaves one tick for the join. **22 ticks is optimal** because the longest path takes that long.
+Consider nine stages in sequence. Each stage takes one tick and releases a separate 12-tick job. A final one-tick join needs all nine results. A barrier between levels makes the long jobs run one after another, costing **110 ticks**. With nine workers and a ready queue, each stage can overlap earlier long jobs. The last long branch starts at tick 9, finishes at tick 21 and leaves one tick for the join. The longest chain requires all **22 ticks**, so no schedule can finish sooner.
 
-Those are exact results from a zero-overhead simulation. With four workers, at least one worker must handle three long jobs between the first stage and the join. That gives a tighter lower bound of 38 ticks. Prioritizing the longest remaining path reaches it. A first-in, first-out (FIFO) queue takes 40 ticks.
+These are exact results from a simulation with instant dispatch. With four workers, at least one worker must fit three long jobs between the first stage and the join. That raises the lower bound to 38 ticks. Starting the ready job with the longest estimated path remaining reaches 38. A first-in, first-out queue (FIFO) takes 40.
 
-## Measured latency
+## What the clock measured
 
-The wall-clock benchmark uses real asyncio tasks with synthetic waits of 4 ms per tick. Each job checks its inputs and the worker limit. A separate evaluator checks the ordered results. Five repetitions rotate the methods. A plain sequential loop uses the supplied topological order. The level baseline refills slots within each level using the same priority as the critical-path scheduler.
+The benchmark runs real asyncio tasks with synthetic waits of 4 ms per tick. Every worker checks its inputs and the concurrency limit. An independent evaluator checks the results in declaration order. Five repetitions rotate the methods. Even the barrier policy refills slots within a level and uses the same critical-path priority.
 
-On CPython 3.15.3 on macOS arm64, the nine-worker pipeline took a median **102.68 ms** with critical priority, **482.07 ms** with barriers and **101.72 ms** with FIFO. The 4.69× gain over barriers comes mainly from releasing jobs as soon as their inputs arrive. At four workers it took 158.04 ms versus 456.88 ms with barriers and 488.54 ms in the plain loop. The timing includes ordered recovery and setup. Creating the worker and planning took a median 0.145 ms in the nine-worker critical run.
+In one run on macOS arm64, nine workers took a median **102.68 ms** with critical priority, **482.07 ms** with barriers and **101.72 ms** with FIFO. The 4.69× gain over barriers came mainly from earlier release. At four workers, critical priority took 158.04 ms against 165.83 ms FIFO, 456.88 ms with barriers and 488.54 ms in a serial async loop. Timings include setup and ordered results. Worker creation and planning took a median 0.145 ms in the nine-worker critical run.
 
-There are costs. With misleading estimates, FIFO took 117.02 ms versus 135.21 ms for critical priority. For a zero-delay graph the plain loop took 1.00 ms versus 2.97 ms for critical priority. On a separate real workload compressing 12 chunks, a specialized two-thread pool took 13.306 ms and the general scheduler took 13.787 ms with the same pool. This comparison excludes one-time plan construction and pool warmup.
+With misleading estimates, FIFO took 117.02 ms versus 135.21 ms with critical priority. With zero delay, the direct async loop still yields at every job. It took 1.00 ms against 2.97 ms for critical priority. On a separate compression workload using 12 chunks and two threads, a specialized pool took 13.306 ms against 13.787 ms with critical priority. That test excludes building the plan and warming the pool.
 
-## Reducing work and memory
+## Doing less work
 
-The planner walks backwards to their prerequisites and uses stored declaration ranks to avoid scanning a large graph for a small selection. On a reused 1,921-task plan, selecting 16 jobs took 40.8 µs versus 122.9 µs for a reverse walk with linear filtering. Building the full plan first cost 6.499 ms. Requesting every sink skipped the walk entirely, taking 42.8 µs versus 625.5 µs for a walk that also reuses the plan. When all but one sink were selected, the planner was 11% slower than that reference.
+If only a few outputs matter, the planner traces their inputs backwards. On a reused 1,921-job plan, selecting 16 jobs took 40.8 µs against 122.9 µs for a reverse walk with linear filtering. Building the full plan cost 6.499 ms. Asking for every final output allows immediate reuse. Selecting all but one was 11% slower than the reference in that sample.
 
-When large intermediate buffers matter, the depth policy prioritizes newly ready consumers. In a separate test, 48 producers each created 64 KiB and a final join gathered ordered digests. With four slots and intermediate release enabled, peak traced Python allocation fell from 3.18 MB under critical priority to 0.30 MB under depth priority. This is a memory saving on that graph. It excludes untraced native memory.
+The [selection challenge](CHALLENGE.md) timed eight requests for 280 of 288 outputs on a prebuilt plan. Removing unused branches took 2.170 ms versus 3.480 ms for a full linear pass over the same topology. For four outputs on this 1,061-job graph, the original planner took 0.320 ms versus 2.880 ms for removal. These measurements cover selection alone.
+
+Memory can also guide the choice. With 48 producers returning 64 KiB each and four slots, giving newly ready consumers priority cut peak traced Python allocations from 3.18 MB to 0.30 MB. Both runs released intermediate values. The figures exclude the plan and untraced native memory.
 
 ## Reproduce
 
-Run from this directory with Python 3.10 or newer and the standard library. The commands use only local work.
+Run from this directory with Python 3.10 or newer and the standard library.
 
 ~~~sh
 python3 -B check.py
@@ -34,6 +36,7 @@ python3 -B timeline.py --limit 9 --witness pipeline
 python3 -B chunks.py --limit 2 --repeats 5
 python3 -B selection.py --repeats 12
 python3 -B memory.py
+python3 -B challenge.py
 ~~~
 
-See [the usage guide](README.md) for cancellation, error handling and ordered recovery, and [the proof](SCHEDULING.md) for the scheduling bound and its assumptions.
+See [the guide](README.md) for cancellation and recovery, and [the proof](SCHEDULING.md) for the scheduling bound and its assumptions.

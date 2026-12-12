@@ -156,6 +156,37 @@ class DispatchTests(unittest.TestCase):
         self.assertEqual([r.job.id for r in runs], [0, 2, 4, 1, 3, 5])
         self.assertEqual(metrics(runs)["makespan_ms"], horizon + 20)
 
+    def test_extreme_report_rates(self):
+        # A valid integer schedule can have a rate above the float range.
+        import json
+        if __package__:
+            from . import plan
+        else:
+            import plan
+
+        huge = 10**307
+        for duration in (1, 7):
+            limits = dict(window_ms=1, seats=1, work=huge, inflight=1)
+            row = dict(id="x", arrival_ms=0, duration_ms=duration, work=huge)
+            report = plan.schedule(dict(limits=limits, jobs=[row]))
+            self.assertTrue(report["optimal_makespan_proved"])
+            self.assertEqual(report["lower_bound_ms"], duration)
+            rate = report["metrics"]["work_per_s"]
+            self.assertIs(type(rate), int)
+            self.assertLessEqual(2 * abs(rate * duration - 1000 * huge), duration)
+            self.assertEqual(json.loads(json.dumps(report, allow_nan=False)), report)
+
+        seats = 10**310
+        jobs = [Job(1, 0, 1, 0, seats), Job(2, 0, 1, 0, seats)]
+        runs = simulate(jobs, Limits(1, seats, 0, seats), "fifo")
+        report = metrics(runs)
+        self.assertEqual(report["seats_per_s"], 1000 * seats)
+        self.assertEqual(report["mean_inflight"], seats)
+        self.assertIs(type(report["mean_seat_wait_ms"]), float)
+        self.assertEqual(report["mean_seat_wait_ms"], 0.5)
+        runs = simulate(jobs, Limits(2 * seats, seats, 0, seats), "fifo")
+        self.assertEqual(metrics(runs)["mean_seat_wait_ms"], seats)
+
     def test_metrics(self):
         jobs = [Job("x", 5, 20, 2, 2), Job("y", 5, 5, 3)]
         limits = Limits(10, 6, 10, 2)

@@ -248,31 +248,59 @@ def _names(seq: Iterable[str]) -> tuple[str, ...]:
     return names
 
 
+def _columns(rows, names):
+    """Return a row count and a reader for the requested columns."""
+    # Plain lists and tuples already hold all records. Gather references
+    # for just one column at a time without copying any row mappings.
+    if type(rows) in (list, tuple):
+        if not all(isinstance(row, Mapping) for row in rows):
+            raise TypeError("each row must be a mapping")
+
+        def read(name):
+            return [row.get(name) for row in rows]
+
+        return len(rows), read
+
+    # An iterator can refill a mapping or its backing store on each step.
+    # Capture just the requested values before advancing to the next row.
+    data = {name: [] for name in names}
+    n = 0
+    for n, row in enumerate(rows, 1):
+        if not isinstance(row, Mapping):
+            raise TypeError("each row must be a mapping")
+        for name, values in data.items():
+            values.append(row.get(name))
+    return n, data.__getitem__
+
+
 class Bulk:
     """Index reusable categories, numeric ranges, and optional Boolean tests."""
     @classmethod
     def from_rows(cls, rows: Iterable[Mapping], *, fields=(), metrics=(),
                   numbers=(), weight: str | None = None) -> Bulk:
-        rows = list(rows)
-        if not all(isinstance(row, Mapping) for row in rows):
-            raise TypeError("each row must be a mapping")
+        fields, metrics = _names(fields), _names(metrics)
+        numeric = list(_names(numbers))
+        if weight is not None:
+            _names([weight])
+            if weight not in numeric:
+                numeric.append(weight)
+        n, read = _columns(rows, (*fields, *metrics, *numeric))
         self = cls()
-        self.n = n = len(rows)
+        self.n = n
         self.universe = (1 << n) - 1
         self._fields, self._metrics, self._numbers = {}, {}, {}
-        for name in _names(fields):
+        for name in fields:
             postings = {}
-            for i, row in enumerate(rows):
-                postings.setdefault(_key(row.get(name)), []).append(i)
+            for i, value in enumerate(read(name)):
+                postings.setdefault(_key(value), []).append(i)
             # Keep rare keys sparse to avoid one full-length vector per ID.
             self._fields[name] = {
                 key: tuple(ids) if len(ids) * 256 < n else _mask(ids, n)
                 for key, ids in postings.items()
             }
-        for name in _names(metrics):
+        for name in metrics:
             yes, no = bytearray((n + 7) // 8), bytearray((n + 7) // 8)
-            for i, row in enumerate(rows):
-                x = row.get(name)
+            for i, x in enumerate(read(name)):
                 if x is None:
                     continue
                 if type(x) is not bool:
@@ -280,13 +308,8 @@ class Bulk:
                 (yes if x else no)[i >> 3] |= 1 << (i & 7)
             self._metrics[name] = Vote(n, int.from_bytes(yes, "little"),
                                       int.from_bytes(no, "little"))
-        numeric = list(_names(numbers))
-        if weight is not None:
-            _names([weight])
-            if weight not in numeric:
-                numeric.append(weight)
         for name in numeric:
-            self._numbers[name] = Numbers.from_values(row.get(name) for row in rows)
+            self._numbers[name] = Numbers.from_values(read(name))
         if weight is None:
             self.weight_planes = (self.universe,)
         else:

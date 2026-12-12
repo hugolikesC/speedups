@@ -15,11 +15,15 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import math
-import sys
 from bisect import bisect_left
 from collections.abc import Awaitable, Callable, Mapping, Sequence
 from dataclasses import dataclass
 from operator import itemgetter
+
+if __package__:
+    from .limits import _deadline, _time_value
+else:
+    from limits import _deadline, _time_value
 
 
 @dataclass(frozen=True, slots=True)
@@ -56,15 +60,12 @@ def _positive(value: int, name: str) -> int:
     return value
 
 
-def _finite(value: float) -> bool:
-    return type(value) in (int, float) and abs(value) <= sys.float_info.max
-
-
 def _seconds(value: float, name: str, *, positive: bool = False) -> float:
-    if not _finite(value) or value < 0 or (positive and value == 0):
+    value = _time_value(name, value)
+    if value < 0 or (positive and value == 0):
         bound = "positive" if positive else "nonnegative"
         raise ValueError(f"{name} must be finite and {bound}")
-    return float(value)
+    return value
 
 
 def _job_id(value: str) -> str:
@@ -105,13 +106,12 @@ class _Window:
         index = bisect_left(entries, required, lo=self._first, key=itemgetter(1))
         return _remaining(now, entries[index][0])
 
-    def charge(self, now: float, amount: int) -> None:
-        if self.limit is not None:
+    def expiry(self, now: float) -> float | None:
+        return None if self.limit is None else _deadline(now, self.seconds)
+
+    def charge(self, end: float | None, amount: int) -> None:
+        if end is not None:
             self._total += amount
-            # Preserve a positive window even near a coarse clock origin.
-            end = now + self.seconds
-            if end <= now:
-                end = math.nextafter(now, math.inf)
             self._entries.append((end, self._total))
 
 
@@ -196,10 +196,10 @@ class MockDevice:
     def _now(self) -> float:
         if self._clock is None:
             return asyncio.get_running_loop().time()
-        now = self._clock()
-        if not _finite(now) or now < self._last_time:
+        now = _time_value("clock", self._clock())
+        if now < self._last_time:
             raise ValueError("clock must be finite and monotonic")
-        self._last_time = float(now)
+        self._last_time = now
         return self._last_time
 
     def _delay(self, job: str, ordinal: int) -> float:
@@ -220,7 +220,6 @@ class MockDevice:
             raise TypeError("payload must be bytes")
         now = self._now()
         attempt = self.attempts.get(job_id, 0) + 1
-        self.attempts[job_id] = attempt
 
         # No await separates the checks and the reservations.
         limits: dict[str, float] = {}
@@ -234,6 +233,7 @@ class MockDevice:
             if self._maximum is not None and self.in_flight >= self._maximum:
                 limits["in_flight"] = _remaining(now, min(self._active.values()))
         if oversize or limits:
+            self.attempts[job_id] = attempt
             status = 413 if oversize else 429
             delay = None if oversize else max(limits.values())
             reason = "oversize" if oversize else "+".join(limits)
@@ -246,9 +246,15 @@ class MockDevice:
         latency = self._delay(job_id, ordinal)
         script = self._scripts.get(job_id, ())
         retry_after = script[ordinal] if ordinal < len(script) else None
+        # Check both windows before consuming a script entry or a charge.
+        operation_end = self._operations.expiry(now)
+        unit_end = self._units.expiry(now)
+        if not math.isfinite(now + latency):
+            raise ValueError("unrepresentable completion time")
+        self.attempts[job_id] = attempt
         self._ordinals[job_id] = ordinal + 1
-        self._operations.charge(now, 1)
-        self._units.charge(now, cost)
+        self._operations.charge(operation_end, 1)
+        self._units.charge(unit_end, cost)
         self.admitted += 1
         self.reserved_units += cost
         key = (job_id, attempt)

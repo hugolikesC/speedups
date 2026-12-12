@@ -61,11 +61,22 @@ def _copy(value: JSON) -> JSON:
 def _same(a: JSON, b: JSON) -> bool:
     if type(a) is not type(b):
         return False
+    # The snapshot a is finite. Recurse once per level, without an extra
+    # generator frame that could reject a depth already accepted by _copy.
     if type(a) is dict:
-        return (all(type(k) is str for k in b) and a.keys() == b.keys()
-                and all(_same(a[k], b[k]) for k in a))
+        if len(a) != len(b):
+            return False
+        for key, value in b.items():
+            if type(key) is not str or key not in a or not _same(a[key], value):
+                return False
+        return True
     if type(a) is list:
-        return len(a) == len(b) and all(_same(x, y) for x, y in zip(a, b))
+        if len(a) != len(b):
+            return False
+        for x, y in zip(a, b):
+            if not _same(x, y):
+                return False
+        return True
     if type(a) is float:
         return a.hex() == b.hex()
     return a == b

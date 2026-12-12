@@ -10,9 +10,9 @@ import random
 import sys
 
 if __package__:
-    from .topk import Cut, FixedSubset, Records, main
+    from .topk import Cut, FixedSubset, Records, Scores, main
 else:
-    from topk import Cut, FixedSubset, Records, main
+    from topk import Cut, FixedSubset, Records, Scores, main
 
 queries = 0
 matrices = 0
@@ -60,6 +60,25 @@ def check_query(scores, expected, k, eligible, ranked=None):
     expect(ranked.topk(k, eligible) == result, "ranked strict mismatch")
     expect(ranked.topk(k, eligible, ties=True) == expanded, "ranked ties mismatch")
     queries += 1
+
+
+def plane_snapshot():
+    planes = [(1, 1)]
+    scores = Scores(3, 0, planes)
+    ranked = scores.ranked()
+    expect(ranked.cut(1) == Cut(1, 0, 1, 1), "initial indexed cut mismatch")
+    planes[0] = (1, 2)
+    expect([scores.score(i) for i in range(2)] == [1, 0], "caller replaced a plane")
+    check_query(scores, [1, 0], 1, None, ranked)
+    planes.clear()
+    check_query(scores, [1, 0], 1, None)
+
+    # A caller can also supply a mutable pair with the same two integers.
+    pair = [1, 3]
+    tied = Scores(7, -2, [pair])
+    ranked = tied.ranked()
+    pair[1] = 4
+    check_query(tied, [-1, -1, -2], 1, None, ranked)
 
 
 def check_matrix(rows, width):
@@ -183,6 +202,7 @@ def errors():
 
 
 if __name__ == "__main__":
+    plane_snapshot()
     exhaustive()
     boundaries()
     errors()

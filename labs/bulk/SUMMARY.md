@@ -1,35 +1,37 @@
-# Counting and scoring many groups of records
+# Counting and weighing records across many filters
 
-Suppose 32 yes-or-no columns describe a set of records. A filter requires some columns to be true and others false. For each filter, you need the number of matching records and their combined weight, both overall and inside several overlapping groups. The challenge is to answer a new batch of filters without repeatedly visiting every row or rebuilding the data.
+Here, rows have 32 yes-or-no fields. Each filter lists fields that must be true and others that must be false. The result gives a count and a weight sum for all matches and for matches in each of several overlapping groups. The useful workload is a stream of new questions about the same records.
 
-In the strongest weighted example, **96 new filters over 32,771 records took 901 microseconds of CPU time** with the optional C++17 implementation. The Python reference took 14,265 microseconds. That is a **15.83× speedup after preparation**. The reference already used integer bit masks and population counts, so both implementations benefited from processing many records at once.
+**On 32,771 records, a fresh batch of 96 filters took 901 microseconds of CPU time in C++17 and 14,265 in Python.** That is a 15.83× speedup with both indexes prepared. The filters each required three fields and excluded eight. There were two overlapping groups in addition to the full collection, giving 288 count and sum pairs. The weights occupied 24 bit planes.
 
-These are measured CPU times on deterministic synthetic data. Both implementations computed the actual answers. The reported gain concerns execution time. Packing the native input used 382,880 additional bytes in this example.
+Both implementations ran on deterministic synthetic data. The Python reference already used packed integers, intersections and population counts. The native scan used 382,880 additional bytes of packed input in this example. Output arrays and Python objects cost extra.
 
-## Where the time goes
+## How it works
 
-Store each Boolean column as a bit mask, with one bit per record. Intersection implements all the requirements of a filter. Store integer weights by bit position too. To get the total weight of selected records, count the selected bits in each weight plane, multiply by that plane's power of two and add. The calculation is exact.
+Store each field as a mask with one bit per row. A required field contributes its mask. An excluded field contributes the complement within the row universe. Their intersection selects the matching records. An empty filter selects every row.
 
-The native implementation processes all filters in a single call. It intersects columns in blocks of at most 64 machine words and reuses that selection across groups. Dense blocks are counted one plane at a time. For a sparse selection the scan visits only nonempty words when adding the weights. The fastest case used 24 weight planes, three required columns and eight exclusions. With that many conditions, most words contribute nothing.
+A weight plane marks all rows where a particular binary digit of the weight is one. To sum the weights of a selection, intersect it with each plane, count the set bits and multiply by that digit’s place value. A plane set on every row contributes a constant times the count. Switching the order of summation gives the exact integer total.
 
-## When the setup pays
+The native scan takes one call per batch. It works in blocks of up to 64 words of 64 bits, reusing each filter result across groups. For dense selections it counts contiguous words plane by plane. With at least two variable planes and at most one selected row per 24 words in a block, it skips empty words when summing. This matters when many conditions must hold at once.
 
-The [measurements](native/native.tsv) use seven trials on arm64 with CPython 3.15.3 and Apple Clang 21.0.0. These medians are in CPU microseconds. The fresh batch differs from the filters supplied during setup. Both paths check the new indices and return Python tuples. No previously computed answers are reused.
+## When preparation pays
+
+The [recorded measurements](native/native.tsv) give median CPU microseconds over seven trials on arm64 with CPython 3.15.3 and Apple Clang 21.0.0. Packing is the one-time extra work for the native backend. The two query columns use a fresh batch. Both paths validate its column indices and return Python tuples.
 
 | Case | Rows | Filters | Packing | Python | Native |
-|---|---:|---:|---:|---:|---:|
-| Sparse, 24 weight planes | 32,771 | 96 | 1,352 | 14,265 | 901 |
-| Dense, 12 weight planes | 8,192 | 128 | 753 | 3,405 | 451 |
+|---|---|---|---|---|---|
+| Rare matches, 24 weight planes | 32,771 | 96 | 1,352 | 14,265 | 901 |
+| Dense matches, 12 weight planes | 8,192 | 128 | 753 | 3,405 | 451 |
 | Unit weights | 4,096 | 192 | 652 | 478 | 286 |
-| Tiny, unit weights | 64 | 4 | 350 | 4.13 | 11.39 |
+| Tiny, unit weights | 64 | 4 | 350 | 4.125 | 11.391 |
 
-Adding packing to one fresh batch gives 2,253 microseconds in the first case, about **6.33× faster** than Python alone. With 4,096 unit-weight records, about four batches were needed to repay packing. The tiny case was slower even after setup. Compilation, initial library loading, synthetic data generation and construction of the common Python masks are outside these estimates. Timings vary by machine and selection density.
+For the rare filters, adding the packing and query medians gives 2,253 microseconds, about 6.33× faster than Python alone. The unit-weight case with 4,096 rows needs about four batches to recover packing. On 64 rows, Python won even after preparation. These estimates exclude compilation, initial library loading, data generation and building the common Python masks. Local hardware and filter density affect the crossover.
 
-Weights must be nonnegative. The native binding rejects total weight above 2⁶⁴ − 1. The Python fallback uses arbitrary-precision integers. A separate row-by-row oracle checked 33,351 count and sum pairs per implementation, including empty inputs, overlapping groups, word boundaries and the largest permitted total.
+Weights must be nonnegative. The native binding checks that the sum over all rows is at most 2⁶⁴ − 1. The Python path supports larger integers. A direct row oracle checked 33,351 count and sum pairs per implementation, including word boundaries, overlapping groups and the maximum allowed total.
 
 ## Reproduce
 
-From this directory, use Python 3.10 or later and a C++17 compiler on macOS or Linux.
+Use Python 3.10 or later. The optional native comparison needs a C++17 compiler on macOS or Linux.
 
 ~~~sh
 python3 -B check.py
@@ -42,4 +44,4 @@ python3 -B check.py "$out/bitgroups.so"
 python3 -B bench.py "$out/bitgroups.so" --trials 7
 ~~~
 
-For numeric intervals or rules such as “at least three of five checks passed”, see the [Python examples](README.md). The standard-library range index answered 48 broad, changing queries in 994 microseconds against 8,248 for sorted row scans and 1,593 for sorted bitsets. On narrow intervals, binary search plus a short scan won.
+For numeric ranges and threshold rules see the [Python examples](README.md). The sorted range index benefits broad intervals, while binary search followed by a short scan won on narrow ones.

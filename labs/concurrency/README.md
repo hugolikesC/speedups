@@ -11,7 +11,7 @@ Everything here uses the Python 3.10+ standard library. The checks and benchmark
 ```sh
 python3 -B check.py
 python3 -B bench.py
-python3 -B bench.py --mode virtual --max-attempts 8
+python3 -B bench.py --mode virtual --max-attempts 12
 python3 -B bench.py --mode contention --jobs 96 --repeats 9 --max-attempts 12 --seed 17 --json
 python3 -B bench.py --mode setup --jobs 256 --repeats 5 --json
 python3 -B bench.py --mode lookup --json
@@ -58,13 +58,13 @@ asyncio.run(main())
 
 ## Limits, fairness and retry behavior
 
-[Controller](limits.py) takes independent optional limits `operations` and `units`. With both omitted it only enforces the concurrency limit and cooldown. The default `window` is 60 seconds and `unit_window` defaults to the same duration. A charge expires at its admission timestamp plus its window length. Quotas count dispatch times on the local monotonic clock. Actual arrival times at a resource can differ.
+[Controller](limits.py) takes independent optional limits `operations` and `units`. With both omitted it only enforces the concurrency limit and cooldown. The default `window` is 60 seconds and `unit_window` defaults to the same duration. A charge expires at its admission timestamp plus its window length. The controller rounds a deadline up to the first representable time that covers the requested duration. Clock readings and durations must be finite and exactly representable as Python floats. An unusable deadline raises `ValueError` before charging or closing a ticket. Quotas count dispatch times on the local monotonic clock. Actual arrival times at a resource can differ.
 
 With `adaptive=True`, after a group of successes equal to the current concurrency limit the controller adds one slot, up to `maximum`. Optional `slow_start=True` initially adds one per success. The first throttle halves the limit with a minimum of one. Older in-flight attempts can extend the shared cooldown but cannot cause repeated cuts or grant stale growth credit. After a cut the controller uses additive growth. A lower limit affects future admissions and does not interrupt active jobs. With `adaptive=False` the width stays at `initial`.
 
 * Raise `Throttled(retry_after=0.25)` only if repeating the operation is safe. The duration is in seconds from receipt. The pool waits at least that long and applies a shared exponential delay starting at `retry_delay`, doubling on consecutive declines for that job. `retry_cap` caps the local delay only. A longer explicit delay still wins. The controller also honors a final decline even when the job has exhausted `max_attempts`, which includes the first attempt.
-* A delayed retry holds storage and releases its running slot. It rejoins its tenant's queue when due. All attempts are charged. A successful operation can report lower measured usage via `Pool(..., actual_cost=lambda job, value: len(value))`. Only unexpired reserved units can be refunded. A bad measurement fails the job without replay or refund. `stats.charged_units` counts gross reservations.
-* Ordinary exceptions and optional per-attempt `timeout` are terminal. A cooperative operation may need more time to clean up after a timeout. A cancelled handle raises `asyncio.CancelledError`. The pool detaches the caught exception's top-level traceback to avoid retaining earlier payloads, especially with reused exceptions. Capture diagnostic traces inside the operation if needed. Caller-held payloads, exception attributes and chains can retain memory.
+* A delayed retry holds storage and releases its running slot. It rejoins its tenant's queue when due. All attempts are charged. A successful operation can report lower measured usage via `Pool(..., actual_cost=lambda job, value: len(value))`. Only unexpired reserved units can be refunded. A bad measurement fails the job without replay or refund. A cancelled measurement produces a per-job `RuntimeError` and other jobs continue. `stats.charged_units` counts gross reservations.
+* Ordinary exceptions and optional per-attempt `timeout` are terminal. A cooperative operation may need more time to clean up after a timeout. When the deadline fires, the pool requests cancellation once and keeps the slot until cleanup finishes. Even if cleanup returns a value or signals throttling, the timed-out attempt ends with `asyncio.TimeoutError`. A cancelled handle raises `asyncio.CancelledError`. The pool detaches the caught exception's top-level traceback to avoid retaining earlier payloads, especially with reused exceptions. Capture diagnostic traces inside the operation if needed. Caller-held payloads, exception attributes and chains can retain memory.
 * [FairQueue](fair.py) rotates among admitted tenants. Each tenant has a FIFO queue and gets up to its positive integer weight in dispatches per turn. Set `weights={"batch": 1, "interactive": 3}` for a 1 to 3 split while both lanes stay backlogged and fit. The split counts jobs, regardless of cost. A head too large for the remaining budget can be passed by later tenants up to `max_bypass` times. At that point it blocks later turns until it fits or is cancelled. This limits starvation at the expense of occasional idle capacity. It cannot prioritize work still outside the pool.
 
 ## Reproducible comparisons
@@ -87,7 +87,7 @@ The following values are **virtual elapsed milliseconds** for a complete 96-job 
 | 10 starts per 62.5 ms and 23 units per 78.125 ms | 1882.00 | 919.12 | 789.15 | 804.78 | 804.78 | — |
 | Hidden five-operation ceiling | 1882.00 | 1041.17 | 2054.13 | 470.45 | 489.81 | 387.24 |
 
-On the hidden ceiling, `workers4` and `fixed4` each took 479.24 virtual ms. Giving `workers5` the precise ceiling yielded 387.24 virtual ms. Adaptive scheduling reduced declines from 95 with ordinary workers to five. Knowing the ceiling in advance was faster still. On the open device, starting all 16 workers immediately was fastest. Under the two rolling budgets, fixed admission avoided all 190 declines seen by the independent workers. Lowering the attempt cap can leave jobs unfinished. The benchmark reports both successful and total jobs and suppresses the relative time ratio for incomplete batches.
+On the hidden ceiling, `workers4` and `fixed4` each took 479.24 virtual ms. Giving `workers5` the precise ceiling yielded 387.24 virtual ms. Adaptive scheduling reduced declines from 95 with ordinary workers to five. Knowing the ceiling in advance was faster still. On the open device, starting all 16 workers immediately was fastest. Under the two rolling budgets, fixed admission avoided all 190 declines seen by the independent workers. For a run with incomplete batches, try `python3 -B bench.py --mode virtual --max-attempts 8`. The benchmark reports both successful and total jobs and suppresses the relative time ratio for incomplete batches.
 
 ### Measured local time
 

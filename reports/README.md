@@ -15,14 +15,14 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 ## Standalone experiments
 
 - [Testing a rounding tolerance with 64 low bits](../labs/arithmetic/SUMMARY.md) · [Code and commands](../labs/arithmetic/README.md)
-- [Counting and scoring many groups of records](../labs/bulk/SUMMARY.md) · [Code and commands](../labs/bulk/README.md)
+- [Counting and weighing records across many filters](../labs/bulk/SUMMARY.md) · [Code and commands](../labs/bulk/README.md)
 - [Find records without storing every line position](../labs/byte_scan/SUMMARY.md) · [Code and commands](../labs/byte_scan/README.md)
 - [Cascade makes repeated queries cheaper on a fixed table](../labs/cascade/SUMMARY.md) · [Code and commands](../labs/cascade/README.md)
 - [Advancing a simulation without replaying every step](../labs/clock/SUMMARY.md) · [Code and commands](../labs/clock/README.md)
-- [Choosing how many I/O jobs to run at once](../labs/concurrency/SUMMARY.md) · [Code and commands](../labs/concurrency/README.md)
+- [How many I/O jobs should run at once?](../labs/concurrency/SUMMARY.md) · [Code and commands](../labs/concurrency/README.md)
 - [A faster way to answer route questions](../labs/connectivity/SUMMARY.md) · [Code and commands](../labs/connectivity/README.md)
 - [Sending the changes to a document](../labs/delta/SUMMARY.md) · [Code and commands](../labs/delta/README.md)
-- [A 4.69× speedup on a pipeline with synthetic delays](../labs/dependencies/SUMMARY.md) · [Code and commands](../labs/dependencies/README.md)
+- [A ready queue cut pipeline time from 482 ms to 103 ms](../labs/dependencies/SUMMARY.md) · [Code and commands](../labs/dependencies/README.md)
 - [Reuse Unicode records when a document changes](../labs/documents/SUMMARY.md) · [Code and commands](../labs/documents/README.md)
 - [Faster exact spelling and catalog searches](../labs/edit_search/SUMMARY.md) · [Code and commands](../labs/edit_search/README.md)
 - [Choosing exact thresholds for a changing inspection queue](../labs/evaluation/SUMMARY.md) · [Code and commands](../labs/evaluation/README.md)

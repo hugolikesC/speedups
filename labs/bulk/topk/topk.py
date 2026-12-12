@@ -112,7 +112,8 @@ class Scores:
     def __init__(self, universe: int, offset: int, planes: list[tuple[int, int]]):
         self._all = universe
         self._offset = offset
-        self._planes = planes
+        # Keep direct queries consistent with cached rankings after caller edits.
+        self._planes = tuple(map(tuple, planes))
 
     def _eligible(self, eligible: int | None) -> int:
         if eligible is None:

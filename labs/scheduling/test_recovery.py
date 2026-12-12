@@ -90,6 +90,36 @@ class RecoveryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             recover([1, 2], lambda ids, attempt: [(1, attempt)])
 
+    def test_deep_replay_and_conflict_at_copyable_depth(self):
+        for kind in ("list", "object"):
+            def nested(value, depth):
+                for _ in range(depth):
+                    value = [value] if kind == "list" else {"k": value}
+                return value
+
+            # Older Python versions use an extra frame per comprehension.
+            # Only require replay for a depth that a single reply accepts.
+            depth = 550
+            while depth:
+                first = nested(0.0, depth)
+                try:
+                    recover([1], lambda *_: [(1, first)])
+                except ValueError as exc:
+                    if not isinstance(exc.__cause__, RecursionError):
+                        raise
+                    depth //= 2
+                else:
+                    break
+            self.assertGreater(depth, 0)
+            with self.subTest(kind=kind, case="matching"):
+                reply = nested(0.0, depth)
+                result = recover([1], lambda *_: [(1, first), (1, reply)])
+                self.assertEqual(result.duplicates, 1)
+            with self.subTest(kind=kind, case="conflict"):
+                conflict = nested(-0.0, depth)
+                with self.assertRaisesRegex(ValueError, "conflicting responses"):
+                    recover([1], lambda *_: [(1, first), (1, conflict)])
+
     def test_strict_json_and_snapshots(self):
         cyclic = []
         cyclic.append(cyclic)

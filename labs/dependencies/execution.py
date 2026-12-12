@@ -166,6 +166,9 @@ class _Run:
             except asyncio.CancelledError:
                 interrupted = True
         if interrupted:
+            # A saved cancellation traceback would otherwise retain both
+            # the last task and all results collected while draining.
+            del task, cleanup
             raise asyncio.CancelledError
 
     def _spent(self, parent: str) -> bool:
@@ -192,6 +195,7 @@ class _Run:
         try:
             value = await self.worker(name, inputs)
             if timer is not None and self.interrupts.get(task) == "timeout":
+                del value  # The timeout traceback outlives this discarded result.
                 raise asyncio.TimeoutError(f"job {name!r} exceeded its timeout")
             return value
         except asyncio.CancelledError as exc:
@@ -301,7 +305,15 @@ class _Run:
                         self.states.setdefault(name, "cancelled")
                     break
         except BaseException:
-            await self._cancel_and_join()
+            try:
+                await self._cancel_and_join()
+            finally:
+                # A propagated traceback can keep this executor alive. No
+                # report will collect settled or still-unclaimed results.
+                self.values.clear()
+                self.errors.clear()
+                self.running.clear()
+                self.interrupts.clear()
             raise
 
         if len(self.states) != len(self.plan.nodes):
@@ -314,8 +326,12 @@ class _Run:
 
         # A fail-fast stop can leave some inputs unclaimed.
         retained = None if self.keep_intermediates else set(self.result_names)
+        report_values = ordered(self.values, retained)
+        # A failed task's traceback can retain this executor. Drop inputs
+        # left without consumers on fail-fast after copying the outputs.
+        self.values.clear()
         return Report(
-            ordered(self.values, retained),
+            report_values,
             ordered(self.errors),
             ordered(self.states),
             tuple(self.order),

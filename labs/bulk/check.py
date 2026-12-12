@@ -8,6 +8,7 @@ from pathlib import Path
 from random import Random
 import subprocess
 import sys
+from types import MappingProxyType
 
 if __package__:
     from . import bench, bench_facets, score
@@ -142,6 +143,39 @@ def weighted():
     idx = Bulk.from_rows([{"w": 0}, {"w": 0}], weight="w")
     check(idx.summarize(Vote(2, 1, 2)).weight == (0, 0, 0), "all zero weights")
     return count
+
+
+def _refill(records, proxy=False):
+    """Simulate a reader reusing one row buffer, optionally through a view."""
+    buffer = {}
+    row = MappingProxyType(buffer) if proxy else buffer
+    for record in records:
+        buffer.clear()
+        buffer.update(record)
+        yield row
+
+
+def streamed_rows():
+    records = [dict(tag=True, flag=True, delta=-7, w=1),
+               dict(tag=1, flag=False, delta=3, w=3), dict(w=5)]
+
+    class Reader(list):
+        def __iter__(self):
+            return _refill(super().__iter__(), proxy=True)
+
+    for source in (records, tuple(records), _refill(records),
+                   _refill(records, proxy=True), Reader(records)):
+        idx = Bulk.from_rows(source, fields=iter(["tag", "flag"]), metrics=["flag"],
+                             numbers=iter(["delta", "w"]), weight="w")
+        check(idx.n == 3 and idx.universe == 7, "stream length")
+        check([idx.match("tag", x) for x in (True, 1, None)] == [1, 2, 4],
+              "streamed categories")
+        check(idx.match("flag", False) == 2, "category also read as a metric")
+        check(idx.number("delta").between() == 3 and idx.number("delta").total(7) == -4,
+              "streamed signed numbers")
+        check(idx.summarize(idx.metric("flag")) == ((1, 1, 1), (1, 3, 5)),
+              "streamed metric and weights")
+    check(Bulk.from_rows(_refill(records)).n == 3, "stream without requested columns")
 
 
 def fixtures():
@@ -331,6 +365,11 @@ def invalid():
         lambda: Bulk.from_rows([{"x": -1}], weight="x"), lambda: Bulk.from_rows([{}], weight="x"),
         lambda: Bulk.from_rows([{"x": True}], weight="x"),
         lambda: Bulk.from_rows([{"x": []}], fields=["x"]),
+        lambda: Bulk.from_rows(iter([{}, 3])),
+        lambda: Bulk.from_rows(_refill([{"x": 0}, {"x": True}]), metrics=["x"]),
+        lambda: Bulk.from_rows(_refill([{"x": []}, {"x": "ok"}]), fields=["x"]),
+        lambda: Bulk.from_rows(_refill([{}, {"w": 1}]), weight="w"),
+        lambda: Bulk.from_rows(_refill([{"w": -1}, {"w": 1}]), weight="w"),
         lambda: Bulk.from_rows([], fields=["id", "id"]),
         lambda: Numbers.from_values([None, 3.5]), lambda: Numbers(2, 1, 0, (2,)),
         lambda: list(positions(-1)), lambda: list(score.read_lines(['{"x":1,"x":2}'])),
@@ -353,6 +392,8 @@ def main():
     print("Three-valued threshold decisions", flags())
     print("Signed interval and total checks", numbers())
     print("Exact reports", weighted())
+    streamed_rows()
+    print("Streamed and reused mappings passed")
     fixtures()
     print("Example and nested expressions passed")
     print("Independent benchmark comparisons", benchmark_oracles())

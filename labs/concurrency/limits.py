@@ -20,21 +20,44 @@ def _count(name: str, value: int, minimum: int = 1) -> int:
     return value
 
 
+def _time_value(name: str, value: float) -> float:
+    """Accept finite binary64 times, including exactly representable integers."""
+    if type(value) is float and math.isfinite(value):
+        return value
+    if type(value) is int and abs(value) <= sys.float_info.max:
+        converted = float(value)
+        if converted == value:
+            return converted
+    raise ValueError(f"{name} must be exactly representable as a finite float")
+
+
 def _seconds(name: str, value: float, *, allow_zero: bool = False) -> float:
-    if (
-        type(value) not in (int, float)
-        or not math.isfinite(value)
-        or value < 0
-        or (value == 0 and not allow_zero)
-    ):
+    value = _time_value(name, value)
+    if value < 0 or (value == 0 and not allow_zero):
         raise ValueError(f"invalid {name} in seconds")
-    return float(value)
+    return value
 
 
 def _deadline(now: float, duration: float) -> float:
-    # A clock with a large origin can round a small positive window to zero.
-    end = now + duration
-    return math.nextafter(now, math.inf) if duration > 0 and end <= now else end
+    """Least upward-rounded timestamp, requiring a finite usable wait."""
+    if type(now) is not float:
+        now = _time_value("clock", now)
+    if type(duration) is not float:
+        duration = _time_value("duration", duration)
+    if duration < 0:
+        raise ValueError("duration must be nonnegative")
+    # FastTwoSum. Subtract the larger-magnitude operand first. If the
+    # recovered smaller operand is short, addition rounded down.
+    large, small = (now, duration) if abs(now) >= duration else (duration, now)
+    end = large + small
+    if end - large < small:
+        end = math.nextafter(end, math.inf)
+    if not math.isfinite(end):
+        raise ValueError("deadline exceeds the finite clock range")
+    # A negative origin can put a finite deadline beyond a finite wait.
+    if now < 0 and (not math.isfinite(end - now) or now + sys.float_info.max < end):
+        raise ValueError("wait exceeds the finite clock range")
+    return end
 
 
 @dataclass(slots=True)
@@ -150,6 +173,11 @@ class Controller:
     the single-operation ceiling is sys.maxsize. Reservations must be positive
     integers no greater than the single-operation ceiling.
 
+    Clock readings and durations must have exact finite float representations.
+    Deadlines round upward to the next representable timestamp when needed.
+    A nonfinite deadline or wait raises ValueError before any reservation,
+    refund or ticket closure.
+
     With adaptive=True, each group of limit successes earns one extra slot,
     capped at maximum. Setting slow_start=True adds a slot for each success
     until the first 429. The first 429 in each wave halves the slot limit,
@@ -220,12 +248,16 @@ class Controller:
         with self._lock:
             return len(self._active)
 
-    def _refresh(self) -> float:
-        now = self._clock()
-        if not math.isfinite(now) or now < self._last:
+    def _now(self) -> float:
+        now = _time_value("clock", self._clock())
+        if now < self._last:
             raise ValueError("clock must be finite and nondecreasing")
+        return now
+
+    def _refresh(self, now: float | None = None) -> float:
+        if now is None:
+            now = self._now()
         self._last = now
-        # A charge made at t exits the window exactly at t + window.
         if self._expiries is not None:
             while self._expiries and self._expiries[0] <= now:
                 self._expiries.popleft()
@@ -277,14 +309,16 @@ class Controller:
         """Charge one attempt and reserve its work unit ceiling if capacity allows."""
         self._check(cost)
         with self._lock:
-            now = self._refresh()
-            if cost > self._available(now):
+            now = self._now()
+            # Validate both deadlines before changing either ledger.
+            op_end = _deadline(now, self._window) if self._expiries is not None else 0.0
+            unit_end = _deadline(now, self._unit_window) if self._charges is not None else 0.0
+            if cost > self._available(self._refresh(now)):
                 return None
-            charge = _Reservation(0.0, cost, self._wave)
+            charge = _Reservation(unit_end, cost, self._wave)
             if self._expiries is not None:
-                self._expiries.append(_deadline(now, self._window))
+                self._expiries.append(op_end)
             if self._charges is not None:
-                charge.expires = _deadline(now, self._unit_window)
                 self._charges.append(charge)
             self._ticket += 1
             self._active[self._ticket] = charge
@@ -315,7 +349,10 @@ class Controller:
             charge = self._active[ticket]
             if actual is not None and _count("actual", actual, 0) > charge.cost:
                 raise ValueError("actual usage exceeds reservation")
-            now = self._refresh()
+            now = self._now()
+            if status == 429:
+                cooldown = _deadline(now, 1.0 if retry_after is None else retry_after)
+            self._refresh(now)
             del self._active[ticket]
             if (
                 self._charges is not None
@@ -326,8 +363,7 @@ class Controller:
                 self._charges.reconcile(charge, actual)
 
             if status == 429:
-                seconds = 1.0 if retry_after is None else retry_after
-                self._cooldown = max(self._cooldown, _deadline(now, seconds))
+                self._cooldown = max(self._cooldown, cooldown)
             # Every ticket outstanding at a cut belongs to the old wave.
             # Late replies still extend the cooldown but cannot change slots.
             if not self._adaptive or charge.wave != self._wave:

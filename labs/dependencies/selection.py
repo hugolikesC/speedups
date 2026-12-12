@@ -56,6 +56,20 @@ def timed(fn, *args):
 
 
 def compare(plan, targets, repeats):
+    # Independently propagate demand and priority outside the timed region.
+    # A partial request can retain the longest branch, including on ties.
+    if isinstance(targets, (str, bytes)):
+        raise TypeError("supply an iterable of targets")
+    targets = tuple(targets)
+    wanted = set(targets)
+    expected = {}
+    for name in reversed(plan.order):
+        scores = [expected[c] for c in plan.children[name] if c in expected]
+        if scores or name in wanted:
+            expected[name] = plan.nodes[name].duration
+            if scores:
+                expected[name] += max(scores)
+
     methods = (scan, scan_reuse, Plan.for_targets)
     times = {fn: [] for fn in methods}
     for i in range(repeats):
@@ -65,17 +79,14 @@ def compare(plan, targets, repeats):
             selected[fn], elapsed = timed(fn, plan, targets)
             times[fn].append(elapsed)
         reference = selected[scan]
-        if len(reference.nodes) != 1 + 15 * len(targets):
-            raise AssertionError("wrong number of retained tasks")
+        if reference.downstream != expected:
+            raise AssertionError("wrong selection or downstream priorities")
         for candidate in (selected[scan_reuse], selected[Plan.for_targets]):
             if (candidate != reference or tuple(candidate.nodes) != tuple(reference.nodes)
                     or tuple(candidate.rank.items()) != tuple(reference.rank.items())):
                 raise AssertionError("plan, declaration order or rank changed")
-            if len(reference.nodes) == len(plan.nodes):
-                if candidate is not plan:
-                    raise AssertionError("full selection missed reuse")
-            elif candidate.downstream["input"] >= plan.downstream["input"]:
-                raise AssertionError("partial selection did not recompute priority")
+            if len(reference.nodes) == len(plan.nodes) and candidate is not plan:
+                raise AssertionError("full selection missed reuse")
     return len(reference.nodes), *(median(times[fn]) for fn in methods)
 
 
