@@ -74,12 +74,15 @@ async def trial(case: Fixture, expected: dict[str, str], limit: int, method: str
     }
 
 
-async def benchmark(*, limit: int, repeats: int, unit_ms: float):
+async def benchmark(*, limit: int, repeats: int, unit_ms: float, case_name: str | None = None):
     """Rotate method order between repetitions and between independent cases."""
     if limit < 1 or repeats < 1:
         raise ValueError("limit and repeats must be positive")
     rows = []
     for index, case in enumerate(fixtures(unit_ms)):
+        # Preserve the selected fixture's original rotation in single-case runs.
+        if case_name is not None and case.name != case_name:
+            continue
         expected = case.oracle()
         samples = []
         for rep in range(repeats):
@@ -107,6 +110,8 @@ async def benchmark(*, limit: int, repeats: int, unit_ms: float):
                              for p in METHODS if p != "critical"},
             "samples": samples,
         })
+    if not rows:
+        raise ValueError(f"unknown fixture {case_name!r}")
     return {"workload": "local asyncio.sleep", "limit": limit, "repeats": repeats,
             "unit_ms": unit_ms, "cases": rows}
 
@@ -129,7 +134,7 @@ def render(data):
     print("Every run matched the ordered oracle and passed concurrency checks.")
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--quick", action="store_true",
                         help="default to one repetition with 1 ms ticks")
@@ -137,12 +142,15 @@ def main():
     parser.add_argument("--repeats", type=int, help="runs per case and method (default 5)")
     parser.add_argument("--unit-ms", type=float, help="milliseconds per tick (default 4)")
     parser.add_argument("--json", action="store_true", help="include individual samples")
-    args = parser.parse_args()
+    parser.add_argument("--case", choices=tuple(c.name for c in fixtures()),
+                        help="run only the named fixture (default all)")
+    args = parser.parse_args(argv)
     repeats = args.repeats if args.repeats is not None else (1 if args.quick else 5)
     unit = args.unit_ms if args.unit_ms is not None else (1.0 if args.quick else 4.0)
     if args.limit < 1 or repeats < 1 or not math.isfinite(unit * 18) or unit / 1000 <= 0:
         parser.error("limit, repeats and unit-ms must be positive and finite")
-    data = asyncio.run(benchmark(limit=args.limit, repeats=repeats, unit_ms=unit))
+    data = asyncio.run(benchmark(limit=args.limit, repeats=repeats, unit_ms=unit,
+                                 case_name=args.case))
     if args.json:
         print(json.dumps(data, indent=2, allow_nan=False))
     else:

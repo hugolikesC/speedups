@@ -83,7 +83,8 @@ class Plan:
     """
 
     nodes: Mapping[str, Node] = field(hash=False)
-    rank: Mapping[str, int] = field(compare=False, repr=False)
+    rank: Mapping[str, int] = field(hash=False, repr=False)
+    sinks: tuple[str, ...]
     order: tuple[str, ...]
     levels: tuple[tuple[str, ...], ...]
     children: Mapping[str, tuple[str, ...]] = field(hash=False)
@@ -153,6 +154,7 @@ class Plan:
 
         object.__setattr__(self, "nodes", MappingProxyType(by_name))
         object.__setattr__(self, "rank", MappingProxyType(rank))
+        object.__setattr__(self, "sinks", tuple(name for name in names if not children[name]))
         object.__setattr__(self, "order", tuple(order))
         object.__setattr__(self, "levels", tuple(tuple(group) for group in levels))
         object.__setattr__(self, "children", MappingProxyType(
@@ -169,17 +171,20 @@ class Plan:
 
         For t requested names, k retained tasks and e retained edges, expect
         O(t + e + k log(k+1)) time with ordinary dictionary lookups. A full
-        closure reuses this immutable plan. A sparse closure sorts its own
-        names by original rank. At 25% coverage or higher, a declaration
-        scan costs at most 4k visits. Both partial paths rebuild priorities.
+        closure takes O(t) time and reuses this immutable plan. A sparse
+        closure sorts its own names by original rank. At 25% coverage or
+        higher, a declaration scan costs at most 4k visits. Both partial
+        paths rebuild priorities.
         """
         needed: set[str] = set()
         for name in _names(targets, "targets"):
             if name not in self.nodes:
                 raise ValueError(f"unknown target {name!r}")
             needed.add(name)
-        # Validate every target before either whole-plan shortcut.
-        if len(needed) == len(self.nodes):
+        # Every node reaches a sink in a finite DAG. A sink can only enter
+        # the closure as an explicit target, so this test is exact. Guard
+        # the scan to inspect at most as many sinks as distinct targets.
+        if len(needed) >= len(self.sinks) and all(s in needed for s in self.sinks):
             return self
 
         stack = list(needed)
@@ -188,8 +193,6 @@ class Plan:
                 if parent not in needed:
                     needed.add(parent)
                     stack.append(parent)
-        if len(needed) == len(self.nodes):
-            return self
 
         # A heuristic crossover bounds the dense scan while avoiding a
         # near-full rank sort. Both paths produce identical input order.

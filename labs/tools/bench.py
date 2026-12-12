@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import asyncio
 import json
 import math
 import platform
@@ -9,17 +10,18 @@ from statistics import median
 from time import perf_counter_ns
 
 if __package__:
-    from .dispatch import Job, Operation, dispatch
+    from .dispatch import Job, Operation, Scope, _Coordinator, dispatch
     from . import mockbench
     from .mockbench import cpu
 else:
-    from dispatch import Job, Operation, dispatch
+    from dispatch import Job, Operation, Scope, _Coordinator, dispatch
     import mockbench
     from mockbench import cpu
 
 
-METHODS = ("loop", "pool", "keys-loop", "keys-pool", "plain", "reuse-1", "reuse", "priority")
-DIRECT = frozenset(METHODS[:4])
+METHODS = ("loop", "pool", "keys-loop", "keys-pool", "keys-prio", "plain", "reuse-1", "reuse",
+           "priority")
+DIRECT = frozenset(METHODS[:5])
 FULL = frozenset(("loop", "pool", "plain"))
 
 
@@ -33,11 +35,13 @@ def workloads():
     return {name: requests for name, requests in batches.items() if requests}
 
 
-def reference(method, requests, runner, workers):
+def reference(method, requests, runner, workers, estimates):
     """A direct loop, a direct pool, or a request-specific dictionary shortcut."""
     grouped = method.startswith("keys-")
     unique = tuple(dict.fromkeys(requests)) if grouped else requests
-    if method.endswith("pool"):
+    if method == "keys-prio" and estimates:
+        unique = tuple(sorted(unique, key=mockbench.latency_ms, reverse=True))
+    if method.endswith(("pool", "prio")):
         answers = mockbench.parallel(unique, runner, workers)
     else:
         answers = mockbench.sequential(unique, runner)
@@ -47,7 +51,7 @@ def reference(method, requests, runner, workers):
     return tuple(r.value for r in answers), len(unique)
 
 
-def scheduled(method, requests, runner, workers, estimates):
+def scheduler_input(requests, runner, estimates):
     functions = {
         name: Operation(lambda args, name=name:
                         runner.call(mockbench.Request(name, args["key"])).value,
@@ -57,6 +61,11 @@ def scheduled(method, requests, runner, workers, estimates):
     jobs = [Job(str(i), r.tool, {"key": r.key},
                 cost=mockbench.latency_ms(r) if estimates else 1)
             for i, r in enumerate(requests)]
+    return jobs, functions
+
+
+def scheduled(method, requests, runner, workers, estimates):
+    jobs, functions = scheduler_input(requests, runner, estimates)
     batch = dispatch(jobs, functions, workers=1 if method == "reuse-1" else workers,
                      deduplicate=method != "plain", prioritize=method == "priority")
     if batch.skipped or any(not r.ok or r.id != str(i) for i, r in enumerate(batch.results)):
@@ -68,7 +77,7 @@ def trial(name, requests, method, expected, workers, scale):
     runner = cpu if name == "cpu" else mockbench.MockTools(0 if name == "tiny" else scale)
     start = perf_counter_ns()
     if method in DIRECT:
-        answer, count = reference(method, requests, runner, workers)
+        answer, count = reference(method, requests, runner, workers, name not in ("cpu", "tiny"))
     else:
         answer, count = scheduled(method, requests, runner, workers, name not in ("cpu", "tiny"))
     elapsed = perf_counter_ns() - start
@@ -84,18 +93,21 @@ def trial(name, requests, method, expected, workers, scale):
 
 def run(*, repeat=3, workers=4, scale=1.0, cases=()):
     if (type(repeat) is not int or repeat < 1 or type(workers) is not int or workers < 1
-            or not math.isfinite(scale) or scale < 0):
+            or type(scale) not in (float, int) or not math.isfinite(scale) or scale < 0):
         raise ValueError("positive repeat/workers and a nonnegative finite scale required")
     samples = {}
     batches = workloads()
-    for name in cases or batches:
+    names = (cases,) if isinstance(cases, str) else tuple(cases or batches)
+    if any(name not in batches for name in names):
+        raise ValueError("thread cases must be drawn from " + ", ".join(batches))
+    for name in names:
         requests = batches[name]
         expected = (tuple(cpu.call(r).value for r in requests) if name == "cpu" else
                     tuple(r.value for r in mockbench.expected(requests)))
         rows = {method: [] for method in METHODS}
         # Rotate order so the same implementation does not always run first.
         for i in range(repeat):
-            cut = 3*i % len(METHODS)
+            cut = 4*i % len(METHODS)
             for method in METHODS[cut:] + METHODS[:cut]:
                 rows[method].append(trial(name, requests, method, expected, workers, scale))
         samples[name] = {
@@ -107,21 +119,75 @@ def run(*, repeat=3, workers=4, scale=1.0, cases=()):
             "delay_scale": scale, "cases": samples}
 
 
+def setup(*, repeat, workers, cases):
+    """Time validation, snapshots, exact keys and ready-queue construction."""
+    if type(repeat) is not int or repeat < 1 or type(workers) is not int or workers < 1:
+        raise ValueError("positive repeat and workers required")
+    batches = workloads()
+    names = tuple(cases or batches)
+    if any(name not in batches for name in names):
+        raise ValueError("setup cases must be drawn from " + ", ".join(batches))
+    data = {}
+    for name in names:
+        requests = batches[name]
+        runner = mockbench.MockTools(0)
+        jobs, registry = scheduler_input(requests, runner, name not in ("cpu", "tiny"))
+        scope = Scope()
+        times = []
+        for _ in range(repeat):
+            start = perf_counter_ns()
+            state = _Coordinator(jobs, registry, workers, scope, True, False, False)
+            elapsed = perf_counter_ns() - start
+            if state.executed or state.frontier.available != len(jobs):
+                raise AssertionError("setup must leave all independent jobs pending")
+            if len(set(state.keys)) != len(set(requests)):
+                raise AssertionError("wrong number of distinct static keys")
+            times.append(elapsed / 1_000_000)
+            del state
+        if runner.stats().calls:
+            raise AssertionError("a function was called during setup")
+        data[name] = {"logical": len(requests), "ms": median(times), "samples_ms": times}
+    return {"python": platform.python_version(), "workers": workers, "repeat": repeat,
+            "cases": data}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repeat", type=int, default=3)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--scale", type=float, default=1.0, help="multiplier for mock waits")
-    parser.add_argument("--case", action="append", choices=tuple(workloads()), default=[])
+    parser.add_argument("--case", action="append", choices=tuple(workloads()) + ("empty",),
+                        default=[], help="CPU is thread-only and empty is asyncio-only")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--asyncio", action="store_true", help="compare coroutine scheduling")
+    mode.add_argument("--setup", action="store_true", help="time only coordinator preparation")
     parser.add_argument("--json", action="store_true", help="emit medians and raw samples")
     options = parser.parse_args()
     try:
-        report = run(repeat=options.repeat, workers=options.workers, scale=options.scale,
-                     cases=options.case)
+        config = dict(repeat=options.repeat, workers=options.workers, scale=options.scale,
+                      cases=options.case)
+        if options.setup:
+            report = setup(repeat=options.repeat, workers=options.workers, cases=options.case)
+        elif options.asyncio:
+            if __package__:
+                from .mockbench import async_bench
+            else:
+                from mockbench import async_bench
+            report = asyncio.run(async_bench.run(**config))
+        else:
+            report = run(**config)
     except ValueError as exc:
         parser.error(str(exc))
     if options.json:
         print(json.dumps(report, indent=2))
+        return
+    if options.setup:
+        print("Coordinator setup only, median ms with input order and no executions")
+        for name, row in report["cases"].items():
+            print(f"{name:<10}{row['logical']:>4} jobs {row['ms']:9.3f} ms")
+        return
+    if options.asyncio:
+        async_bench.print_report(report)
         return
     print(f"Python {report['python']}   workers {options.workers}   "
           f"trials {options.repeat}   delay scale {options.scale:g}")

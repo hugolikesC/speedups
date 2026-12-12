@@ -1,15 +1,17 @@
 """Workload and benchmark checks with no assertions about timing wins."""
 import asyncio
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
 import json
 import math
 import unittest
 
 if __package__:
-    from .bench import METHODS, benchmark, trial
+    from .bench import METHODS, benchmark, main as bench_main, trial
     from .fixtures import Worker, fixtures, payload
     from .planning import build_plan
 else:
-    from bench import METHODS, benchmark, trial
+    from bench import METHODS, benchmark, main as bench_main, trial
     from fixtures import Worker, fixtures, payload
     from planning import build_plan
 
@@ -70,6 +72,26 @@ class FixturesTest(unittest.TestCase):
         self.assertEqual(first, payload("x", {"v": "2", "u": "1"}))
         self.assertNotEqual(first, payload("x", {"u": "1", "v": "3"}))
         self.assertNotEqual(first, payload("y", {"u": "1", "v": "2"}))
+
+    def test_cli_one_case_json(self):
+        for name, work in (("pipeline", 118), ("zero_delay", 0)):
+            output = StringIO()
+            with redirect_stdout(output):
+                bench_main(["--case", name, "--quick", "--unit-ms", "0.01", "--json"])
+            data = json.loads(output.getvalue())
+            self.assertEqual([r["fixture"] for r in data["cases"]], [name])
+            row = data["cases"][0]
+            self.assertAlmostEqual(row["work_ms"], work * 0.01)
+            offset = [c.name for c in fixtures()].index(name) % len(METHODS)
+            self.assertEqual(tuple(s["method"] for s in row["samples"]),
+                             METHODS[offset:] + METHODS[:offset])
+
+    def test_cli_unknown_case(self):
+        errors = StringIO()
+        with redirect_stderr(errors), self.assertRaises(SystemExit) as error:
+            bench_main(["--case", "missing"])
+        self.assertEqual(error.exception.code, 2)
+        self.assertIn("missing", errors.getvalue())
 
     def test_invalid_scale(self):
         for unit in (0, -1, math.inf, math.nan):
@@ -135,6 +157,8 @@ class BenchmarkTest(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(row["median_wall_ms"][sample["method"]], sample["wall_ms"])
 
     async def test_invalid_settings(self):
+        with self.assertRaisesRegex(ValueError, "unknown fixture"):
+            await benchmark(limit=1, repeats=1, unit_ms=0.1, case_name="missing")
         for limit, repeats in ((0, 1), (4, 0)):
             with self.assertRaises(ValueError):
                 await benchmark(limit=limit, repeats=repeats, unit_ms=0.1)

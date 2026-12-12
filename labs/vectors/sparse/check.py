@@ -166,11 +166,66 @@ def differential():
     return comparisons
 
 
+def frequent_cases():
+    tiny = math.ulp(0.0)
+    large = sys.float_info.max
+    rejects(TypeError, SparseVectorIndex, [], frequent_features=True)
+    rejects(ValueError, SparseVectorIndex, [], frequent_features=-1)
+
+    # Distinct extrema in blocks 1, 2, 0 round to the same subnormal.
+    # Block 2 can be skipped, but the earlier IDs in block 0 must win.
+    for sign in (-1, 1):
+        rows = [{0: sign * v} for v in (0.6, 0.9, 0.8) for _ in range(16)]
+        idx = SparseVectorIndex(rows, 1, "dot", frequent_features=1)
+        hits, stats = idx.search_with_stats({0: sign * tiny}, 3)
+        assert hits == [(0, tiny), (1, tiny), (2, tiny)]
+        assert stats.rows_scored == 32
+        # Missing coordinates and rounded negative zeros tie.
+        rows[0] = {}
+        rows[1] = {0: sign * 0.125}
+        idx = SparseVectorIndex(rows, 1, "dot", frequent_features=1)
+        assert idx.search({0: -sign * tiny}, 3) == [(0, 0.0), (1, 0.0), (2, -tiny)]
+
+    # A large negative product in a losing block still has to raise.
+    rows = [{1: 1}] * 32 + [{1: -large}]
+    idx = SparseVectorIndex(rows, metric="dot", frequent_features=1)
+    rejects(OverflowError, idx.search, {1: 2}, 1)
+    # The common column belongs in the middle of the ordered sum.
+    rows[-1] = {0: large, 1: large, 2: -large}
+    idx = SparseVectorIndex(rows, metric="dot", frequent_features=1)
+    rejects(OverflowError, idx.search, {2: 1, 1: 1, 0: 1}, 1)
+    rows[-1] = {0: 1e16, 1: 2, 2: -1e16}
+    idx = SparseVectorIndex(rows, metric="dot", frequent_features=1)
+    assert idx.search({2: 1, 1: 1, 0: 1}, 1) == [(32, 2.0)]
+
+    rng = random.Random(70911)
+    comparisons = 0
+    for trial in range(24):
+        n = rng.choice((33, 64, 95, 128))
+        rows = []
+        for i in range(n):
+            row = {2: rng.choice((-3, -1, 1, 3))} if i % 5 or trial % 2 else {}
+            if i % 23 == 0:
+                row.update({0: 1e16, 4: -1e16})
+            if trial % 3 == 0:
+                row[3] = rng.choice((-3, -1, 1, 3))
+            rows.append(row)
+        idx = SparseVectorIndex(rows, 6, frequent_features=2)
+        for q in ({2: -1}, {0: 1, 4: 1, 2: 1}, {2: tiny, 5: 1e100}, {2: -1, 3: 2}):
+            for metric in ("dot", "cosine"):
+                expected = dense_rank(rows, q, 6, metric)
+                for k in (1, n // 8, n // 8 + 1, n):
+                    actual = idx.search(q, k, metric)
+                    assert actual == expected[:k], (trial, q, k, metric, actual, expected)
+                    comparisons += 1
+    return comparisons
+
+
 def main():
     if not __debug__:
         raise RuntimeError("run checks without -O")
     edge_cases()
-    count = exhaustive() + differential()
+    count = exhaustive() + differential() + frequent_cases()
     print(f"sparse OK, {count} exact dense comparisons plus edge and validation cases")
 
 

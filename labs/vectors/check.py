@@ -10,7 +10,7 @@ import subprocess
 import sys
 import unittest
 
-from audit.check_dense import check as audit
+from audit.check_dense import check as audit, check_blocks
 from audit.oracle import rank
 from dense import DenseIndex, _library
 
@@ -95,6 +95,30 @@ def grouped():
     print(f"Grouped search verified {comparisons} rankings, {skipped} skipped row visits")
 
 
+def panels():
+    # The first panel sets a cutoff. A later panel has a single better
+    # candidate whose entire advantage lies below a binary64 ULP.
+    total = 0
+    for tiny in (2.0**-40, 2.0**-149):
+        q = [1.0, tiny]
+        for sign in (1, -1):
+            # Include negative cutoffs and a partly filled last panel.
+            low = [-2.0, 1.0] if sign > 0 else [-1.0, 0.0]
+            base = [1.0, 0.0] if sign > 0 else [-1.0, -2*tiny]
+            winner = [1.0, tiny] if sign > 0 else [-1.0, 2*tiny]
+            rows = [base]+[low]*7 + [low]*8 + [low]*7+[winner]+[low]*3
+            for metric in ("dot", "cosine"):
+                expected = rank(q, rows, 1, metric)
+                require(expected == [23], ("panel fixture", metric, tiny, sign, expected))
+                for precision in ("auto", "double"):
+                    index = DenseIndex(rows, backend="native", precision=precision)
+                    ids, stats = index.search_many([q]*5, 1, metric, ids_only=True, with_stats=True)
+                    require(ids == [expected]*5, ("panel", metric, precision, tiny, sign, ids))
+                    total += stats["filtered_rows"]
+    require(total > 0, "full panels never filtered")
+    print(f"Packed cutoff verification passed, {total} scalar heap visits avoided")
+
+
 def streamed():
     # Cross the constructor chunk boundary and the 16-query batch boundary.
     n, d = 1025, 65
@@ -119,7 +143,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--python-only", action="store_true", help="never invoke a compiler")
     mode.add_argument("--require-native", action="store_true", help="fail if C11 is unavailable")
-    parser.add_argument("--dense-only", action="store_true", help="skip sparse and signed-byte tests")
+    parser.add_argument("--dense-only", action="store_true", help="skip binary, sparse and signed-byte tests")
     args = parser.parse_args()
     native = False
     if not args.python_only:
@@ -141,10 +165,15 @@ def main():
         count, scores, stats = audit(backend, layout, precision)
         print(f"{backend}/{layout}/{precision} passed {count} batch cases in both output modes,"
               f" {scores} displayed scores, {stats}", flush=True)
+        if backend == "native":
+            count, pruned = check_blocks(layout, precision)
+            print(f"  Group boundary audit passed {count} batches and pruned {pruned} row visits")
     if native:
         grouped()
+        panels()
         streamed()
     if not args.dense_only:
+        subprocess.run([sys.executable, "-B", "binary/check.py"], check=True, cwd=ROOT)
         subprocess.run([sys.executable, "-B", "sparse/check.py"], check=True, cwd=ROOT)
         if native:
             subprocess.run([sys.executable, "-B", "int8/run.py", "--check-only"],

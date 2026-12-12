@@ -1,0 +1,10 @@
+case,policy,rows,chunk,horizon,ms,bytes_offered,bytes_taken,taken_pct,rejected_before_finish
+inventory-fixed-edit,buffer,64,128,0,2.0450,329024,329024,100.00,0
+inventory-fixed-edit,guard,64,128,all,59.0300,329024,329024,100.00,0
+inventory-fixed-edit,head,64,128,64,2.9840,329024,329024,100.00,0
+inventory-wrong-first,buffer,32,128,0,3.1880,164512,164512,100.00,0
+inventory-wrong-first,guard,32,128,all,0.2360,164512,4096,2.49,32
+inventory-wrong-first,head,32,128,64,0.2060,164512,4096,2.49,32
+inventory-wrong-last,buffer,32,128,0,5.3080,164416,164416,100.00,0
+inventory-wrong-last,guard,32,128,all,39.2590,164416,164416,100.00,32
+inventory-wrong-last,head,32,128,64,9.8500,164416,164416,100.00,0

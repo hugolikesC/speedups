@@ -1,9 +1,9 @@
-"""Cross-check 64 forward-edge graphs × 4 scenarios × 4 policies = 1,024 runs.
+"""Cross-check 64 forward-edge graphs × 4 scenarios × 5 policies = 1,280 runs.
 
 Every subset of the six possible edges in the fixed order a,b,c,d appears.
 A fixed seed varies declaration order, dependency order, estimates and yields.
 The reference computes target ancestors and outcomes by recursive evaluation.
-Exactly 512 runs drop intermediates. Eight additional single-slot runs compare
+Exactly 640 runs drop intermediates. Ten additional single-slot runs compare
 target results with and without cancellation of an unneeded branch.
 """
 import asyncio
@@ -19,7 +19,7 @@ else:
     from planning import Node, build_plan
 
 
-POLICIES = ("serial", "levels", "fifo", "critical")
+POLICIES = ("serial", "levels", "fifo", "critical", "depth")
 
 
 class PlannedFailure(Exception):
@@ -50,7 +50,7 @@ def reference(parents, targets, failures):
 
 class DifferentialTests(unittest.TestCase):
     def test_small_graphs(self):
-        self.assertEqual(asyncio.run(self.exercise()), (1024, 512))
+        self.assertEqual(asyncio.run(self.exercise()), (1280, 640))
 
     async def exercise(self):
         rng = random.Random(73021)

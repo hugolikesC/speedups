@@ -1,10 +1,11 @@
 """Lossless call identity for pure tools whose execution is already authorized."""
 
 import math
+from collections.abc import Callable
 from itertools import chain
 from struct import Struct
 
-__all__ = ("call_key", "validate_json")
+__all__ = ("call_key", "key_encoder", "validate_json")
 
 _size = Struct(">Q").pack
 _double = Struct(">d").pack
@@ -80,6 +81,34 @@ def validate_json(value: object) -> None:
     _walk(value, None, False)
 
 
+def key_encoder(
+    tool: str,
+    version: str,
+    scope: str,
+    namespace: str,
+    environment: str,
+    *,
+    order_insensitive: bool = False,
+) -> Callable[[object], tuple[bytes, bytes]]:
+    """Prepare once and return exact keys split into shared header and payload."""
+    if type(order_insensitive) is not bool:
+        raise ValueError("order_insensitive must be a bool")
+    out = bytearray(b"TK\x01")
+    out.append(int(order_insensitive))
+    for field in (tool, version, scope, namespace, environment):
+        if type(field) is not str or not field:
+            raise ValueError("all five identifiers must be nonempty built-in strings")
+        _string(field, out)
+    header = bytes(out)
+
+    def encode(arguments: object) -> tuple[bytes, bytes]:
+        buffer = bytearray()
+        _walk(arguments, buffer, order_insensitive)
+        return header, bytes(buffer)
+
+    return encode
+
+
 def call_key(
     tool: str,
     version: str,
@@ -91,13 +120,6 @@ def call_key(
     order_insensitive: bool = False,
 ) -> bytes:
     """Encode all call fields exactly. The result contains the input data."""
-    if type(order_insensitive) is not bool:
-        raise ValueError("order_insensitive must be a bool")
-    out = bytearray(b"TK\x01")
-    out.append(int(order_insensitive))
-    for field in (tool, version, scope, namespace, environment):
-        if type(field) is not str or not field:
-            raise ValueError("all five identifiers must be nonempty built-in strings")
-        _string(field, out)
-    _walk(arguments, out, order_insensitive)
-    return bytes(out)
+    encode = key_encoder(tool, version, scope, namespace, environment,
+                         order_insensitive=order_insensitive)
+    return b"".join(encode(arguments))

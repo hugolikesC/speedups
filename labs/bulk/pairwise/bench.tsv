@@ -1,0 +1,7 @@
+# CPython 3.15.3 arm64 rows 16384 columns 12 cohorts 16 repeats 8 seed 24601
+coverage	setup_ms	direct_ms	four_ms	adaptive_ms	grouped_ms	direct_over_adaptive	four_over_adaptive	four_over_grouped
+complete	0.2270	3.9485	4.1070	1.6155	1.6340	2.444	2.542	2.513
+shared	0.2345	4.7895	4.0510	1.5980	1.6510	2.997	2.535	2.454
+two_groups	0.2550	6.2440	4.0665	3.0985	1.8585	2.015	1.312	2.188
+nested	0.3780	6.1000	4.0355	2.5830	2.6690	2.362	1.562	1.512
+independent	0.3740	7.0210	3.9510	4.1605	4.1440	1.688	0.950	0.953

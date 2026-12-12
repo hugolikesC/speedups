@@ -110,6 +110,16 @@ def _flat(head, tails):
     return [head + t for t in tails]
 
 
+def _bridge(head, tails, needle):
+    """Simple exact baseline with access to the same shared representation."""
+    pos = head.find(needle)
+    if pos >= 0:
+        return [pos] * len(tails)
+    start = max(0, len(head) - len(needle) + 1)
+    edge = head[start:]
+    return [start + i if (i := (edge + tail).find(needle)) >= 0 else -1 for tail in tails]
+
+
 def _document_cases(report, rows, size, seed, repeat, memory):
     cases, facts = report["timings"], report["facts"]
     head, tails = _parts(rows, size, seed)
@@ -127,6 +137,7 @@ def _document_cases(report, rows, size, seed, repeat, memory):
     def find_case(label, docs, shared, query):
         cases[label] = _timings({
             "flat_find": lambda: [s.find(query) for s in docs],
+            "shared_bridge": lambda: _bridge(shared.prefix, shared.tails, query),
             "shared_find": lambda: shared.find(query),
         }, repeat)
 
@@ -135,6 +146,15 @@ def _document_cases(report, rows, size, seed, repeat, memory):
     find_case("find_absent", flat, batch, b"unknown-field")
     find_case("find_crossing", flat, batch, b"END:id=")
     find_case("find_early", flat, batch, head[:4])
+    if size >= 4096:
+        # The last unit of the common head also occurs throughout the long
+        # periodic query. Some tails match only after several more repeats.
+        periodic = (b"ab" * ((size + 1) // 2))[-size:]
+        repeats = [b"ab" * (i % 12) + (b"!" if i % 3 else b"?") for i in range(rows)]
+        long_batch = PrefixBatch(periodic, repeats)
+        query = periodic[-(min(8192, size) - 1):] + b"!"
+        find_case("find_long_crossing", list(long_batch), long_batch, query)
+        facts["long_pattern_bytes"] = len(query)
     tiny = PrefixBatch(b"log ", tails)
     find_case("find_short_control", list(tiny), tiny, b"state=ready")
     cases["sha256"] = _timings({
@@ -175,10 +195,13 @@ def _document_cases(report, rows, size, seed, repeat, memory):
     stats = cases["mixed_find"]
     saved = stats["flat_find"]["median_ns"] - stats["after_discovery"]["median_ns"]
     setup = cases["factor_setup"]["discover"]["median_ns"]
+    shared = found.stored_units < found.total_units
     facts["mixed_documents"] = {
         "full_bytes": found.total_units, "stored_payload_bytes": found.stored_units,
-        "groups": found.groups,
-        "estimated_searches_to_amortize_setup": math.ceil(setup / saved) if saved > 0 else None,
+        "groups": found.groups, "has_shared_payload": shared,
+        "estimated_searches_to_amortize_setup": (
+            math.ceil(setup / saved) if shared and saved > 0 else None
+        ),
     }
 
     def sorted_plan():

@@ -47,7 +47,7 @@ since `(1+w)^m ≤ 1/(1−mw)` and `(1−w)^m ≥ 1−mw`. Absolute dot error is
 therefore at most `γ` times the sum of absolute products, bounded by
 `QX=‖q‖·‖x‖` by Cauchy–Schwarz.
 
-* Binary64 products are exact. All sums have at most `d+4` rounds per
+* Binary32 inputs multiply exactly in binary64. All sums have at most `d+4` rounds per
   term including any lane reduction. Their nonzero values are multiples
   of `2^-298`, with magnitudes below `2^289`. Here `γ(d+4,u)<1.001L`.
   A computed norm has relative error below `2L` by taking the square root
@@ -70,13 +70,14 @@ zero. Otherwise the computed score differs from truth by less than
 Substitution gives the claimed slack in both cases. Even a nonzero
 binary64 cosine from cancellation exceeds `2^-590` in magnitude.
 
-The stored radius lies between `0.99TA` and `1.01TA`. A strict rounded
-score difference greater than the rounded sum of radii implies a strict
-real gap by monotonicity of rounding. The reverse comparison is symmetric.
-After a binary32 overlap, the binary64 refinement uses a combined radius
-at least `0.99T₆₄(A₁+A₂)` by the same norm bounds, also covering a zero
-row. Remaining overlaps use exact comparison. Two zero radii imply an
-exact zero tie.
+Each stored radius lies between `0.99TA` and `1.01TA` using that entry's
+own tolerance. A rounded score difference strictly greater than the
+rounded sum of radii implies a strict real gap by monotonicity of rounding.
+The reverse comparison is symmetric. This works even for mixed precisions.
+On overlap the kernel replaces any binary32 estimates with binary64
+scores and radii, retaining the same row IDs, and repeats the test.
+Caching these refinements preserves the mathematical order. Remaining
+overlaps use exact comparison, except two zero radii imply an exact zero tie.
 
 ## Guarded block pruning
 
@@ -94,10 +95,11 @@ relative error below `2L`. Subtracting two such vectors gives error below
 `10L` including rounding. The norm adds at most `2L(2+10L)<5L`. Hence
 `|Ŝ−S|≤15L` after taking maxima. These operations have adequate exponent
 range. A nonzero norm lies between `2^-149` and `2^145`, so reciprocal
-products are multiples of at least the lattice step `2^-347`. Even the
+products are integer multiples of `2^-347`. Even the
 square of that step is normal in binary64.
 
-The margin `M=1024L+2T` is exactly representable. With computed pivot
+The pivot pass uses its initial tolerance `T`. Its margin
+`M=1024L+2T` is exactly representable. With computed pivot
 score `ŝ`, the cosine upper bound `fl(ŝ+Ŝ+M)` loses at most `8u` from
 the two additions. This is covered along with `0.55T+15L` by `M`.
 For dots the evaluated expression is
@@ -117,8 +119,29 @@ Indeed `γ(6,u)<L/4`, the norm factors lose at most `2L` each, and
 the raw radius loses at most `4L`. The signed pivot term incurs at most
 `LQP` extra arithmetic error. The rounded heap-root score minus radius
 is also a valid lower bound on its true score, since subtraction costs
-at most `2uA` against slack of `0.44TA`. Pruning requires a full heap
-and a **strict** upper-to-lower gap, so no boundary tie is discarded.
+at most `2uA` against slack of `0.44TA` with the root's current tolerance.
+Pruning requires a full heap and a **strict** upper-to-lower gap, so no
+boundary tie is discarded.
+
+## Packed-panel screen
+
+For a full heap write `H` for the rounded lower bound at its root.
+Use `T` of the panel's dot pass and `A=QX`. Let `D̂` be a computed dot
+and `D` the true dot. The kernel's `viable()` screen skips a full panel
+only if **all eight** lanes pass the corresponding strict test.
+
+* For dot, require `fl(D̂ + 2T Q̂ X̂) < H`. The computed left side is
+  at least `D + (1.98−0.55)TA − 2uA ≥ D` by the norm and dot bounds,
+  including the final addition, fused or separate. At zero scale it equals
+  zero exactly.
+* For cosine, require `D̂ < fl((H−2T) Q̂ X̂)`. Zero scale makes this
+  `0 < 0`, which fails. Otherwise `|H|<1.001` by the score and radius
+  bounds, including any cached refinement. Dividing the right side
+  mathematically by `A` gives `H−2T` within `7L` in absolute error
+  from the two norm estimates and at most three binary64 operations.
+  Thus `D/A < H−1.45T+7L < H` because `T≥34L`.
+
+## Selection
 
 The pivot ordering only swaps two block visits. Blocks align with the
 eight-row panels, whose padded lanes are excluded. The heap keeps the

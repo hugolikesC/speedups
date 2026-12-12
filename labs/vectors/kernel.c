@@ -84,7 +84,7 @@ typedef struct {
     int cosine;
     double qnorm, tolerance;
     entry_t *heap;
-    uint64_t rechecks, refinements;
+    uint64_t rechecks, refinements, filtered;
     int fast;
 } state_t;
 
@@ -190,6 +190,34 @@ static void finish(state_t *h, uint32_t *ids, double *scores) {
     }
 }
 
+/* A second strict upper-bound test avoids scalar heap visits on a full
+ * panel. The factor of two leaves headroom for rounding the comparisons.
+ * A zero scale in a cosine query gives 0 >= 0 and keeps the panel. */
+static inline int viable(const state_t *h, size_t i, const double *dot) {
+    if (h->used!=h->k) return 1;
+    const double low=h->heap[0].score-h->heap[0].radius;
+    const double slack=2*h->tolerance;
+    const double coeff=(h->cosine ? low-slack : slack)*h->qnorm;
+#if VL_NEON
+    uint64x2_t possible=vdupq_n_u64(0);
+    for (int t=0; t<LANES; t+=2) {
+        const float64x2_t norm=vld1q_f64(h->norms+i+t);
+        const float64x2_t x=vld1q_f64(dot+t);
+        const uint64x2_t mask=h->cosine ? vcgeq_f64(x,vmulq_n_f64(norm,coeff))
+            : vcgeq_f64(vfmaq_n_f64(x,norm,coeff),vdupq_n_f64(low));
+        possible=vorrq_u64(possible,mask);
+    }
+    return vmaxvq_u32(vreinterpretq_u32_u64(possible))!=0;
+#else
+    int possible=0;
+    for (int t=0; t<LANES; ++t) {
+        const double y=h->norms[i+t]*coeff;
+        possible |= h->cosine ? dot[t]>=y : dot[t]+y>=low;
+    }
+    return possible;
+#endif
+}
+
 static void scan_range(state_t *h, int count, size_t start, size_t n) {
     const size_t d=h->d;
     const int fast=h->fast;
@@ -205,8 +233,13 @@ static void scan_range(state_t *h, int count, size_t start, size_t n) {
                 else panel64(base+i*d,q,d,1,sums);
             }
             const size_t limit=n-i<LANES?n-i:LANES;
-            for (int t=0; t<count; ++t)
+            for (int t=0; t<count; ++t) {
+                if (limit==LANES && !viable(&h[t],i,sums[t])) {
+                    h[t].filtered+=LANES;
+                    continue;
+                }
                 for (size_t j=0; j<limit; ++j) consider(&h[t],i+j,sums[t][j]);
+            }
         }
     } else {
         for (size_t i=start; i<n; ++i)
@@ -226,7 +259,7 @@ int vl_search(const float *base, const double *norms, size_t n, size_t d, int fl
     if (!vl_ready()) return 2;
     if (!d || d>UINT32_MAX || n>UINT32_MAX || k>n || block%LANES) return 3;
     const int packed=flags&1;
-    counters[0]=counters[1]=counters[2]=counters[3]=0;
+    counters[0]=counters[1]=counters[2]=counters[3]=counters[4]=0;
     const size_t width=block ? 1 : m<TILE ? m : TILE;
     entry_t *work=k && m ? malloc(width*k*sizeof(*work)) : NULL;
     if (k && m && !work) return 4;
@@ -244,7 +277,7 @@ int vl_search(const float *base, const double *norms, size_t n, size_t d, int fl
             if (!isfinite(norm)) { free(upper); free(work); return 1; }
             h[t]=(state_t){base,v,norms,d,packed?LANES:1,0,k,cosine,norm,
                           (fast ? FLT_EPSILON : 64.0*DBL_EPSILON)*((double)d+8),
-                          k?work+t*k:NULL,0,0,fast};
+                          k?work+t*k:NULL,0,0,0,fast};
         }
         if (k && count==1 && !h[0].qnorm) {
             for (size_t j=0; j<k; ++j) {
@@ -262,6 +295,7 @@ int vl_search(const float *base, const double *norms, size_t n, size_t d, int fl
             finish(&h[t],ids+(b+t)*k,scores?scores+(b+t)*k:NULL);
             counters[0]+=h[t].rechecks;
             counters[1]+=h[t].refinements;
+            counters[4]+=h[t].filtered;
         }
         b+=(size_t)count;
     }

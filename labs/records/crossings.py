@@ -2,8 +2,9 @@
 
 The caller has already ruled out a match wholly inside the head. For needle
 length m, a crossing uses q units of the head and m-q units of one tail.
-Precompute all valid q in descending groups. The expensive substring searches
-run in str.find or bytes.find, once per group, independent of the tail count.
+Precompute all valid q in descending groups. The head-side anchor searches
+are shared across tails. Each group then needs at most one bounded substring
+search per unresolved tail, using str.find or bytes.find.
 
 All lengths count Python characters for str or bytes for bytes. Binary slices
 use memoryview. Text anchors take O(m) temporary space, reused between groups.
@@ -94,8 +95,9 @@ def _blocks(head, needle, longest):
     N = memoryview(needle) if type(needle) is bytes else needle
 
     while upper >= lower:
-        # In this group L <= q <= U <= 2L. The first L matching units
-        # and last U-L matching units cover the entire overlap of length q.
+        # First search the initial L units with L <= q <= U <= 2L.
+        # Tighten U to the largest surviving candidate hi. The first L
+        # and last hi-L units then cover the entire overlap for every q.
         # Both anchor start ranges have span at most the anchor length.
         low = max(lower, (upper + 1) // 2)
         starts = _occurrences(head, N[:low], n - upper, n - low)

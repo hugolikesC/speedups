@@ -15,6 +15,29 @@ else:
 
 
 class DispatcherTests(unittest.TestCase):
+    def test_published_example_and_benchmarks(self):
+        import asyncio
+        if __package__:
+            from . import bench
+            from .mockbench import async_bench, example
+        else:
+            import bench
+            from mockbench import async_bench, example
+        result = example.run()
+        self.assertEqual(tuple(r.value for r in result.results), example.EXPECTED_VALUES)
+        self.assertEqual((result.executed, result.reused, result.skipped), (5, 1, 0))
+        setup = bench.setup(repeat=2, workers=2, cases=("hot",))
+        self.assertEqual(setup["cases"]["hot"]["logical"], 80)
+        self.assertEqual(len(setup["cases"]["hot"]["samples_ms"]), 2)
+        thread_report = bench.run(repeat=1, workers=2, scale=0, cases=("mixed", "repeated"))
+        async_report = asyncio.run(async_bench.run(repeat=1, workers=2, scale=0,
+                                                  cases=("mixed", "repeated")))
+        for report in (thread_report, async_report):
+            self.assertEqual(report["cases"]["repeated"]["logical"], 20)
+            self.assertEqual(report["cases"]["repeated"]["unique"], 4)
+            self.assertEqual(report["cases"]["mixed"]["unique"], 9)
+            self.assertIn("priority", report["cases"]["mixed"]["ms"])
+
     def test_empty(self):
         b = dispatch([], {})
         self.assertEqual((b.results, b.executed, b.reused, b.skipped), ((), 0, 0, 0))

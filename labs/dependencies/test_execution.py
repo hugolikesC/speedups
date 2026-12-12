@@ -168,6 +168,60 @@ class ExecutionTests(unittest.IsolatedAsyncioTestCase):
         fifo = await run(plan, Probe().call, limit=1, policy="fifo")
         self.assertEqual(fifo.order[:3], ("flat", "root", "tie"))
 
+    async def test_depth_prefers_latest_parent_then_declared_sibling_order(self):
+        plan = build_plan([
+            Node("a"), Node("b"), Node("pending"),
+            Node("a1", ("a",)), Node("b1", ("b",)),
+            Node("a2", ("a",)), Node("b2", ("b",)), Node("tail", ("b1",)),
+        ])
+        probe = Probe(hold=("a", "b"))
+        job = asyncio.create_task(run(plan, probe.call, limit=2, policy="depth"))
+        await self.checkpoint(probe.start("a"), probe.start("b"))
+        # Both finish in one batch, with b completing last.
+        probe.gates["a"].set()
+        probe.gates["b"].set()
+        report = await asyncio.wait_for(job, 2)
+        self.assertTrue(report.ok)
+        self.assertEqual(probe.finished[:2], ["a", "b"])
+        self.assertEqual(report.order, ("a", "b", "b1", "b2", "tail", "a1", "a2", "pending"))
+        self.check_cleanup(probe)
+
+    async def test_staggered_depth_bounds_outstanding_producer_digest_pairs(self):
+        slots, count = 3, 8
+        sources = tuple(f"s{i}" for i in range(count))
+        digests = tuple(f"d{i}" for i in range(count))
+        plan = build_plan([
+            *(Node(s) for s in sources),
+            *(Node(d, (s,)) for d, s in zip(digests, sources)),
+            Node("join", digests),
+        ])
+        for policy, expected in (("depth", slots), ("fifo", count)):
+            with self.subTest(policy=policy):
+                # Pin two producers until the third slot processes all other pairs.
+                release = asyncio.Event()
+                outstanding = peak = finished = 0
+
+                async def worker(key, inputs):
+                    nonlocal outstanding, peak, finished
+                    if key == "join":
+                        return tuple(inputs[d] for d in digests)
+                    if not inputs:
+                        outstanding += 1
+                        peak = max(peak, outstanding)
+                        if key in sources[:slots-1]:
+                            await release.wait()
+                        return key
+                    outstanding -= 1
+                    finished += 1
+                    if finished == count - slots + 1:
+                        release.set()
+                    return next(iter(inputs.values()))
+
+                report = await asyncio.wait_for(run(
+                    plan, worker, limit=slots, policy=policy, keep_intermediates=False), 2)
+                self.assertEqual(report.results(), (sources,))
+                self.assertEqual((outstanding, peak), (0, expected))
+
     async def test_new_ready_work_overlaps_a_stalled_sibling(self):
         plan = build_plan([
             Node("slow"), Node("quick"), Node("next", ("quick",)),
@@ -453,6 +507,72 @@ class ExecutionTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(KeyError) as failed:
             report.results(["good", "fail", "absent"])
         self.assertEqual(failed.exception.args, ("fail",))
+
+    async def test_fail_fast_observes_failure_before_refilling_a_free_slot(self):
+        plan = build_plan([Node("first"), Node("failure"), Node("pending")])
+        for policy in ("critical", "fifo", "levels"):
+            for cancel in (False, True):
+                with self.subTest(policy=policy, cancel=cancel):
+                    started = []
+
+                    async def worker(key, inputs):
+                        started.append(key)
+                        if key == "failure":
+                            # The first completion wakes the scheduler just before
+                            # this task's done callback is dispatched.
+                            await asyncio.sleep(0)
+                            if cancel:
+                                asyncio.current_task().cancel()
+                                return
+                            raise RuntimeError("failed before refill")
+
+                    report = await run(plan, worker, limit=2, policy=policy, fail_fast=True)
+                    self.assertEqual(started, ["first", "failure"])
+                    self.assertEqual(report.order, ("first", "failure"))
+                    self.assertEqual(report.states["failure"], "cancelled" if cancel else "failed")
+                    self.assertEqual(report.states["pending"], "cancelled")
+
+    async def test_prune_lost_consumer_before_a_late_done_callback(self):
+        plan = build_plan([
+            Node("first"), Node("bad"), Node("pending"), Node("join", ("pending", "bad")),
+        ])
+        started = []
+
+        async def worker(key, inputs):
+            started.append(key)
+            if key == "bad":
+                await asyncio.sleep(0)
+                raise RuntimeError("join no longer possible")
+
+        report = await run(plan, worker, policy="fifo", limit=2,
+                           targets=("first", "join"), cancel_unused=True)
+        self.assertEqual(started, ["first", "bad"])
+        self.assertEqual(report.states["pending"], "cancelled")
+        self.assertEqual(report.states["join"], "blocked")
+
+    async def test_ready_priority_includes_parent_with_late_done_callback(self):
+        plan = build_plan([
+            Node("first", duration=100), Node("second"), Node("pending", duration=2),
+            Node("child", ("second",), duration=60),
+        ])
+
+        async def worker(key, inputs):
+            if key == "second":
+                await asyncio.sleep(0)
+
+        report = await run(plan, worker, limit=2, policy="critical")
+        self.assertEqual(report.order, ("first", "second", "child", "pending"))
+
+    async def test_base_exception_propagates_after_sibling_cleanup(self):
+        class Abort(BaseException):
+            pass
+
+        plan = build_plan([Node("fatal"), Node("sibling")])
+        probe = Probe(hold=("sibling",), errors={"fatal": Abort()})
+        with self.assertRaises(Abort):
+            await run(plan, probe.call)
+        self.assertEqual(probe.cancelled, ["sibling"])
+        self.check_cleanup(probe)
 
     async def test_fail_fast_preserves_success_settled_alongside_failure(self):
         plan = build_plan([Node("bad"), Node("good"), Node("queued")])

@@ -113,15 +113,17 @@ def run(args, case):
             cpu[name].append(used/(len(queries)*args.inner))
     medians = {name: statistics.median(times) for name,times in elapsed.items()}
     best = min((name for name in names if name != "grouped"), key=medians.get)
+    check_label = "exact integer fallback" if args.python_only else "exact outputs matched"
     print(f"{case} n={n} d={d} queries={len(queries)} k={k} metric={args.metric} "
-          f"ids_only={args.ids_only} block_size={size} exact outputs matched")
-    print("method   build_ms index_MiB wall_us/q cpu_us/q skipped_pct double_pairs exact_pairs")
+          f"ids_only={args.ids_only} block_size={size} {check_label}")
+    print("method   build_ms index_MiB wall_us/q cpu_us/q skipped_pct filter_pct double_pairs exact_pairs")
     for name in names:
         s = stats[name]
         skipped = 100*s["skipped_rows"]/(n*len(queries))
+        filtered = 100*s["filtered_rows"]/(n*len(queries))
         print(f"{name:<8} {build[name]/1e6:8.3f} {indexes[name].nbytes/2**20:9.3f}"
               f" {medians[name]/1e3:9.2f} {statistics.median(cpu[name])/1e3:8.2f}"
-              f" {skipped:11.2f} {str(s['double_rechecks']):>12}"
+              f" {skipped:11.2f} {filtered:10.2f} {str(s['double_rechecks']):>12}"
               f" {str(s['exact_rechecks']):>11}")
     if not args.python_only:
         gain = medians[best]-medians["grouped"]
@@ -143,7 +145,7 @@ def main():
     parser.add_argument("--reference", action="store_true",
                         help="also check all IDs against a float Python heap scan and time query 1")
     parser.add_argument("--python-only", action="store_true", help="time the exact stdlib fallback")
-    parser.add_argument("--all", action="store_true", help="also run sparse and signed-byte defaults")
+    parser.add_argument("--all", action="store_true", help="also run binary, sparse and signed-byte benchmarks")
     args = parser.parse_args()
     if min(args.rows,args.dimension,args.queries,args.k,args.block,args.repeat,args.inner)<1:
         parser.error("all dimensions, counts and cutoffs must be positive")
@@ -160,6 +162,7 @@ def main():
         run(args, case)
     if args.all:
         folder = Path(__file__).resolve().parent
+        subprocess.run([sys.executable, "-B", "binary/bench.py"], cwd=folder, check=True)
         subprocess.run([sys.executable, "-B", "sparse/bench.py", "--rounds", "5"], cwd=folder,
                        check=True)
         if not args.python_only:

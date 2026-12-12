@@ -4,6 +4,7 @@ Store common text or bytes once, search every complete document, compute
 checksums, and assemble compact JSON with a fixed reference section. All code
 runs locally with the Python 3.10+ standard library.
 
+Read [the measured search comparison](SUMMARY.md) for a short overview.
 Use **PrefixBatch** when your application already has a template and variable
 tails. Use **FactoredBatch** to find groups in existing rows when you can reuse
 the result. For a single search over short, separate strings, start with
@@ -16,7 +17,7 @@ Run these commands in this directory. No installation or input files are needed.
 ```sh
 python3 -B check.py
 python3 -B bench.py --quick
-python3 -B bench.py --json
+python3 -B bench.py --rows 192 --prefix-bytes 16384 --seed 17 --repeat 9 --json
 python3 -B order_checks.py --benchmark --size 768 --repeat 7
 ```
 
@@ -49,7 +50,13 @@ immutable snapshot of the references. Iteration materializes complete rows.
   hits crossing the boundary. If the head contains the pattern, its first
   occurrence works for every row. Otherwise a crossing of a pattern of length
   `m` uses at most `m - 1` units on each side. A test on the last unit of the
-  head often rules out all crossings.
+  head often rules out all crossings. A unique possible split needs one
+  check in the head and a prefix test per tail. For a potential crossing
+  with at least 16 tails and 4,096 pattern units, [the long-pattern
+  algorithm](crossings.py) computes arithmetic progressions of all possible
+  splits. It uses bounded searches within each group and handles periodic
+  matches without building a long bridge per row. These thresholds are
+  performance choices. All paths implement the same literal search.
 * `digests` hashes the head once and copies the SHA-256 state for each tail.
   It returns the exact full-row digest as 32 bytes. Text uses strict UTF-8.
 * `index` sorts tail references once. A prefix query becomes two binary searches.
@@ -82,6 +89,8 @@ overhead and execution time.
 Use `from records.factor import factor` to access the raw groups. Each
 `(head, indices, tails)` reconstructs `rows[i] = head + tail` for the
 corresponding index and tail. Each input index appears exactly once.
+The group count includes a fallback with an empty head if any rows remain
+unmatched. Check the stored payload size to see whether factoring helped.
 Releasing the original rows is essential if the aim is lower retained memory.
 During discovery the input, sorted indices and output can coexist.
 
@@ -156,31 +165,49 @@ Restoring a result list cannot undo side effects.
 
 ## Example measurements
 
-One local CPython 3.15.3 run of `python3 -B bench.py --json` used 192 synthetic
-binary rows, a 16,384-byte head, seed 17 and five trials. Times are median
+One local CPython 3.15.3 run of the nine-trial command above used 192 synthetic
+binary rows, a 16,384-byte head and seed 17. Times are median
 microseconds per batch. The ratio divides baseline time by candidate time.
 Numbers below 1 indicate a slowdown.
 
 | Operation | Baseline µs | Candidate µs | Ratio |
 | --- | ---: | ---: | ---: |
-| Build flat bytes or keep shared parts | 76.44 | 9.61 | 7.96× |
-| Find a value in the tails | 2,213.25 | 27.87 | 79.40× |
-| Find a missing field | 1,638.54 | 26.70 | 61.36× |
-| Find a match across the join | 1,590.88 | 47.40 | 33.56× |
-| SHA-256 for every row | 2,021.92 | 104.05 | 19.43× |
-| Count 32 whole prefixes against sorted data | 400.59 | 66.15 | 6.05× |
-| Find a value with a four-byte head | 12.50 | 15.68 | 0.80× |
-| Encode large JSON including one compile | 25,373.83 | 875.21 | 28.99× |
-| Encode tiny JSON including one compile | 385.05 | 517.25 | 0.74× |
+| Build flat bytes or keep shared parts | 158.78 | 14.56 | 10.90× |
+| Find a value in the tails | 2,667.92 | 38.74 | 68.87× |
+| Find a missing field | 1,972.54 | 32.46 | 60.77× |
+| Find a short match across the join | 2,001.54 | 26.54 | 75.41× |
+| Find a periodic 8,192-byte match across the join | 7,237.54 | 192.55 | 37.59× |
+| SHA-256 for every row | 2,523.25 | 140.79 | 17.92× |
+| Count 32 whole prefixes against sorted data | 487.76 | 80.62 | 6.05× |
+| Discover four groups and search once | 2,744.75 | 1,094.94 | 2.51× |
+| Order mixed rows and compute adjacent lengths | 2,314.83 | 432.34 | 5.35× |
+| Find a value with a four-byte head | 19.36 | 23.74 | 0.82× |
+| Encode large JSON including one compile | 24,905.08 | 1,003.71 | 24.81× |
+| Encode tiny JSON including one compile | 329.99 | 410.38 | 0.80× |
 
-The search and hash baselines receive already materialized bytes. The count
-baseline uses `bisect_left` with precomputed bounds. JSON compares a reused
+The flat search and hash baselines receive already materialized bytes.
+The `shared_bridge` control knows the same common header, scans it once
+and searches each tail prefixed by the last `m - 1` header units. It took
+58.68 µs for the tail search and 2,590.08 µs for the long periodic case.
+Relative to this stronger control the respective gains were **1.51× and
+13.45×**. For an early hit in the header the control won at 0.71 versus
+0.83 µs. The periodic pattern deliberately stresses overlapping matches.
+
+The count baseline uses `bisect_left` with precomputed bounds. The ordering
+baseline uses native sorting followed by the same adjacent comparison
+routine exposed by the library. In the mixed case, discovery alone took
+1,003.54 µs and a subsequent search took 101.47 µs. The benchmark estimates
+payback as setup time divided by the per-search time saved, rounded up when
+both payload and time savings are positive. Timings for separate operations
+can differ from a single combined pass.
+
+JSON compares a reused
 standard encoder on complete preassembled objects with a compiled reference
 section of 15,159 bytes or 19 bytes. A handwritten specialization for exactly
 one valid new record and a preencoded nonempty head was faster still on the
-large input at 407.88 µs. Warm validated `render` took 625.93 µs.
+large input at 417.61 µs. Warm validated `render` took 559.06 µs.
 Sorting already assembled small JSON bodies was also faster than general
-scope-aware planning at 27.96 versus 82.08 µs.
+scope-aware planning at 27.47 versus 79.55 µs.
 
 With freshly generated source parts, Python-tracked retained allocations were
 3,160,957 bytes for flat rows and 31,686 bytes for the shared batch. Peak

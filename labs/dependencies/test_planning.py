@@ -15,6 +15,7 @@ class PlanningTests(unittest.TestCase):
     def test_empty_plan_and_targets(self):
         plan = build_plan(iter(()))
         self.assertEqual(plan.order, ())
+        self.assertEqual(plan.sinks, ())
         self.assertEqual(plan.levels, ())
         self.assertEqual(plan.critical_path, ())
         self.assertEqual(plan.critical_duration, 0.0)
@@ -65,6 +66,27 @@ class PlanningTests(unittest.TestCase):
         self.assertEqual(plan.critical_path, ("z", "right"))
         self.assertEqual(plan.critical_duration, 0)
         self.assertEqual(plan.children["z"], ("right", "left"))
+
+    def test_plan_equality_respects_declaration_order_across_depths(self):
+        x, y, z = Node("x"), Node("y"), Node("z", ("y",))
+        sink = Node("sink", ("x", "z"))
+        first = build_plan((x, y, z, sink))
+        second = build_plan((z, x, y, sink))
+        self.assertEqual(first.sinks, second.sinks)
+        self.assertEqual(first.nodes, second.nodes)  # Mapping equality ignores order.
+        self.assertEqual(first.order, second.order)
+        self.assertEqual(first.levels, second.levels)
+        self.assertEqual(first.critical_path, second.critical_path)
+        self.assertNotEqual(first, second)
+        self.assertEqual(len({first, second, build_plan((x, y, z, sink))}), 2)
+
+        # On one worker, critical priority starts y first. The remaining
+        # two jobs then tie and must follow the original declaration.
+        def tie_winner(plan):
+            return min(("x", "z"), key=lambda n: (-plan.downstream[n], plan.rank[n]))
+
+        self.assertEqual(tie_winner(first), "x")
+        self.assertEqual(tie_winner(second), "z")
 
     def test_targets_share_inputs_and_recompute_priorities(self):
         plan = build_plan([
@@ -123,6 +145,26 @@ class PlanningTests(unittest.TestCase):
         self.assertIs(plan.for_targets(iter(plan.nodes)), plan)
         with self.assertRaisesRegex(ValueError, "unknown target"):
             plan.for_targets(iter(("a", "b", "unknown")))
+
+    def test_explicit_sinks_cover_whole_dag_without_traversing_ancestors(self):
+        class Ancestor(str):
+            hash_calls = 0
+
+            def __hash__(self):
+                Ancestor.hash_calls += 1
+                return super().__hash__()
+
+        source = Ancestor("root")
+        plan = build_plan([Node("z", (source,)), Node(source), Node("isolated"),
+                           Node("a", (source,))])
+        self.assertEqual(plan.sinks, ("z", "isolated", "a"))
+        Ancestor.hash_calls = 0
+        self.assertIs(plan.for_targets(["isolated", "a", "z", "z"]), plan)
+        self.assertEqual(Ancestor.hash_calls, 0)
+        # An extra non-sink target cannot substitute for the omitted sink.
+        sub = plan.for_targets(["a", "z", "root"])
+        self.assertEqual(sub.sinks, ("z", "a"))
+        self.assertNotIn("isolated", sub.nodes)
 
     def test_snapshots_and_frozen_nested_values(self):
         parents = ["source"]
@@ -246,6 +288,8 @@ class PlanningTests(unittest.TestCase):
                         for targets in combinations(names, size):
                             needed = {v for path in paths if path[-1] in targets for v in path}
                             sub = plan.for_targets(reversed(targets))
+                            self.assertEqual(sub is plan, needed == set(names))
+                            self.assertEqual(sub is plan, set(plan.sinks).issubset(targets))
                             sparse = padded.for_targets(targets)
                             self.assertEqual(sparse, sub)
                             self.assertEqual(sparse.rank, sub.rank)

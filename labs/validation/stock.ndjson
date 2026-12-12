@@ -1,0 +1,5 @@
+{"sku":"bolt","count":8,"bin":"A"}
+{"sku":"bolt","count":8,"bin":"A"}
+{"sku":"washer","count":-2}
+{"sku":"washer","count":2.0}
+{"sku":"nut","count":4,"count":3}

@@ -99,10 +99,11 @@ class SparseVectorIndex:
     indexed once. With dimension=None, any nonnegative feature ID is legal.
     """
 
-    __slots__ = ("_dimension", "_metric", "_size", "_nnz", "_postings")
+    __slots__ = ("_dimension", "_metric", "_size", "_nnz", "_postings", "_frequent")
 
     def __init__(self, vectors: Iterable[Vector], dimension: int | None = None,
-                 metric: str = "cosine"):
+                 metric: str = "cosine", *, frequent_features: int = 0):
+        _count(frequent_features, "frequent_features")
         self._dimension = None if dimension is None else _count(dimension, "dimension")
         self._metric = _metric(metric)
         self._size = self._nnz = 0
@@ -115,6 +116,12 @@ class SparseVectorIndex:
             self._size += 1
             self._nnz += len(entries)
         self._postings = posts
+        self._frequent = {}
+        if frequent_features:
+            ids = heapq.nlargest(
+                frequent_features, (j for j, col in posts.items() if 2 * len(col) >= self._size),
+                key=lambda j: (len(posts[j]), -j))
+            self._frequent = {j: _Frequent(posts[j], self._size) for j in ids}
 
     def __len__(self) -> int:
         return self._size
@@ -152,12 +159,17 @@ class SparseVectorIndex:
         weight = 2 if use_cosine else 1
         visited = 0
         groups = []
+        plan = None
         for feature, q in entries:
             postings = self._postings.get(feature)
             if postings:
                 visited += len(postings)
                 groups.append((q, postings))
+                if self._frequent and feature in self._frequent:
+                    plan = self._frequent[feature]
 
+        if plan and k <= self._size // 8 and visited - len(plan.column) <= self._size // 8:
+            return plan.search(groups, weight, k, len(entries), visited)
         if visited >= 2 * self._size:
             result, touched = _grouped(groups, weight, self._size, k)
             return result, SearchStats(len(entries), visited, touched, 0)
@@ -222,3 +234,86 @@ def _sparse(groups: Groups, weight: int) -> dict[int, float]:
     for i, terms in multiple.items():
         singles[i] = math.fsum(terms)
     return singles
+
+
+class _Frequent:
+    """Block bounds for a query dominated by a single frequent feature."""
+
+    __slots__ = ("column", "rows", "limit", "orders")
+    WIDTH = 16
+
+    def __init__(self, column, size):
+        self.column = column
+        if len(column) == size:
+            self.rows = column
+        else:
+            self.rows = [None] * size
+            for posting in column:
+                self.rows[posting[0]] = posting
+        self.limit = max(abs(p[1]) for p in column)
+        self.orders = []
+        for weight in (1, 2):
+            upper, lower = [], []
+            for start in range(0, size, self.WIDTH):
+                block = self.rows[start:start + self.WIDTH]
+                values = [p[weight] if p else 0.0 for p in block]
+                upper.append((max(values), start))
+                lower.append((min(values), start))
+            self.orders.append(sorted(upper, key=lambda item: item[0], reverse=True))
+            self.orders.append(sorted(lower))
+
+    def search(self, groups, weight, k, nnz, visited):
+        # Every row hit by any other feature is an exception. Compute all
+        # of these in canonical feature order, including the frequent term.
+        exceptions = {p[0]: [] for _, col in groups if col is not self.column for p in col}
+        visited -= len(self.column)
+        for v, col in groups:
+            if col is self.column:
+                q = v
+                # A skipped product must still trigger dot overflow.
+                if weight == 1 and not math.isfinite(q * self.limit):
+                    raise OverflowError("nonfinite dot product term")
+                for i, terms in exceptions.items():
+                    p = self.rows[i]
+                    if p:
+                        terms.append(q * p[weight])
+                        visited += 1
+            else:
+                for p in col:
+                    term = v * p[weight]
+                    if not math.isfinite(term):
+                        raise OverflowError("nonfinite dot product term")
+                    exceptions[p[0]].append(term)
+
+        heap = heapq.nlargest(k, ((math.fsum(terms), -i)
+                                for i, terms in exceptions.items()))
+        heapq.heapify(heap)
+        scored, absent = len(exceptions), 0
+        # The remaining rows have a single rounded product or zero.
+        # Monotonicity orders the bounds. Distinct extrema can round to
+        # the same product, so an equality may skip only its own block.
+        for extreme, start in self.orders[2 * (weight - 1) + int(q < 0)]:
+            if len(heap) == k:
+                bound = q * extreme
+                if bound < heap[0][0]:
+                    break
+                if bound == heap[0][0] and -start <= heap[0][1]:
+                    continue
+            for i in range(start, min(start + self.WIDTH, len(self.rows))):
+                if i in exceptions:
+                    continue
+                p = self.rows[i]
+                if p:
+                    score = q * p[weight] or 0.0
+                    visited += 1
+                    scored += 1
+                else:
+                    score = 0.0
+                    absent += 1
+                pair = score, -i
+                if len(heap) < k:
+                    heapq.heappush(heap, pair)
+                elif pair > heap[0]:
+                    heapq.heapreplace(heap, pair)
+        return ([(-neg_i, s) for s, neg_i in sorted(heap, reverse=True)],
+                SearchStats(nnz, visited, scored, absent))

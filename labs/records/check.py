@@ -6,12 +6,12 @@ import json
 from random import Random
 
 if __package__:
-    from . import adversarial, order_checks, workloads_checks
+    from . import adversarial, crossings_checks, factor_checks, order_checks, workloads_checks
     from .batches import FactoredBatch, PrefixBatch
     from .prefixes import RecordPrefix, measure, plan, restore
     from .workloads import generate_workloads
 else:
-    import adversarial, order_checks, workloads_checks
+    import adversarial, crossings_checks, factor_checks, order_checks, workloads_checks
     from batches import FactoredBatch, PrefixBatch
     from prefixes import RecordPrefix, measure, plan, restore
     from workloads import generate_workloads
@@ -96,6 +96,10 @@ def batch_checks():
             [empty, (x + y) * 4096 + y, x * 16000 + y, y * 12000,
              (x + y) * 4097, head + x, head + y * 1000, y + x * 100, x + y + y],
         )
+        for n in (15, 16, 17):
+            tails = [(x + y) * i + y for i in range(n)]
+            queries = [head[-(m - 1):] + y for m in (4095, 4096, 4097)]
+            positions += _batch_case(head, tails, queries)
         for _ in range(42):
             def word(n):
                 return empty.join(rng.choices(alphabet, k=rng.randrange(n + 1)))
@@ -148,6 +152,8 @@ def integration_checks():
         raw.append(json.dumps(payload, ensure_ascii=False, allow_nan=False,
                               separators=(",", ":")).encode())
     _require([doc.body() for doc in docs] == raw, "compact bytes")
+    _require([layouts[row["workload"]].render(row["suffix"]) for row in fixtures] == raw,
+             "direct rendering")
     order = plan(docs)
     before, after = measure(docs), measure(docs, order)
     reference = sorted(range(len(raw)), key=raw.__getitem__)
@@ -160,12 +166,9 @@ def integration_checks():
 
 
 def run():
-    if __package__:
-        from . import factor_checks
-    else:
-        import factor_checks
     return {
         "batches": batch_checks(), "integration": integration_checks(),
+        "crossings": crossings_checks.run(),
         "factor": factor_checks.run(), "ordering": order_checks.run(),
         "json": adversarial.run(), "fixtures": workloads_checks.run(),
     }

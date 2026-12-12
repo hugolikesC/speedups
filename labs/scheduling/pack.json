@@ -1,0 +1,10 @@
+{
+  "limits": {"work": 10, "size": 10, "count": 3},
+  "jobs": [
+    {"id": "A", "work": 7, "size": 2},
+    {"id": "B", "work": 3, "size": 2},
+    {"id": "C", "work": 3, "size": 7},
+    {"id": "D", "work": 6, "size": 4},
+    {"id": "E", "work": 1, "size": 1, "lane": "isolated"}
+  ]
+}

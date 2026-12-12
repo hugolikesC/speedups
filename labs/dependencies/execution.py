@@ -21,7 +21,8 @@ else:
     from planning import Plan
 
 Worker = Callable[[str, Mapping[str, Any]], Awaitable[Any]]
-POLICIES = ("serial", "levels", "fifo", "critical")
+POLICIES = ("serial", "levels", "fifo", "critical", "depth")
+_EMPTY = MappingProxyType({})
 
 
 @dataclass(frozen=True, slots=True)
@@ -80,7 +81,7 @@ class _Run:
         elif targets is not None:
             self.result_names = targets
         else:
-            self.result_names = tuple(k for k in plan.nodes if not plan.children[k])
+            self.result_names = plan.sinks
         self.values: dict[str, Any] = {}
         self.states: dict[str, str] = {}
         self.errors: dict[str, Exception] = {}
@@ -89,12 +90,12 @@ class _Run:
         self.peak = 0
         self.running: dict[str, asyncio.Task] = {}
         self.interrupts: dict[asyncio.Task, str] = {}
-        self.done: asyncio.Queue[str] = asyncio.Queue()
+        self.finished: dict[str, None] = {}
+        self.changed = asyncio.Event()
         self.queue: deque[str] = deque()
         self.heap: list[tuple[float, int, str]] = []
-        self.position = {name: i for i, name in enumerate(plan.nodes)}
         self.levels = iter(plan.levels)
-        self.remaining = {name: len(node.deps) for name, node in plan.nodes.items()}
+        self.remaining: dict[str, int] = {}
         # A requested output has an extra permanent consumer. A real edge
         # is spent when a worker copies its inputs or loses permission to run.
         self.consumers: dict[str, int] = {}
@@ -107,16 +108,22 @@ class _Run:
         if policy == "serial":
             self.queue.extend(plan.order)
         elif policy != "levels":
-            for name, count in self.remaining.items():
-                if not count:
-                    self._ready(name)
+            self.remaining = {name: len(node.deps) for name, node in plan.nodes.items()}
+            roots = (name for name, count in self.remaining.items() if not count)
+            if policy == "critical":
+                self.heap = [self._rank(name) for name in roots]
+                heapq.heapify(self.heap)
+            else:
+                self.queue.extend(roots)
 
     def _rank(self, name: str) -> tuple[float, int, str]:
-        return -self.plan.downstream[name], self.position[name], name
+        return -self.plan.downstream[name], self.plan.rank[name], name
 
     def _ready(self, name: str) -> None:
         if self.policy == "critical":
             heapq.heappush(self.heap, self._rank(name))
+        elif self.policy == "depth":
+            self.queue.appendleft(name)
         else:
             self.queue.append(name)
 
@@ -170,9 +177,8 @@ class _Run:
         return True
 
     async def _invoke(self, name: str) -> Any:
-        inputs = MappingProxyType({
-            dep: self.values[dep] for dep in self.plan.nodes[name].deps
-        })
+        deps = self.plan.nodes[name].deps
+        inputs = MappingProxyType({d: self.values[d] for d in deps}) if deps else _EMPTY
         if not self.keep_intermediates:
             for parent in inputs:
                 self._spent(parent)
@@ -196,6 +202,15 @@ class _Run:
             if timer is not None:
                 timer.cancel()
             self.spans[name] = (start, perf_counter() - self.start)
+            # Another callback may already have woken the dispatcher. Put
+            # every finished worker in that batch before admitting new jobs.
+            self.finished[name] = None
+
+    def _signal(self, name: str) -> None:
+        if name in self.running:
+            # Also covers tasks cancelled before _invoke ever starts.
+            self.finished[name] = None
+            self.changed.set()
 
     def _fill(self) -> None:
         while len(self.running) < self.limit:
@@ -205,7 +220,9 @@ class _Run:
             self.order.append(name)
             task = asyncio.create_task(self._invoke(name))
             self.running[name] = task
-            task.add_done_callback(lambda _, key=name: self.done.put_nowait(key))
+            task.add_done_callback(lambda _, key=name: self._signal(key))
+            if task.done():  # A custom task factory can start a worker eagerly.
+                break
         self.peak = max(self.peak, len(self.running))
 
     def _block(self, name: str) -> None:
@@ -248,8 +265,10 @@ class _Run:
             self.errors[name] = exc
         else:
             self.states[name] = "succeeded"
-            if not stopping and self.policy in ("critical", "fifo"):
-                for child in self.plan.children[name]:
+            if not stopping and self.policy in ("critical", "fifo", "depth"):
+                children = self.plan.children[name]
+                # Prepending in reverse leaves siblings in declaration order.
+                for child in (reversed(children) if self.policy == "depth" else children):
                     if child in self.states:
                         continue
                     self.remaining[child] -= 1
@@ -267,11 +286,14 @@ class _Run:
                 self._fill()
                 if not self.running:
                     break
-                failed = not self._settle(await self.done.get())
-                while not self.done.empty():
-                    if not self._settle(self.done.get_nowait()):
+                await self.changed.wait()
+                self.changed.clear()
+                failed = False
+                for name in self.finished:
+                    if self.running[name].done() and not self._settle(name):
                         failed = True
-                if failed and self.fail_fast:
+                self.finished.clear()
+                if self.fail_fast and failed:
                     await self._cancel_and_join()
                     for name in tuple(self.running):
                         self._settle(name, stopping=True)
@@ -284,15 +306,16 @@ class _Run:
 
         if len(self.states) != len(self.plan.nodes):
             raise RuntimeError("ready queue exhausted before all nodes settled")
-        if not self.keep_intermediates:
-            # A fail-fast stop can leave some inputs unclaimed.
-            self.values = {k: self.values[k] for k in self.result_names if k in self.values}
 
-        def ordered(data):
-            return MappingProxyType({k: data[k] for k in self.plan.nodes if k in data})
+        def ordered(data, wanted=None):
+            return MappingProxyType({
+                k: data[k] for k in self.plan.nodes if k in data and (wanted is None or k in wanted)
+            })
 
+        # A fail-fast stop can leave some inputs unclaimed.
+        retained = None if self.keep_intermediates else set(self.result_names)
         return Report(
-            ordered(self.values),
+            ordered(self.values, retained),
             ordered(self.errors),
             ordered(self.states),
             tuple(self.order),

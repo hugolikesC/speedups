@@ -1,6 +1,6 @@
 import unittest
 
-from . import call_key, validate_json
+from . import call_key, key_encoder, validate_json
 
 FIELDS = ("example", "v1", "local", "demo", "test")
 
@@ -17,6 +17,19 @@ class IdentityTests(unittest.TestCase):
         self.assertEqual(len({key(x) for x in values}), len(values))
         for x in values:
             self.assertIsNone(validate_json(x))
+
+    def test_encoder_reuse_and_failure_isolation(self):
+        for unordered in (True, False):
+            encode = key_encoder(*FIELDS, order_insensitive=unordered)
+            payload = {"z": [{"b": -0.0, "a": 0.0}], "a": True}
+            before = encode(payload)
+            self.assertEqual(b"".join(before), key(payload, order_insensitive=unordered))
+            self.assertIs(before[0], encode({"other": True})[0])
+            with self.assertRaises(ValueError):
+                encode({"bad": [0, float("inf")]})
+            self.assertEqual(encode(payload), before)
+            payload["a"] = 1
+            self.assertNotEqual(encode(payload), before)
 
     def test_scope_and_boundaries(self):
         for i in range(5):

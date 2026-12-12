@@ -3,6 +3,21 @@
     "description": "Bounded multiplication, integer comparisons, ranking and modular arithmetic",
     "requires": "Python 3.10+, optional C11 and GMP"
   },
+  "bulk": {
+    "description": "Bit-parallel filters, thresholds and weighted totals for changing queries",
+    "requires": "Python 3.10+, optional C++",
+    "bench": [
+      "--rows",
+      "1024",
+      "--queries",
+      "12",
+      "--trials",
+      "1"
+    ],
+    "check": [
+      "--extras"
+    ]
+  },
   "cascade": {
     "description": "Exact filters, projections and aggregates on dictionary rows",
     "requires": "Python 3.10+",
@@ -32,6 +47,15 @@
       "32",
       "--repeats",
       "1"
+    ]
+  },
+  "connectivity": {
+    "description": "Path cost thresholds and bottlenecks across a fixed weighted graph",
+    "requires": "Python 3.9+",
+    "bench": [
+      "--quick",
+      "--rounds",
+      "2"
     ]
   },
   "delta": {
@@ -100,6 +124,18 @@
       "2"
     ]
   },
+  "scheduling": {
+    "description": "Offline packing, quota-aware scheduling and result recovery",
+    "requires": "Python 3.10+",
+    "bench": [
+      "--jobs",
+      "256",
+      "--index-jobs",
+      "128",
+      "--repeats",
+      "1"
+    ]
+  },
   "structured": {
     "description": "Lossless JSON compaction and selective table reads",
     "requires": "Python 3.10+",
@@ -118,6 +154,16 @@
       "1",
       "--scale",
       "0.1"
+    ]
+  },
+  "validation": {
+    "description": "Reuse validation work on repeated JSON records and sliding arrays",
+    "requires": "Python 3.10+",
+    "bench": [
+      "--rounds",
+      "1",
+      "--suite",
+      "rows"
     ]
   },
   "vectors": {

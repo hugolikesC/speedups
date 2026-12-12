@@ -1,0 +1,17 @@
+{
+  "all": {
+    "majority": {"rows": {"yes": 3, "no": 2, "unknown": 1}, "weight": {"yes": 10, "no": 7, "unknown": 5}},
+    "all_three": {"rows": {"yes": 1, "no": 4, "unknown": 1}, "weight": {"yes": 2, "no": 12, "unknown": 8}},
+    "wrong_label": {"rows": {"yes": 2, "no": 2, "unknown": 2}, "weight": {"yes": 4, "no": 5, "unknown": 13}}
+  },
+  "east": {
+    "majority": {"rows": {"yes": 1, "no": 0, "unknown": 1}, "weight": {"yes": 8, "no": 0, "unknown": 5}},
+    "all_three": {"rows": {"yes": 0, "no": 1, "unknown": 1}, "weight": {"yes": 0, "no": 5, "unknown": 8}},
+    "wrong_label": {"rows": {"yes": 0, "no": 0, "unknown": 2}, "weight": {"yes": 0, "no": 0, "unknown": 13}}
+  },
+  "near_zero": {
+    "majority": {"rows": {"yes": 1, "no": 1, "unknown": 1}, "weight": {"yes": 2, "no": 3, "unknown": 5}},
+    "all_three": {"rows": {"yes": 1, "no": 2, "unknown": 0}, "weight": {"yes": 2, "no": 8, "unknown": 0}},
+    "wrong_label": {"rows": {"yes": 0, "no": 2, "unknown": 1}, "weight": {"yes": 0, "no": 5, "unknown": 5}}
+  }
+}

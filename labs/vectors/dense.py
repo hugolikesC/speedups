@@ -288,10 +288,10 @@ class DenseIndex:
                 raise ValueError("all inputs must be finite after binary32 conversion")
             d = self.dimension
             return [_python_search(self._data, self._n, d, q[j:j+d], k, cosine, ids_only)
-                    for j in range(0, len(q), d)], (0,0,0,0)
+                    for j in range(0, len(q), d)], (0,0,0,0,0)
         indices = array("I", [0])*(m*k)
         scores = None if ids_only else array("d", [0.0])*(m*k)
-        counters = (ct.c_uint64 * 4)()
+        counters = (ct.c_uint64 * 5)()
         _status(self._lib.vl_search(_addr(self._data), _addr(self._norms), self._n,
                                     self.dimension, int(self._packed)+2*int(self._fast), _addr(q), m, k, cosine,
                                     _addr(indices), None if ids_only else _addr(scores),
@@ -311,7 +311,7 @@ class DenseIndex:
         k = min(k, self._n)
         cosine = _metric(self.metric if metric is None else metric) == "cosine"
         result = []
-        total = [0, 0, 0, 0]
+        total = [0, 0, 0, 0, 0]
         for q in _batches(queries, self.dimension, 16):
             rows, rechecks = self._search_batch(q, k, cosine, ids_only)
             result.extend(rows)
@@ -323,6 +323,7 @@ class DenseIndex:
                             "double_rechecks": total[1] if self._lib else None,
                             "fast_queries": total[2],
                             "skipped_rows": total[3], "block_size": self.block_size,
+                            "filtered_rows": total[4],
                             "neon": bool(self._lib and self._lib.vl_neon())}
         return result
 

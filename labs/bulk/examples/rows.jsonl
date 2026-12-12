@@ -1,0 +1,6 @@
+{"zone":"east","kind":"fan","delta":-3,"units":8,"size_ok":true,"color_ok":true,"label_ok":null}
+{"zone":"west","kind":"fan","delta":-1,"units":3,"size_ok":false,"color_ok":false,"label_ok":true}
+{"zone":"east","kind":"lamp","delta":0,"units":5,"size_ok":true,"color_ok":false,"label_ok":null}
+{"zone":"west","kind":"lamp","delta":2,"units":2,"size_ok":true,"color_ok":true,"label_ok":true}
+{"zone":"west","kind":"fan","delta":null,"units":0,"size_ok":true,"color_ok":true,"label_ok":false}
+{"zone":null,"kind":"lamp","delta":1,"units":4,"color_ok":false,"label_ok":false}

@@ -1,9 +1,10 @@
-"""Selection from a reused plan, with a linear declaration-order scan as baseline.
+"""Selection from a reused plan, with two linear declaration-order baselines.
 
 Each of 128 independent outputs reduces eight mapped chunks in a binary tree.
-Trees share an input and their declarations are interleaved. Both methods get
+Trees share an input and their declarations are interleaved. All methods get
 the same validated plan. Each timing includes finding ancestors and returning
 a complete selected plan with updated scheduling priorities. No tasks run.
+The scan+reuse reference skips rebuilding if every task is retained.
 """
 from __future__ import annotations
 
@@ -24,11 +25,13 @@ def forest():
         for tree in range(128):
             deps = (("input",) if index >= 8 else
                     (f"{tree}/{2*index}", f"{tree}/{2*index+1}"))
-            nodes.append(Node(f"{tree}/{index}", deps, 1 + (index + tree) % 5))
+            # Omitting the last reduction changes the shared input priority.
+            duration = 24 if (tree, index) == (127, 1) else 1 + (index + tree) % 5
+            nodes.append(Node(f"{tree}/{index}", deps, duration))
     return tuple(nodes), tuple(f"{tree}/1" for tree in range(128))
 
 
-def scan(plan: Plan, targets: tuple[str, ...]) -> Plan:
+def scan(plan: Plan, targets: tuple[str, ...], *, reuse=False) -> Plan:
     """Use known-valid targets, walk only ancestors, then restore input order."""
     stack = list(targets)
     needed = set()
@@ -37,7 +40,13 @@ def scan(plan: Plan, targets: tuple[str, ...]) -> Plan:
         if name not in needed:
             needed.add(name)
             stack.extend(plan.nodes[name].deps)
+    if reuse and len(needed) == len(plan.nodes):
+        return plan
     return build_plan(node for name, node in plan.nodes.items() if name in needed)
+
+
+def scan_reuse(plan: Plan, targets: tuple[str, ...]) -> Plan:
+    return scan(plan, targets, reuse=True)
 
 
 def timed(fn, *args):
@@ -47,18 +56,27 @@ def timed(fn, *args):
 
 
 def compare(plan, targets, repeats):
-    times = {scan: [], Plan.for_targets: []}
+    methods = (scan, scan_reuse, Plan.for_targets)
+    times = {fn: [] for fn in methods}
     for i in range(repeats):
         selected = {}
-        for fn in (times if i % 2 == 0 else reversed(times)):
+        offset = i % len(methods)
+        for fn in methods[offset:] + methods[:offset]:
             selected[fn], elapsed = timed(fn, plan, targets)
             times[fn].append(elapsed)
-        a, b = selected[scan], selected[Plan.for_targets]
-        if len(a.nodes) != 1 + 15 * len(targets):
+        reference = selected[scan]
+        if len(reference.nodes) != 1 + 15 * len(targets):
             raise AssertionError("wrong number of retained tasks")
-        if a != b or tuple(a.nodes) != tuple(b.nodes):
-            raise AssertionError("plan or declaration order changed")
-    return len(a.nodes), median(times[scan]), median(times[Plan.for_targets])
+        for candidate in (selected[scan_reuse], selected[Plan.for_targets]):
+            if (candidate != reference or tuple(candidate.nodes) != tuple(reference.nodes)
+                    or tuple(candidate.rank.items()) != tuple(reference.rank.items())):
+                raise AssertionError("plan, declaration order or rank changed")
+            if len(reference.nodes) == len(plan.nodes):
+                if candidate is not plan:
+                    raise AssertionError("full selection missed reuse")
+            elif candidate.downstream["input"] >= plan.downstream["input"]:
+                raise AssertionError("partial selection did not recompute priority")
+    return len(reference.nodes), *(median(times[fn]) for fn in methods)
 
 
 def main():
@@ -72,12 +90,14 @@ def main():
     print(f"One-time setup for {len(nodes)} tasks in ms   "
           f"graph {creation/1000:.3f}   plan {planning/1000:.3f}")
     print(f"Median selection over {args.repeats} samples per method in microseconds")
-    print("case          roots   tasks        scan  for_targets   ratio")
-    for name, targets in (("sparse", roots[-1:]), ("one_eighth", roots[::8]),
+    print("case          roots   tasks        scan   scan+reuse  for_targets   scan/new   reuse/new")
+    for name, targets in (("sparse", roots[:1]), ("one_eighth", roots[::8]),
                           ("all_but_one", roots[:-1]), ("all", roots)):
-        count, old, new = compare(plan, targets, args.repeats)
-        print(f"{name:12} {len(targets):6} {count:7} {old:11.1f} {new:12.1f} {old/new:7.2f}")
-    print("Ratios divide scan time by for_targets time. Every selected plan matched.")
+        count, old, reused, new = compare(plan, targets, args.repeats)
+        print(f"{name:12} {len(targets):6} {count:7} {old:11.1f} {reused:12.1f}"
+              f" {new:12.1f} {old/new:10.2f} {reused/new:11.2f}")
+    print("Ratios divide each reference time by for_targets time. Both scan+reuse and "
+          "for_targets reuse a whole closure. All plans, ranks and declaration orders matched.")
 
 
 if __name__ == "__main__":

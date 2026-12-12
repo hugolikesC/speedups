@@ -1,0 +1,69 @@
+CPython 3.15.3 jobs 4096 seed 90210 measured repetitions 3
+
+Packing   (planning times only, includes validation of input jobs)
+case         method    jobs   bins     CPU ms    wall ms  jobs/CPU s   scan/CPU
+two_waves    scan      4096   2048     60.028     60.037      68,235      1.00x
+two_waves    sweep     4096   2048      6.407      6.407     639,301      9.37x
+two_waves    auto      4096   2048      2.153      2.153   1,902,462     27.88x
+two_waves    balanced   4096   2048      2.327      2.328   1,760,206     25.80x
+two_waves    best      4096   2048      4.767      4.767     859,241     12.59x
+two_waves    next      4096   4095      1.355      1.356   3,022,878     44.30x
+blocked      scan      4096   2048     65.895     69.892      62,159      1.00x
+blocked      sweep     4096   2048      7.726      7.832     530,158      8.53x
+blocked      auto      4096   2048      2.595      2.606   1,578,420     25.39x
+blocked      balanced   4096   2048      2.471      2.473   1,657,628     26.67x
+blocked      best      4096   2048      6.024      6.059     679,947     10.94x
+blocked      next      4096   4095      1.473      1.484   2,780,720     44.74x
+mixed        scan      4096   1993    108.476    108.612      37,760      1.00x
+mixed        sweep     4096   1993     13.273     13.278     308,596      8.17x
+mixed        auto      4096   1993      6.943      6.960     589,947     15.62x
+mixed        balanced   4096   1993      6.942      6.946     590,032     15.63x
+mixed        best      4096   2084     12.952     12.959     316,245      8.38x
+mixed        next      4096   3242      1.507      1.520   2,717,983     71.98x
+quantized    scan      4096   1951     73.643     73.765      55,620      1.00x
+quantized    sweep     4096   1951     10.475     10.500     391,026      7.03x
+quantized    auto      4096   1951      4.937      4.940     829,654     14.92x
+quantized    balanced   4096   1951      5.142      5.149     796,577     14.32x
+quantized    best      4096   1951      6.667      6.681     614,369     11.05x
+quantized    next      4096   3153      1.509      1.514   2,714,380     48.80x
+one_axis     scan      4096   1935     92.344     92.841      44,356      1.00x
+one_axis     sweep     4096   1935      4.412      4.413     928,377     20.93x
+one_axis     auto      4096   1935      4.487      4.493     912,859     20.58x
+one_axis     balanced   4096   1935      4.709      4.716     869,824     19.61x
+one_axis     best      4096   1935      6.429      6.443     637,113     14.36x
+one_axis     next      4096   2606      1.855      1.856   2,208,086     49.78x
+count_only   scan      4096    256      2.443      2.444   1,676,627      1.00x
+count_only   sweep     4096    256     12.338     12.343     331,982      0.20x
+count_only   auto      4096    256      1.851      1.853   2,212,858      1.32x
+count_only   balanced   4096    256      2.086      2.086   1,963,567      1.17x
+count_only   best      4096    256      3.202      3.203   1,279,200      0.76x
+count_only   next      4096    256      1.320      1.321   3,103,030      1.85x
+stripes      scan      3456     34      3.024      3.025   1,142,857      1.00x
+stripes      sweep     3456     34     10.929     10.931     316,223      0.28x
+stripes      auto      3456     34      1.381      1.390   2,502,534      2.19x
+stripes      balanced   3456     12      1.528      1.530   2,261,780      1.98x
+stripes      best      3456     34      3.476      3.478     994,246      0.87x
+stripes      next      3456     34      1.245      1.249   2,775,904      2.43x
+tiny         scan        48     32      0.047      0.048   1,021,277      1.00x
+tiny         sweep       48     32      0.089      0.089     539,326      0.53x
+tiny         auto        48     32      0.047      0.047   1,021,277      1.00x
+tiny         balanced     48     32      0.051      0.052     941,176      0.92x
+tiny         best        48     32      0.052      0.053     923,077      0.90x
+tiny         next        48     40      0.018      0.019   2,666,667      2.61x
+
+Dispatch  (span, lower bound, p95 wait and p99 latency in simulated ms)
+case         policy    jobs    span     LB    p95    p99    jobs/s   planner CPU ms
+paired       fifo       192    1435    955   1380   1425    133.80            0.264
+paired       first      192     955    955    910    955    201.05            0.483
+paired       fit        192     955    955    910    955    201.05            1.947
+bursts       fifo       231    2238   1739   1676   1767    103.22            0.366
+bursts       first      231    1867   1739   1302   1406    123.73            0.845
+bursts       fit        231    1833   1739   1435   1673    126.02            3.650
+wait_wins    fifo         3     110    101     11    109     27.27            0.007
+wait_wins    first        3     119    101     18    118     25.21            0.010
+wait_wins    fit          3     119    101     18    118     25.21            0.041
+Same first-feasible schedule, 1024 distinct seat counts, 34.120 ms rows vs 11.184 ms blocks, 3.05x
+
+Recovery  (reverse-order integer results, deterministic omissions)
+whole    12288 submitted IDs, 7743 duplicates, 3 passes, 4.518 CPU ms
+pending  4545 submitted IDs, 0 duplicates, 3 passes, 1.810 CPU ms

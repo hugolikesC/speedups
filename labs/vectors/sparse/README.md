@@ -21,7 +21,7 @@ assert stats.postings_visited == 5
 - Supply an iterable of mappings from nonnegative integer feature IDs to finite real weights. The constructor copies the values and builds both metrics. Changes to input dictionaries leave the index unchanged.
 - `dimension=None` accepts arbitrarily large nonnegative IDs. An integer dimension limits every ID to `0 <= id < dimension`, including coordinates with value zero. Neither mode allocates a dimension-sized array.
 - The default metric is `"cosine"`. A per-call override leaves the index default intact. `search` and its alias `topk` return at most `k` pairs, ordered by descending score, then ascending zero-based input row ID. The default `k` is 10. Zero returns no rows. Negative values are invalid.
-- `len(index)` counts all rows. `index.nnz` counts all nonzero weights. `search_with_stats` also reports nonzero query coordinates, posting visits, distinct rows with at least one overlap, and extra row IDs checked to fill the zero-score tier.
+- `len(index)` counts all rows. `index.nnz` counts all nonzero weights. `search_with_stats` also reports nonzero query coordinates, posting products evaluated, distinct overlapping rows actually scored, and extra row IDs checked for zero scores.
 
 ## Exactness and ordering
 
@@ -29,7 +29,7 @@ Exactness is relative to the following floating-point rule. Convert real weights
 
 Multiply corresponding components as floats in increasing feature order and combine products with `math.fsum`. A single product already has its final magnitude. Both signs of zero rank equally. No score is clipped or compared with a tolerance. Float rounding can create ties, and other summation or normalization rules can change close rankings. Nonfinite inputs are rejected. A raw dot product can raise `OverflowError` for an overflowing product or intermediate sum, even when later terms would cancel it.
 
-Each posting stores a row ID and its raw and normalized weights. Traversing the query in feature order generates exactly the same nonzero terms as scoring every row. The omitted terms are all zero. This gives two equivalent ways to rank the rows.
+Each posting stores a row ID and its raw and normalized weights. Traversing the query in feature order generates exactly the same nonzero terms as scoring every row. The omitted terms are all zero. By default there are two equivalent ways to rank the rows.
 
 1. **Low overlap.** Store a scalar on the first hit and a list of terms only from the second hit onward. Keep the best `k` nonzero scores under the key `(-score, row_id)`. Every other nonzero score already has at least `k` better rows. Emit positives first. If there is space, examine IDs in order and accept both missing scores and overlapping rows with a zero sum. Fill any remaining slots from the retained negatives. This preserves the input order of all zero ties without materializing every untouched row.
 2. **High overlap.** If the query visits at least twice as many postings as there are rows, collect products in lists addressed by row ID. Traverse those lists in input order, including empty lists, with a size-`k` min-heap keyed by `(score, -row_id)`. A later row ties or loses to every equal score already in the heap, so only a strictly larger score can displace the worst retained row. This path needs no extra zero scan.
@@ -47,7 +47,7 @@ python3 -B sparse/check.py
 python3 -B sparse/bench.py --rounds 5
 ```
 
-The checks compare IDs and scores by exact equality to an independent reference that materializes all coordinates, scores all rows and sorts the entire collection. The 4,072 comparisons include all ternary three-dimensional queries against all such rows at every rank cutoff, plus seeded cases with varying density, signs, dimensions and scales. Additional cases cover one-step float differences, cancellation, empty vectors, giant feature IDs, overflow, invalid inputs and a sparse query that needs only three zero checks in a 10,000-row collection.
+The checks compare IDs and scores by exact equality to an independent reference that materializes all coordinates, scores all rows and sorts the entire collection. The 4,840 comparisons include all ternary three-dimensional queries against all such rows at every rank cutoff, plus seeded cases with varying density, signs, dimensions and scales, including 768 checks of optional frequent-feature indexing. Additional cases cover one-step float differences, cancellation, empty vectors, giant feature IDs, overflow, invalid inputs and a sparse query that needs only three zero checks in a 10,000-row collection.
 
 The benchmark generates signed integer weights uniformly from `{-3, -2, -1, 1, 2, 3}` on uniformly sampled distinct features. The default seed is 19085. The 2,048 rows and 12 queries each have 12 entries. Each query returns 10 rows. Both reference scans precompute raw and normalized dictionaries and use a size-10 heap. One scores every row directly. The other uses `set.isdisjoint` to skip the arithmetic for rows with no common feature. The reported ratio divides the faster scan time by index time. This comparison is specific to Python dictionary scans.
 
@@ -78,3 +78,28 @@ python3 -B sparse/bench.py --shared 1 --dimensions 65536 --rounds 5
 ```
 
 The parameter `--shared` reserves that many of the existing entries in each vector. In this additional run the average rose to 2,051.92 posting visits and every row was touched. Build times were 12.138 ms for the scans and 11.886 ms for the index. Dot search took 0.31434 ms/query against the better scan at 1.04767 ms/query (3.33×). Cosine took 0.29450 against 1.00670 ms/query (3.42×). A single common feature removed much of the benefit even though the number of stored entries stayed constant.
+
+## Optional bounds for frequent features
+
+Use `SparseVectorIndex(rows, frequent_features=1)` for a collection with one dominant feature. The default is zero, which keeps the earlier memory and search paths. A positive integer enables bounds for up to that many columns present in at least half the rows, chosen by decreasing frequency then increasing feature ID. Each selected column stores row references and four ordered lists of extrema for 16-row blocks, covering minimum and maximum for each metric. Missing entries count as zero. Added space is linear in the row count per selected column. The block ordering costs at most `O(N log N)` build time per selected column.
+
+A query uses these bounds when it includes a selected column and both `k` and the total number of other posting visits are at most one eighth of the row count. Otherwise the ordinary paths apply.
+
+1. Every row touched by another query feature gets a complete sum in feature order, including the frequent term. The best `k` of these form the initial heap. Before skipping any raw term, check the product of the query weight and the largest absolute column weight for overflow.
+2. The remaining scores are single rounded products or zero. At fixed nonnegative query weight, binary64 multiplication is monotone in the column weight. At negative query weight the inequality reverses. Multiplying the appropriate maximum or minimum therefore bounds every remaining score in that block, even for subnormal results.
+3. Blocks are ordered by this extremum. With a full heap a strictly inferior bound ends the scan. Equal bounds permit skipping the current block only when its earliest row ID cannot improve the worst retained tie. Continue checking later blocks on equality because different extrema can round to the same product. Tests force this case with distinct weights rounding to the same subnormal and an earlier winning ID in a later block.
+
+Use the following command for a same-run comparison against the ordinary index and both dictionary scans.
+
+```sh
+python3 -B sparse/bench.py --shared 1 --frequent-features 1 --dimensions 65536 8192 --rounds 5
+```
+
+| Features | Ordinary / bounded build ms | Metric | Ordinary / bounded ms per query | Speedup over ordinary | Mean rows scored with bounds |
+| ---: | ---: | --- | ---: | ---: | ---: |
+| 65,536 | 37.865 / 53.897 | Dot | 0.99267 / 0.11340 | 8.75× | 70.58 |
+| 65,536 | 37.865 / 53.897 | Cosine | 0.90207 / 0.09401 | 9.60× | 145.08 |
+| 8,192 | 35.254 / 34.985 | Dot | 0.50665 / 0.07237 | 7.00× | 74.25 |
+| 8,192 | 35.254 / 34.985 | Cosine | 0.61686 / 0.10034 | 6.15× | 121.67 |
+
+The ordinary index scored all 2,048 rows here. In the 65,536-feature run the additional build cost took about 19 dot queries or 20 cosine queries to recover. Timings between runs varied under load, so compare columns within each run. Bounds can leave all blocks eligible, in which case the extra metadata and checks offer no savings.

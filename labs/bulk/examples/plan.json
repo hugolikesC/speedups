@@ -1,0 +1,20 @@
+{
+  "fields": ["zone", "kind"],
+  "numbers": ["delta"],
+  "metrics": ["size_ok", "color_ok", "label_ok"],
+  "weight": "units",
+  "cohorts": {
+    "all": {},
+    "east": {"where": {"zone": "east"}},
+    "near_zero": {
+      "where": {"kind": ["lamp", "fan"]},
+      "exclude": {"zone": null},
+      "ranges": {"delta": [-1, 2]}
+    }
+  },
+  "rules": {
+    "majority": {"at_least": 2, "of": ["size_ok", "color_ok", "label_ok"]},
+    "all_three": {"at_least": 3, "of": ["size_ok", "color_ok", "label_ok"]},
+    "wrong_label": {"not": "label_ok"}
+  }
+}
