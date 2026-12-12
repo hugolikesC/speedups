@@ -48,6 +48,8 @@ The [earlier results](reports/adaptive.md) and [test plan for a wider comparison
 
 When the searches cover the same positions, [sharing the remaining range](labs/shared_search/README.md) helped. On the same log shape this took 85.6 µs for a late marker against 1,011.8 µs for ordinary containment. A miss took 1,068.0 µs versus 1,064.6 µs. A native reverse search won the late case in 34.5 µs, and a native forward search won the early case. In the [wider test](labs/shared_search/FOLLOWUP.md), the shared approach beat both native directions on just 7 of 384 queries. It had little benefit on the 387 individual source files.
 
+On [27 independently designed requests](benchmarks/independent-races/SUMMARY.md), sharing elapsed time instead of steps beat ordinary execution eight times on each of two seeds. It lost all 27 comparisons on each seed with the fastest method for that case. Use a single method when you have enough information to choose one.
+
 ## Delay expensive setup
 
 [AdaptiveQuery](benchmarks/queries/README.md) decides when a sequence of requests justifies building an index. You supply two equivalent methods and their estimated costs. In a [mixed workload](reports/queries.md) with eight datasets and one heavily used dataset, it took 0.64 ms compared with 1.67 ms for preparing everything and 8.06 ms for always scanning. Preparing everything won when all eight datasets saw heavy use.

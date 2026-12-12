@@ -1,5 +1,9 @@
 # When a step is a poor measure of work
 
+**[Results for all 27 requests](RESULTS.md) · [Short report](SUMMARY.md)**
+
+The equal-weight time scheduler beat direct execution on eight requests in both runs. It lost all 27 comparisons with the best individual method in each run. The best individual method is chosen separately for each request in hindsight.
+
 A single merge operation and one binary search have different costs. Even two steps of the same algorithm can take different amounts of time. The [step scheduler](../race/README.md) gives each method a fixed number of advances. A second policy, [timed_race](../../speedups/race.py), adjusts future turns using the measured duration of earlier turns on that same request.
 
 This is a cooperative form of [proportional-share scheduling](https://dspace.mit.edu/entities/publication/8c904d2a-0875-4130-8cc1-a56c4bbf1b75). It uses one thread. Every candidate needs a fresh Python generator with bounded work between yields. Factories must return equivalent results and permit safe early close. Both schedulers attempt to close all generators in reverse order. A failure during cleanup can replace a result.
