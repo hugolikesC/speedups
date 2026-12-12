@@ -63,6 +63,7 @@ def run():
     headers = [b"", [], {}, dict(HEADER, enabled=["group"]), dict(HEADER, indexed="team"),
                dict(HEADER, schema={"x": "float"}), dict(HEADER, schema={"x": []}),
                dict(HEADER, monotone=["team"]), dict(HEADER, windows=[["team", "active"]]),
+               dict(HEADER, ranged=["active"]), dict(HEADER, ranged=["amount"]*2),
                b'{"dataset":"a","schema":{"x":"int","\\u0078":"str"}}']
     bad_rows = [[], {}, b" ", b"\xff", dict(ROW, t=True), dict(ROW, active=1),
                 dict(ROW, amount=2**53), dict(ROW, t=0), dict(ROW, other=False)]
@@ -89,6 +90,14 @@ def run():
                     FILTERED, FILTERED, BAD, GROUPED)
     count += _check(snapshot, exact+b"\r", BAD)
     count += _check(snapshot, b" "*100000+f+b"\r\n"+g+b"\n"+b"x"*90000, BAD, GROUPED, BAD)
+
+    # Narrow amount bounds on unsorted values must retain input order.
+    indexed = dict(INDEXED, ranged=["amount"])
+    amounts = [4, 11, 2, 5, 3, 4] + [80]*100
+    rows = [dict(ROW, t=i, amount=x) for i, x in enumerate(amounts)]
+    ranged = load_snapshot(_stream(indexed, *rows), ["filter"])
+    band = dict(where=[["amount", "ge", 2], ["amount", "lt", 5]], select=["t"], limit=3)
+    count += _check(ranged, _json(dict(FILTER, args=band)), [{"t": 0}, {"t": 2}, {"t": 4}])
 
     plain = load_snapshot(_stream(HEADER, b" "*20000+_json(ROW)), ["group"])
     count += _check(plain, f+b"\n"+g, {"error": "disabled"}, [dict(GROUPED[0], count=1, sum=8)])

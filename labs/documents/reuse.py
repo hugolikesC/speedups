@@ -8,7 +8,7 @@ from __future__ import annotations
 import re
 from collections.abc import Callable, Iterable, Iterator
 from concurrent.futures import Executor, as_completed
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from threading import Lock
 from typing import Protocol
 
@@ -51,6 +51,11 @@ def _split(data: bytes, policy: Policy) -> Iterator[bytes]:
         return
 
     def chunks(part):
+        if len(part) <= policy.minimum:
+            if not part.isascii():
+                part.decode("utf-8")
+            yield part
+            return
         split = split_cdc if policy.mode == "cdc" else split_anchor
         yield from split(part, policy.minimum, policy.target, policy.maximum)
 
@@ -73,6 +78,7 @@ class Layout:
     unique: tuple[bytes, ...]
     order: tuple[int, ...]
     aligned_bytes: int
+    _checked_utf8: bool = field(default=False, init=False, compare=False, repr=False)
 
     def blocks(self) -> Iterator[bytes]:
         for i in self.order:
@@ -84,9 +90,10 @@ class Layout:
             raise TypeError("expected UTF-8 bytes")
         if type(self.aligned_bytes) is not int or not 0 <= self.aligned_bytes <= len(data):
             raise ValueError("invalid aligned byte count")
-        for block in self.unique:
-            if not block.isascii():
-                block.decode("utf-8")
+        if not self._checked_utf8:
+            for block in self.unique:
+                if not block.isascii():
+                    block.decode("utf-8")
         at = 0
         for i in self.order:
             if type(i) is not int or not 0 <= i < len(self.unique):
@@ -101,18 +108,15 @@ class Layout:
             raise ValueError("noncanonical distinct block table")
 
 
-def _anchors(data: bytes, previous: Layout, policy: Policy) -> Iterator[tuple[int, bytes]]:
-    """Match old whole blocks in order. A missed match only loses reuse."""
-    old, order = previous.unique, previous.order
-    # Don't propagate tiny edit fragments as new anchors on every revision.
-    minimum = min(128, policy.minimum)
+def _matching_blocks(data, old, order, minimum, window) -> Iterator[tuple[int, int, bytes]]:
+    """Yield (old occurrence, new byte offset, block) in order without overlap."""
     i, j = 0, len(order)
     left, right = 0, len(data)
     while i < j:
         block = old[order[i]]
         if len(block) < minimum or not data.startswith(block, left):
             break
-        yield left, block
+        yield i, left, block
         left += len(block)
         i += 1
     while i < j:
@@ -123,7 +127,6 @@ def _anchors(data: bytes, previous: Layout, policy: Policy) -> Iterator[tuple[in
         j -= 1
     # Bound the search per old block, even for entirely unrelated documents.
     # On a match the next expected offset incorporates all preceding shifts.
-    window = policy.maximum*policy.lookahead
     guess = left
     if window:
         consecutive_misses = 0
@@ -141,7 +144,7 @@ def _anchors(data: bytes, previous: Layout, policy: Policy) -> Iterator[tuple[in
                 else:
                     pos = data.find(block, lo, hi)
                 if pos >= 0:
-                    yield pos, block
+                    yield k, pos, block
                     left = guess = pos+n
                     consecutive_misses = 0
                     continue
@@ -151,7 +154,7 @@ def _anchors(data: bytes, previous: Layout, policy: Policy) -> Iterator[tuple[in
             guess += n
     for k in range(j, len(order)):
         block = old[order[k]]
-        yield right, block
+        yield k, right, block
         right += len(block)
 
 
@@ -171,7 +174,10 @@ def layout(data: bytes, policy: Policy = Policy(), *, previous: Layout | None = 
         order.append(indices.setdefault(block, len(indices)))
 
     if previous is not None:
-        for at, matched in _anchors(data, previous, policy):
+        # Avoid propagating tiny fragments across every subsequent edit.
+        matches = _matching_blocks(data, previous.unique, previous.order,
+                                   min(128, policy.minimum), policy.maximum*policy.lookahead)
+        for _, at, matched in matches:
             if at != start:
                 for part in _split(data[start:at], policy):
                     add(part)
@@ -181,6 +187,10 @@ def layout(data: bytes, policy: Policy = Policy(), *, previous: Layout | None = 
     for part in _split(data[start:], policy):
         add(part)
     plan = Layout(policy, tuple(indices), tuple(order), aligned)
+    # Every fresh block passed a splitter's strict decoder. An exact match
+    # against immutable, validated previous bytes inherits that guarantee.
+    if previous is None or previous._checked_utf8:
+        object.__setattr__(plan, "_checked_utf8", True)
     plan.verify(data)
     return plan
 
@@ -377,6 +387,8 @@ def patch(previous: Revision, edits: Iterable[Edit], worker: Callable[[bytes], b
     advance(size, True)
     flush()
     plan = Layout(policy, tuple(indices), tuple(order), aligned)
+    if old._checked_utf8:
+        object.__setattr__(plan, "_checked_utf8", True)
     if sum(map(len, plan.blocks())) != size+delta:
         raise ValueError("edit coverage mismatch")
     return _evaluate(plan, size+delta, worker, namespace, cache, previous, executor)

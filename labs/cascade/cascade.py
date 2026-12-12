@@ -10,10 +10,12 @@ from typing import Iterable
 
 if __package__:
     from .grouping import TooManyGroups
-    from .table import FilterPlan, GroupPlan, Table
+    from .range_group import RangeGroups
+    from .table import CountPlan, FilterPlan, GroupPlan, Table
 else:
     from grouping import TooManyGroups
-    from table import FilterPlan, GroupPlan, Table
+    from range_group import RangeGroups
+    from table import CountPlan, FilterPlan, GroupPlan, Table
 
 
 Scalar = bool | int | str
@@ -211,6 +213,7 @@ class Cascade:
         indexed=(),
         enabled=(),
         monotone=(),
+        ranged=(),
         windows=(),
     ):
         if type(dataset) is not str or not _DATASET.fullmatch(dataset):
@@ -225,7 +228,8 @@ class Cascade:
         self._enabled = frozenset(enabled)
         self._schema = MappingProxyType(schema.copy())
         self._table = Table(
-            _bounded_rows(rows), schema=schema, indexed=indexed, monotone=monotone, windows=windows
+            _bounded_rows(rows), schema=schema, indexed=indexed, monotone=monotone,
+            ranged=ranged, windows=windows
         )
 
     def prepare(self, query: dict) -> BoundedPlan:

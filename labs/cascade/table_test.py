@@ -103,12 +103,17 @@ def _differential():
     comparisons = 0
     for n in (0, 1, 5, 19, 72, 113):
         rows = _data(rng, n)
-        tables = [_make(rows), _make(rows, windows=()), _make(rows, indexed=(), monotone=()),
-                  Table(iter(rows), schema=SCHEMA)]
+        tables = [
+            _make(rows), _make(rows, windows=()), _make(rows, indexed=(), monotone=()),
+            Table(iter(rows), schema=SCHEMA), _make(rows, ranged=("cost",)),
+            _make(rows, indexed=("active",), monotone=(), ranged=("cost", "time", "batch")),
+            _make(rows, bitmap=("team", "active", "batch"), ranged=("cost",)),
+        ]
         for where in _queries(rng, rows):
             columns = rng.sample(list(SCHEMA), rng.randint(1, len(SCHEMA)))
             limit = rng.choice((None, 0, 1, 10, 99, 1 << 200))
             expected = _expect(rows, where, columns, limit)
+            matched = sum(_matches(row, where) for row in rows)
             key, total = rng.choice(WINDOWS + (("cost", "time"), ("batch", "batch")))
             grouped = _group(rows, where, key, total)
             cap = rng.choice((None, 0, 1, 2, 7, len(grouped), 1 << 200))
@@ -121,24 +126,79 @@ def _differential():
                     _raises(TooManyGroups, groups.execute)
                 else:
                     _same(groups.execute(), grouped)
-                comparisons += 3
+                counts = table.prepare_count(where=where)
+                assert counts.execute() == matched
+                assert type(counts.execute()) is int
+                assert table.count(where=where) == matched
+                comparisons += 5
     return comparisons
 
 
 def _boundaries():
     rows = _data(Random(1), 41)
     table = _make(rows)
+    for specs in ((("team", "cost"),), (("team", None), ("team", "cost"))):
+        table_counts = _make(rows, windows=specs)
+        for start in (0, 2, 7):
+            predicates = [("time", "ge", start)]
+            counts = table_counts.prepare_group("team", where=predicates)
+            assert counts.uses_window_index
+            _same(counts.execute(), _group(rows, predicates, "team", None))
     cases = 0
     for op in OPS:
         for value in range(-8, 10):
             for second in ("eq", "ge", "le"):
                 where = [("time", op, value), ("batch", second, 2)]
                 plan = table.prepare_group("team", "cost", where=where)
-                assert plan.uses_window_index == (op != "ne")
+                if op != "ne":
+                    assert plan.uses_window_index
                 _same(plan.execute(), _group(rows, where, "team", "cost"))
                 _same(table.filter(where=where), _expect(rows, where, SCHEMA, None))
                 cases += 2
     return cases
+
+
+def _interval_plans():
+    rows = _data(Random(10), 512)
+    for i, row in enumerate(rows):
+        row["active"] = 8 <= i < 152
+        row["cost"] = i * 313 % 512
+    table = _make(rows, ranged=("cost",))
+    for where, use_prefix in (
+        ([("active", "eq", True)], True),
+        ([("active", "ne", False), ("time", "lt", 9)], True),
+        ([("active", "eq", False)], False),
+        ([("active", "eq", True), ("cost", "ge", 2)], False),
+        ([("cost", "ge", 110), ("cost", "le", 116)], False),
+        ([("cost", "gt", 600)], True),
+    ):
+        plan = table.prepare_group("team", "cost", where=where)
+        assert plan.uses_window_index == use_prefix
+        _same(plan.execute(), _group(rows, where, "team", "cost"))
+    for i in range(0, 512, 31):
+        where = [("active", "eq", True), ("cost", "gt", i), ("cost", "le", i + 9)]
+        expected = _expect(rows, where, SCHEMA, 4)
+        _same(table.filter(where=where, limit=4), expected)
+        _same(table.group("team", where=where), _group(rows, where, "team", None))
+
+
+def _counts():
+    rows = _data(Random(118), 512)
+    table = _make(rows, bitmap=("active", "team"), ranged=("cost",))
+    assert table.count() == len(rows)
+    where = [["time", "ge", 20], ["time", "lt", 130],
+             ["active", "eq", True], ["team", "ne", "é"], ["team", "ne", "é"]]
+    count = table.prepare_count(where=where)
+    assert count.uses_bitmap
+    wanted = sum(_matches(r, where) for r in rows)
+    where[-1][2] = ""
+    where[0].clear()
+    where.clear()
+    assert count.execute() == wanted
+    fallback = table.prepare_count(where=[("cost", "ge", 0)])
+    assert not fallback.uses_bitmap
+    assert fallback.execute() == sum(r["cost"] >= 0 for r in rows)
+    _raises(ValueError, _make, rows, bitmap=("time",))
 
 
 def _isolation():
@@ -175,11 +235,15 @@ def _isolation():
 def _invalid():
     for schema in ({}, {"x": float}, {"": int}, {0: int}, [], None):
         _raises(ValueError, Table, [], schema=schema)
+    for bad_rows in ("", {}, b"", bytearray()):
+        _raises(ValueError, Table, bad_rows, schema={"x": int})
     for row in ({"x": True}, {"x": 1.0}, {"x": None}, {}, {"x": 1, "extra": 2}, None):
         _raises(ValueError, Table, [row], schema={"x": int})
     rows = _data(Random(9), 20)
     _raises(ValueError, _make, rows[::-1])
     for options in (
+        dict(bitmap=["missing"]), dict(bitmap=["team"]*2), dict(bitmap="team"),
+        dict(ranged=["team"]), dict(ranged=["cost", "cost"]), dict(ranged=["bad"]),
         dict(monotone=["active"]), dict(monotone=["time", "time"]),
         dict(indexed=["missing"]), dict(indexed="team"), dict(indexed=["team"] * 2),
         dict(windows=[("cost", "active")]), dict(windows=[("team",)]),
@@ -195,6 +259,7 @@ def _invalid():
     ):
         where = [("time", "lt", -999), bad]
         _raises(ValueError, t.prepare_filter, where=where, limit=0)
+        _raises(ValueError, t.prepare_count, where=where)
         _raises(ValueError, t.prepare_group, "team", "cost", where=where, max_groups=0)
     for columns in ([], ["team", "team"], ["x"], ["team", []], "team"):
         _raises(ValueError, t.filter, select=columns)
@@ -210,6 +275,8 @@ def run():
         raise RuntimeError("Run the checks without -O")
     _invalid()
     _isolation()
+    _interval_plans()
+    _counts()
     return _differential() + _boundaries()
 
 

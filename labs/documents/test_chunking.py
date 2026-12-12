@@ -181,6 +181,30 @@ def run() -> dict[str, int]:
         _check(chunks == _anchor_reference(sample, *args), "candidate frequency")
         seam_count += 1
 
+    # b"bds" and b"nhs" produce a candidate every three bytes. They
+    # exercise different outcomes at the standard cut thresholds. An edit
+    # near a previously repeated block must force an exact re-evaluation.
+    repeat_checks = 0
+    prefix = "🚲".encode() + b"a" * 59 + b"b"
+    for payload, args in (
+        (b"bds" * 32768, (1024, 2048, 4096)),
+        (b"nhs" * 32768, (1024, 2048, 4096)),
+        (b"nhs" * 7200 + b"X" + b"nhs" * 4200, (1024, 2048, 4096)),
+        (b"nhs" * 1792 + "雨".encode() + b"nhs" * 1792, (63, 256, 513)),
+        # At 67 bytes the cap bisects a scalar. The first 64-byte piece
+        # repeats, but the second one has a different following scalar.
+        ((prefix[:-1]+b"a") * 2 + b"abcdefgh", (64, 64, 67)),
+        # The same 64-byte prefix with a selected cut inside that scalar.
+        (prefix * 3 + b"abcdefgh", (64, 65, 67)),
+        # With a short minimum the motif can span two identical pieces.
+        (b"sabd" * 12, (1, 1, 4)),
+        (b"a" * (page * 2 + 20), (64, 2048, 65536)),
+    ):
+        chunks = list(split_anchor(payload, *args))
+        _verify(chunks, payload, args[0], args[2])
+        _check(chunks == _anchor_reference(payload, *args), ("repeated blocks", args))
+        repeat_checks += 1
+
     # The byte insertion changes offsets while leaving the rest of the text
     # identical. This is a reproducible example, not a universal reuse bound.
     changed = data[:205] + "🔎 edited ".encode() + data[205:]
@@ -193,6 +217,7 @@ def run() -> dict[str, int]:
     return {
         "oracle_triples": examples,
         "anchor_seam_and_density_checks": seam_count,
+        "repeated_block_checks": repeat_checks,
         "rejections": _invalid(),
         "original_bytes": len(data),
         "cdc_equal_suffix_bytes": same_cdc,

@@ -184,8 +184,8 @@ def gallery(scale: int = 1, versions: int = 12) -> list[bytes]:
     """Multilingual gallery programme with three distant schedule edits per update.
 
     Four daily tours share the same localized notices across forty days at
-    scale one. Each event has its own date, time and room. Every update moves
-    three tour starts by five minutes, preserving line lengths. This history
+    scale one. Each event has its own day, time and room. Updates change
+    three start times in five-minute increments without resizing lines. This history
     is separate from workloads() so its version count can vary independently.
     """
     for name, value in (("scale", scale), ("versions", versions)):

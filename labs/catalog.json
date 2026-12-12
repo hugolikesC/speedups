@@ -98,6 +98,18 @@
       "--quick"
     ]
   },
+  "grammar": {
+    "description": "Lossless compression, indexed reads and search over repeated byte records",
+    "requires": "Python 3.10+",
+    "bench": [
+      "--rows",
+      "64",
+      "--repeat",
+      "1",
+      "--patterns",
+      "12"
+    ]
+  },
   "means": {
     "description": "Memory-constrained arithmetic–geometric mean with resumption",
     "requires": "64-bit POSIX, Python 3.9+, C11 and GMP 6.2+",
@@ -120,6 +132,20 @@
     "requires": "Python 3.10+",
     "bench": [
       "--quick",
+      "--repeat",
+      "2"
+    ]
+  },
+  "retrieval": {
+    "description": "Local BM25 text search with exact ranking and score checks",
+    "requires": "Python 3.10+, optional C++",
+    "bench": [
+      "--documents",
+      "512",
+      "--tokens",
+      "48",
+      "--per-group",
+      "3",
       "--repeat",
       "2"
     ]

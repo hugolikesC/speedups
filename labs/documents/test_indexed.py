@@ -4,11 +4,11 @@ from random import Random
 if __package__:
     from .indexed import ScalarIndex
     from .reuse import Edit
-    from .workloads import category_index
+    from .workloads import category_index, gallery
 else:
     from indexed import ScalarIndex
     from reuse import Edit
-    from workloads import category_index
+    from workloads import category_index, gallery
 
 
 def run():
@@ -34,7 +34,10 @@ def run():
             assert y.size == len(s.encode())
             assert y.join() == category_index(s.encode())
             assert y.processed_bytes <= len(r.encode())
-            x = y
+            z = x.update(s.encode(), lookahead=step % 7)
+            assert z.source() == y.source() and z.join() == y.join()
+            assert z.update(s.encode()).calls == 0
+            x = y if step % 2 else z
             cases += 1
 
     x = ScalarIndex.build("é".encode(), category_index, width=2)
@@ -50,9 +53,26 @@ def run():
         except ValueError:
             continue
         raise AssertionError("bad stride accepted")
+    for invalid in (b"\x80", b"a\xed\xa0\x80", b"\xf0"):
+        try:
+            x.update(invalid)
+        except UnicodeDecodeError:
+            continue
+        raise AssertionError("malformed snapshot accepted")
     y = x.replace(Edit(0, 2, b""))
     assert y.source() == y.join() == b""
     assert y.replace(Edit(0, 0, b"a")).join() == b"Ll"
+    docs = gallery()
+    first = ScalarIndex.build(docs[0], category_index, width=2)
+    current = first
+    for doc in docs[1:]:
+        current = current.update(doc)
+        assert current.source() == doc and current.join() == category_index(doc)
+        assert current.processed_bytes < len(doc)//100
+    assert first.source() == docs[0]
+    for changed in (docs[0]*2, docs[0][::-1].hex().encode(), b"", docs[1]):
+        current = current.update(changed)
+        assert current.source() == changed and current.join() == category_index(changed)
     return cases
 
 

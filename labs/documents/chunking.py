@@ -140,7 +140,7 @@ def split_anchor(data: bytes, minimum: int, target: int, maximum: int) -> Iterat
     The same size and UTF-8 guarantees as split_cdc apply. Only windows ending
     in the fixed low-bit motif are eligible. The CRC covers up to 64 original
     bytes ending there, even across a chunk boundary. Auxiliary search memory
-    is bounded by a page, independent of document length. Equal input yields
+    is bounded independently of document length. Equal input yields
     equal cuts, with no dependence on earlier revisions.
 
     Candidate density varies by input. A document with no motif degenerates
@@ -152,38 +152,69 @@ def split_anchor(data: bytes, minimum: int, target: int, maximum: int) -> Iterat
         yield from split_fixed(data, maximum)
         return
 
+    n = len(data)
+    if n <= minimum:
+        if n:
+            yield _verified(data, 0, n)
+        return
+
     span = target - minimum + 1
     # Compensate for the 1/64 nominal candidate density. Thresholds >= 2^32
     # accept every candidate.
     early = (32 << 32) // span
     late = (192 << 32) // span
-    n = len(data)
-    start = base = page_end = 0
-    page = b""
+    start = base = 0
+    if n <= _PAGE:
+        page = data.translate(_CLASSES)
+    else:
+        page = b""
+    page_end = len(page)
+    full = ()
     while start < n:
+        # A match against a previously validated full-size block also
+        # establishes its exact length. Keep the three phases of a possible
+        # repeated three-byte motif within one page of extra memory.
+        if full and data.startswith(full, start):
+            yield data[start:start + maximum]
+            start += maximum
+            continue
+
         limit = min(start + maximum, n)
-        end = limit
+        pivot = start + target
+        cut = limit
         pos = max(0, start + minimum - 3)
         while pos + 3 <= limit:
             if pos < base or pos + 3 > page_end:
                 base = pos
                 page_end = min(n, base + _PAGE + 2)
                 page = data[base:page_end].translate(_CLASSES)
-            hit = page.find(_MOTIF, pos - base, limit - base)
-            if hit < 0:
-                if limit <= page_end:
+            # Search this page entirely in page-relative coordinates.
+            stop = limit - base
+            offset = pos - base
+            while (hit := page.find(_MOTIF, offset, stop)) >= 0:
+                # The motif cannot overlap itself.
+                offset = hit + 3
+                pos = base + offset
+                threshold = early if pos < pivot else late
+                if crc32(data[pos - 64 if pos >= 64 else 0:pos]) < threshold:
+                    cut = pos
                     break
-                # Include the last two bytes in the next page so a motif
-                # crossing this seam is searched exactly once.
-                pos = page_end - 2
-                continue
-            pos = base + hit + 3
-            threshold = early if pos < start + target else late
-            if crc32(data[max(0, pos - 64):pos]) < threshold:
-                end = pos
+            if cut < limit or limit <= page_end:
                 break
-            # No suffix of the motif is also a proper prefix, so the next
-            # occurrence must start at or after pos.
-        end = _scalar_end(data, end, limit)
-        yield _verified(data, start, end)
+            # Include the last two bytes in the next page so a motif
+            # crossing this seam is searched exactly once.
+            pos = page_end - 2
+
+        end = _scalar_end(data, cut, limit)
+        piece = _verified(data, start, end)
+        yield piece
+        if minimum >= 64 and end >= cut:
+            # Every candidate's CRC window lies inside this piece. If the
+            # hard cap forced a scalar retreat (end < cut), unseen bytes
+            # could have influenced the cut, so skip both shortcuts.
+            if len(piece) == maximum and 3 * maximum <= _PAGE:
+                full = (piece,) + full[:2]
+            while data.startswith(piece, end):
+                yield piece
+                end += len(piece)
         start = end

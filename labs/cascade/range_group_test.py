@@ -87,6 +87,26 @@ def _many_keys():
     ]
 
 
+def _colliding_keys():
+    # These integers all have Python hash zero. Expected order and sums
+    # are checked directly, independently of the regular grouping code.
+    p = hash_info.modulus
+    keys = tuple(i*p for i in range(-128, 129))
+    n = len(keys)
+    rows = tuple({"key": k, "v": k+1} for k in keys+keys[::-1])
+    index = RangeGroups(rows, "key", "v")
+    for count_only in (False, True):
+        for width in (23, n):
+            expected = [{"key": k, "count": 2} for k in keys[-width:]]
+            if not count_only:
+                for item in expected:
+                    item["sum"] = 2*(item["key"]+1)
+            got = index.aggregate(n-width, n+width, width, count_only=count_only)
+            assert got == expected and all(type(item["key"]) is int for item in got)
+            _raises(TooManyGroups, index.aggregate, n-width, n+width, width-1,
+                    count_only=count_only)
+
+
 def _snapshot():
     huge = 1 << 8192
     first = {"key": False, "v": huge}
@@ -161,6 +181,7 @@ def run():
         raise RuntimeError("range grouping tests require Python assertions")
     _windows()
     _many_keys()
+    _colliding_keys()
     _snapshot()
     _validation()
     _random_differential()

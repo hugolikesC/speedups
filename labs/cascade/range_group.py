@@ -5,8 +5,10 @@ from types import MappingProxyType
 
 if __package__:
     from .grouping import TooManyGroups
+    from .rowfilter import _HASH_BITS, _key
 else:
     from grouping import TooManyGroups
+    from rowfilter import _HASH_BITS, _key
 
 
 def _field(name):
@@ -38,7 +40,7 @@ class RangeGroups:
     no row mappings. Repeated wide windows can amortize preparation quickly.
     """
 
-    __slots__ = ("_groups", "_keys", "_values")
+    __slots__ = ("_groups", "_ids", "_values")
 
     def __init__(self, rows, group_by, sum_field=None):
         _field(group_by)
@@ -46,8 +48,9 @@ class RangeGroups:
             _field(sum_field)
         if isinstance(rows, (str, bytes, bytearray, dict, MappingProxyType)):
             raise TypeError("expected an iterable of rows")
-        groups = {}
-        keys = []
+        numbers = {}
+        groups = []
+        ids = []
         values = None if sum_field is None else []
         key_type = None
         for position, row in enumerate(rows):
@@ -60,11 +63,15 @@ class RangeGroups:
                     raise TypeError("group keys must be bool, int or str")
             elif type(key) is not key_type:
                 raise TypeError("group keys must have the same exact type")
-            group = groups.get(key)
-            if group is None:
-                group = (key, [], None if sum_field is None else [0])
-                groups[key] = group
-            _, positions, prefix = group
+            # Keep the original key for output. Build with collision-resistant
+            # tokens for large integers, then use dense IDs in short windows.
+            token = _key(key) if key_type is int and key.bit_length() >= _HASH_BITS else key
+            number = numbers.get(token)
+            if number is None:
+                number = len(groups)
+                numbers[token] = number
+                groups.append((key, [], None if sum_field is None else [0]))
+            _, positions, prefix = groups[number]
             positions.append(position)
             if prefix is not None:
                 value = row[sum_field]
@@ -72,28 +79,28 @@ class RangeGroups:
                     raise TypeError("sum values must be exact integers")
                 prefix.append(prefix[-1] + value)
                 values.append(value)
-            keys.append(group[0])
-        self._groups = tuple(groups.values())
-        self._keys = tuple(keys)
+            ids.append(number)
+        self._groups = tuple(groups)
+        self._ids = tuple(ids)
         self._values = None if values is None else tuple(values)
 
     def __len__(self):
-        return len(self._keys)
+        return len(self._ids)
 
     def _short_window(self, start, stop, max_groups, count_only):
-        keys = self._keys
+        ids, groups = self._ids, self._groups
         values = None if count_only else self._values
         records = {}
         for i in range(start, stop):
-            key = keys[i]
-            record = records.get(key)
+            number = ids[i]
+            record = records.get(number)
             if record is None:
                 if max_groups is not None and len(records) >= max_groups:
                     raise TooManyGroups(f"group limit {max_groups} exceeded")
-                record = {"key": key, "count": 1}
+                record = {"key": groups[number][0], "count": 1}
                 if values is not None:
                     record["sum"] = values[i]
-                records[key] = record
+                records[number] = record
             else:
                 record["count"] += 1
                 if values is not None:
@@ -114,7 +121,7 @@ class RangeGroups:
             raise TypeError("count_only must be a Boolean")
         if type(start) is not int or type(stop) is not int:
             raise TypeError("window bounds must be integers")
-        if not 0 <= start <= stop <= len(self._keys):
+        if not 0 <= start <= stop <= len(self._ids):
             raise ValueError("window bounds must satisfy 0 <= start <= stop <= row count")
         if max_groups is not None:
             if type(max_groups) is not int:

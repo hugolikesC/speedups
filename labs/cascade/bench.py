@@ -19,7 +19,7 @@ else:
 
 
 SCHEMA = {"t": int, "account": int, "region": str, "active": bool, "amount": int}
-TASKS = ("lookup", "interval", "totals", "early")
+TASKS = ("lookup", "interval", "band", "totals", "counts", "early")
 
 
 def fixture(size, count, seed):
@@ -42,6 +42,13 @@ def fixture(size, count, seed):
         lo = rng.randrange(ticks - width + 1)
         queries["totals"].append((lo, lo + width))
         queries["early"].append((rng.randint(-9000, -1000),))
+    for _ in range(count):
+        low = rng.randint(-10000, 9989)
+        queries["band"].append((low, low + 12))
+    for i, (lo, hi) in enumerate(queries["totals"]):
+        a = rng.choice(regions)
+        b = a if i % 9 == 0 else rng.choice(regions)
+        queries["counts"].append((bool(i % 2), a, b, lo, hi))
     return rows, queries
 
 
@@ -79,6 +86,16 @@ class Scan:
                     break
         return out
 
+    def band(self, query):
+        low, high = query
+        out = []
+        for row in self.rows:
+            if low <= row["amount"] < high and row["active"]:
+                out.append({"t": row["t"], "amount": row["amount"]})
+                if len(out) == 8:
+                    break
+        return out
+
     def totals(self, query):
         start, stop = query
         acc = {}
@@ -97,6 +114,19 @@ class Scan:
                 pair[0] += 1
                 pair[1] += row["amount"]
         return _records(acc)
+
+    def counts(self, query):
+        active, a, b, lo, hi = query
+        count = 0
+        for row in self.rows:
+            t = row["t"]
+            if t >= hi:
+                break
+            if t >= lo and row["active"] == active:
+                key = row["region"]
+                if key != a and key != b:
+                    count += 1
+        return count
 
     def early(self, query):
         minimum, = query
@@ -117,12 +147,18 @@ class Manual(Scan):
         self.active = {}
         self.ticks = []
         self.regions = {}
+        self.amounts = []
+        self.by_status = {True: [], False: []}
+        self.by_status_region = {True: {}, False: {}}
         for i, row in enumerate(rows):
             t = row["t"]
             self.ticks.append(t)
             if row["active"]:
                 self.active.setdefault(row["account"], []).append(row)
+                self.amounts.append((row["amount"], i))
             key = row["region"]
+            self.by_status[row["active"]].append(t)
+            self.by_status_region[row["active"]].setdefault(key, []).append(t)
             group = self.regions.get(key)
             if group is None:
                 group = self.regions[key] = ([], [], [0])
@@ -130,6 +166,7 @@ class Manual(Scan):
             times.append(t)
             positions.append(i)
             prefix.append(prefix[-1] + row["amount"])
+        self.amounts.sort()
 
     def lookup(self, query):
         account, minimum = query
@@ -152,6 +189,14 @@ class Manual(Scan):
                     break
         return out
 
+    def band(self, query):
+        low, high = query
+        lo = bisect_left(self.amounts, (low,))
+        hi = bisect_left(self.amounts, (high,), lo)
+        positions = sorted(i for _, i in self.amounts[lo:hi])
+        return [{"t": self.rows[i]["t"], "amount": self.rows[i]["amount"]}
+                for i in positions[:8]]
+
     def totals(self, query):
         start, stop = query
         hits = []
@@ -165,12 +210,27 @@ class Manual(Scan):
         return [record for _, record in hits]
 
 
+    def counts(self, query):
+        # A specialized alternative for this fixed query shape. Subtract each
+        # excluded region once from the count for the chosen active status.
+        active, a, b, lo, hi = query
+        by_region = self.by_status_region[active]
+        ticks = self.by_status[active]
+        count = bisect_left(ticks, hi) - bisect_left(ticks, lo)
+        for name in ((a,) if a == b else (a, b)):
+            ticks = by_region.get(name, ())
+            count -= bisect_left(ticks, hi) - bisect_left(ticks, lo)
+        return count
+
+
 class Queries:
     """Validate, plan and execute on each call. No query-result cache."""
 
     def __init__(self, rows):
-        self.table = Table(rows, schema=SCHEMA, indexed=("account",),
-                           monotone=("t",), windows=(("region", "amount"),))
+        self.table = Table(
+            rows, schema=SCHEMA, indexed=("account",), monotone=("t",),
+            ranged=("amount",), bitmap=("region", "active"), windows=(("region", "amount"),)
+        )
 
     def lookup(self, query):
         account, minimum = query
@@ -186,10 +246,24 @@ class Queries:
             select=("account", "amount"), limit=12
         )
 
+    def band(self, query):
+        low, high = query
+        return self.table.prepare_filter(
+            where=(("amount", "ge", low), ("amount", "lt", high), ("active", "eq", True)),
+            select=("t", "amount"), limit=8
+        )
+
     def totals(self, query):
         start, stop = query
         return self.table.prepare_group(
             "region", "amount", where=(("t", "ge", start), ("t", "lt", stop))
+        )
+
+    def counts(self, query):
+        active, a, b, lo, hi = query
+        return self.table.prepare_count(
+            where=(("t", "ge", lo), ("t", "lt", hi), ("active", "eq", active),
+                   ("region", "ne", a), ("region", "ne", b))
         )
 
     def early(self, query):
@@ -215,6 +289,10 @@ def _build(factory, rows, repeats):
 
 
 def _verify(actual, expected, label):
+    if type(expected) is int:
+        if type(actual) is not int or actual != expected:
+            raise AssertionError(f"{label} returned {actual!r}, expected {expected}")
+        return
     if type(actual) is not list or len(actual) != len(expected):
         raise AssertionError(f"{label} returned wrong result shape")
     for row, ref in zip(actual, expected):
@@ -241,7 +319,7 @@ def _workload(task, queries, engines, repeats):
     returned = 0
     for i, query in enumerate(queries):
         expected = paths["scan"][0](query)
-        returned += len(expected)
+        returned += 1 if type(expected) is int else len(expected)
         for name, (fn, args) in paths.items():
             _verify(fn(args[i]), expected, f"{name} {task} query {i}")
     # The fastest methods need multiple batches for a useful clock interval.
@@ -342,7 +420,7 @@ def _show(stats):
     names = [*build, "prepared"]
     print("Build ms    " + " ".join(f"{name}={ns/1e6:.3f}" for name, ns in build.items()))
     print("Query µs    " + "".join(f"{name:>11}" for name in names)
-          + "  scan/table   recover   rows out")
+          + "  scan/table   recover    outputs")
     for name, record in stats["tasks"].items():
         cost = record["median_ns_per_query"]
         payoff = record["queries_to_recover_table_build"]
@@ -354,7 +432,7 @@ def _show(stats):
     print(f'Measured mixed scan/table = {stats["fresh_scan_over_table"]:.2f}x')
     print("table includes validation, planning and execution. prepared reuses each plan.")
     print("recover estimates queries of that kind to repay the full table build vs scan.")
-    print("All methods matched the ordered, typed scan results before timing.")
+    print("All methods matched the ordered records or exact scalar counts before timing.")
 
 
 def main():

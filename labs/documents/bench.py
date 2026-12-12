@@ -11,11 +11,15 @@ import unicodedata
 if __package__:
     from .chunking import split_anchor, split_cdc, split_fixed
     from .reuse import Edit, MemoryCache, Policy, patch, process
-    from .workloads import category_index, transform, workloads
+    from .indexed import ScalarIndex
+    from .splice import category_size, replace, update
+    from .workloads import category_index, gallery, transform, workloads
 else:
     from chunking import split_anchor, split_cdc, split_fixed
     from reuse import Edit, MemoryCache, Policy, patch, process
-    from workloads import category_index, transform, workloads
+    from indexed import ScalarIndex
+    from splice import category_size, replace, update
+    from workloads import category_index, gallery, transform, workloads
 
 
 @dataclass(frozen=True)
@@ -54,10 +58,31 @@ def trial(method, docs, reference, worker, namespace, edits=None):
     total = calls = processed = occurrences = 0
     first = None
     prior = None
+    def counted(block):
+        nonlocal calls, processed
+        calls += 1
+        processed += len(block)
+        return worker(block)
     for i, doc in enumerate(docs):
         begin = time.perf_counter_ns()
         if method == "whole":
             result = worker(doc)
+        elif method in ("splice", "edit-splice"):
+            if not i:
+                current, result = doc, counted(doc)
+            elif method == "edit-splice":
+                current, result = replace(current, result, edits[i], counted, category_size)
+            else:
+                result = update(current, result, doc, counted, category_size)
+                current = doc
+        elif method in ("edit-index", "index"):
+            if not i:
+                index = ScalarIndex.build(doc, worker, width=2)
+            elif method == "index":
+                index = index.update(doc)
+            else:
+                index = index.replace(edits[i])
+            result = index.join()
         else:
             if not i:
                 cache = MemoryCache()
@@ -81,7 +106,17 @@ def trial(method, docs, reference, worker, namespace, edits=None):
             raise ArithmeticError(f"incorrect output in {method} version {i}")
         if i == 0:
             first = elapsed
-        if method == "whole":
+        if method in ("splice", "edit-splice"):
+            if current != doc:
+                raise ArithmeticError("input splice mismatch")
+            occurrences += 1
+        elif method in ("edit-index", "index"):
+            if index.source() != doc:
+                raise ArithmeticError("index source mismatch")
+            occurrences += index.pieces
+            calls += index.calls
+            processed += index.processed_bytes
+        elif method == "whole":
             calls += 1
             occurrences += 1
             processed += len(doc)
@@ -140,7 +175,9 @@ def split_only(name, docs, rounds):
             if any(b"".join(sections) != doc for sections, doc in zip(chunks, docs)):
                 raise ArithmeticError("split reconstruction mismatch")
             unique = {b for sections in chunks for b in sections}
-            counts[kind] = (sum(map(len, chunks)), len(unique), sum(map(len, unique)))
+            work = (sum(map(len, chunks)), len(unique), sum(map(len, unique)))
+            if counts.setdefault(kind, work) != work:
+                raise ArithmeticError("nondeterministic split counts")
             del chunks
     print(f"\n{name}   {len(docs)} versions   {volume:,} input bytes")
     print("splitter     blocks  distinct  fresh_bytes    saved  median_ms     MB/s")
@@ -163,8 +200,10 @@ def main():
     if args.rounds < 1 or args.scale < 1 or args.edits < 1:
         parser.error("rounds, scale and edits must be positive")
     data = workloads(args.scale)
+    if args.only == "gallery":
+        data = {"gallery": gallery(args.scale)}
     if args.only and args.only not in (*data, "session"):
-        parser.error("choose one of " + ", ".join([*data, "session"]))
+        parser.error("choose one of " + ", ".join([*data, "gallery", "session"]))
     if args.split:
         print(platform.python_implementation(), platform.python_version(), platform.system(),
               platform.machine(), "splitting only, median rounds", args.rounds)
@@ -186,6 +225,8 @@ def main():
     print("Ratios compare with direct whole-document execution in that column.")
     normal = ["whole", "fixed", "fixed2k", "cdc", "anchor", "paragraph",
               "fixed+align", "fixed2k+align", "anchor+align"]
+    if args.task == "category":
+        normal.extend(["splice", "index"])
     for name, docs in data.items():
         if args.only is None or args.only == name:
             compare(name, docs, normal, worker, ns, args.rounds)
@@ -193,6 +234,8 @@ def main():
         versions, edits = session(data["unicode"][0], args.edits)
         methods = ["whole", "fixed", "fixed2k", "anchor", "fixed+align", "fixed2k+align",
                    "anchor+align", "edit-fixed", "edit-log"]
+        if args.task == "category":
+            methods.extend(["splice", "index", "edit-splice", "edit-index"])
         compare("session", versions, methods, worker, ns, args.rounds, edits)
 
 

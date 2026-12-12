@@ -9,10 +9,12 @@ from types import MappingProxyType
 from typing import Iterable, Iterator, Mapping
 
 if __package__:
+    from .bitcounts import BitCounts
     from .grouping import aggregate
     from .range_group import RangeGroups
     from .rowfilter import FilterPlan as MatchPlan, RowFilter
 else:
+    from bitcounts import BitCounts
     from grouping import aggregate
     from range_group import RangeGroups
     from rowfilter import FilterPlan as MatchPlan, RowFilter
@@ -105,7 +107,7 @@ class FilterPlan:
 class GroupPlan:
     """An exact group plan using a prepared window or an ordered scan."""
 
-    _rows: Rows
+    _rows: Rows | None
     _matches: MatchPlan | None
     _key: str
     _value: str | None
@@ -121,23 +123,50 @@ class GroupPlan:
 
     def execute(self) -> list[Record]:
         if self._window is not None:
-            return self._window.aggregate(self._start, self._stop, self._max_groups)
-        assert self._matches is not None
+            return self._window.aggregate(
+                self._start, self._stop, self._max_groups, count_only=self._value is None
+            )
+        assert self._matches is not None and self._rows is not None
         return aggregate(
             self._rows, self._matches.iter_match(), self._key, self._value, self._max_groups
         )
+
+
+@dataclass(frozen=True, slots=True, repr=False, eq=False)
+class CountPlan:
+    """Count matches without projecting any rows."""
+
+    _matches: MatchPlan | None
+    _bits: BitCounts | None
+    _conditions: tuple
+    _start: int
+    _stop: int
+
+    @property
+    def uses_bitmap(self) -> bool:
+        return self._bits is not None
+
+    def execute(self) -> int:
+        if self._matches is not None:
+            return self._matches.count()
+        assert self._bits is not None
+        result = self._bits.count(self._conditions, self._start, self._stop)
+        assert result is not None
+        return result
 
 
 class Table:
     """An immutable copy of homogeneous typed columns in original row order.
 
     indexed selects columns for equality postings. Each monotone column
-    must already be a nondecreasing integer sequence. windows lists pairs
+    must already be a nondecreasing integer sequence. ranged selects arbitrary
+    integer columns for sparse value intervals. windows lists pairs
     (group_by, sum_field) to accelerate grouping over contiguous intervals.
+    bitmap accelerates counts over small sets of categories.
     All indexes are optional. Query answers are independent of their use.
     """
 
-    __slots__ = ("_schema", "_rows", "_filter", "_monotone", "_windows")
+    __slots__ = ("_schema", "_rows", "_filter", "_monotone", "_windows", "_bits")
 
     def __init__(
         self,
@@ -146,6 +175,8 @@ class Table:
         schema: dict[str, type],
         indexed=(),
         monotone=(),
+        ranged=(),
+        bitmap=(),
         windows=(),
     ):
         if type(schema) is not dict or not schema:
@@ -158,8 +189,10 @@ class Table:
         self._schema = MappingProxyType(schema.copy())
         indexed = _columns(indexed, self._schema)
         monotone = _columns(monotone, self._schema)
-        if any(self._schema[name] is not int for name in monotone):
-            raise ValueError("Only integer columns can be monotone indexes")
+        ranged = _columns(ranged, self._schema)
+        bitmap = _columns(bitmap, self._schema)
+        if any(self._schema[name] is not int for name in monotone + ranged):
+            raise ValueError("Only integer columns support range or monotone indexes")
         if type(windows) not in (list, tuple):
             raise ValueError("Expected a sequence of window definitions")
         definitions = []
@@ -177,10 +210,15 @@ class Table:
             if any(values[i - 1] > values[i] for i in range(1, len(values))):
                 raise ValueError("A monotone index requires nondecreasing input")
             self._monotone[name] = values
-        self._filter = RowFilter(self._rows, indexed=indexed)
-        self._windows = {
-            (key, value): RangeGroups(self._rows, key, value) for key, value in definitions
-        }
+        self._bits = BitCounts(self._rows, bitmap) if bitmap else None
+        self._filter = RowFilter(self._rows, indexed=indexed, ranged=ranged)
+        self._windows = {}
+        # A sum window already contains everything needed for counting.
+        for key, value in sorted(definitions, key=lambda pair: pair[1] is None):
+            if (key, value) not in self._windows:
+                window = RangeGroups(self._rows, key, value)
+                self._windows[key, value] = window
+                self._windows.setdefault((key, None), window)
 
     def __len__(self) -> int:
         return len(self._rows)
@@ -224,11 +262,21 @@ class Table:
             raise ValueError("Projection must include a column")
         bound = _bound(limit, len(self))
         start, stop, residual = self._restrict(where)
-        matches = self._filter.compile(residual, start, stop)
+        matches = self._filter.compile(residual, start, stop, limit=bound)
         return FilterPlan(self._rows, matches, names, bound)
 
     def filter(self, *, where=(), select=None, limit=None) -> list[Record]:
         return self.prepare_filter(where=where, select=select, limit=limit).execute()
+
+    def prepare_count(self, *, where=()) -> CountPlan:
+        start, stop, residual = self._restrict(where)
+        if self._bits is not None and self._bits.supports(residual):
+            return CountPlan(None, self._bits, residual, start, stop)
+        matches = self._filter.compile(residual, start, stop)
+        return CountPlan(matches, None, (), start, stop)
+
+    def count(self, *, where=()) -> int:
+        return self.prepare_count(where=where).execute()
 
     def prepare_group(
         self, group_by: str, sum_field: str | None = None, *, where=(), max_groups=None
@@ -236,11 +284,21 @@ class Table:
         key, value = _group_fields(group_by, sum_field, self._schema)
         bound = _bound(max_groups, len(self))
         start, stop, residual = self._restrict(where)
-        # A residual predicate can remove rows inside the interval, invalidating
-        # prefix differences. The general path always handles those predicates.
-        window = None if residual else self._windows.get((key, value))
-        matches = None if window is not None else self._filter.compile(residual, start, stop)
-        return GroupPlan(self._rows, matches, key, value, bound, window, start, stop)
+        window = self._windows.get((key, value))
+        matches = None
+        if window is None or residual:
+            matches = self._filter.compile(residual, start, stop)
+            if window is not None:
+                # Even an equality posting can be one contiguous interval.
+                # Prefix sums are safe only when every intervening row matches.
+                span = matches.contiguous_span()
+                if span is None:
+                    window = None
+                else:
+                    start, stop = span
+                    matches = None
+        rows = self._rows if window is None else None
+        return GroupPlan(rows, matches, key, value, bound, window, start, stop)
 
     def group(
         self, group_by: str, sum_field: str | None = None, *, where=(), max_groups=None

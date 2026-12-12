@@ -1,0 +1,1041 @@
+{
+  "python": "3.15.3",
+  "system": "Darwin",
+  "machine": "arm64",
+  "zlib": "1.2.12",
+  "repeats": 3,
+  "cases": [
+    {
+      "case": "headers",
+      "records": 256,
+      "raw_bytes": 1120000,
+      "unique_records": 256,
+      "framed_sha256": "4eabe4412adf8f4923ca9ef0618e52ebec3f01af85a8d31d30d5cb1dfeaed2d1",
+      "patterns": 48,
+      "matches": 158727,
+      "matcher_states": 301,
+      "matcher_build_ms": 0.354,
+      "dedup_build_ms": 0.017,
+      "common_build_ms": 0.143,
+      "line_build_ms": 1.417,
+      "storage": {
+        "flat": {
+          "bytes": 1121028,
+          "encode_ms": 0.118,
+          "open_ms": 0.002,
+          "decode_ms": 0.163,
+          "read32_ms": 0.021,
+          "encode_peak": 1144951,
+          "open_peak": 240,
+          "decode_peak": 1131440
+        },
+        "zlib1": {
+          "bytes": 27075,
+          "encode_ms": 3.048,
+          "open_ms": 0.314,
+          "decode_ms": 0.443,
+          "read32_ms": 0.32,
+          "encode_peak": 1421958,
+          "open_peak": 1780761,
+          "decode_peak": 2252389
+        },
+        "zlib6": {
+          "bytes": 12099,
+          "encode_ms": 5.02,
+          "open_ms": 0.21,
+          "decode_ms": 0.354,
+          "read32_ms": 0.225,
+          "encode_peak": 1421958,
+          "open_peak": 1780761,
+          "decode_peak": 2252357
+        },
+        "xz0": {
+          "bytes": 4340,
+          "encode_ms": 11.395,
+          "open_ms": 2.451,
+          "decode_ms": 2.651,
+          "read32_ms": 2.546,
+          "encode_peak": 3987582,
+          "open_peak": 2060065,
+          "decode_peak": 2252477
+        },
+        "front": {
+          "bytes": 2877,
+          "encode_ms": 0.734,
+          "open_ms": 0.025,
+          "decode_ms": 0.179,
+          "read32_ms": 0.197,
+          "encode_peak": 317750,
+          "open_peak": 13804,
+          "decode_peak": 1137426
+        },
+        "prefix": {
+          "bytes": 12588,
+          "encode_ms": 0.832,
+          "open_ms": 0.575,
+          "decode_ms": 1.163,
+          "read32_ms": 0.75,
+          "encode_peak": 36711,
+          "open_peak": 3021,
+          "decode_peak": 1138111,
+          "speedup": 0.55,
+          "break_even_scans": null
+        },
+        "phrases": {
+          "bytes": 16988,
+          "encode_ms": 12.317,
+          "open_ms": 0.54,
+          "decode_ms": 1.278,
+          "read32_ms": 2.071,
+          "encode_peak": 110551,
+          "open_peak": 11722,
+          "decode_peak": 1147940,
+          "speedup": 0.392,
+          "break_even_scans": null
+        },
+        "shared": {
+          "bytes": 12515,
+          "encode_ms": 4.459,
+          "open_ms": 0.329,
+          "decode_ms": 0.711,
+          "read32_ms": 0.376,
+          "encode_peak": 92872,
+          "open_peak": 7500,
+          "decode_peak": 1150492,
+          "speedup": 0.401,
+          "break_even_scans": null
+        }
+      },
+      "matcher_build_peak": 624288,
+      "count_ms": {
+        "native": 56.593,
+        "automaton": 39.5,
+        "native_unique": 57.603,
+        "automaton_unique": 42.725,
+        "common": 0.351,
+        "memo_lines": 2.567,
+        "prefix": 0.638,
+        "phrases": 0.896,
+        "shared": 0.876,
+        "synced": 0.699
+      },
+      "count_peak": {
+        "native": 408,
+        "automaton": 56,
+        "native_unique": 536,
+        "automaton_unique": 528,
+        "common": 496,
+        "memo_lines": 27688,
+        "prefix": 6692,
+        "phrases": 2544,
+        "shared": 5164,
+        "synced": 6250
+      },
+      "contains_ms": {
+        "native": 0.103,
+        "prefix": 0.025
+      },
+      "histogram_ms": {
+        "native": 49.966,
+        "automaton": 75.386,
+        "prefix": 0.611,
+        "phrases": 1.64,
+        "shared": 1.145
+      },
+      "histogram_work": {
+        "prefix": {
+          "bytes_scanned": 6952,
+          "suffix_bytes": 0,
+          "entries": 0
+        },
+        "phrases": {
+          "bytes_scanned": 8488,
+          "suffix_bytes": 3176,
+          "entries": 932
+        },
+        "shared": {
+          "bytes_scanned": 7327,
+          "suffix_bytes": 2315,
+          "entries": 518
+        }
+      },
+      "prefix_edge_bytes": 6952,
+      "phrase_work": {
+        "matches": 158727,
+        "bytes_scanned": 8488,
+        "calls": 932,
+        "cache_hits": 474,
+        "entries": 38
+      },
+      "shared_work": {
+        "matches": 158727,
+        "bytes_scanned": 7327,
+        "calls": 518,
+        "cache_hits": 256,
+        "entries": 4
+      },
+      "best_plain_ms": 39.5,
+      "best_baseline_ms": 0.351
+    },
+    {
+      "case": "batches",
+      "records": 256,
+      "raw_bytes": 1248768,
+      "unique_records": 256,
+      "framed_sha256": "d14008b4dff83c207909fb47ec34a23b05218ac2337d87c7f2eb6414b36b79a4",
+      "patterns": 48,
+      "matches": 139776,
+      "matcher_states": 278,
+      "matcher_build_ms": 0.246,
+      "dedup_build_ms": 0.014,
+      "common_build_ms": 0.121,
+      "line_build_ms": 1.247,
+      "storage": {
+        "flat": {
+          "bytes": 1249796,
+          "encode_ms": 0.093,
+          "open_ms": 0.001,
+          "decode_ms": 0.117,
+          "read32_ms": 0.015,
+          "encode_peak": 1273719,
+          "open_peak": 88,
+          "decode_peak": 1260064
+        },
+        "zlib1": {
+          "bytes": 101406,
+          "encode_ms": 3.432,
+          "open_ms": 0.566,
+          "decode_ms": 0.698,
+          "read32_ms": 0.622,
+          "encode_peak": 1968518,
+          "open_peak": 1780761,
+          "decode_peak": 2509893
+        },
+        "zlib6": {
+          "bytes": 27060,
+          "encode_ms": 7.68,
+          "open_ms": 0.273,
+          "decode_ms": 0.375,
+          "read32_ms": 0.276,
+          "encode_peak": 1550726,
+          "open_peak": 1780761,
+          "decode_peak": 2509893
+        },
+        "xz0": {
+          "bytes": 5256,
+          "encode_ms": 9.681,
+          "open_ms": 2.752,
+          "decode_ms": 2.744,
+          "read32_ms": 2.523,
+          "encode_peak": 4116350,
+          "open_peak": 2060065,
+          "decode_peak": 2510013
+        },
+        "front": {
+          "bytes": 7509,
+          "encode_ms": 1.525,
+          "open_ms": 0.004,
+          "decode_ms": 0.881,
+          "read32_ms": 6.056,
+          "encode_peak": 681775,
+          "open_peak": 661,
+          "decode_peak": 1291015
+        },
+        "prefix": {
+          "bytes": 26914,
+          "encode_ms": 0.846,
+          "open_ms": 0.457,
+          "decode_ms": 0.867,
+          "read32_ms": 0.498,
+          "encode_peak": 69082,
+          "open_peak": 3353,
+          "decode_peak": 1267769,
+          "speedup": 3.35,
+          "break_even_scans": 1
+        },
+        "phrases": {
+          "bytes": 32244,
+          "encode_ms": 10.996,
+          "open_ms": 0.457,
+          "decode_ms": 0.88,
+          "read32_ms": 1.992,
+          "encode_peak": 161688,
+          "open_peak": 12412,
+          "decode_peak": 1290009,
+          "speedup": 2.273,
+          "break_even_scans": 8
+        },
+        "shared": {
+          "bytes": 945269,
+          "encode_ms": 7.028,
+          "open_ms": 0.333,
+          "decode_ms": 0.744,
+          "read32_ms": 0.359,
+          "encode_peak": 2021598,
+          "open_peak": 5600,
+          "decode_peak": 1278991,
+          "speedup": 0.098,
+          "break_even_scans": null
+        }
+      },
+      "matcher_build_peak": 573168,
+      "count_ms": {
+        "native": 54.79,
+        "automaton": 36.156,
+        "native_unique": 48.572,
+        "automaton_unique": 42.153,
+        "common": 43.915,
+        "memo_lines": 2.643,
+        "prefix": 0.789,
+        "phrases": 1.163,
+        "shared": 27.097,
+        "synced": 27.782
+      },
+      "count_peak": {
+        "native": 408,
+        "automaton": 56,
+        "native_unique": 536,
+        "automaton_unique": 528,
+        "common": 496,
+        "memo_lines": 27688,
+        "prefix": 7910,
+        "phrases": 1069,
+        "shared": 5839,
+        "synced": 669408
+      },
+      "contains_ms": {
+        "native": 0.075,
+        "prefix": 0.018
+      },
+      "histogram_ms": {
+        "native": 39.324,
+        "automaton": 67.302,
+        "prefix": 1.249,
+        "phrases": 2.405,
+        "shared": 53.085
+      },
+      "histogram_work": {
+        "prefix": {
+          "bytes_scanned": 19854,
+          "suffix_bytes": 0,
+          "entries": 0
+        },
+        "phrases": {
+          "bytes_scanned": 23040,
+          "suffix_bytes": 4608,
+          "entries": 1020
+        },
+        "shared": {
+          "bytes_scanned": 941617,
+          "suffix_bytes": 1903,
+          "entries": 326
+        }
+      },
+      "prefix_edge_bytes": 19854,
+      "phrase_work": {
+        "matches": 139776,
+        "bytes_scanned": 23040,
+        "calls": 1020,
+        "cache_hits": 252,
+        "entries": 4
+      },
+      "shared_work": {
+        "matches": 139776,
+        "bytes_scanned": 941617,
+        "calls": 326,
+        "cache_hits": 64,
+        "entries": 4
+      },
+      "best_plain_ms": 36.156,
+      "best_baseline_ms": 2.643
+    },
+    {
+      "case": "middle",
+      "records": 256,
+      "raw_bytes": 1120000,
+      "unique_records": 256,
+      "framed_sha256": "cc0141b61710569395d46ea9185c08d1ff577fb46172e86fc7550378d2c4ed6a",
+      "patterns": 48,
+      "matches": 161315,
+      "matcher_states": 294,
+      "matcher_build_ms": 0.217,
+      "dedup_build_ms": 0.012,
+      "common_build_ms": 0.079,
+      "line_build_ms": 1.019,
+      "storage": {
+        "flat": {
+          "bytes": 1121028,
+          "encode_ms": 0.082,
+          "open_ms": 0.001,
+          "decode_ms": 0.102,
+          "read32_ms": 0.014,
+          "encode_peak": 1144951,
+          "open_peak": 88,
+          "decode_peak": 1131296
+        },
+        "zlib1": {
+          "bytes": 27999,
+          "encode_ms": 2.031,
+          "open_ms": 0.245,
+          "decode_ms": 0.392,
+          "read32_ms": 0.268,
+          "encode_peak": 1421958,
+          "open_peak": 1780761,
+          "decode_peak": 2252357
+        },
+        "zlib6": {
+          "bytes": 12165,
+          "encode_ms": 4.097,
+          "open_ms": 0.177,
+          "decode_ms": 0.275,
+          "read32_ms": 0.181,
+          "encode_peak": 1421958,
+          "open_peak": 1780761,
+          "decode_peak": 2252357
+        },
+        "xz0": {
+          "bytes": 4308,
+          "encode_ms": 8.48,
+          "open_ms": 2.054,
+          "decode_ms": 2.276,
+          "read32_ms": 2.046,
+          "encode_peak": 3987582,
+          "open_peak": 2060065,
+          "decode_peak": 2252477
+        },
+        "front": {
+          "bytes": 26295,
+          "encode_ms": 3.247,
+          "open_ms": 0.006,
+          "decode_ms": 0.821,
+          "read32_ms": 7.703,
+          "encode_peak": 1742112,
+          "open_peak": 661,
+          "decode_peak": 1932203
+        },
+        "prefix": {
+          "bytes": 1122348,
+          "encode_ms": 0.529,
+          "open_ms": 0.543,
+          "decode_ms": 1.013,
+          "read32_ms": 0.61,
+          "encode_peak": 2366292,
+          "open_peak": 2965,
+          "decode_peak": 1138063,
+          "speedup": 0.068,
+          "break_even_scans": null
+        },
+        "phrases": {
+          "bytes": 27476,
+          "encode_ms": 9.52,
+          "open_ms": 1.172,
+          "decode_ms": 2.115,
+          "read32_ms": 2.657,
+          "encode_peak": 234492,
+          "open_peak": 24833,
+          "decode_peak": 1167969,
+          "speedup": 1.69,
+          "break_even_scans": 15
+        },
+        "shared": {
+          "bytes": 15542,
+          "encode_ms": 4.486,
+          "open_ms": 0.396,
+          "decode_ms": 0.802,
+          "read32_ms": 0.491,
+          "encode_peak": 112785,
+          "open_peak": 10420,
+          "decode_peak": 1169558,
+          "speedup": 0.822,
+          "break_even_scans": null
+        }
+      },
+      "matcher_build_peak": 609544,
+      "count_ms": {
+        "native": 44.651,
+        "automaton": 28.792,
+        "native_unique": 38.364,
+        "automaton_unique": 28.881,
+        "common": 27.085,
+        "memo_lines": 1.851,
+        "prefix": 27.395,
+        "phrases": 1.095,
+        "shared": 2.251,
+        "synced": 0.66
+      },
+      "count_peak": {
+        "native": 408,
+        "automaton": 56,
+        "native_unique": 536,
+        "automaton_unique": 528,
+        "common": 496,
+        "memo_lines": 27688,
+        "prefix": 6691,
+        "phrases": 4040,
+        "shared": 9815,
+        "synced": 14935
+      },
+      "contains_ms": {
+        "native": 0.077,
+        "prefix": 0.216
+      },
+      "histogram_ms": {
+        "native": 36.068,
+        "automaton": 61.194,
+        "prefix": 63.931,
+        "phrases": 2.148,
+        "shared": 1.354
+      },
+      "histogram_work": {
+        "prefix": {
+          "bytes_scanned": 1116712,
+          "suffix_bytes": 0,
+          "entries": 0
+        },
+        "phrases": {
+          "bytes_scanned": 8504,
+          "suffix_bytes": 3176,
+          "entries": 2245
+        },
+        "shared": {
+          "bytes_scanned": 8157,
+          "suffix_bytes": 2428,
+          "entries": 867
+        }
+      },
+      "prefix_edge_bytes": 1116712,
+      "phrase_work": {
+        "matches": 161315,
+        "bytes_scanned": 8624,
+        "calls": 2245,
+        "cache_hits": 1783,
+        "entries": 46
+      },
+      "shared_work": {
+        "matches": 161315,
+        "bytes_scanned": 77765,
+        "calls": 875,
+        "cache_hits": 475,
+        "entries": 100
+      },
+      "best_plain_ms": 28.792,
+      "best_baseline_ms": 1.851
+    },
+    {
+      "case": "shifted",
+      "records": 256,
+      "raw_bytes": 797943,
+      "unique_records": 256,
+      "framed_sha256": "5756bd4cca8827bceb577f45c11ac5bc39e185d1856a21a3e23df82a15b47089",
+      "patterns": 48,
+      "matches": 11267,
+      "matcher_states": 294,
+      "matcher_build_ms": 0.214,
+      "dedup_build_ms": 0.012,
+      "common_build_ms": 0.016,
+      "line_build_ms": 0.772,
+      "storage": {
+        "flat": {
+          "bytes": 798971,
+          "encode_ms": 0.122,
+          "open_ms": 0.001,
+          "decode_ms": 0.094,
+          "read32_ms": 0.013,
+          "encode_peak": 822894,
+          "open_peak": 88,
+          "decode_peak": 809239
+        },
+        "zlib1": {
+          "bytes": 22788,
+          "encode_ms": 1.447,
+          "open_ms": 0.165,
+          "decode_ms": 0.251,
+          "read32_ms": 0.163,
+          "encode_peak": 1099901,
+          "open_peak": 1780761,
+          "decode_peak": 1780761
+        },
+        "zlib6": {
+          "bytes": 22724,
+          "encode_ms": 3.179,
+          "open_ms": 0.218,
+          "decode_ms": 0.341,
+          "read32_ms": 0.207,
+          "encode_peak": 1099901,
+          "open_peak": 1780761,
+          "decode_peak": 1780761
+        },
+        "xz0": {
+          "bytes": 18012,
+          "encode_ms": 6.935,
+          "open_ms": 1.993,
+          "decode_ms": 1.955,
+          "read32_ms": 1.852,
+          "encode_peak": 3668790,
+          "open_peak": 2060065,
+          "decode_peak": 2060065
+        },
+        "front": {
+          "bytes": 25438,
+          "encode_ms": 1.84,
+          "open_ms": 0.021,
+          "decode_ms": 0.362,
+          "read32_ms": 4.019,
+          "encode_peak": 1677140,
+          "open_peak": 661,
+          "decode_peak": 1770932
+        },
+        "prefix": {
+          "bytes": 804000,
+          "encode_ms": 0.425,
+          "open_ms": 0.384,
+          "decode_ms": 0.587,
+          "read32_ms": 0.4,
+          "encode_peak": 1698829,
+          "open_peak": 3057,
+          "decode_peak": 814827,
+          "speedup": 0.23,
+          "break_even_scans": null
+        },
+        "phrases": {
+          "bytes": 186172,
+          "encode_ms": 6.184,
+          "open_ms": 1.978,
+          "decode_ms": 3.491,
+          "read32_ms": 2.645,
+          "encode_peak": 964638,
+          "open_peak": 44517,
+          "decode_peak": 879704,
+          "speedup": 0.826,
+          "break_even_scans": null
+        },
+        "shared": {
+          "bytes": 32104,
+          "encode_ms": 5.989,
+          "open_ms": 0.828,
+          "decode_ms": 1.585,
+          "read32_ms": 1.012,
+          "encode_peak": 311620,
+          "open_peak": 23331,
+          "decode_peak": 840243,
+          "speedup": 1.431,
+          "break_even_scans": 5
+        }
+      },
+      "matcher_build_peak": 607280,
+      "count_ms": {
+        "native": 24.753,
+        "automaton": 20.476,
+        "native_unique": 24.835,
+        "automaton_unique": 20.274,
+        "common": 22.753,
+        "memo_lines": 5.12,
+        "prefix": 22.226,
+        "phrases": 6.196,
+        "shared": 3.578,
+        "synced": 1.53
+      },
+      "count_peak": {
+        "native": 408,
+        "automaton": 56,
+        "native_unique": 536,
+        "automaton_unique": 528,
+        "common": 496,
+        "memo_lines": 55336,
+        "prefix": 5711,
+        "phrases": 7912,
+        "shared": 7944,
+        "synced": 12059
+      },
+      "contains_ms": {
+        "native": 0.415,
+        "prefix": 0.675
+      },
+      "histogram_ms": {
+        "native": 27.271,
+        "automaton": 53.904,
+        "prefix": 51.798,
+        "phrases": 12.93,
+        "shared": 3.118
+      },
+      "histogram_work": {
+        "prefix": {
+          "bytes_scanned": 797852,
+          "suffix_bytes": 0,
+          "entries": 0
+        },
+        "phrases": {
+          "bytes_scanned": 152726,
+          "suffix_bytes": 6897,
+          "entries": 4056
+        },
+        "shared": {
+          "bytes_scanned": 15134,
+          "suffix_bytes": 6128,
+          "entries": 2145
+        }
+      },
+      "prefix_edge_bytes": 797852,
+      "phrase_work": {
+        "matches": 11267,
+        "bytes_scanned": 152834,
+        "calls": 4056,
+        "cache_hits": 2570,
+        "entries": 90
+      },
+      "shared_work": {
+        "matches": 11267,
+        "bytes_scanned": 96494,
+        "calls": 2145,
+        "cache_hits": 687,
+        "entries": 92
+      },
+      "best_plain_ms": 20.274,
+      "best_baseline_ms": 5.12
+    },
+    {
+      "case": "paths",
+      "records": 256,
+      "raw_bytes": 14336,
+      "unique_records": 204,
+      "framed_sha256": "fa5ada9c61c2261591ca202ba143d3f07e06497a9f939685dc6188b0533a06db",
+      "patterns": 48,
+      "matches": 5163,
+      "matcher_states": 277,
+      "matcher_build_ms": 0.213,
+      "dedup_build_ms": 0.014,
+      "common_build_ms": 0.022,
+      "line_build_ms": 0.023,
+      "storage": {
+        "flat": {
+          "bytes": 15364,
+          "encode_ms": 0.033,
+          "open_ms": 0.001,
+          "decode_ms": 0.065,
+          "read32_ms": 0.009,
+          "encode_peak": 39287,
+          "open_peak": 88,
+          "decode_peak": 25632
+        },
+        "zlib1": {
+          "bytes": 2800,
+          "encode_ms": 0.094,
+          "open_ms": 0.016,
+          "decode_ms": 0.082,
+          "read32_ms": 0.023,
+          "encode_peak": 316294,
+          "open_peak": 23577,
+          "decode_peak": 41029
+        },
+        "zlib6": {
+          "bytes": 2248,
+          "encode_ms": 0.217,
+          "open_ms": 0.013,
+          "decode_ms": 0.077,
+          "read32_ms": 0.02,
+          "encode_peak": 316294,
+          "open_peak": 23577,
+          "decode_peak": 41029
+        },
+        "xz0": {
+          "bytes": 1864,
+          "encode_ms": 0.37,
+          "open_ms": 0.143,
+          "decode_ms": 0.192,
+          "read32_ms": 0.131,
+          "encode_peak": 2881918,
+          "open_peak": 331665,
+          "decode_peak": 331665
+        },
+        "front": {
+          "bytes": 1903,
+          "encode_ms": 0.422,
+          "open_ms": 0.005,
+          "decode_ms": 0.23,
+          "read32_ms": 2.354,
+          "encode_peak": 308487,
+          "open_peak": 661,
+          "decode_peak": 54832
+        },
+        "prefix": {
+          "bytes": 11333,
+          "encode_ms": 0.437,
+          "open_ms": 0.358,
+          "decode_ms": 0.688,
+          "read32_ms": 0.397,
+          "encode_peak": 34785,
+          "open_peak": 3353,
+          "decode_peak": 28583,
+          "speedup": 1.143,
+          "break_even_scans": 20
+        },
+        "phrases": {
+          "bytes": 14100,
+          "encode_ms": 0.261,
+          "open_ms": 0.089,
+          "decode_ms": 0.189,
+          "read32_ms": 0.115,
+          "encode_peak": 42698,
+          "open_peak": 4293,
+          "decode_peak": 26090,
+          "speedup": 0.727,
+          "break_even_scans": null
+        },
+        "shared": {
+          "bytes": 14100,
+          "encode_ms": 0.242,
+          "open_ms": 0.099,
+          "decode_ms": 0.189,
+          "read32_ms": 0.116,
+          "encode_peak": 44802,
+          "open_peak": 4293,
+          "decode_peak": 26090,
+          "speedup": 0.743,
+          "break_even_scans": null
+        }
+      },
+      "matcher_build_peak": 568472,
+      "count_ms": {
+        "native": 1.107,
+        "automaton": 0.442,
+        "native_unique": 0.862,
+        "automaton_unique": 0.341,
+        "common": 0.327,
+        "memo_lines": 0.375,
+        "prefix": 0.286,
+        "phrases": 0.45,
+        "shared": 0.44,
+        "synced": 0.454
+      },
+      "count_peak": {
+        "native": 408,
+        "automaton": 56,
+        "native_unique": 536,
+        "automaton_unique": 528,
+        "common": 496,
+        "memo_lines": 13864,
+        "prefix": 2695,
+        "phrases": 4104,
+        "shared": 4072,
+        "synced": 4352
+      },
+      "contains_ms": {
+        "native": 0.056,
+        "prefix": 0.029
+      },
+      "histogram_ms": {
+        "native": 1.104,
+        "automaton": 0.865,
+        "prefix": 0.448,
+        "phrases": 1.034,
+        "shared": 1.021
+      },
+      "histogram_work": {
+        "prefix": {
+          "bytes_scanned": 5009,
+          "suffix_bytes": 0,
+          "entries": 0
+        },
+        "phrases": {
+          "bytes_scanned": 11424,
+          "suffix_bytes": 1836,
+          "entries": 204
+        },
+        "shared": {
+          "bytes_scanned": 11424,
+          "suffix_bytes": 1836,
+          "entries": 204
+        }
+      },
+      "prefix_edge_bytes": 5009,
+      "phrase_work": {
+        "matches": 5163,
+        "bytes_scanned": 11424,
+        "calls": 204,
+        "cache_hits": 52,
+        "entries": 52
+      },
+      "shared_work": {
+        "matches": 5163,
+        "bytes_scanned": 11424,
+        "calls": 204,
+        "cache_hits": 52,
+        "entries": 52
+      },
+      "best_plain_ms": 0.341,
+      "best_baseline_ms": 0.327
+    },
+    {
+      "case": "random",
+      "records": 256,
+      "raw_bytes": 32768,
+      "unique_records": 256,
+      "framed_sha256": "323cd56136d17062d5886d2ae161bd32111f072cd75fee5cbbfd9e0ec27fe4e6",
+      "patterns": 48,
+      "matches": 49,
+      "matcher_states": 297,
+      "matcher_build_ms": 0.225,
+      "dedup_build_ms": 0.012,
+      "common_build_ms": 0.017,
+      "line_build_ms": 0.056,
+      "storage": {
+        "flat": {
+          "bytes": 33796,
+          "encode_ms": 0.034,
+          "open_ms": 0.001,
+          "decode_ms": 0.067,
+          "read32_ms": 0.01,
+          "encode_peak": 57719,
+          "open_peak": 88,
+          "decode_peak": 44064
+        },
+        "zlib1": {
+          "bytes": 33388,
+          "encode_ms": 0.607,
+          "open_ms": 0.056,
+          "decode_ms": 0.122,
+          "read32_ms": 0.064,
+          "encode_peak": 424838,
+          "open_peak": 142361,
+          "decode_peak": 142361
+        },
+        "zlib6": {
+          "bytes": 33386,
+          "encode_ms": 0.686,
+          "open_ms": 0.054,
+          "decode_ms": 0.119,
+          "read32_ms": 0.061,
+          "encode_peak": 424838,
+          "open_peak": 142361,
+          "decode_peak": 142361
+        },
+        "xz0": {
+          "bytes": 33616,
+          "encode_ms": 3.083,
+          "open_ms": 1.452,
+          "decode_ms": 1.548,
+          "read32_ms": 1.451,
+          "encode_peak": 2990462,
+          "open_peak": 421665,
+          "decode_peak": 421665
+        },
+        "front": {
+          "bytes": 32806,
+          "encode_ms": 0.657,
+          "open_ms": 0.006,
+          "decode_ms": 0.044,
+          "read32_ms": 0.03,
+          "encode_peak": 369265,
+          "open_peak": 661,
+          "decode_peak": 60497
+        },
+        "prefix": {
+          "bytes": 38894,
+          "encode_ms": 0.361,
+          "open_ms": 0.375,
+          "decode_ms": 0.593,
+          "read32_ms": 0.392,
+          "encode_peak": 92986,
+          "open_peak": 3105,
+          "decode_peak": 46708,
+          "speedup": 0.846,
+          "break_even_scans": null
+        },
+        "phrases": {
+          "bytes": 40034,
+          "encode_ms": 0.666,
+          "open_ms": 0.292,
+          "decode_ms": 0.566,
+          "read32_ms": 0.331,
+          "encode_peak": 154623,
+          "open_peak": 9996,
+          "decode_peak": 52302,
+          "speedup": 0.688,
+          "break_even_scans": null
+        },
+        "shared": {
+          "bytes": 35860,
+          "encode_ms": 1.092,
+          "open_ms": 0.096,
+          "decode_ms": 0.196,
+          "read32_ms": 0.12,
+          "encode_peak": 104417,
+          "open_peak": 4733,
+          "decode_peak": 47482,
+          "speedup": 0.848,
+          "break_even_scans": null
+        }
+      },
+      "matcher_build_peak": 615624,
+      "count_ms": {
+        "native": 1.635,
+        "automaton": 0.83,
+        "native_unique": 1.611,
+        "automaton_unique": 0.814,
+        "common": 0.804,
+        "memo_lines": 0.948,
+        "prefix": 0.95,
+        "phrases": 1.168,
+        "shared": 0.948,
+        "synced": 0.97
+      },
+      "count_peak": {
+        "native": 408,
+        "automaton": 56,
+        "native_unique": 536,
+        "automaton_unique": 528,
+        "common": 496,
+        "memo_lines": 27688,
+        "prefix": 2753,
+        "phrases": 1121,
+        "shared": 929,
+        "synced": 1209
+      },
+      "contains_ms": {
+        "native": 0.078,
+        "prefix": 0.04
+      },
+      "histogram_ms": {
+        "native": 1.632,
+        "automaton": 1.898,
+        "prefix": 1.958,
+        "phrases": 2.684,
+        "shared": 2.129
+      },
+      "histogram_work": {
+        "prefix": {
+          "bytes_scanned": 32666,
+          "suffix_bytes": 0,
+          "entries": 0
+        },
+        "phrases": {
+          "bytes_scanned": 32766,
+          "suffix_bytes": 3984,
+          "entries": 778
+        },
+        "shared": {
+          "bytes_scanned": 32768,
+          "suffix_bytes": 2048,
+          "entries": 256
+        }
+      },
+      "prefix_edge_bytes": 32666,
+      "phrase_work": {
+        "matches": 49,
+        "bytes_scanned": 32766,
+        "calls": 778,
+        "cache_hits": 2,
+        "entries": 2
+      },
+      "shared_work": {
+        "matches": 49,
+        "bytes_scanned": 32768,
+        "calls": 256,
+        "cache_hits": 0,
+        "entries": 0
+      },
+      "best_plain_ms": 0.814,
+      "best_baseline_ms": 0.804
+    }
+  ]
+}

@@ -12,10 +12,12 @@ from itertools import accumulate
 
 if __package__:
     from .chunking import split_fixed
-    from .reuse import Edit
+    from .reuse import Edit, _matching_blocks
+    from .splice import update as splice_snapshot
 else:
     from chunking import split_fixed
-    from reuse import Edit
+    from reuse import Edit, _matching_blocks
+    from splice import update as splice_snapshot
 
 
 def _count(part: bytes) -> int:
@@ -78,6 +80,8 @@ class ScalarIndex:
 
     def replace(self, edit: Edit) -> ScalarIndex:
         """Replace one interval, retaining all other records without rerendering."""
+        if not isinstance(edit, Edit):
+            raise TypeError("expected an Edit")
         a, b, inserted = edit.start, edit.stop, edit.replacement
         if type(a) is not int or type(b) is not int or not 0 <= a <= b <= self.size:
             raise ValueError("invalid edit offsets")
@@ -114,3 +118,68 @@ class ScalarIndex:
         values = self._values[:i]+tuple(outputs)+self._values[j:]
         return ScalarIndex(self.width, self.maximum, calls, count,
                            self._worker, new_ends, source, values)
+
+    def update(self, data: bytes, *, lookahead: int = 8) -> ScalarIndex:
+        """Find matching pieces, then splice each unmatched region independently.
+
+        No edit coordinates are required. A missed anchor merely enlarges a
+        region to recompute. Changed regions are repacked to limit fragmentation.
+        """
+        if type(data) is not bytes:
+            raise TypeError("expected a UTF-8 byte input")
+        if type(lookahead) is not int or lookahead < 0:
+            raise ValueError("lookahead must be a nonnegative integer")
+        source, values = [], []
+        old_at = new_at = count = calls = 0
+        memo = dict(zip(self._source, self._values, strict=True))
+
+        def measure(block):
+            return self.width*_count(block)
+
+        def render(changed):
+            nonlocal calls, count
+            out = []
+            for block in split_fixed(changed, self.maximum):
+                if block not in memo:
+                    value = self._worker(block)
+                    if type(value) is not bytes or len(value) != measure(block):
+                        raise ValueError("incorrect record width")
+                    memo[block] = value
+                    calls += 1
+                    count += len(block)
+                out.append(memo[block])
+            return b"".join(out)
+
+        def gap(end, stop):
+            if new_at == stop:
+                return  # deleted old pieces have no output
+            before = b"".join(self._source[old_at:end])
+            prior = b"".join(self._values[old_at:end])
+            part = data[new_at:stop]
+            result = splice_snapshot(before, prior, part, render, measure)
+            if len(part) <= self.maximum:
+                source.append(part)
+                values.append(result)
+            else:
+                offset = 0
+                for block in split_fixed(part, self.maximum):
+                    n = measure(block)
+                    source.append(block)
+                    values.append(result[offset:offset+n])
+                    offset += n
+                if offset != len(result):
+                    raise ValueError("record coverage mismatch")
+
+        matches = _matching_blocks(data, self._source, range(self.pieces),
+                                   min(128, self.maximum), self.maximum*lookahead)
+        for i, at, block in matches:
+            gap(i, at)
+            source.append(block)
+            values.append(self._values[i])
+            old_at, new_at = i+1, at+len(block)
+        gap(self.pieces, len(data))
+        ends = tuple(accumulate(map(len, source)))
+        if (ends[-1] if ends else 0) != len(data):
+            raise ValueError("snapshot coverage mismatch")
+        return ScalarIndex(self.width, self.maximum, calls, count, self._worker,
+                           ends, tuple(source), tuple(values))

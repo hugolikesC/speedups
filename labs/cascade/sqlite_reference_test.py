@@ -1,4 +1,4 @@
-"""Compare all four optional SQLite queries with direct input-order scans."""
+"""Compare all six optional SQLite queries with direct input-order scans."""
 import random
 
 if __package__:
@@ -8,6 +8,10 @@ else:
 
 
 def _scan(rows, name, args):
+    if name == "counts":
+        active, first, second, lo, hi = args
+        return sum(1 for row in rows if row["active"] == active
+                   and row["region"] not in (first, second) and lo <= row["t"] < hi)
     if name == "totals":
         start, stop = args
         grouped = {}
@@ -24,6 +28,9 @@ def _scan(rows, name, args):
         if name == "interval":
             if args[0] <= row["t"] < args[1]:
                 result.append({"account": row["account"], "amount": row["amount"]})
+        elif name == "band":
+            if args[0] <= row["amount"] < args[1]:
+                result.append({"t": row["t"], "amount": row["amount"]})
         elif name == "early" or row["account"] == args[0]:
             if row["amount"] >= args[-1]:
                 result.append({"t": row["t"], "amount": row["amount"]})
@@ -36,9 +43,9 @@ def _check(rows, queries):
         for name, args in queries:
             wanted = _scan(rows, name, args)
             actual = getattr(db, name)(args)
-            if actual != wanted:
+            if type(actual) is not type(wanted) or actual != wanted:
                 raise AssertionError(f"{name}{args} expected {wanted!r}, got {actual!r}")
-            if actual:
+            if isinstance(actual, list) and actual:
                 actual[0].clear()
     finally:
         db.close()
@@ -54,6 +61,10 @@ def run():
              ("early", (-23,)), ("early", (44,)), ("early", (45,))]
     fixed += [(name, window) for name in ("interval", "totals")
               for window in ((-1, 5), (0, 1), (1, 3), (3, 4), (2, 2), (3, 2))]
+    fixed += [("band", bounds) for bounds in ((-100, 100), (-22, -18), (5, 5), (10, 1))]
+    fixed += [("counts", args) for args in (
+        (True, "z", "a", 1, 3), (False, "a", "a", 0, 4),
+        (False, "missing", "é", 0, 1), (True, "a", "z", 3, 2))]
     count = sum(_check(data, fixed) for data in ([], rows[:1], rows))
 
     rng = random.Random(48102)
@@ -69,6 +80,10 @@ def run():
         queries.extend([("lookup", (rng.randrange(1500), minimum)),
                         ("interval", (start, start+33)), ("totals", (left, left+span)),
                         ("early", (minimum,))])
+    for lo in [rng.randint(-10000, 9989) for _ in range(16)]:
+        queries.append(("band", (lo, lo+12)))
+    queries.extend([("band", (-9000, 9000)), ("band", (-30, 30))])
+    queries.extend(("counts", (bool(i % 2), "r0", f"r{i}", i*100, 3800)) for i in range(16))
     # Re-execute after callers have mutated the earlier result objects.
     return count + _check(rows, queries+queries[:4])
 

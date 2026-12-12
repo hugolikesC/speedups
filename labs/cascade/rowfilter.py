@@ -11,6 +11,11 @@ from itertools import islice
 import operator
 from sys import hash_info
 
+if __package__:
+    from .value_index import ValueIndex
+else:
+    from value_index import ValueIndex
+
 
 _HASH_BITS = hash_info.modulus.bit_length()
 _CHAIN_LIMIT = 16
@@ -90,6 +95,24 @@ class FilterPlan:
     _hi: int
     _steps: tuple
 
+    def count(self):
+        """Count matches without collecting the selected positions."""
+        if not self._steps:
+            return self._hi - self._lo
+        return sum(1 for _ in self.iter_match())
+
+    def contiguous_span(self):
+        """Return a proved half-open row interval, or None without scanning."""
+        count = self._hi - self._lo
+        if not count:
+            return 0, 0
+        if self._steps:
+            return None
+        # All sources contain strictly increasing, distinct input positions.
+        start = self._ids[self._lo]
+        stop = self._ids[self._hi-1] + 1
+        return (start, stop) if stop - start == count else None
+
     def iter_match(self):
         """Iterate over matching input positions in increasing order."""
         if self._lo == 0 and self._hi == len(self._ids):
@@ -120,11 +143,11 @@ class FilterPlan:
 
 
 class RowFilter:
-    """Build exact equality postings once for an immutable row snapshot."""
+    """Optional equality and integer range indexes on an immutable snapshot."""
 
-    __slots__ = ('_rows', '_all', '_index')
+    __slots__ = ('_rows', '_all', '_index', '_ranges')
 
-    def __init__(self, rows, indexed=()):
+    def __init__(self, rows, indexed=(), ranged=()):
         self._rows = rows
         fields = dict.fromkeys(indexed)
         indices = range(len(rows))
@@ -132,12 +155,63 @@ class RowFilter:
         # construction takes constant space regardless of the number of rows.
         self._all = tuple(indices) if fields else indices
         self._index = {f: _postings(rows, self._all, f) for f in fields}
+        self._ranges = {f: ValueIndex(rows, f) for f in dict.fromkeys(ranged)}
 
-    def compile(self, where, start=0, stop=None):
+    def _range_source(self, residual, start, stop, competing, limit):
+        """Intersect bounds per column and consider at most one sparse sort."""
+        bands = {}
+        for field, op, value in residual:
+            if op == 'ne' or field not in self._ranges:
+                continue
+            lower, upper = bands.get(field, (None, None))
+            if op in ('eq', 'ge', 'gt'):
+                bound = value + 1 if op == 'gt' else value
+                lower = bound if lower is None else max(bound, lower)
+            if op in ('eq', 'le', 'lt'):
+                bound = value if op == 'lt' else value + 1
+                upper = bound if upper is None else min(bound, upper)
+            bands[field] = lower, upper
+
+        if not bands:
+            return None, residual
+        covered = set()
+        best = None
+        size = len(self._rows)
+        for field, bounds in bands.items():
+            index = self._ranges[field]
+            if start == 0 and stop == len(self._rows):
+                ranks = index.selective_bounds(*bounds, competing)
+                if ranks is None:
+                    continue
+            else:
+                # A tied global bucket can be sparse in a row interval.
+                ranks = index.bounds(*bounds)
+            left, right = ranks
+            if left == right:
+                return (), []
+            if right - left == len(self._rows):
+                covered.add(field)
+            elif right - left < size:
+                size = right - left
+                best = field, (left, right)
+
+        posting = None
+        if best is not None:
+            field, ranks = best
+            posting = self._ranges[field].posting(
+                ranks, start, stop, competing=competing, limit=limit)
+            if posting is not None:
+                covered.add(field)
+        if covered:
+            residual = [c for c in residual if c[1] == 'ne' or c[0] not in covered]
+        return posting, residual
+
+    def compile(self, where, start=0, stop=None, *, limit=None):
         """Plan an AND query restricted to the input interval [start, stop).
 
         Bounds have already been checked against len(rows). A reversed
-        interval is empty. Planning performs no row reads or result scans.
+        interval is empty. Planning reads only index metadata and, optionally,
+        sparse postings. The limit hint never truncates the resulting plan.
         """
         n = len(self._rows)
         if stop is None:
@@ -182,6 +256,16 @@ class RowFilter:
             else:
                 residual.append(clause)
 
+        if self._ranges and residual:
+            posting, residual = self._range_source(residual, start, stop, hi-lo, limit)
+            if posting is not None:
+                if not posting:
+                    return FilterPlan(self._rows, (), 0, 0, ())
+                # A range replacing the source no longer implies its equality.
+                if source is not None:
+                    residual.insert(0, source)
+                ids, lo, hi = posting, 0, len(posting)
+
         ops = _COMPARE if len(residual) > _CHAIN_LIMIT else _SELECT
         steps = tuple((ops[op], field, value) for field, op, value in residual)
         return FilterPlan(self._rows, ids, lo, hi, steps)
@@ -202,4 +286,4 @@ class RowFilter:
                 groups = self._index.get(field)
                 if groups is not None:
                     return groups.get(_key(value), ())[:limit]
-        return self.compile(where).match(limit)
+        return self.compile(where, limit=limit).match(limit)

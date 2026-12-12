@@ -6,12 +6,12 @@ from random import Random
 from threading import Event
 
 if __package__:
-    from . import test_cache, test_chunking, test_indexed, test_workloads
+    from . import test_cache, test_chunking, test_indexed, test_splice, test_workloads
     from .cache import CacheConflict, SQLiteCache
     from .reuse import Edit, Layout, MemoryCache, Policy, layout, patch, process
     from .workloads import category_index, transform, workloads
 else:
-    import test_cache, test_chunking, test_indexed, test_workloads
+    import test_cache, test_chunking, test_indexed, test_splice, test_workloads
     from cache import CacheConflict, SQLiteCache
     from reuse import Edit, Layout, MemoryCache, Policy, layout, patch, process
     from workloads import category_index, transform, workloads
@@ -196,6 +196,8 @@ def main():
     print("Chunker checks", test_chunking.run())
     print("SQLite tests", test_cache.run())
     test_workloads.run()
+    test_splice.run()
+    print("Edit and snapshot splice checks passed")
     print("Fixed-stride record edits", test_indexed.run())
     core()
     edit_cases()

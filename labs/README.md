@@ -14,9 +14,11 @@ Each folder includes its own implementation, correctness checks, workload genera
 | [dependencies](dependencies/README.md) | Async pipelines that start a job when its own inputs are ready | Python 3.10+ |
 | [documents](documents/README.md) | Reusing computations across edited UTF-8 files | Python 3.10+ with SQLite |
 | [evaluation](evaluation/README.md) | Incremental scores, ranked measures and text comparisons | Python 3.10+ |
+| [grammar](grammar/README.md) | Lossless compression, indexed reads and search over repeated byte records | Python 3.10+ |
 | [means](means/README.md) | Memory-constrained arithmetic–geometric mean with resumption | 64-bit POSIX, Python 3.9+, C11 and GMP 6.2+ |
 | [orbits](orbits/README.md) | Iterated integer maps and summaries of packed bit sequences | Python 3.9+ |
 | [records](records/README.md) | Searching, hashing and storing records with shared prefixes | Python 3.10+ |
+| [retrieval](retrieval/README.md) | Local BM25 text search with exact ranking and score checks | Python 3.10+, optional C++ |
 | [scheduling](scheduling/README.md) | Offline packing, quota-aware scheduling and result recovery | Python 3.10+ |
 | [structured](structured/README.md) | Lossless JSON compaction and selective table reads | Python 3.10+ |
 | [tools](tools/README.md) | Parallel function batches with dependency tracking and exact reuse | Python 3.10+ |

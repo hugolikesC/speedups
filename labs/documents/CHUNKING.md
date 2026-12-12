@@ -28,9 +28,19 @@ the first accepted position, falling back to the hard cap or end of input.
   earlier chunk boundary. The two thresholds are `(32 * 2**32) // s` and
   `(192 * 2**32) // s`.
 
-Repetitive text can give identical fingerprints at every candidate. Either
-method can then hit the cap repeatedly. Neither guarantees resynchronization.
-The fingerprints choose cuts only. Reuse depends on exact byte equality.
+Candidate density matters. In repeated ASCII `bds` every third byte is an
+anchor candidate. Changing each byte by a multiple of four can keep that
+density while defeating exact reuse. In a run of `a` there are no candidates.
+Both content-defined methods can hit the cap repeatedly. Neither guarantees
+resynchronization.
+
+Anchor can skip a repeated search when the minimum is at least 64 and
+the preceding cut required no backward adjustment. Every tested CRC window
+then lies inside the emitted bytes. The splitter checks for exact consecutive
+copies and also remembers up to three full-size blocks when they fit within
+128 KiB. A cut that moved backward may depend on bytes beyond the block,
+so it cannot populate either shortcut. The fingerprints choose cuts only.
+Reuse depends on exact byte equality.
 
 ## Exactness and checks
 

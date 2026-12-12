@@ -30,7 +30,7 @@ def load_snapshot(stream, enabled):
     """Load a binary UTF-8 JSONL file. Only the caller can enable operations."""
     header = _record(stream.readline(), 1)
     required = {"dataset", "schema"}
-    allowed = required | {"indexed", "monotone", "windows"}
+    allowed = required | {"indexed", "monotone", "windows", "ranged"}
     if not required <= header.keys() <= allowed:
         raise ValueError("Missing or unexpected snapshot header field")
     schema = header["schema"]

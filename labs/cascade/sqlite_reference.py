@@ -3,7 +3,7 @@
 Assume ordinary typed rows in nondecreasing t order. Each active flag is a
 bool. Integers, parameters and every partial sum fit SQLite's signed 64-bit
 range. The insertion sequence breaks timestamp ties. The benchmark measures
-Python list-of-dict results from both implementations.
+matching Python lists of dicts or scalar integer counts.
 
 The SQLite import is deferred so the main package works without sqlite3.
 """
@@ -24,6 +24,15 @@ _TOTALS = """
     SELECT region, COUNT(*), SUM(amount) FROM events
     WHERE t >= ? AND t < ?
     GROUP BY region ORDER BY MIN(seq)
+"""
+_BAND = """
+    SELECT t, amount FROM events
+    WHERE active = 1 AND amount >= ? AND amount < ?
+    ORDER BY seq LIMIT 8
+"""
+_COUNTS = """
+    SELECT COUNT(*) FROM events
+    WHERE active = ? AND region <> ? AND region <> ? AND t >= ? AND t < ?
 """
 _EARLY = """
     SELECT t, amount FROM events
@@ -60,7 +69,10 @@ class SqlReference:
                     WHERE active = 1;
                 CREATE INDEX active_time ON events(t, seq, account, amount)
                     WHERE active = 1;
+                CREATE INDEX active_amount ON events(amount, seq, t)
+                    WHERE active = 1;
                 CREATE INDEX region_time ON events(region, t, amount);
+                CREATE INDEX active_time_region ON events(active, t, region);
                 ANALYZE events;
             """)
         except BaseException:
@@ -78,6 +90,12 @@ class SqlReference:
     def totals(self, query):
         return [{"key": key, "count": count, "sum": total}
                 for key, count, total in self._db.execute(_TOTALS, query)]
+
+    def band(self, query):
+        return [{"t": t, "amount": amount} for t, amount in self._db.execute(_BAND, query)]
+
+    def counts(self, query):
+        return self._db.execute(_COUNTS, query).fetchone()[0]
 
     def early(self, query):
         return [{"t": t, "amount": amount} for t, amount in self._db.execute(_EARLY, query)]

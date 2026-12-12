@@ -89,6 +89,22 @@ def _examples():
         _check(rows, matches, "key", None, len(rows)-1)
 
 
+def _large_keys():
+    # Include the first non-small key after ordinary inserts and lookups,
+    # then repeat all keys after conversion activates. Integer signs matter.
+    p = hash_info.modulus
+    b = 1 << (p.bit_length()-1)
+    keys = (0, 1, -1, -2, b-1, 0, b, -b, 1, 2**4096, -2**4096)
+    keys += tuple(i*p for i in range(-48, 49))
+    rows = tuple({"key": k, "v": index-37} for index, k in enumerate(keys))
+    ids = tuple(range(len(rows)))
+    capacity = len(set(keys))
+    for field in (None, "v", "key"):
+        _check(rows, ids+ids, "key", field, capacity)
+        _check(rows, ids[::-1]+ids, "key", field, capacity)
+        _check(rows, ids, "key", field, capacity-1)
+
+
 def _random_differential():
     rng = Random(1847)
     pools = ((False, True), tuple(range(-15, 16)), tuple(map(str, range(40))))
@@ -114,6 +130,7 @@ def run():
         raise RuntimeError("grouping tests require Python assertions")
     _limits()
     _examples()
+    _large_keys()
     _random_differential()
 
 

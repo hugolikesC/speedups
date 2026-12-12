@@ -43,6 +43,11 @@ def _check(rows, engine, where, start, stop):
     bounded = engine.compile(where, start, stop)
     window = _reference(rows, where, start, stop)
     assert tuple(bounded.iter_match()) == bounded.match() == window
+    for candidate, target in ((plan, expected), (bounded, window)):
+        assert candidate.count() == len(target)
+        span = candidate.contiguous_span()
+        if span is not None:
+            assert tuple(range(*span)) == target
     for limit in (0, 1, 5, 256, 1 << 200):
         result = engine.match(where, limit)
         assert type(result) is tuple and result == plan.match(limit) == expected[:limit]
@@ -94,7 +99,8 @@ def _randomized():
         rows = tuple(MappingProxyType({f: rng.choice(values[f]) for f in fields})
                      for _ in range(n))
         indexed = rng.sample(fields, rng.randrange(len(fields)+1))
-        engine = RowFilter(rows, indexed)
+        ranged = rng.sample(('rank', 'size'), rng.randrange(3))
+        engine = RowFilter(rows, indexed, ranged)
         where = []
         for _ in range(rng.choice((0, 1, 1, 2, 3, 6, 16, 17, 32))):
             field = rng.choice(fields)
@@ -105,6 +111,44 @@ def _randomized():
         start = rng.randrange(n+1)
         stop = None if trial % 7 == 0 else rng.randrange(start, n+1)
         _check(rows, engine, tuple(where), start, stop)
+
+
+def _range_plans():
+    base = 1 << 2048
+    rows = tuple({'cluster': i < 700, 'active': i % 2 == 0,
+                  'v': base + i, 'mixed': i * 173 % 1024}
+                 for i in range(1024))
+    engine = RowFilter(rows, indexed=('active', 'cluster'), ranged=('v', 'mixed'))
+    cluster = (('cluster', 'eq', True),)
+    active = (('active', 'eq', True),)
+    sparse = (('v', 'gt', base+219), ('v', 'le', base+227))
+    assert engine.compile(()).contiguous_span() == (0, 1024)
+    assert engine.compile((), 4, 4).contiguous_span() == (0, 0)
+    assert engine.compile(cluster, 22, 811).contiguous_span() == (22, 700)
+    assert engine.compile(active).contiguous_span() is None
+    assert engine.compile(sparse).contiguous_span() == (220, 228)
+    assert engine.compile(sparse, 223, 700).contiguous_span() == (223, 228)
+    assert engine.compile((('v', 'lt', base),)).contiguous_span() == (0, 0)
+    assert engine.compile((('v', 'eq', base+1),)).contiguous_span() == (1, 2)
+    assert engine.compile((('v', 'ge', base),)+cluster).contiguous_span() == (0, 700)
+    # A sparse source displaces the equality posting. Every old constraint,
+    # including binary inequality and holes in a range, must still apply.
+    for where in (active+sparse, sparse+active, cluster+active+sparse,
+                  (('active', 'ne', True),)+sparse, sparse+(('v', 'ne', base+221),),
+                  sparse+(('mixed', 'gt', 380), ('mixed', 'lt', 850)),
+                  (('mixed', 'eq', 17), ('v', 'lt', base+800)),
+                  sparse+(('v', 'eq', base+400),)):
+        _check(rows, engine, where, 215, 880)
+        for hint in (0, 1, 1 << 120):
+            p = engine.compile(where, 201, 899, limit=hint)
+            expected = _reference(rows, where, 201, 899)
+            assert p.match() == expected and p.match(2) == expected[:2]
+    assert engine.compile(sparse+active).contiguous_span() is None
+    for op, bound in (('ge', base+10), ('lt', base+900), ('gt', base+1023),
+                      ('le', base-1), ('lt', base+1024), ('ge', base)):
+        where = active + (('v', op, bound),)
+        _check(rows, engine, where, 0, 1024)
+    assert engine.compile(sparse, limit=1).count() == 8
 
 
 def _long_plans():
@@ -166,12 +210,26 @@ def _read_bounds():
     assert scan.compile((('rank', 'ge', 950),), 950, 999).match(1) == (950,)
     assert reads == [(950, 'rank')]
 
+    # No input reads during planning. A sparse posting replaces the broad
+    # equality source and only its displaced predicate needs evaluation.
+    ranged = RowFilter(rows, ('common', 'rare'), ('rank',))
+    reads.clear()
+    plan = ranged.compile((('common', 'eq', True), ('rank', 'ge', 901),
+                           ('rank', 'lt', 909)), limit=1)
+    assert not reads and plan.match(1) == (902,)
+    assert reads == [(901, 'common'), (902, 'common')]
+    reads.clear()
+    plan = ranged.compile((('rare', 'eq', 2), ('rank', 'ge', 400)))
+    assert not reads and plan.match(1) == (402,)
+    assert reads == [(i, 'rank') for i in (2, 102, 202, 302, 402)]
+
 
 def run():
     if not __debug__:
         raise RuntimeError('row filter tests require Python assertions')
     _boundaries()
     _randomized()
+    _range_plans()
     _long_plans()
     _read_bounds()
 

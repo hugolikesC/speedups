@@ -4,9 +4,9 @@ from html import escape, unescape
 from unicodedata import category
 
 if __package__:
-    from .workloads import category_index, transform, workloads
+    from .workloads import category_index, gallery, transform, workloads
 else:
-    from workloads import category_index, transform, workloads
+    from workloads import category_index, gallery, transform, workloads
 
 
 def _check_unique_windows(versions: list[bytes]) -> None:
@@ -116,6 +116,48 @@ def _check_transform(data: dict[str, list[bytes]]) -> None:
             assert b"".join(map(category_index, parts)) == index
 
 
+def _check_gallery() -> None:
+    history = gallery()
+    assert len(history) == len(set(history)) == 12
+    assert history[:1] == gallery(versions=1)
+    assert history == gallery(1, 12)
+    assert 90 * 1024 < len(history[0]) < 104 * 1024
+    assert len(gallery(2, 1)[0]) > 1.95 * len(history[0])
+
+    # Each event has one distinct schedule header and a reusable notice.
+    # Check one full update cycle plus the first rescheduled event.
+    previous = None
+    for doc in gallery(1, 42):
+        assert len(doc) == len(history[0])
+        fields = doc.decode().split("\n\n")
+        assert fields.pop() == ""
+        headers, notices = fields[::2], fields[1::2]
+        assert len(headers) == len(set(headers)) == 160
+        assert len(notices) == 160 and len(set(notices)) == 4
+        if previous is not None:
+            old_headers, old_notices = previous
+            assert old_notices == notices
+            changes = [
+                i for i, value in enumerate(headers) if value != old_headers[i]
+            ]
+            assert len(changes) == 3
+            assert changes[-1] - changes[0] > len(headers) // 2
+        previous = headers, notices
+
+    for args, expected in (
+        ((True, 1), TypeError),
+        ((1, 2.0), TypeError),
+        ((0, 1), ValueError),
+        ((1, -1), ValueError),
+    ):
+        try:
+            gallery(*args)
+        except expected:
+            pass
+        else:
+            raise AssertionError("invalid gallery parameter accepted")
+
+
 def run() -> None:
     """Run without a test framework. Raise on the first discrepancy."""
     if not __debug__:
@@ -124,6 +166,7 @@ def run() -> None:
     assert data == workloads(1)
     _check_histories(data)
     _check_transform(data)
+    _check_gallery()
     for name, versions in workloads(2).items():
         for small, large in zip(data[name], versions, strict=True):
             assert abs(len(large) - 2 * len(small)) < 1024
