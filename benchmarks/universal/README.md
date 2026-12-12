@@ -31,3 +31,37 @@ The [source digests](seals.json) fix all nine sets of generated workloads and th
 One additional contributor designed a separate test using the contents of an [earlier source tree](https://github.com/hugolikesC/speedups/commit/e28835cc2b0d0aa1d36b77d0e83bac28f60967a6). Its digest is also recorded in advance. It supplements the generated tests and does not affect method selection.
 
 The [independent statistics implementation](R/README.md) distinguishes the best fixed method for the full mix from the best method for each individual case. It also estimates how much results can vary when resampling timing rounds within each case. This uncertainty measure describes this set of cases on one host.
+
+## Frozen implementations
+
+All eight submitted methods and the [earlier selector](../holdout2/frozen/speedups/adaptive.py) passed the [eligibility checks](eligibility.json). Each method saw 247 batches including 73 with exceptions. The [four controls](baselines.py) passed the same checks. Passing this suite is necessary for entry. It cannot prove correctness for arbitrary user functions.
+
+* [A · Weigh the work a cache can save](A/README.md) · [Source](A/candidate.py)
+* [B · Reusing answers in a fresh batch](B/README.md) · [Source](B/candidate.py)
+* [C · Switching between direct calls and reuse within a batch](C/README.md) · [Source](C/candidate.py)
+* [D · One-pass dictionary reuse](D/README.md) · [Source](D/candidate.py)
+* [E · Adaptive reuse within a batch](E/README.md) · [Source](E/candidate.py)
+* [F · Exact reuse in an ordered batch](F/README.md) · [Source](F/candidate.py)
+* [G · Selective reuse in a fresh batch](G/README.md) · [Source](G/candidate.py)
+* [H · Selective reuse in a fresh batch](H/README.md) · [Source](H/candidate.py)
+
+## Selection workloads
+
+* [I · Editing and search batches](I/README.md) · [Source](I/cases.py)
+* [J · Numerical batches with partial reuse](J/README.md) · [Source](J/cases.py)
+* [K · Reuse across fresh record batches](K/README.md) · [Source](K/cases.py)
+* [L · Same repeat rate, different cost](L/README.md) · [Source](L/cases.py)
+* [M · Tab labels, monthly visits and carton quotes](M/README.md) · [Source](M/cases.py)
+* [N · Offline catalogue operations with shifting demand](N/README.md) · [Source](N/cases.py)
+
+The [manifest](sources.json) pins implementations, cases, eligibility, statistics and measurement code. The selection runner uses only the six groups listed above. The separate final set remains closed until a decision is recorded.
+
+~~~sh
+python3 -B benchmarks/universal/check.py
+PYTHONHASHSEED=280173 python3 -B benchmarks/universal/eligibility.py
+PYTHONHASHSEED=280173 python3 -B benchmarks/universal/compare.py --split selection > local.json
+python3 -B benchmarks/universal/compare.py --report local.json
+python3 -B benchmarks/universal/analyze.py local.json
+~~~
+
+Use `--repeat` on the measurement command for the second seed. All timing comparisons are between methods from a single run. Recreating the timings requires no dependencies outside Python. To keep outputs separate, use a new local filename.

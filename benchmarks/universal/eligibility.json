@@ -1,0 +1,122 @@
+{
+  "python": "3.15.3",
+  "passed": [
+    "adaptive",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+  ],
+  "failed": {},
+  "checks": {
+    "direct": {
+      "batches": 247,
+      "projected_batches": 55,
+      "exception_batches": 73,
+      "empty_batches": 3,
+      "positions": 16324,
+      "calls": 14361
+    },
+    "grouped": {
+      "batches": 247,
+      "projected_batches": 55,
+      "exception_batches": 73,
+      "empty_batches": 3,
+      "positions": 16324,
+      "calls": 4955
+    },
+    "cached": {
+      "batches": 247,
+      "projected_batches": 55,
+      "exception_batches": 73,
+      "empty_batches": 3,
+      "positions": 16324,
+      "calls": 4957
+    },
+    "onepass": {
+      "batches": 247,
+      "projected_batches": 55,
+      "exception_batches": 73,
+      "empty_batches": 3,
+      "positions": 16324,
+      "calls": 4955
+    },
+    "adaptive": {
+      "batches": 247,
+      "projected_batches": 55,
+      "exception_batches": 73,
+      "empty_batches": 3,
+      "positions": 16324,
+      "calls": 6518
+    },
+    "A": {
+      "batches": 247,
+      "projected_batches": 55,
+      "exception_batches": 73,
+      "empty_batches": 3,
+      "positions": 16324,
+      "calls": 6689
+    },
+    "B": {
+      "batches": 247,
+      "projected_batches": 55,
+      "exception_batches": 73,
+      "empty_batches": 3,
+      "positions": 16324,
+      "calls": 5127
+    },
+    "C": {
+      "batches": 247,
+      "projected_batches": 55,
+      "exception_batches": 73,
+      "empty_batches": 3,
+      "positions": 16324,
+      "calls": 6195
+    },
+    "D": {
+      "batches": 247,
+      "projected_batches": 55,
+      "exception_batches": 73,
+      "empty_batches": 3,
+      "positions": 16324,
+      "calls": 7767
+    },
+    "E": {
+      "batches": 247,
+      "projected_batches": 55,
+      "exception_batches": 73,
+      "empty_batches": 3,
+      "positions": 16324,
+      "calls": 5289
+    },
+    "F": {
+      "batches": 247,
+      "projected_batches": 55,
+      "exception_batches": 73,
+      "empty_batches": 3,
+      "positions": 16324,
+      "calls": 6852
+    },
+    "G": {
+      "batches": 247,
+      "projected_batches": 55,
+      "exception_batches": 73,
+      "empty_batches": 3,
+      "positions": 16324,
+      "calls": 5249
+    },
+    "H": {
+      "batches": 247,
+      "projected_batches": 55,
+      "exception_batches": 73,
+      "empty_batches": 3,
+      "positions": 16324,
+      "calls": 9195
+    }
+  },
+  "suite_sha256": "c2883d6f75b7494154c58f3647ab5bbb3dd5466721ed3b17397cdaebcbdc6ee4"
+}
