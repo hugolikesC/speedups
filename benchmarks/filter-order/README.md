@@ -1,0 +1,21 @@
+# Let a filter choose which condition to check first
+
+For an AND query we can stop at the first false condition. The work saved depends on which condition fails, how much it costs, and how its result depends on earlier conditions. A simple rule like putting the cheapest test first can spend time on tests that almost never reject a row.
+
+## Plan before timing
+
+The experiment compares automatic predicate ordering with **all six fixed orders** of three conditions. The inputs for each call are a tuple of three opaque, deterministic predicates and a list of rows. Return a list of the selected rows, in input order, preserving object identity. All predicates are total, return a Boolean, have no side effects and are safe to call in any order. Conditions with dependent errors or required side effects fall outside this contract.
+
+An automatic entry exports `run(predicates, rows)`. It can choose blocks or test individual rows. It has no advance information about the predicates or data. It may only pass rows to predicates and copy row references into the output. No inspection of row values, predicate internals, names, or benchmark identity. Start each batch from scratch. To return a row, observe three true results. To reject it, observe at least one false result. Evaluate each predicate at most once on each position, including in the pilot. All learning costs count. A schedule can examine the remaining tests on an already rejected row to learn. No calls on synthetic rows.
+
+### Controls and selection
+
+* The original order is the direct control. Each fixed order binds three local functions and uses a list comprehension with short-circuiting. A stronger baseline chooses the fastest of these six medians **separately on each batch** with hindsight. Also report what happens if one fixed order must serve the entire set.
+* Three independent automatic methods and a simple reference pilot compete. The reference observes all three conditions on up to 96 initial rows, orders them by measured cost per rejection and short-circuits the rest. Auditing is independent of timings. Incorrect methods cannot win selection.
+* Six contributors each supply three cases. Select a method from 12 batches (C, G, N, R), then record the choice before opening six more (H, O). A separate source-code workload in a fixed earlier revision provides additional evidence. Only the original selection counts. Do not retune after opening test cases.
+* The primary score is the geometric mean across cases of the fastest fixed time divided by the adaptive time. Larger is better. Select by exact product of median-time ratios, breaking ties by ascending method name. Show wins, losses, medians, worst case, summed times and the comparisons with original order separately. A sum of medians represents one weighting of the cases.
+* Run two untimed warmups and two randomized rotations of the complete roster per case. Each rotation uses every starting position once, with a fresh shuffle of the base order. Use a monotonic nanosecond clock. Time one complete batch, including setup and result materialization, excluding data generation and correctness checks. Supply identical materialized rows and predicates to all methods within a case. Measuring repeated runs on those objects permits warm data and hash caches.
+* Check every timed result by identity and order. Separately pass opaque position tokens through instrumented predicates to verify actual decisions and per-position call limits. Instrumentation changes observed costs. These call counts describe the audit pass only.
+* Use CPython with `PYTHONHASHSEED=280173` and primary seed 431203. Repeat with seed 913439 without changing the selection. The input builders and automatic methods are developed in separate directories, using the same project, hardware and model family. These are internal tests.
+
+The point of this comparison is to discover when independent work can be skipped even if no records repeat. A good result would still require interchangeable, safe-to-reorder tests and workloads with enough avoidable work.
