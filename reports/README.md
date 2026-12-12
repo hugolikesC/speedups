@@ -44,6 +44,7 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 - [Jump through long integer recurrences](../labs/orbits/SUMMARY.md) · [Code and commands](../labs/orbits/README.md)
 - [Choosing an implementation from real calls](../labs/portfolio/SUMMARY.md) · [Code and commands](../labs/portfolio/README.md)
 - [Exact percentiles across overlapping windows](../labs/range_native/SUMMARY.md) · [Code and commands](../labs/range_native/README.md)
+- [Search distinct blocks once, even when priorities disagree](../labs/ranked_search/SUMMARY.md) · [Code and commands](../labs/ranked_search/README.md)
 - [Search a repeated document header once](../labs/records/SUMMARY.md) · [Code and commands](../labs/records/README.md)
 - [Reuse work when a data pipeline changes](../labs/replay/SUMMARY.md) · [Code and commands](../labs/replay/README.md)
 - [Faster BM25 search on local text](../labs/retrieval/SUMMARY.md) · [Code and commands](../labs/retrieval/README.md)

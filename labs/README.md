@@ -24,6 +24,7 @@ Each folder includes its own implementation, correctness checks, workload genera
 | [orbits](orbits/README.md) | Iterated integer maps and summaries of packed bit sequences | Python 3.9+ |
 | [portfolio](portfolio/README.md) | Selecting an implementation as request sizes change | Python 3.10+ |
 | [range_native](range_native/README.md) | Batched rank selection on signed 64-bit observations | Python 3.9+, C++17 on macOS or Linux |
+| [ranked_search](ranked_search/README.md) | An existence query across overlapping priority orders | Python 3.10+ |
 | [records](records/README.md) | Searching, hashing and storing records with shared prefixes | Python 3.10+ |
 | [replay](replay/README.md) | Reusing unchanged steps in local data pipelines | Python 3.10+ |
 | [retrieval](retrieval/README.md) | Local BM25 text search with exact ranking and score checks | Python 3.10+, optional C++ |
