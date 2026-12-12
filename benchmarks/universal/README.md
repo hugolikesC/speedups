@@ -21,3 +21,11 @@ The interface is `run(fn, items, key=None) -> (answers, calls)`. Input is a fini
 A candidate must evaluate the first occurrence of each key, use original inputs in order and evaluate at most once per position. It may inspect keys without computing answers. It cannot mutate inputs, keep state across calls, use multiple threads, inspect the function implementation or dispatch on the benchmark identity. A failed call must propagate an error, including protection against silently truncating a batch on `StopIteration`. All code uses the Python standard library.
 
 These constraints deliberately exclude side effects and workloads where correctness depends on fresh object identities. Even a method that wins every case here could lose elsewhere.
+
+## Sealed workloads
+
+The [source digests](seals.json) fix all nine sets of generated workloads and the independent statistical analysis before any joint execution. The random seeds and hash seed are recorded there too. The automatic reference uses the [preserved 0.6 implementation](../holdout2/frozen/speedups/adaptive.py). Later versions of the installable package can change without altering the reference.
+
+One additional contributor designed a separate test using the contents of an [earlier source tree](https://github.com/hugolikesC/speedups/commit/e28835cc2b0d0aa1d36b77d0e83bac28f60967a6). Its digest is also recorded in advance. It supplements the generated tests and does not affect method selection.
+
+The [independent statistics implementation](R/README.md) distinguishes the best fixed method for the full mix from the best method for each individual case. It also estimates how much results can vary when resampling timing rounds within each case. This uncertainty measure describes this set of cases on one host.

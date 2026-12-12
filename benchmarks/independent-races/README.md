@@ -43,6 +43,14 @@ sum(Cᵢ) ≤ sum(wᵢ) Cⱼ / wⱼ + sum(Mᵢ for i ≠ j)
 
 With two methods weighted 9 to 1, the combined charge is at most 10/9 of the first method's observed charge plus the other method's largest turn. This is an accounting bound within the observed schedule. It does **not** compare to the time the first method would have taken alone. It excludes choosing turns, bookkeeping between turns, packaging the result and closing suspended generators. An expensive turn can dominate the entire run, and there is no forced preemption.
 
+## Independent checks
+
+The [independent verification](../race/check_timed.py) calculates priorities with exact fractions and supplies a controlled clock. On CPython 3.10, 3.13 and 3.15 it checked 33,868 inequalities per run, including changing costs, equal timestamps, very large weights and interrupted races.
+
+~~~sh
+python3 -B benchmarks/race/check_timed.py
+~~~
+
 ## Comparison plan
 
 The [frozen plan](plan.json) records the implementation digest, the measurement script digest and two data and order seeds. Each of nine independent contributors supplies three requests for one task, using different inputs. Three nonadaptive comparisons are the ordinary direct implementation and each resumable candidate alone. Time both schedulers with equal weights and with 9 to 1 weighting for the first candidate. All runs use one step per unit and each query starts fresh.
