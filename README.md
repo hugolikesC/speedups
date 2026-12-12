@@ -12,6 +12,7 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 
 | Workload | Start here | When to skip it |
 |---|---|---|
+| Complete JSON replies from versioned records | [SnapshotEncoder](docs/snapshots.md) | A version can change its meaning, or you lack stable IDs |
 | A batch of pure function calls with unknown repetition | [AdaptiveMap](docs/adaptive.md) | Calls have side effects or equal keys can give different answers |
 | Many repeated IDs within complete lists | [map_batches](docs/batched.md) | You cannot temporarily hold every distinct answer in a list |
 | Recurring requests over a finite set of fields | [map_edits](docs/validated.md) | The set of IDs grows without bound or callback inputs are hidden |
@@ -32,6 +33,18 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 | A new process for each incoming commit | [Resume from one saved snapshot](labs/history/restart/README.md) | Cache handoff costs more than the avoided work |
 | Repeated validation of independently editable events | [Calendar](labs/validation/HYBRID.md) | A change can invalidate other events |
 | File changes, filters, arithmetic and scheduling | [Standalone experiments](labs/README.md) | Check each lab’s setup and baseline |
+
+## Encode a complete snapshot
+
+~~~python
+from speedups import SnapshotEncoder
+
+output = SnapshotEncoder()
+assert output.encode({"b": 7, "a": 7}, {7: 15}) == b'[["a",15],["b",15]]\n'
+assert output.encode({"b": 8, "a": 7}, {7: 15, 8: 25}) == b'[["a",15],["b",25]]\n'
+~~~
+
+[SnapshotEncoder](docs/snapshots.md) reuses escaped names and serialized payloads. Every ID must identify the same content throughout the stream. Issue a fresh ID on any change. See the [original selection](benchmarks/record-output/CHOICE.md) for the research version and its distinct implementation choices.
 
 ## Read large files in small pieces
 
