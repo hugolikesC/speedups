@@ -55,6 +55,10 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 - [Faster JSON validation when most of a record stays the same](../labs/validation/SUMMARY.md) · [Code and commands](../labs/validation/README.md)
 - [When exact vector search can skip 99% of the rows](../labs/vectors/SUMMARY.md) · [Code and commands](../labs/vectors/README.md)
 
+## Supplementary methods and workloads
+
+- [Three ways to map a pure function over a batch](../benchmarks/confirmation/R/SUMMARY.md)
+
 ## Additional workload tests
 
 - [Exact minimum and maximum filters for image windows](../labs/image_windows/TRANSFER_SUMMARY.md)

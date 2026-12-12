@@ -1,0 +1,17 @@
+# Does automatic reuse survive stronger comparisons?
+
+The [previous test](../universal/SUMMARY.md) picked E, which beat a plain map on eight of nine final batches in two runs. F did well on the additional source operations. Both can lose badly if keys or comparisons become unexpectedly expensive. A second question is whether we can match most of the gain with a faster loop and no decision at all.
+
+This follow-up treats all 27 generated workloads from the first experiment as **development data**, including its former holdouts. The earlier source operations are also familiar. All new policies can use those results. We test on new batches only after freezing one choice. These tests are internal. They share the project, host and model family.
+
+## Rules fixed before measuring
+
+* Keep the [pure batch contract](../universal/README.md) and [independent correctness checks](../universal/S/README.md). A [fixed control](R/README.md) can use the same efficient Python operations as a selector. Compare direct map, direct comprehension, grouping, caching, one-pass memoization, block lookup and compact grouping. Time one complete invocation with new items. Exclude input creation and validation. Never promote a wrong result based on its speed.
+* Evaluate the earlier E and F along with five development methods C, K, L, M and T. Also measure the package mapper as a reference. An additional correctness audit will be recorded. Report contract violations and exclude failing entries from selection. Preserve submitted versions. Fixes after opening the new data require a separate evaluation.
+* On CPython 3.15 select the eligible candidate with the highest geometric mean across 54 development measurements, 27 cases on each of two seeds. Divide the fastest of the seven fixed medians for each case by the candidate median. Compare products exactly and break exact ties by name. Freeze a single choice before opening the new cases. The original E and F are eligible. The package reference is separate.
+* Four contributors G, H, N, O supply four new batches each. They work separately from the entrants. Do not change the decision in response to new cases. Compare the selected method with all seven controls, the package and all eligible competitors. Additional source tests do not affect selection.
+* Use seeds 149297 and 864517, Python hash seed 280173, and two full warmup rounds per case. A balanced order gives every method each position twice and balances immediate neighbors within rounds. Save every result and actual call count. Check outputs and call counts outside the timer.
+* The primary confirmation score uses the geometric mean against the best fixed method per case over both seeds on CPython 3.15. Report results separately for Python 3.10 and 3.13. A workload drawing on installed source text can differ by interpreter. Compare methods only within a run.
+* Also report the direct loop ratios, strict wins above 10%, worst slowdown, best single fixed method across the set, total of case medians, and every case. Count a gain over the best direct loop only when the policy beats both direct mapping and comprehension. Tiny differences can be noise. Two data seeds from the same family are related observations.
+
+The [fixed implementation notes](R/SUMMARY.md) explain why comparing with an efficient direct loop and a fast nonadaptive cache helps distinguish decision costs from execution costs.
