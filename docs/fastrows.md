@@ -135,3 +135,8 @@ medians by about 2% on CPython 3.13 and 2.5% on 3.15 in 22 applications.
 The change is larger when measuring just the output step in eight
 prepared project views. Those exports fell from 0.186 to 0.106 ms and
 from 0.179 to 0.105 ms respectively.
+
+For frequent short jobs see the [prebuilt loader](prebuilt.md). Its
+[fresh-process comparison](../benchmarks/requests/native/startup/load/RESULTS.md)
+separates the cost of reading a new library file from that of the Python
+imports needed to load it.

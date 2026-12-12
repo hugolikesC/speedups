@@ -285,6 +285,12 @@ def main():
     generated_report(engines, "tables.py", "RESULTS.md")
     generated_report(engines + "/memory", "tables.py", "RESULTS.md")
     generated_report(engines + "/startup", "tables.py", "RESULTS.md")
+    generated_report(engines + "/startup/load", "tables.py", "RESULTS.md")
+    objects = "benchmarks/objects"
+    for part in ("C", "D", "F", "G", "H", "project"):
+        run("-bb", objects + "/" + part + "/check.py")
+    generated_report(objects, "tables.py", "RESULTS.md")
+    generated_report(objects + "/repeat", "tables.py", "RESULTS.md")
     run("-I", "-S", "-bb", engines + "/review/check.py")
     run(records + "/verification/check.py")
     run("-bb", records + "/edits/trial.py", "--audit")
@@ -322,6 +328,8 @@ def main():
             and sys.platform in ("darwin", "linux")
             and sysconfig.get_config_var("Py_GIL_DISABLED") not in (1, "1")):
         run(fast + "/native/check.py")
+        run("-I", "-S", "-bb", objects + "/trial.py", "--audit")
+        run("-I", "-S", "-bb", objects + "/edges/package.py")
         run("-I", "-S", "-bb", engines + "/review/check.py", "--native")
         run("-I", "-S", "-bb", engines + "/trial.py", "--audit")
         run("-I", "-S", "-bb", engines + "/trial.py", "--replay",

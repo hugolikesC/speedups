@@ -6,6 +6,9 @@ For a saved check under `batched-cache` or `changes` that pins the original pack
 
 | Workload | Command | Recorded data |
 |---|---|---|
+| Encode changing dictionaries as UTF-8 | `python3 -B benchmarks/objects/tables.py` | [New applications and project exports](objects/README.md) |
+| Compare fresh and warm dictionary inputs | `python3 -B benchmarks/objects/repeat/tables.py` | [16 processes](objects/repeat/RESULTS.md) |
+| Load a checked extension on process startup | `python3 -B benchmarks/requests/native/startup/load/tables.py` | [Stable file and new copies](requests/native/startup/load/RESULTS.md) |
 | Compare eager and deferred imports | `python3 -B benchmarks/imports/trial.py --report benchmarks/imports/py313.json benchmarks/imports/py315.json` | [Fresh Python processes](imports/RESULTS.md) |
 | Encode fixed labels after changing the C writer | `python3 -B benchmarks/pipeline/accelerated/next/tables.py` | [44 new streams](pipeline/accelerated/next/README.md) |
 | Produce exactly the same bytes with two external libraries | `python3 -B benchmarks/pipeline/accelerated/libraries/tables.py` | [Compatible streams and exclusions](pipeline/accelerated/libraries/RESULTS.md) |

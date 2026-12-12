@@ -63,3 +63,8 @@ In the [fresh-process basket trial](../benchmarks/requests/native/startup/RESULT
 the checked native path lost to checked Python for 2, 16 and 256 updates.
 At 4,096 updates it beat checked Python on both versions and lost to
 trusted Python. Each worker loaded a fresh copy of a prebuilt file.
+
+For frequent short jobs see the [prebuilt loader](prebuilt.md). Its
+[fresh-process comparison](../benchmarks/requests/native/startup/load/RESULTS.md)
+separates the cost of reading a new library file from that of the Python
+imports needed to load it.

@@ -12,10 +12,13 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 
 The package [loads each tool on first use](docs/imports.md). A fresh Python process exporting four dashboards took about 45 ms with this change, down from about 90 ms with eager imports on CPython 3.13 and 3.15. The [six-way comparison](benchmarks/pipeline/accelerated/startup/PACKAGE.md) includes reading the prepared input and writing 233,585 bytes. The faster direct script still beat the checked Python path on a single pass in both versions. [Additional tests](benchmarks/imports/RESULTS.md) compare eight tasks, including a program that loads every export.
 
+For applications using native queries or fixed-row output, [build once and reuse the same file](docs/prebuilt.md). The [fresh-process basket trial](benchmarks/requests/native/startup/load/RESULTS.md) separates the effect of file reuse from reducing the loader's Python imports. A complete 4,096-update run took 50.856 ms with the lightweight loader versus 96.180 ms for checked Python on 3.13. A two-update run still favored a plain recalculation.
+
 ## Choose by workload
 
 | Workload | Start here | When to skip it |
 |---|---|---|
+| Flat dictionaries as UTF-8 JSON, including changing keys | [Optional native object writer](docs/fastobjects.md) | Nested objects, floats, or a general encoder already meets your needs |
 | The same JSON fields with new scalar values | [FixedRows](docs/fixed.md) or the [optional C writer](docs/fastrows.md) | Labels change, payloads are nested or you only need one reply |
 | Conditional calculations with changing requests | [NestedQueries](docs/nested.md) or the [checked C engine](docs/fastqueries.md) | Inputs have hidden side effects or work changes almost every time |
 | Fixed calculations after input changes | [Graph and EditGraph](docs/graph.md) | Dependencies cannot be declared or nearly every input changes |
@@ -41,6 +44,10 @@ The package [loads each tool on first use](docs/imports.md). A fresh Python proc
 | A new process for each incoming commit | [Resume from one saved snapshot](labs/history/restart/README.md) | Cache handoff costs more than the avoided work |
 | Repeated validation of independently editable events | [Calendar](labs/validation/HYBRID.md) | A change can invalidate other events |
 | File changes, filters, arithmetic and scheduling | [Standalone experiments](labs/README.md) | Check each lab’s setup and baseline |
+
+## Export ordinary flat dictionaries
+
+[Fast objects](docs/fastobjects.md) preserves insertion order and checks scalar values. On 3,560 previously unseen dictionaries, 5.13 MB of UTF-8 output took **3.063 ms** versus 32.609 ms using a configured standard JSON encoder and 3.248 ms with orjson. In a [16-process comparison](benchmarks/objects/repeat/RESULTS.md), the advantage over orjson was about 4% on freshly decoded objects, disappeared on warm objects and shrank to 0.5% with decoding included. These comparisons cover CPython 3.13 on one machine. The [original results](benchmarks/objects/RESULTS.md) include the competing approaches and all losses.
 
 ## Reuse fixed fields without version IDs
 

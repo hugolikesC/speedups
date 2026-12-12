@@ -65,7 +65,7 @@ def verify_archive(wheel, root):
 
     src = root / "speedups"
     paths = [*src.rglob("*.py"), src / "pair.c"]
-    for source in ("rows.c", "queries.c"):
+    for source in ("rows.c", "queries.c", "objects.c"):
         if (src / source).is_file():
             paths.append(src / source)
     wanted = {p.relative_to(root).as_posix(): p for p in paths}
@@ -124,6 +124,10 @@ def smoke(wheel, version, native):
         require(source == archive.read("speedups/pair.c"), "wrong pair.c resource")
         fast = "speedups/fastrows.py" in archive.namelist()
         queries = "speedups/fastqueries.py" in archive.namelist()
+        objects = "speedups/fastobjects.py" in archive.namelist()
+        if objects:
+            body = bundled.joinpath("objects.c").read_bytes()
+            require(body == archive.read("speedups/objects.c"), "wrong objects.c resource")
         if queries:
             contents = bundled.joinpath("queries.c").read_bytes()
             require(contents == archive.read("speedups/queries.c"), "wrong queries.c resource")
@@ -205,6 +209,14 @@ def smoke(wheel, version, native):
                 require(send(("x",)).encode(with_edits.apply({0: 3}, (0,))) ==
                         b'[["x",39]]\n', "prebuilt extensions")
             print("Native fastqueries passed.")
+        if objects:
+            from speedups import fastobjects
+
+            writer = fastobjects.load(fastobjects.build("objects-build"))()
+            value = writer.encode({"β": 17, "a": False})
+            require(value == '{"β":17,"a":false}'.encode(), "flat UTF-8 object")
+            require(writer.clear() is None and writer.encode({}) == b"{}", "cleared object")
+            print("Native fastobjects passed.")
 
 
 def main():
