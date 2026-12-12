@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 import sys
+import sysconfig
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -276,6 +277,22 @@ def main():
     generated_report(pipeline, "tables.py", "RESULTS.md", "--replay")
     generated_report(pipeline + "/package", "tables.py", "RESULTS.md")
     run("-I", "-S", pipeline + "/package/real/check.py")
+    fast = pipeline + "/accelerated"
+    run("-I", "-S", fast + "/template/check.py")
+    run(fast + "/H/check.py")
+    run("-I", "-S", "-bb", fast + "/audit/check.py", "--reference")
+    generated_report(fast, "tables.py", "RESULTS.md")
+    generated_report(fast, "tables.py", "TRANSFER.md", "--transfer")
+    startup = fast + "/startup"
+    generated_report(startup, "trial.py", "RESULTS.md", "--report",
+                     startup + "/py313.json", startup + "/py315.json")
+    if (args.native and sys.implementation.name == "cpython"
+            and sys.platform in ("darwin", "linux")
+            and sysconfig.get_config_var("Py_GIL_DISABLED") not in (1, "1")):
+        run(fast + "/native/check.py")
+        run("-I", "-S", "-bb", fast + "/compare.py", "--audit")
+        run("-I", "-S", fast + "/compare.py", "--replay",
+            *(f"{fast}/{group}-{v}.json" for group in ("test", "views", "apps") for v in ("313", "315")))
     run("benchmarks/universal/check.py")
     run("benchmarks/universal/S/check.py")
     generated_report("benchmarks/universal", "evidence.py", "RESULTS.md")
