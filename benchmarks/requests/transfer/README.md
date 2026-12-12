@@ -1,5 +1,15 @@
 # Matching the direct calculation path
 
+Read the [plan](PLAN.md) and [measurements](RESULTS.md) for both Python versions. The [package guide](../../../docs/nested.md) explains which checks the caller must supply in trusted mode.
+
+From this directory run the following to regenerate the tables, verify all source and answer fingerprints or measure one group on your own system.
+
+```sh
+python3 -B tables.py
+python3 -B measure.py --verify previous-313.json project-313.json new-313.json
+PYTHONHASHSEED=280173 python3 -B measure.py --measure new --out local.json
+```
+
 The original [comparison](../PLAN.md) includes a fresh mapping and a
 fresh indexed list. The indexed version calls a bound method for each
 question. Method F has a direct path using a local recursive closure.

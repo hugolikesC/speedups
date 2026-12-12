@@ -276,6 +276,9 @@ def main():
     generated_report(imports, "trial.py", "RESULTS.md", "--report",
                      imports + "/py313.json", imports + "/py315.json")
     run("-bb", requests + "/transfer/check.py")
+    run("-bb", requests + "/history/check.py")
+    generated_report(requests + "/history", "tables.py", "RESULTS.md")
+    generated_report(requests + "/transfer", "tables.py", "RESULTS.md")
     run(records + "/verification/check.py")
     run("-bb", records + "/edits/trial.py", "--audit")
     generated_report(records + "/edits", "tables.py", "RESULTS.md")
@@ -301,6 +304,8 @@ def main():
     run("-I", "-S", "-bb", fast + "/audit/check.py", "--reference")
     generated_report(fast, "tables.py", "RESULTS.md")
     generated_report(fast, "tables.py", "TRANSFER.md", "--transfer")
+    generated_report(fast + "/next", "tables.py", "RESULTS.md")
+    generated_report(fast + "/libraries", "tables.py", "RESULTS.md")
     startup = fast + "/startup"
     generated_report(startup, "trial.py", "RESULTS.md", "--report",
                      startup + "/py313.json", startup + "/py315.json")
@@ -309,6 +314,10 @@ def main():
             and sys.platform in ("darwin", "linux")
             and sysconfig.get_config_var("Py_GIL_DISABLED") not in (1, "1")):
         run(fast + "/native/check.py")
+        current = fast + "/next"
+        run("-I", "-S", "-bb", current + "/select_rows.py", "--audit")
+        run("-I", "-S", current + "/select_rows.py", "--replay",
+            *(current + "/" + f for f in ("development.json", "test-313.json", "test-315.json")))
         run("-I", "-S", "-bb", fast + "/compare.py", "--audit")
         run("-I", "-S", fast + "/compare.py", "--replay",
             *(f"{fast}/{group}-{v}.json" for group in ("test", "views", "apps") for v in ("313", "315")))

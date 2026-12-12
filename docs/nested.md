@@ -86,3 +86,11 @@ The engine retains a bounded number of entries per question across updates.
 Even an unchanged answer can need recomputation when its inputs change.
 Cheap calculations, few repeated requests and large edits may favor a
 fresh computation per batch. Compare both approaches on your actual stream.
+
+In the [comparison with fast direct controls](../benchmarks/requests/transfer/RESULTS.md),
+the default checked mode lost on total time in all three groups. The
+trusted mode saved about 15% on the 22 new streams with CPython 3.13,
+winning 11 of 22. All eleven custom programs beat both modes on both
+seeds. Choose this interface for workloads with expensive repeated
+questions and an actual need for dynamic dependencies. Stay with checked
+mode unless another layer already enforces all of the requirements.

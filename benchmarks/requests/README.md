@@ -6,6 +6,8 @@ A calculation can read an input and ask a lower-numbered question. The answer ca
 
 ## What transferred?
 
+**The choice of comparison changes the answer.** The [stronger controls](transfer/RESULTS.md) use the same local loop and can retain an entire memo over unchanged states. With that comparison the trusted package won 14 of the original 24 streams on CPython 3.13 and 15 on 3.15. In 22 new streams it won 11 and 12 respectively. The default checked mode won only four new streams on each runtime. Each new application’s custom method beat both package modes. The [history experiment](history/RESULTS.md) counts the costs and potential savings of keeping several past paths.
+
 We selected F from six methods on ten development streams, then kept it fixed on 24 more. It beat the faster of the two [per-frame memoization controls](direct.py) by median on all 24 streams in both Python versions. The sum of whole-stream medians improved by 1.50× on CPython 3.13 and 1.44× on CPython 3.15. F was the fastest candidate for 12 streams on each version. Alternative methods won some of the largest individual improvements. Both versions ran the same examples on one computer. The 24 test streams come from six synthetic application families, two scenarios and two seeds each.
 
 F records input reads in a bit mask. Asking another question incorporates the child's mask. A group shared by many stored answers remembers which inputs changed since those answers were checked. When a question returns, F tests the bits before deciding whether to run its calculation. During periods of heavy change it switches to a less expensive direct evaluator. This makes the cost of its direct loop an important control. A win can reflect faster memoization as well as doing less work.
