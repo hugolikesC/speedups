@@ -47,7 +47,7 @@ A [wider comparison](benchmarks/universal/README.md) chose an experimental metho
 
 [Stress tests of E and F](benchmarks/map-stress/SUMMARY.md) exposed severe slowdowns with colliding dictionary keys. On one constructed batch, E took 279 times as long as direct evaluation. Test key costs before using either method.
 
-A [second test with seven fixed methods](benchmarks/confirmation/SUMMARY.md) locked a choice before opening sixteen more batches. Across two seeds on CPython 3.15, the selected method K took 18.30 ms in total. The better direct loop per batch took 30.01 ms and the best single fixed method took 27.49 ms. Picking the best fixed method separately per batch with hindsight took 17.43 ms. [Three Python versions](benchmarks/confirmation/RESULTS.md) show the same tradeoff.
+A [second test with seven fixed methods](benchmarks/confirmation/SUMMARY.md) locked a choice before opening sixteen more batches. Across two seeds on CPython 3.15, the selected method K took 18.30 ms in total. The better direct loop per batch took 30.01 ms and the best single fixed method took 27.49 ms. Picking the best fixed method separately per batch with hindsight took 17.43 ms. [Three Python versions](benchmarks/confirmation/RESULTS.md) show the same tradeoff. [A later audit](benchmarks/confirmation/verification/README.md) found wrong answers with custom list equality and large slowdowns on expensive keys. Use the linked adapter for list subclasses.
 
 ## Reorder checks on new data
 

@@ -1,5 +1,12 @@
 # Reusing work in ordered batches
 
+**Use ordinary built-in lists with the measured implementation.** A subclass
+overriding equality may cause a wrong result or hide a required error.
+See the [reproduction](../verification/I/README.md). The post-study
+[adapter](normalize.py) uses the original member objects in iteration order
+and removes container overrides. Replace `from candidate import run`
+with `from normalize import run` in the example below when needed.
+
 `run(fn, items, key=None)` returns a list of answers in input order and the number of actual calls to `fn`. It uses the Python standard library on CPython 3.10 through 3.15.
 
 ~~~python

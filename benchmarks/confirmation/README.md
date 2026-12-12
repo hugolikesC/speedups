@@ -1,5 +1,11 @@
 # Does automatic reuse survive stronger comparisons?
 
+**Correctness update.** [Later independent tests](verification/README.md) showed
+that a list subclass can fool K into copying a wrong result or skipping an
+exception. Use ordinary built-in lists or the [separate adapter](K/normalize.py)
+to address this issue. The recorded trials used ordinary lists. The frozen
+K implementation and measurements remain unchanged.
+
 The [previous test](../universal/SUMMARY.md) picked E, which beat a plain map on eight of nine final batches in two runs. F did well on the additional source operations. Both can lose badly if keys or comparisons become unexpectedly expensive. A second question is whether we can match most of the gain with a faster loop and no decision at all.
 
 This follow-up treats all 27 generated workloads from the first experiment as **development data**, including its former holdouts. The earlier source operations are also familiar. All new policies can use those results. We test on new batches only after freezing one choice. These tests are internal. They share the project, host and model family.
