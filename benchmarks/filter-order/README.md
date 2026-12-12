@@ -52,3 +52,7 @@ python3 -B benchmarks/filter-order/study.py --verify selection-local.json
 ~~~
 
 Use `--repeat` for the second seed. All implementations and input families include separate local checks.
+
+## Frozen decision
+
+The [primary selection run](selection.json) chose [A](A/README.md) by the exact product rule. The geometric means against the fastest of six orders per case were 0.961103× for A and 0.960768× for B. This difference is too small to establish a reliable advantage. We [keep the choice](selected.json) for the other inputs without retuning.
