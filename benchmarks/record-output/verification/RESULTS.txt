@@ -1,0 +1,18 @@
+py313.json
+CPython 3.13.18 darwin arm64
+case           old us   fixed us  direct us   memo us   old/fixed  direct/fixed  memo/fixed
+A-first       1024.27     163.81     899.32    158.18       6.252         5.475       0.966
+A-second       164.72     165.43     896.68    158.15       1.000         5.427       0.966
+singleton      131.89     133.33      49.11    133.55       0.994         0.369       1.006
+distinct-96    201.52     207.79      50.15    191.65       0.972         0.241       0.926
+collide-96     237.30     325.71      85.89    315.55       0.732         0.263       0.972
+replace-144    174.11     175.35      49.39    219.34       1.000         0.282       1.260
+py315.json
+CPython 3.15.3 darwin arm64
+case           old us   fixed us  direct us   memo us   old/fixed  direct/fixed  memo/fixed
+A-first        551.37     155.25     355.05    153.56       3.556         2.286       0.988
+A-second       156.61     157.12     353.92    153.46       0.997         2.253       0.978
+singleton      131.25     131.15      40.62    135.36       1.001         0.310       1.033
+distinct-96    200.06     205.07      40.95    195.08       0.975         0.200       0.953
+collide-96     249.47     352.68      89.54    355.00       0.709         0.253       1.008
+replace-144    166.08     166.06      40.68    222.24       0.998         0.245       1.336

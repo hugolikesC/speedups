@@ -68,3 +68,24 @@ live bytes across those five stages, with a 6,377,428-byte peak. Counts
 include some test bookkeeping and exclude memory outside Python's tracer.
 There is no byte or timing threshold. The suite passed on CPython
 3.10.22, 3.13.18 and 3.15.3.
+
+## Timing two complete replies
+
+Both inputs are supplied in advance. The [timing plan](PLAN.md) counts
+setup, a complete first document, one edited document and release of the
+instance. The [results](RESULTS.txt) include the independent simple memo
+and direct encoders. For the A-first case the median paired old/fixed
+ratio was 6.252 on CPython 3.13.18 and 3.556 on 3.15.3. The A-second ratios
+were 1.000 and 0.997. Sharing a payload with a simple dictionary was
+similarly fast on these two-reply cases.
+
+The cost of the extra lookup table is visible when 96 distinct incoming
+IDs have identical integer hashes. The old/fixed ratio fell to 0.732 and
+0.709. A direct full encode also won all four cases with small values.
+Do not infer the size of a timing gain from the number of calls avoided.
+
+From this directory, verify and regenerate the table without new clocks.
+
+~~~sh
+python3 -B trial.py --report py313.json py315.json
+~~~
