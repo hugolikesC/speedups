@@ -1,5 +1,7 @@
 # Search once across competing block orders
 
+For blocks with different known costs, see the [exact weighted solver](weighted/WEIGHTED.md) and [32 file searches](../../benchmarks/weighted-search/README.md).
+
 Three different signals point to likely errors in a large input. Which signal should get the first look? A wrong guess can force a full scan. Running the searches independently repeats work where their choices overlap.
 
 This scheduler merges any number of priorities for one exact existence query. It assigns each block at most once and covers them all on a miss. The blocks can all contain different data. The only information reused across queries is a traversal plan. This generalizes the two-ended coverage idea in `shared_search` to arbitrary orders, including incomplete and overlapping recommendations.

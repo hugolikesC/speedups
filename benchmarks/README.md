@@ -21,6 +21,7 @@ Run these from a source checkout. The tables below link to raw measurements. Sev
 | Utilization from overlapping intervals | `python3 -B benchmarks/intervals.py --time-direct` | [Original interval index](intervals.json) |
 | Setup cost versus number of queries | `python3 -B benchmarks/interval_grid.py` | [Original query grid](interval_grid.json) |
 | Order three Boolean checks | `python3 -B benchmarks/filter-order/report.py` | [All rotations](filter-order/RESULTS.md) · [Summary](filter-order/SUMMARY.md) |
+| Bound work across eight file priorities | `python3 -B benchmarks/weighted-search/report.py` | [Results](weighted-search/RESULTS.md) · [Frozen plan](weighted-search/plan.json) |
 | Choose a time-window index as requests arrive | `python3 -B benchmarks/interval-transfer/check.py` | [Summary](interval-transfer/SUMMARY.md) · [Measurements](interval-transfer/sample.csv) |
 | Compare two versions back to back | `python3 -B benchmarks/paired.py --suites batch array interval` | [Raw paired trials](paired.json) |
 

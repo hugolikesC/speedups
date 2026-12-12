@@ -16,6 +16,7 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 | Unknown number of future queries on the same data | [AdaptiveQuery](benchmarks/queries/README.md) | You already know which method is cheaper |
 | A single task with several resumable methods | [race](benchmarks/race/README.md) | A step could block or the answers might differ |
 | Search a range from both ends without duplicating work | [Shared search](labs/shared_search/README.md) | You need the very first occurrence or already know which end wins |
+| Search blocks in several plausible orders | [Weighted search](benchmarks/weighted-search/README.md) | You need a guarantee about elapsed time or costs are unknown |
 | Time per step differs between methods | [timed_race](benchmarks/independent-races/README.md) | A single step can take arbitrarily long |
 | Different methods win for different request sizes | [Portfolio](labs/portfolio/README.md) | The same method usually wins |
 | Independent calls that might benefit from threads | [ThreadMap](labs/threadmap/README.md) | A function is unsafe to run concurrently |

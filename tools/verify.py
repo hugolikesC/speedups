@@ -93,6 +93,8 @@ def main():
     generated_report("benchmarks/filter-order", "report.py", "RESULTS.md")
     for probe in ("check.py", "check_review.py"):
         run("benchmarks/map-guard/" + probe, *(["--native"] if args.native else []))
+    run("benchmarks/weighted-search/check.py")
+    generated_report("benchmarks/weighted-search", "report.py", "RESULTS.md")
     run("benchmarks/race/verify.py")
     run("benchmarks/race/check_timed.py", "--quick")
     study = "benchmarks/independent-races"
