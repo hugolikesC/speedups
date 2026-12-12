@@ -251,6 +251,26 @@ def main():
     run("benchmarks/confirmation/verification/check_results.py")
     generated_report("benchmarks/confirmation", "report.py", "RESULTS.md")
     run("benchmarks/confirmation/validation/check.py")
+    records = "benchmarks/record-output"
+    graph = "benchmarks/graph-edits"
+    pipeline = "benchmarks/pipeline"
+    for folder in (records, graph):
+        run("-bb", folder + "/compare.py", "--audit")
+        generated_report(folder, "tables.py", "RESULTS.md")
+    run(records + "/verification/check.py")
+    generated_report(records + "/transfer", "tables.py", "RESULTS.md")
+    order = records + "/verification"
+    generated_report(order, "trial.py", "RESULTS.txt", "--report",
+                     order + "/py313.json", order + "/py315.json")
+    run("-bb", graph + "/builder/check.py")
+    run("-bb", graph + "/verification/check.py")
+    if shutil.which("git"):
+        run(graph + "/catalog/check.py")
+    generated_report(graph + "/catalog", "tables.py", "RESULTS.md")
+    run(pipeline + "/writers.py")
+    for sub in ("A", "H", "verification", "package"):
+        run("-bb", pipeline + "/" + sub + "/check.py")
+    generated_report(pipeline, "tables.py", "RESULTS.md", "--replay")
     run("benchmarks/universal/check.py")
     run("benchmarks/universal/S/check.py")
     generated_report("benchmarks/universal", "evidence.py", "RESULTS.md")

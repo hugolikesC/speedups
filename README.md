@@ -12,6 +12,8 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 
 | Workload | Start here | When to skip it |
 |---|---|---|
+| The same JSON fields with new scalar values | [FixedRows](docs/fixed.md) | Labels change, payloads are nested or you only need one reply |
+| Fixed calculations after input changes | [Graph and EditGraph](docs/graph.md) | Dependencies cannot be declared or nearly every input changes |
 | Complete JSON replies from versioned records | [SnapshotEncoder](docs/snapshots.md) | A version can change its meaning, or you lack stable IDs |
 | A batch of pure function calls with unknown repetition | [AdaptiveMap](docs/adaptive.md) | Calls have side effects or equal keys can give different answers |
 | Many repeated IDs within complete lists | [map_batches](docs/batched.md) | You cannot temporarily hold every distinct answer in a list |
@@ -34,6 +36,20 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 | A new process for each incoming commit | [Resume from one saved snapshot](labs/history/restart/README.md) | Cache handoff costs more than the avoided work |
 | Repeated validation of independently editable events | [Calendar](labs/validation/HYBRID.md) | A change can invalidate other events |
 | File changes, filters, arithmetic and scheduling | [Standalone experiments](labs/README.md) | Check each lab’s setup and baseline |
+
+## Reuse fixed fields without version IDs
+
+~~~python
+from speedups import FixedRows
+
+send = FixedRows(("waiting", "bay")).encode
+assert send((4, "west")) == b'[["bay","west"],["waiting",4]]\n'
+assert send((3, "west")) == b'[["bay","west"],["waiting",3]]\n'
+~~~
+
+Keep the calculations you already have. [FixedRows](docs/fixed.md) caches labels and the last value fragments. The [matched application comparison](benchmarks/pipeline/RESULTS.md) holds either calculator fixed and changes the writer. Its research implementation assumes validated scalars. The package checks types and ranges by default.
+
+If you can declare a fixed calculation and supply input edits, [Graph](docs/graph.md) also reuses intermediate results. [Six held-back application families](benchmarks/graph-edits/RESULTS.md) show both the gains on sparse changes and the cost on dense ones.
 
 ## Encode a complete snapshot
 
