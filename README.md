@@ -2,7 +2,18 @@
 
 Reusable algorithms for ordinary software, with differential tests and measured baselines. The examples run locally on generated data and earlier versions of this project's public source tree. The core package uses only the Python standard library.
 
-[Version 0.15.0 and wheel](https://github.com/hugolikesC/speedups/releases/tag/v0.15.0) · [Local timing demo](examples/rows/README.md) · [Best results and tradeoffs](reports/best.md) · [Highlights](reports/highlights.md) · [Performance reports](reports/README.md) · [Experiment catalog](labs/README.md) · [Benchmarks](benchmarks/README.md) · [Independent tests](labs/CHALLENGES.md)
+[Latest release and wheel](https://github.com/hugolikesC/speedups/releases/latest) · [Row demo](examples/rows/README.md) · [Query demo](examples/queries/README.md) · [Best results and tradeoffs](reports/best.md) · [Highlights](reports/highlights.md) · [Performance reports](reports/README.md) · [Experiment catalog](labs/README.md) · [Benchmarks](benchmarks/README.md) · [Independent tests](labs/CHALLENGES.md)
+
+## Try the package
+
+Use Python 3.10 or later. Run these examples from the source checkout. The core uses the standard library. An optional native build needs a trusted C11 compiler and development headers for regular GIL-enabled CPython. The package does not download binaries or compile anything on import.
+
+```sh
+python3 -B -m examples.queries.try_queries
+python3 -B -m examples.rows.try_rows
+```
+
+The examples are in the source checkout. For an installed wheel see [nested queries](docs/nested.md), [building and loading the C engine](docs/fastqueries.md), [ordinary flat dictionaries](docs/fastobjects.md), [fixed output fields](docs/fastrows.md) and [reusing prebuilt files](docs/prebuilt.md). The [short reports](reports/README.md) give measurements, input contracts and counterexamples.
 
 ## Can one method speed up everything?
 
