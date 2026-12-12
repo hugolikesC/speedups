@@ -12,6 +12,7 @@ Start with [the most useful results](highlights.md) for measured improvements an
 - [How slow can reuse become?](../benchmarks/map-stress/SUMMARY.md) challenges methods E and F with expensive keys and exact hash collisions.
 - [Finding the limits of automatic reuse](../benchmarks/map-limits/REPORT.md) shows how fixed sampling and expensive keys can backfire.
 - [Capping the cost of very large keys](../benchmarks/map-guard/SUMMARY.md) compares a guarded prototype with the package and plain mapping.
+- [How much reuse fits in a bounded cache?](tracked.md) measures the installable mapper with generous and tight limits.
 - [Which answers survive edits?](../benchmarks/changes/SUMMARY.md) tests dependency tracking across twelve streams and reports a later stale answer.
 - [Giving two algorithms a turn](race.md) bounds extra steps on a single request.
 - [Measuring the cost of sharing a request](../benchmarks/independent-races/SUMMARY.md) compares 27 tasks against individual methods.

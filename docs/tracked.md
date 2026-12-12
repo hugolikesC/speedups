@@ -95,6 +95,13 @@ that could not be kept. Entries and edges are current sizes. `clear()`
 forgets saved answers and links, preserving the current data and cumulative
 counters.
 
+In an [independent memory audit](../benchmarks/changes/retest/O/README.md),
+8,192 unique one-field requests retained 4,453,824 traced bytes with both
+limits at 8,192. Lowering the entry or link limit to 32 reduced that to
+19,392 bytes. All settings evaluated every request. The values refer to
+live traced Python allocations. The process can retain other memory, and
+one result can itself be large.
+
 ## When to use something simpler
 
 In the [package comparison](../benchmarks/changes/package/RESULTS.md) on

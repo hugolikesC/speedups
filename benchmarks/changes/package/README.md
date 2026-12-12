@@ -45,4 +45,4 @@ Rebuild it offline with `python3 -B report.py`. The default cache helped on
 import destinations but added overhead across the twelve mixed streams.
 On Python 3.15.3 the small cache evicted 55,538 entries across both seeds of
 those streams. The default had no capacity evictions. The small cache was
-slower overall. See the [usage guide](../../../docs/tracked.md).
+slower overall. See the [memory audit](../retest/O/README.md) and [usage guide](../../../docs/tracked.md).
