@@ -49,3 +49,7 @@ python3 -B benchmarks/flight.py
 ~~~
 
 Timing varies with hardware and system load. The tests check the work and output independently of elapsed time.
+
+## More experiments
+
+The [standalone labs](labs/README.md) cover other workloads. Each includes a reference check and a benchmark. Browse the list with `python3 -B tools/labs.py list`. The labs live in the source checkout and have their own requirements.

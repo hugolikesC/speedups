@@ -1,0 +1,20 @@
+{
+  "clock": {
+    "description": "Repeated modular counter updates and ordered phase schedules",
+    "requires": "Python, optional C++17",
+    "bench": [
+      "--quick",
+      "--python-only"
+    ]
+  },
+  "tools": {
+    "description": "Parallel function batches with dependency tracking and exact reuse",
+    "requires": "Python 3.10+",
+    "bench": [
+      "--repeat",
+      "1",
+      "--scale",
+      "0.1"
+    ]
+  }
+}
