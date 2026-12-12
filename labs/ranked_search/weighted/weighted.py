@@ -203,6 +203,11 @@ def solve(costs, priorities=(), *, include_ascending=True):
         return Lottery((), (), Fraction(1), (), (), (), (Fraction(1),), (), 1)
     ratio, witness = _bound(p, d)
     base, y = _targets(p, d, ratio)
+    return _assemble(p, d, ratio, witness, base, y)
+
+
+def _assemble(p, d, ratio, witness, base, y):
+    """Turn feasible doubled midpoint targets into a compact lottery."""
     means = tuple((a+w)/2 for a, w in zip(y, p))
     times = _merge_times([p[i] for i in base], [y[i] for i in base])
     levels, cut = [], [0]*len(times)

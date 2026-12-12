@@ -22,6 +22,8 @@ assert list(indexed(quote, state, iter(changes))) == [[101, 105], [101, 109], [1
 
 The second step reruns only Perth. Deleting the override at the third step makes Sydney depend on the default. Reads that return a missing value count as dependencies. A branch skipped on one evaluation needs no tracking until the reads that led to that branch change.
 
+The [six input generator hashes](inputs.json) were recorded before running the joint study. A [secondary strategy](trie/README.md) remembers past branches even after they are retired by the index. This gives the exact minimum number of evaluations in the read-only model with unlimited history. Checks and storage still have costs.
+
 ## The fixed methods
 
 * **direct** evaluates every request, even a duplicate.

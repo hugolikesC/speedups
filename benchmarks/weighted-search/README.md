@@ -12,6 +12,12 @@ Imagine a maintainer asking whether any file in an offline source bundle contain
 
 The 338 complete files span Python, Markdown, C and C++ under 20 specified roots. Sizes range from 66 to 36,786 bytes, totaling 2,509,154 bytes. Applications include finding particular algorithms, test idioms, imports and documentation terms. The final six probes (`native_shift`) focus on native code, which has no dedicated priority order. This is a deliberate change in source idiom inside one repository, with two misses and one singleton hit in that family.
 
+## What if we want to protect the existing order?
+
+The [follow-up](GUARDED.md) uses a [second bound](../../labs/ranked_search/weighted/GUARDED.md) on extra work relative to a favorite. With at most 10% extra bytes relative to path order, the optimal deterministic plan caps the cost at 20.977 times the best of the eight orders on any possible match set. Path order on its own can reach 10,852.45 times the best. Those are worst-case ratios over possible inputs. Across the 32 actual queries the guarded plan used 22,639,562 bytes, a 3.43% reduction from 23,443,775. Protecting the small-first order at the same cap increased its total by 1.43%.
+
+Run `python3 -B guarded_report.py` to reproduce the two comparisons and every cap. These tests reuse the original input after opening it.
+
 ## Use without Git
 
 Run these commands from this directory with Python 3.10+ and its standard library.

@@ -15,6 +15,8 @@ and support of size at most $n$ via Hoeksma et al. We make no novelty claim.
 This lab gives a self-contained derivation, an exact implementation using
 adjacent group mergers and a small-integer sampler for priority lists.
 
+The [guarded solver](GUARDED.md) adds a second constraint. It lets the caller protect a favorite order while minimizing the worst overhead against the fastest alternative.
+
 ## Example
 
 Run `python3 -B weighted.py` and `python3 -B check.py` here. Only Python
