@@ -1,0 +1,4517 @@
+{
+  "sources": {
+    "../sources.json": "3847ed6c0be6c873239e5e96f0322884657a13c3b2cb031a2a9d20a71b830fdf",
+    "A/check.py": "76c3528802e03411bd7b997f4484342b519b4b88e5fb606caecd4402d6ab1330",
+    "B/bounds.py": "5e4407bd4fb8c18b65e7741218545c928b09c7c1c4fd04fdb7b35db91bb97324",
+    "C/cases.py": "32cd8ad6ee1b9c6094beccb5552bdf1a65626e12a0e2b33275dd06c2fce56de4",
+    "C/check.py": "0340aa5fb84f1912db799db5b3d6629f05db6c8f88773bb87278d1338e996805",
+    "D/cases.py": "751e2e686f9be583768bc90bf4aa8f937254464017ef065743d74a2a7b5cfbf1",
+    "D/check.py": "d06ab462ca9f574e724d523e28b71c62d2b1c33e6815d9f5049227f35b60a298",
+    "E/cases.py": "9034085671f0c6da7e8ff14250254a7f9fffce9d09b9d069f26ef7e242c88b22",
+    "E/check.py": "b752c20c702a00ae9bac311195edb6360af4bb3e133175fb17aa636306ecde41",
+    "F/cases.py": "f4080a84b2c097b53d7663057500c199066873a0acb2b0597da54be0d8c90518",
+    "F/check.py": "f40caea4d903abb65bc4a5b4afbdd5bb73093ef87244123c502ae583909605a8",
+    "G/cases.py": "3b97647d6ab774b20cd9dbb4346b48f977bfeb984e58ba41d7be3d3472cae02a",
+    "G/check.py": "3162741a5d610e67b6fdce0df4c7a57514242e2ba3e5d895af833f5cd895abbd",
+    "H/cases.py": "f44f5814a37bd677f250a0a3757b8a08095ee2fd5194e83d7084952f720ff6ba",
+    "H/check.py": "0ae5a3b11cb351adb29bbf22827be0e52ec7426428d84419b2e14caf9565cc2a",
+    "I/cases.py": "f47467b49f80c6eb4ccd37815837ff8b9fdab4ae881ce401d7833368c7eb2379",
+    "I/check.py": "ee5f58b6bd8021d22096d60004d918f3fcd75ded036c323f08961b8d87a21851",
+    "J/cases.py": "4dc2af30bd40dddfd5c3d46d86328e41ccf742370435b4e94cd943b1dae835a8",
+    "J/check.py": "3037495275f043208661b86197b88515a24f1329952e4883dcd148eda4f1c485",
+    "K/cases.py": "d0825485e22214ae8b40510d77a04230b3e84590964ea08fbe5349892fe8a00c",
+    "K/check.py": "32aa4edd5d51b5849f22814672dd15f26bb98f63f6758569f0f9aa01ebbaa95e",
+    "L/cases.py": "27518caffa69ce5f73454997fe9fa45e266cc787ae3b2b01c2bd8706d655a0fd",
+    "L/check.py": "ea9327c9e0d0c7a5985c032d0e14ca2e481a2162d36e8094e0a4e1a30b942316",
+    "M/cases.py": "118c72a9491743228c0581da6bb17f127eadc85a51f4c2de675bc919a825266a",
+    "M/check.py": "a3c438152f2d6c93fc501b2bee08e09e6cb3216e0dd878ab04de34ee54e11c13",
+    "N/cases.py": "66ece28d561a0397c5d1e65bfb5ea0dd7ba04a339f2659d33bb5d9008d274c6d",
+    "N/check.py": "7b31c63e8af0d2a3d88c0b521e7aa7ace621cd13fcccaba8e06fdb04c1c55546",
+    "P/audit.py": "c30ac0d34de6da0e1dbc49485a20066ca834a4a2b0307fc3aadfacde462bb620",
+    "PLAN.md": "706e96b43535271baaf2eca9f6874f06feaad2cff916782718f7ad4949cb03d6",
+    "S/audit.py": "4dade709c90f4330be095ba13aace571b8d5d2a534fd09ff699baa673ccf3963",
+    "drive.py": "d0bbc6a783b212fbc04a5749345d668f4d2040a2615d0e79115c18f5016e90ee"
+  },
+  "streams": {
+    "apps-16-325741": [
+      {
+        "answer_sha256": "bba0a7b153f0aeaaf5385d27f298273779953acaf400df74fab9b5480de598aa",
+        "frames": 38,
+        "name": "c-accession-order",
+        "outputs": 1014,
+        "peak": 50,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            1014,
+            1014
+          ],
+          "direct": [
+            1014,
+            1014
+          ],
+          "larger": [
+            1014,
+            1014
+          ],
+          "lru": [
+            1014,
+            1014
+          ],
+          "unlimited": [
+            1014,
+            1014
+          ]
+        }
+      },
+      {
+        "answer_sha256": "84c6f771d38480868649420ab264ec84ea30e15f9e590220901b2c8d3cda76de",
+        "frames": 36,
+        "name": "c-gallery-proofs",
+        "outputs": 835,
+        "peak": 55,
+        "preserve": 48,
+        "required": 31,
+        "work": {
+          "chain": [
+            597,
+            231
+          ],
+          "direct": [
+            835,
+            231
+          ],
+          "larger": [
+            231,
+            231
+          ],
+          "lru": [
+            699,
+            231
+          ],
+          "unlimited": [
+            231,
+            231
+          ]
+        }
+      },
+      {
+        "answer_sha256": "0820cae273863d0ea139310dedac92079a818df2db9c68a53972f0fc84a64109",
+        "frames": 50,
+        "name": "d-stop-boards",
+        "outputs": 1000,
+        "peak": 36,
+        "preserve": 25,
+        "required": 25,
+        "work": {
+          "chain": [
+            427,
+            226
+          ],
+          "direct": [
+            1000,
+            226
+          ],
+          "larger": [
+            235,
+            226
+          ],
+          "lru": [
+            850,
+            226
+          ],
+          "unlimited": [
+            226,
+            226
+          ]
+        }
+      },
+      {
+        "answer_sha256": "4d84c69b750aeb838199108055e0cc4933a4d7d8720678926857a521eede4179",
+        "frames": 39,
+        "name": "d-route-directory",
+        "outputs": 653,
+        "peak": 36,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            653,
+            653
+          ],
+          "direct": [
+            653,
+            653
+          ],
+          "larger": [
+            653,
+            653
+          ],
+          "lru": [
+            653,
+            653
+          ],
+          "unlimited": [
+            653,
+            653
+          ]
+        }
+      },
+      {
+        "answer_sha256": "65d226f44f9ab60543151e56551a91d569d697969d7f3fd67abeb3a3ea815077",
+        "frames": 90,
+        "name": "e-queue-seconds",
+        "outputs": 1115,
+        "peak": 18,
+        "preserve": 12,
+        "required": 12,
+        "work": {
+          "chain": [
+            98,
+            45
+          ],
+          "direct": [
+            1115,
+            45
+          ],
+          "larger": [
+            98,
+            45
+          ],
+          "lru": [
+            98,
+            45
+          ],
+          "unlimited": [
+            45,
+            45
+          ]
+        }
+      },
+      {
+        "answer_sha256": "a341bbabc546ebd1ce3497b20511fe3e69f8fdaa478e57be22ee75c9d3a1cc8b",
+        "frames": 25,
+        "name": "e-album-cards",
+        "outputs": 600,
+        "peak": 40,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            600,
+            600
+          ],
+          "direct": [
+            600,
+            600
+          ],
+          "larger": [
+            600,
+            600
+          ],
+          "lru": [
+            600,
+            600
+          ],
+          "unlimited": [
+            600,
+            600
+          ]
+        }
+      },
+      {
+        "answer_sha256": "ee6287760435c54906328f112d6ad1e642a3b07395f7a38536c25990dc3fe895",
+        "frames": 180,
+        "name": "f-ingredient-picker",
+        "outputs": 845,
+        "peak": 26,
+        "preserve": 20,
+        "required": 19,
+        "work": {
+          "chain": [
+            373,
+            69
+          ],
+          "direct": [
+            845,
+            69
+          ],
+          "larger": [
+            327,
+            69
+          ],
+          "lru": [
+            385,
+            69
+          ],
+          "unlimited": [
+            69,
+            69
+          ]
+        }
+      },
+      {
+        "answer_sha256": "ffc087c59f8e1ea651b362db29b36b3d8ed689ad35d91b281f38a54723025c04",
+        "frames": 21,
+        "name": "f-recipe-cards",
+        "outputs": 837,
+        "peak": 105,
+        "preserve": 68,
+        "required": 42,
+        "work": {
+          "chain": [
+            807,
+            540
+          ],
+          "direct": [
+            837,
+            540
+          ],
+          "larger": [
+            744,
+            540
+          ],
+          "lru": [
+            831,
+            540
+          ],
+          "unlimited": [
+            540,
+            540
+          ]
+        }
+      },
+      {
+        "answer_sha256": "3971ff01ab9afa7781c807474a333d99d05678563d7808c1fc797a7a71a10c75",
+        "frames": 56,
+        "name": "g-advances",
+        "outputs": 1016,
+        "peak": 27,
+        "preserve": 27,
+        "required": 23,
+        "work": {
+          "chain": [
+            496,
+            52
+          ],
+          "direct": [
+            1016,
+            52
+          ],
+          "larger": [
+            126,
+            52
+          ],
+          "lru": [
+            685,
+            52
+          ],
+          "unlimited": [
+            52,
+            52
+          ]
+        }
+      },
+      {
+        "answer_sha256": "dcca54481004404ce25c8e7e84c4e8d8d13aace1f7b8d334eb5c01ec63085782",
+        "frames": 32,
+        "name": "g-proofing",
+        "outputs": 768,
+        "peak": 40,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            768,
+            672
+          ],
+          "direct": [
+            768,
+            672
+          ],
+          "larger": [
+            768,
+            672
+          ],
+          "lru": [
+            768,
+            672
+          ],
+          "unlimited": [
+            672,
+            672
+          ]
+        }
+      },
+      {
+        "answer_sha256": "01c798b128d5522b54aea179e2d1035e9299750e7629940cb1e0e3fe20a0c669",
+        "frames": 72,
+        "name": "h-dashboard",
+        "outputs": 864,
+        "peak": 27,
+        "preserve": 21,
+        "required": 20,
+        "work": {
+          "chain": [
+            612,
+            81
+          ],
+          "direct": [
+            864,
+            81
+          ],
+          "larger": [
+            593,
+            81
+          ],
+          "lru": [
+            621,
+            81
+          ],
+          "unlimited": [
+            81,
+            81
+          ]
+        }
+      },
+      {
+        "answer_sha256": "595ac5600eb92eac746b1baf6a7ddcee1f8a948b5bf114fcf84cf23f5c37b2e5",
+        "frames": 24,
+        "name": "h-gauge-reports",
+        "outputs": 672,
+        "peak": 44,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            672,
+            672
+          ],
+          "direct": [
+            672,
+            672
+          ],
+          "larger": [
+            672,
+            672
+          ],
+          "lru": [
+            672,
+            672
+          ],
+          "unlimited": [
+            672,
+            672
+          ]
+        }
+      },
+      {
+        "answer_sha256": "d2620ae9effbb2720b64098b39fe1ffee49cf4bcaecca8f7132e2883c850ee5a",
+        "frames": 72,
+        "name": "i-twill",
+        "outputs": 1728,
+        "peak": 15,
+        "preserve": 5,
+        "required": 5,
+        "work": {
+          "chain": [
+            15,
+            15
+          ],
+          "direct": [
+            1728,
+            15
+          ],
+          "larger": [
+            15,
+            15
+          ],
+          "lru": [
+            15,
+            15
+          ],
+          "unlimited": [
+            15,
+            15
+          ]
+        }
+      },
+      {
+        "answer_sha256": "897c028817786351bb48e59c223ee971b8b4426cb117302996c78f4d5c989b8a",
+        "frames": 30,
+        "name": "i-dabs",
+        "outputs": 1200,
+        "peak": 56,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            1200,
+            1134
+          ],
+          "direct": [
+            1200,
+            1134
+          ],
+          "larger": [
+            1197,
+            1134
+          ],
+          "lru": [
+            1200,
+            1134
+          ],
+          "unlimited": [
+            1134,
+            1134
+          ]
+        }
+      },
+      {
+        "answer_sha256": "971bfcd131b2d70841cfc0cd75cb7eff744102690a72d7a31ec69a2839a9973c",
+        "frames": 36,
+        "name": "j-item-plurals",
+        "outputs": 820,
+        "peak": 44,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            820,
+            820
+          ],
+          "direct": [
+            820,
+            820
+          ],
+          "larger": [
+            820,
+            820
+          ],
+          "lru": [
+            820,
+            820
+          ],
+          "unlimited": [
+            820,
+            820
+          ]
+        }
+      },
+      {
+        "answer_sha256": "6d013ef2da49c9ef16e4ca8625dc5a6775e518445f94cefd3845ed32dbc250ec",
+        "frames": 60,
+        "name": "j-gloss-cards",
+        "outputs": 846,
+        "peak": 26,
+        "preserve": 22,
+        "required": 18,
+        "work": {
+          "chain": [
+            176,
+            96
+          ],
+          "direct": [
+            846,
+            96
+          ],
+          "larger": [
+            114,
+            96
+          ],
+          "lru": [
+            188,
+            96
+          ],
+          "unlimited": [
+            96,
+            96
+          ]
+        }
+      },
+      {
+        "answer_sha256": "90897c043463c6b58595727fef11f81bf5016590418f05e31281974702d13c09",
+        "frames": 18,
+        "name": "k-recipe-permalinks",
+        "outputs": 811,
+        "peak": 71,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            811,
+            811
+          ],
+          "direct": [
+            811,
+            811
+          ],
+          "larger": [
+            811,
+            811
+          ],
+          "lru": [
+            811,
+            811
+          ],
+          "unlimited": [
+            811,
+            811
+          ]
+        }
+      },
+      {
+        "answer_sha256": "3217054c1d111120758addbb557e557889149ebc639aecffb637c1ee798887d4",
+        "frames": 74,
+        "name": "k-handbook-links",
+        "outputs": 1194,
+        "peak": 26,
+        "preserve": 17,
+        "required": 17,
+        "work": {
+          "chain": [
+            96,
+            87
+          ],
+          "direct": [
+            1194,
+            87
+          ],
+          "larger": [
+            87,
+            87
+          ],
+          "lru": [
+            141,
+            87
+          ],
+          "unlimited": [
+            87,
+            87
+          ]
+        }
+      },
+      {
+        "answer_sha256": "4b3fc3f440ef9e723c38ae2b65e398f74f42371c3618f4604e877dbf5bb96c49",
+        "frames": 49,
+        "name": "l-electricity-reports",
+        "outputs": 1372,
+        "peak": 28,
+        "preserve": 21,
+        "required": 21,
+        "work": {
+          "chain": [
+            604,
+            364
+          ],
+          "direct": [
+            1372,
+            364
+          ],
+          "larger": [
+            364,
+            364
+          ],
+          "lru": [
+            1372,
+            364
+          ],
+          "unlimited": [
+            364,
+            364
+          ]
+        }
+      },
+      {
+        "answer_sha256": "02a6d31240e4af0d7a5ab13d729f8c4ddf7ac4adb771cbaa2659ee0e034405a1",
+        "frames": 20,
+        "name": "l-water-display",
+        "outputs": 1200,
+        "peak": 76,
+        "preserve": 1,
+        "required": 1,
+        "work": {
+          "chain": [
+            1147,
+            1147
+          ],
+          "direct": [
+            1200,
+            1147
+          ],
+          "larger": [
+            1147,
+            1147
+          ],
+          "lru": [
+            1147,
+            1147
+          ],
+          "unlimited": [
+            1147,
+            1147
+          ]
+        }
+      },
+      {
+        "answer_sha256": "9af02a29848736b68d53513bf3db0cc399c73dc4e9a9a49fdf35035057cace89",
+        "frames": 14,
+        "name": "m-pool-standings",
+        "outputs": 1008,
+        "peak": 28,
+        "preserve": 12,
+        "required": 12,
+        "work": {
+          "chain": [
+            84,
+            84
+          ],
+          "direct": [
+            1008,
+            84
+          ],
+          "larger": [
+            84,
+            84
+          ],
+          "lru": [
+            84,
+            84
+          ],
+          "unlimited": [
+            84,
+            84
+          ]
+        }
+      },
+      {
+        "answer_sha256": "fd5a5a3ce33f551589ea78cc209f169e3e27d47cae018234255014bc06112c39",
+        "frames": 161,
+        "name": "m-handball-display",
+        "outputs": 966,
+        "peak": 22,
+        "preserve": 6,
+        "required": 6,
+        "work": {
+          "chain": [
+            838,
+            838
+          ],
+          "direct": [
+            966,
+            838
+          ],
+          "larger": [
+            838,
+            838
+          ],
+          "lru": [
+            838,
+            838
+          ],
+          "unlimited": [
+            838,
+            838
+          ]
+        }
+      },
+      {
+        "answer_sha256": "29c7048160d86191de9e3e21755a3da694b1e93d9795d476c38716bb3445407a",
+        "frames": 30,
+        "name": "n-ruler-redraw",
+        "outputs": 1020,
+        "peak": 43,
+        "preserve": 37,
+        "required": 33,
+        "work": {
+          "chain": [
+            479,
+            79
+          ],
+          "direct": [
+            1020,
+            79
+          ],
+          "larger": [
+            85,
+            79
+          ],
+          "lru": [
+            913,
+            79
+          ],
+          "unlimited": [
+            79,
+            79
+          ]
+        }
+      },
+      {
+        "answer_sha256": "6b228998d8174e10337dccd87a817a92febaf4dc9e7f5f1e6c3744de3faf0220",
+        "frames": 24,
+        "name": "n-hatch-export",
+        "outputs": 876,
+        "peak": 65,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            876,
+            876
+          ],
+          "direct": [
+            876,
+            876
+          ],
+          "larger": [
+            876,
+            876
+          ],
+          "lru": [
+            876,
+            876
+          ],
+          "unlimited": [
+            876,
+            876
+          ]
+        }
+      }
+    ],
+    "apps-16-918353": [
+      {
+        "answer_sha256": "149093e7887983dd79ff43a58fc6c288bc76f1d3c3b22d635cd76014dcf2c4d1",
+        "frames": 38,
+        "name": "c-accession-order",
+        "outputs": 996,
+        "peak": 49,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            996,
+            996
+          ],
+          "direct": [
+            996,
+            996
+          ],
+          "larger": [
+            996,
+            996
+          ],
+          "lru": [
+            996,
+            996
+          ],
+          "unlimited": [
+            996,
+            996
+          ]
+        }
+      },
+      {
+        "answer_sha256": "d7ebedc241b0b1f4fe914cccade4db3174848269f991725ff1bcf977ad159b01",
+        "frames": 36,
+        "name": "c-gallery-proofs",
+        "outputs": 791,
+        "peak": 60,
+        "preserve": 44,
+        "required": 29,
+        "work": {
+          "chain": [
+            558,
+            218
+          ],
+          "direct": [
+            791,
+            218
+          ],
+          "larger": [
+            218,
+            218
+          ],
+          "lru": [
+            652,
+            218
+          ],
+          "unlimited": [
+            218,
+            218
+          ]
+        }
+      },
+      {
+        "answer_sha256": "d013443a0e326fdc693b204ef2f7b5f54bbf54ff75b1457dca90fa2bbd239e43",
+        "frames": 50,
+        "name": "d-stop-boards",
+        "outputs": 1000,
+        "peak": 36,
+        "preserve": 25,
+        "required": 25,
+        "work": {
+          "chain": [
+            430,
+            193
+          ],
+          "direct": [
+            1000,
+            193
+          ],
+          "larger": [
+            193,
+            193
+          ],
+          "lru": [
+            835,
+            193
+          ],
+          "unlimited": [
+            193,
+            193
+          ]
+        }
+      },
+      {
+        "answer_sha256": "b358bd8e88c32cc0e50539df3fb2529d1364517b9dda011abd14c52376b40b8f",
+        "frames": 37,
+        "name": "d-route-directory",
+        "outputs": 646,
+        "peak": 36,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            646,
+            646
+          ],
+          "direct": [
+            646,
+            646
+          ],
+          "larger": [
+            646,
+            646
+          ],
+          "lru": [
+            646,
+            646
+          ],
+          "unlimited": [
+            646,
+            646
+          ]
+        }
+      },
+      {
+        "answer_sha256": "38d8223d17fc95eba3913e50032a6c77fb630b659c5b0fed219e84f4c585f046",
+        "frames": 90,
+        "name": "e-queue-seconds",
+        "outputs": 1129,
+        "peak": 18,
+        "preserve": 12,
+        "required": 12,
+        "work": {
+          "chain": [
+            99,
+            45
+          ],
+          "direct": [
+            1129,
+            45
+          ],
+          "larger": [
+            99,
+            45
+          ],
+          "lru": [
+            99,
+            45
+          ],
+          "unlimited": [
+            45,
+            45
+          ]
+        }
+      },
+      {
+        "answer_sha256": "c55c694851fb1d54b71d99971dd730c752d1a4233b1c7131a4328bd79a311f6b",
+        "frames": 25,
+        "name": "e-album-cards",
+        "outputs": 600,
+        "peak": 40,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            600,
+            600
+          ],
+          "direct": [
+            600,
+            600
+          ],
+          "larger": [
+            600,
+            600
+          ],
+          "lru": [
+            600,
+            600
+          ],
+          "unlimited": [
+            600,
+            600
+          ]
+        }
+      },
+      {
+        "answer_sha256": "3951ad478cce89cbe717c906372de50a9eca29360b237cfce8c03736acbd9869",
+        "frames": 180,
+        "name": "f-ingredient-picker",
+        "outputs": 869,
+        "peak": 26,
+        "preserve": 19,
+        "required": 19,
+        "work": {
+          "chain": [
+            358,
+            69
+          ],
+          "direct": [
+            869,
+            69
+          ],
+          "larger": [
+            307,
+            69
+          ],
+          "lru": [
+            390,
+            69
+          ],
+          "unlimited": [
+            69,
+            69
+          ]
+        }
+      },
+      {
+        "answer_sha256": "a813d2faf38b68610c0dbb7d43f6a884539a5b5d9479291999a2b563401fe14d",
+        "frames": 21,
+        "name": "f-recipe-cards",
+        "outputs": 846,
+        "peak": 107,
+        "preserve": 69,
+        "required": 63,
+        "work": {
+          "chain": [
+            813,
+            540
+          ],
+          "direct": [
+            846,
+            540
+          ],
+          "larger": [
+            735,
+            540
+          ],
+          "lru": [
+            843,
+            540
+          ],
+          "unlimited": [
+            540,
+            540
+          ]
+        }
+      },
+      {
+        "answer_sha256": "784c211047c32c51865b34e5b814cea857e52ac969e66f2252f649191bf021ee",
+        "frames": 56,
+        "name": "g-advances",
+        "outputs": 1015,
+        "peak": 27,
+        "preserve": 27,
+        "required": 23,
+        "work": {
+          "chain": [
+            503,
+            52
+          ],
+          "direct": [
+            1015,
+            52
+          ],
+          "larger": [
+            143,
+            52
+          ],
+          "lru": [
+            688,
+            52
+          ],
+          "unlimited": [
+            52,
+            52
+          ]
+        }
+      },
+      {
+        "answer_sha256": "eadcb72f9a532e94cc5d79619349e1972448009ac1322ed6159dac60468d4464",
+        "frames": 32,
+        "name": "g-proofing",
+        "outputs": 768,
+        "peak": 40,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            768,
+            672
+          ],
+          "direct": [
+            768,
+            672
+          ],
+          "larger": [
+            768,
+            672
+          ],
+          "lru": [
+            768,
+            672
+          ],
+          "unlimited": [
+            672,
+            672
+          ]
+        }
+      },
+      {
+        "answer_sha256": "7664831123cc7911d35d90f0a956917dec1621e1d7f2781aab581fe3f20ce291",
+        "frames": 72,
+        "name": "h-dashboard",
+        "outputs": 864,
+        "peak": 27,
+        "preserve": 21,
+        "required": 21,
+        "work": {
+          "chain": [
+            585,
+            81
+          ],
+          "direct": [
+            864,
+            81
+          ],
+          "larger": [
+            550,
+            81
+          ],
+          "lru": [
+            618,
+            81
+          ],
+          "unlimited": [
+            81,
+            81
+          ]
+        }
+      },
+      {
+        "answer_sha256": "028ae340ff36fa27665e4ab9364c9f6202acf9ed6916f58e3178dde960918fc6",
+        "frames": 24,
+        "name": "h-gauge-reports",
+        "outputs": 672,
+        "peak": 44,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            672,
+            672
+          ],
+          "direct": [
+            672,
+            672
+          ],
+          "larger": [
+            672,
+            672
+          ],
+          "lru": [
+            672,
+            672
+          ],
+          "unlimited": [
+            672,
+            672
+          ]
+        }
+      },
+      {
+        "answer_sha256": "c6bc83022d58a5f8f001976a1236f6ec4e10a4c818f62b16cc4287e1f1249ad8",
+        "frames": 72,
+        "name": "i-twill",
+        "outputs": 1728,
+        "peak": 13,
+        "preserve": 5,
+        "required": 5,
+        "work": {
+          "chain": [
+            13,
+            13
+          ],
+          "direct": [
+            1728,
+            13
+          ],
+          "larger": [
+            13,
+            13
+          ],
+          "lru": [
+            13,
+            13
+          ],
+          "unlimited": [
+            13,
+            13
+          ]
+        }
+      },
+      {
+        "answer_sha256": "d8136535c212fa44155ca37f967fd49030c3fcfd9d3a77b9416eac3ac98288b3",
+        "frames": 30,
+        "name": "i-dabs",
+        "outputs": 1200,
+        "peak": 56,
+        "preserve": 40,
+        "required": 40,
+        "work": {
+          "chain": [
+            1190,
+            820
+          ],
+          "direct": [
+            1200,
+            820
+          ],
+          "larger": [
+            1127,
+            820
+          ],
+          "lru": [
+            1200,
+            820
+          ],
+          "unlimited": [
+            820,
+            820
+          ]
+        }
+      },
+      {
+        "answer_sha256": "6dfbdfdc486a4a38715a02eb3abbc51af9bd15013b503e563cb623df0c48d2b1",
+        "frames": 36,
+        "name": "j-item-plurals",
+        "outputs": 849,
+        "peak": 44,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            849,
+            849
+          ],
+          "direct": [
+            849,
+            849
+          ],
+          "larger": [
+            849,
+            849
+          ],
+          "lru": [
+            849,
+            849
+          ],
+          "unlimited": [
+            849,
+            849
+          ]
+        }
+      },
+      {
+        "answer_sha256": "36dcc6286ddef5aec0c865b3dbf1af9efe587cb82a9b53d291c55c7415474b3c",
+        "frames": 60,
+        "name": "j-gloss-cards",
+        "outputs": 854,
+        "peak": 26,
+        "preserve": 20,
+        "required": 19,
+        "work": {
+          "chain": [
+            162,
+            96
+          ],
+          "direct": [
+            854,
+            96
+          ],
+          "larger": [
+            114,
+            96
+          ],
+          "lru": [
+            184,
+            96
+          ],
+          "unlimited": [
+            96,
+            96
+          ]
+        }
+      },
+      {
+        "answer_sha256": "c717d96ca3a4330df5804f37f0dce7ccdda42acb7eb9f3959a60e547456147dd",
+        "frames": 18,
+        "name": "k-recipe-permalinks",
+        "outputs": 723,
+        "peak": 70,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            723,
+            723
+          ],
+          "direct": [
+            723,
+            723
+          ],
+          "larger": [
+            723,
+            723
+          ],
+          "lru": [
+            723,
+            723
+          ],
+          "unlimited": [
+            723,
+            723
+          ]
+        }
+      },
+      {
+        "answer_sha256": "eeefb6ce7178ffb9749ddb4b89a880db5e1a9355cf16ee7f3a206fe932006f99",
+        "frames": 68,
+        "name": "k-handbook-links",
+        "outputs": 1052,
+        "peak": 27,
+        "preserve": 17,
+        "required": 17,
+        "work": {
+          "chain": [
+            90,
+            81
+          ],
+          "direct": [
+            1052,
+            81
+          ],
+          "larger": [
+            81,
+            81
+          ],
+          "lru": [
+            135,
+            81
+          ],
+          "unlimited": [
+            81,
+            81
+          ]
+        }
+      },
+      {
+        "answer_sha256": "5a17b816b787d7ee6dc808720f7e65bbbc27abed68ebe138d86e741dee5293cb",
+        "frames": 49,
+        "name": "l-electricity-reports",
+        "outputs": 1372,
+        "peak": 28,
+        "preserve": 21,
+        "required": 21,
+        "work": {
+          "chain": [
+            604,
+            364
+          ],
+          "direct": [
+            1372,
+            364
+          ],
+          "larger": [
+            364,
+            364
+          ],
+          "lru": [
+            1372,
+            364
+          ],
+          "unlimited": [
+            364,
+            364
+          ]
+        }
+      },
+      {
+        "answer_sha256": "cb456baa3e0d4dc410f0eed4e76b1cb0cc096011f140cb48a599a6ad619ca524",
+        "frames": 20,
+        "name": "l-water-display",
+        "outputs": 1200,
+        "peak": 76,
+        "preserve": 1,
+        "required": 1,
+        "work": {
+          "chain": [
+            1135,
+            1135
+          ],
+          "direct": [
+            1200,
+            1135
+          ],
+          "larger": [
+            1135,
+            1135
+          ],
+          "lru": [
+            1135,
+            1135
+          ],
+          "unlimited": [
+            1135,
+            1135
+          ]
+        }
+      },
+      {
+        "answer_sha256": "93d56076a24e2e8b198ee3b84488ce90794dd833268ea0a67adccb25ae38093b",
+        "frames": 14,
+        "name": "m-pool-standings",
+        "outputs": 1008,
+        "peak": 28,
+        "preserve": 12,
+        "required": 12,
+        "work": {
+          "chain": [
+            84,
+            84
+          ],
+          "direct": [
+            1008,
+            84
+          ],
+          "larger": [
+            84,
+            84
+          ],
+          "lru": [
+            84,
+            84
+          ],
+          "unlimited": [
+            84,
+            84
+          ]
+        }
+      },
+      {
+        "answer_sha256": "1ab0543c42d826448bd161cd5ebed1b14e40d47de8a0bd0f41ac5d70b4d54323",
+        "frames": 161,
+        "name": "m-handball-display",
+        "outputs": 966,
+        "peak": 22,
+        "preserve": 6,
+        "required": 6,
+        "work": {
+          "chain": [
+            832,
+            832
+          ],
+          "direct": [
+            966,
+            832
+          ],
+          "larger": [
+            832,
+            832
+          ],
+          "lru": [
+            832,
+            832
+          ],
+          "unlimited": [
+            832,
+            832
+          ]
+        }
+      },
+      {
+        "answer_sha256": "83ad06a83bb05c01c861998a8516a0372e4bbc7b656a75632000ca82a056f4a7",
+        "frames": 30,
+        "name": "n-ruler-redraw",
+        "outputs": 1020,
+        "peak": 43,
+        "preserve": 37,
+        "required": 33,
+        "work": {
+          "chain": [
+            505,
+            83
+          ],
+          "direct": [
+            1020,
+            83
+          ],
+          "larger": [
+            98,
+            83
+          ],
+          "lru": [
+            934,
+            83
+          ],
+          "unlimited": [
+            83,
+            83
+          ]
+        }
+      },
+      {
+        "answer_sha256": "cb2058fc86058d7fe2952cad03884ec9403f5e2985f04e2ab16f68419dd9d343",
+        "frames": 24,
+        "name": "n-hatch-export",
+        "outputs": 890,
+        "peak": 65,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            890,
+            890
+          ],
+          "direct": [
+            890,
+            890
+          ],
+          "larger": [
+            890,
+            890
+          ],
+          "lru": [
+            890,
+            890
+          ],
+          "unlimited": [
+            890,
+            890
+          ]
+        }
+      }
+    ],
+    "apps-64-325741": [
+      {
+        "answer_sha256": "bba0a7b153f0aeaaf5385d27f298273779953acaf400df74fab9b5480de598aa",
+        "frames": 38,
+        "name": "c-accession-order",
+        "outputs": 1014,
+        "peak": 98,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            1014,
+            1014
+          ],
+          "direct": [
+            1014,
+            1014
+          ],
+          "larger": [
+            1014,
+            1014
+          ],
+          "lru": [
+            1014,
+            1014
+          ],
+          "unlimited": [
+            1014,
+            1014
+          ]
+        }
+      },
+      {
+        "answer_sha256": "84c6f771d38480868649420ab264ec84ea30e15f9e590220901b2c8d3cda76de",
+        "frames": 36,
+        "name": "c-gallery-proofs",
+        "outputs": 835,
+        "peak": 103,
+        "preserve": 48,
+        "required": 48,
+        "work": {
+          "chain": [
+            231,
+            231
+          ],
+          "direct": [
+            835,
+            231
+          ],
+          "larger": [
+            231,
+            231
+          ],
+          "lru": [
+            231,
+            231
+          ],
+          "unlimited": [
+            231,
+            231
+          ]
+        }
+      },
+      {
+        "answer_sha256": "0820cae273863d0ea139310dedac92079a818df2db9c68a53972f0fc84a64109",
+        "frames": 50,
+        "name": "d-stop-boards",
+        "outputs": 1000,
+        "peak": 84,
+        "preserve": 41,
+        "required": 41,
+        "work": {
+          "chain": [
+            226,
+            226
+          ],
+          "direct": [
+            1000,
+            226
+          ],
+          "larger": [
+            226,
+            226
+          ],
+          "lru": [
+            226,
+            226
+          ],
+          "unlimited": [
+            226,
+            226
+          ]
+        }
+      },
+      {
+        "answer_sha256": "4d84c69b750aeb838199108055e0cc4933a4d7d8720678926857a521eede4179",
+        "frames": 39,
+        "name": "d-route-directory",
+        "outputs": 653,
+        "peak": 84,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            653,
+            653
+          ],
+          "direct": [
+            653,
+            653
+          ],
+          "larger": [
+            653,
+            653
+          ],
+          "lru": [
+            653,
+            653
+          ],
+          "unlimited": [
+            653,
+            653
+          ]
+        }
+      },
+      {
+        "answer_sha256": "65d226f44f9ab60543151e56551a91d569d697969d7f3fd67abeb3a3ea815077",
+        "frames": 90,
+        "name": "e-queue-seconds",
+        "outputs": 1115,
+        "peak": 45,
+        "preserve": 45,
+        "required": 45,
+        "work": {
+          "chain": [
+            45,
+            45
+          ],
+          "direct": [
+            1115,
+            45
+          ],
+          "larger": [
+            45,
+            45
+          ],
+          "lru": [
+            45,
+            45
+          ],
+          "unlimited": [
+            45,
+            45
+          ]
+        }
+      },
+      {
+        "answer_sha256": "a341bbabc546ebd1ce3497b20511fe3e69f8fdaa478e57be22ee75c9d3a1cc8b",
+        "frames": 25,
+        "name": "e-album-cards",
+        "outputs": 600,
+        "peak": 88,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            600,
+            600
+          ],
+          "direct": [
+            600,
+            600
+          ],
+          "larger": [
+            600,
+            600
+          ],
+          "lru": [
+            600,
+            600
+          ],
+          "unlimited": [
+            600,
+            600
+          ]
+        }
+      },
+      {
+        "answer_sha256": "ee6287760435c54906328f112d6ad1e642a3b07395f7a38536c25990dc3fe895",
+        "frames": 180,
+        "name": "f-ingredient-picker",
+        "outputs": 845,
+        "peak": 69,
+        "preserve": 69,
+        "required": 67,
+        "work": {
+          "chain": [
+            80,
+            69
+          ],
+          "direct": [
+            845,
+            69
+          ],
+          "larger": [
+            69,
+            69
+          ],
+          "lru": [
+            83,
+            69
+          ],
+          "unlimited": [
+            69,
+            69
+          ]
+        }
+      },
+      {
+        "answer_sha256": "ffc087c59f8e1ea651b362db29b36b3d8ed689ad35d91b281f38a54723025c04",
+        "frames": 21,
+        "name": "f-recipe-cards",
+        "outputs": 837,
+        "peak": 129,
+        "preserve": 124,
+        "required": 107,
+        "work": {
+          "chain": [
+            735,
+            540
+          ],
+          "direct": [
+            837,
+            540
+          ],
+          "larger": [
+            675,
+            540
+          ],
+          "lru": [
+            792,
+            540
+          ],
+          "unlimited": [
+            540,
+            540
+          ]
+        }
+      },
+      {
+        "answer_sha256": "3971ff01ab9afa7781c807474a333d99d05678563d7808c1fc797a7a71a10c75",
+        "frames": 56,
+        "name": "g-advances",
+        "outputs": 1016,
+        "peak": 52,
+        "preserve": 52,
+        "required": 52,
+        "work": {
+          "chain": [
+            52,
+            52
+          ],
+          "direct": [
+            1016,
+            52
+          ],
+          "larger": [
+            52,
+            52
+          ],
+          "lru": [
+            52,
+            52
+          ],
+          "unlimited": [
+            52,
+            52
+          ]
+        }
+      },
+      {
+        "answer_sha256": "dcca54481004404ce25c8e7e84c4e8d8d13aace1f7b8d334eb5c01ec63085782",
+        "frames": 32,
+        "name": "g-proofing",
+        "outputs": 768,
+        "peak": 88,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            768,
+            672
+          ],
+          "direct": [
+            768,
+            672
+          ],
+          "larger": [
+            768,
+            672
+          ],
+          "lru": [
+            768,
+            672
+          ],
+          "unlimited": [
+            672,
+            672
+          ]
+        }
+      },
+      {
+        "answer_sha256": "01c798b128d5522b54aea179e2d1035e9299750e7629940cb1e0e3fe20a0c669",
+        "frames": 72,
+        "name": "h-dashboard",
+        "outputs": 864,
+        "peak": 73,
+        "preserve": 64,
+        "required": 64,
+        "work": {
+          "chain": [
+            174,
+            81
+          ],
+          "direct": [
+            864,
+            81
+          ],
+          "larger": [
+            139,
+            81
+          ],
+          "lru": [
+            174,
+            81
+          ],
+          "unlimited": [
+            81,
+            81
+          ]
+        }
+      },
+      {
+        "answer_sha256": "595ac5600eb92eac746b1baf6a7ddcee1f8a948b5bf114fcf84cf23f5c37b2e5",
+        "frames": 24,
+        "name": "h-gauge-reports",
+        "outputs": 672,
+        "peak": 92,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            672,
+            672
+          ],
+          "direct": [
+            672,
+            672
+          ],
+          "larger": [
+            672,
+            672
+          ],
+          "lru": [
+            672,
+            672
+          ],
+          "unlimited": [
+            672,
+            672
+          ]
+        }
+      },
+      {
+        "answer_sha256": "d2620ae9effbb2720b64098b39fe1ffee49cf4bcaecca8f7132e2883c850ee5a",
+        "frames": 72,
+        "name": "i-twill",
+        "outputs": 1728,
+        "peak": 15,
+        "preserve": 5,
+        "required": 5,
+        "work": {
+          "chain": [
+            15,
+            15
+          ],
+          "direct": [
+            1728,
+            15
+          ],
+          "larger": [
+            15,
+            15
+          ],
+          "lru": [
+            15,
+            15
+          ],
+          "unlimited": [
+            15,
+            15
+          ]
+        }
+      },
+      {
+        "answer_sha256": "897c028817786351bb48e59c223ee971b8b4426cb117302996c78f4d5c989b8a",
+        "frames": 30,
+        "name": "i-dabs",
+        "outputs": 1200,
+        "peak": 104,
+        "preserve": 80,
+        "required": 80,
+        "work": {
+          "chain": [
+            1186,
+            1134
+          ],
+          "direct": [
+            1200,
+            1134
+          ],
+          "larger": [
+            1175,
+            1134
+          ],
+          "lru": [
+            1197,
+            1134
+          ],
+          "unlimited": [
+            1134,
+            1134
+          ]
+        }
+      },
+      {
+        "answer_sha256": "971bfcd131b2d70841cfc0cd75cb7eff744102690a72d7a31ec69a2839a9973c",
+        "frames": 36,
+        "name": "j-item-plurals",
+        "outputs": 820,
+        "peak": 92,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            820,
+            820
+          ],
+          "direct": [
+            820,
+            820
+          ],
+          "larger": [
+            820,
+            820
+          ],
+          "lru": [
+            820,
+            820
+          ],
+          "unlimited": [
+            820,
+            820
+          ]
+        }
+      },
+      {
+        "answer_sha256": "6d013ef2da49c9ef16e4ca8625dc5a6775e518445f94cefd3845ed32dbc250ec",
+        "frames": 60,
+        "name": "j-gloss-cards",
+        "outputs": 846,
+        "peak": 72,
+        "preserve": 32,
+        "required": 32,
+        "work": {
+          "chain": [
+            96,
+            96
+          ],
+          "direct": [
+            846,
+            96
+          ],
+          "larger": [
+            96,
+            96
+          ],
+          "lru": [
+            96,
+            96
+          ],
+          "unlimited": [
+            96,
+            96
+          ]
+        }
+      },
+      {
+        "answer_sha256": "90897c043463c6b58595727fef11f81bf5016590418f05e31281974702d13c09",
+        "frames": 18,
+        "name": "k-recipe-permalinks",
+        "outputs": 811,
+        "peak": 119,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            811,
+            811
+          ],
+          "direct": [
+            811,
+            811
+          ],
+          "larger": [
+            811,
+            811
+          ],
+          "lru": [
+            811,
+            811
+          ],
+          "unlimited": [
+            811,
+            811
+          ]
+        }
+      },
+      {
+        "answer_sha256": "3217054c1d111120758addbb557e557889149ebc639aecffb637c1ee798887d4",
+        "frames": 74,
+        "name": "k-handbook-links",
+        "outputs": 1194,
+        "peak": 74,
+        "preserve": 17,
+        "required": 17,
+        "work": {
+          "chain": [
+            87,
+            87
+          ],
+          "direct": [
+            1194,
+            87
+          ],
+          "larger": [
+            87,
+            87
+          ],
+          "lru": [
+            87,
+            87
+          ],
+          "unlimited": [
+            87,
+            87
+          ]
+        }
+      },
+      {
+        "answer_sha256": "4b3fc3f440ef9e723c38ae2b65e398f74f42371c3618f4604e877dbf5bb96c49",
+        "frames": 49,
+        "name": "l-electricity-reports",
+        "outputs": 1372,
+        "peak": 71,
+        "preserve": 21,
+        "required": 21,
+        "work": {
+          "chain": [
+            364,
+            364
+          ],
+          "direct": [
+            1372,
+            364
+          ],
+          "larger": [
+            364,
+            364
+          ],
+          "lru": [
+            364,
+            364
+          ],
+          "unlimited": [
+            364,
+            364
+          ]
+        }
+      },
+      {
+        "answer_sha256": "02a6d31240e4af0d7a5ab13d729f8c4ddf7ac4adb771cbaa2659ee0e034405a1",
+        "frames": 20,
+        "name": "l-water-display",
+        "outputs": 1200,
+        "peak": 124,
+        "preserve": 1,
+        "required": 1,
+        "work": {
+          "chain": [
+            1147,
+            1147
+          ],
+          "direct": [
+            1200,
+            1147
+          ],
+          "larger": [
+            1147,
+            1147
+          ],
+          "lru": [
+            1147,
+            1147
+          ],
+          "unlimited": [
+            1147,
+            1147
+          ]
+        }
+      },
+      {
+        "answer_sha256": "9af02a29848736b68d53513bf3db0cc399c73dc4e9a9a49fdf35035057cace89",
+        "frames": 14,
+        "name": "m-pool-standings",
+        "outputs": 1008,
+        "peak": 76,
+        "preserve": 12,
+        "required": 12,
+        "work": {
+          "chain": [
+            84,
+            84
+          ],
+          "direct": [
+            1008,
+            84
+          ],
+          "larger": [
+            84,
+            84
+          ],
+          "lru": [
+            84,
+            84
+          ],
+          "unlimited": [
+            84,
+            84
+          ]
+        }
+      },
+      {
+        "answer_sha256": "fd5a5a3ce33f551589ea78cc209f169e3e27d47cae018234255014bc06112c39",
+        "frames": 161,
+        "name": "m-handball-display",
+        "outputs": 966,
+        "peak": 70,
+        "preserve": 6,
+        "required": 6,
+        "work": {
+          "chain": [
+            838,
+            838
+          ],
+          "direct": [
+            966,
+            838
+          ],
+          "larger": [
+            838,
+            838
+          ],
+          "lru": [
+            838,
+            838
+          ],
+          "unlimited": [
+            838,
+            838
+          ]
+        }
+      },
+      {
+        "answer_sha256": "29c7048160d86191de9e3e21755a3da694b1e93d9795d476c38716bb3445407a",
+        "frames": 30,
+        "name": "n-ruler-redraw",
+        "outputs": 1020,
+        "peak": 72,
+        "preserve": 50,
+        "required": 50,
+        "work": {
+          "chain": [
+            79,
+            79
+          ],
+          "direct": [
+            1020,
+            79
+          ],
+          "larger": [
+            79,
+            79
+          ],
+          "lru": [
+            79,
+            79
+          ],
+          "unlimited": [
+            79,
+            79
+          ]
+        }
+      },
+      {
+        "answer_sha256": "6b228998d8174e10337dccd87a817a92febaf4dc9e7f5f1e6c3744de3faf0220",
+        "frames": 24,
+        "name": "n-hatch-export",
+        "outputs": 876,
+        "peak": 113,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            876,
+            876
+          ],
+          "direct": [
+            876,
+            876
+          ],
+          "larger": [
+            876,
+            876
+          ],
+          "lru": [
+            876,
+            876
+          ],
+          "unlimited": [
+            876,
+            876
+          ]
+        }
+      }
+    ],
+    "apps-64-918353": [
+      {
+        "answer_sha256": "149093e7887983dd79ff43a58fc6c288bc76f1d3c3b22d635cd76014dcf2c4d1",
+        "frames": 38,
+        "name": "c-accession-order",
+        "outputs": 996,
+        "peak": 97,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            996,
+            996
+          ],
+          "direct": [
+            996,
+            996
+          ],
+          "larger": [
+            996,
+            996
+          ],
+          "lru": [
+            996,
+            996
+          ],
+          "unlimited": [
+            996,
+            996
+          ]
+        }
+      },
+      {
+        "answer_sha256": "d7ebedc241b0b1f4fe914cccade4db3174848269f991725ff1bcf977ad159b01",
+        "frames": 36,
+        "name": "c-gallery-proofs",
+        "outputs": 791,
+        "peak": 108,
+        "preserve": 44,
+        "required": 44,
+        "work": {
+          "chain": [
+            218,
+            218
+          ],
+          "direct": [
+            791,
+            218
+          ],
+          "larger": [
+            218,
+            218
+          ],
+          "lru": [
+            218,
+            218
+          ],
+          "unlimited": [
+            218,
+            218
+          ]
+        }
+      },
+      {
+        "answer_sha256": "d013443a0e326fdc693b204ef2f7b5f54bbf54ff75b1457dca90fa2bbd239e43",
+        "frames": 50,
+        "name": "d-stop-boards",
+        "outputs": 1000,
+        "peak": 84,
+        "preserve": 36,
+        "required": 36,
+        "work": {
+          "chain": [
+            193,
+            193
+          ],
+          "direct": [
+            1000,
+            193
+          ],
+          "larger": [
+            193,
+            193
+          ],
+          "lru": [
+            193,
+            193
+          ],
+          "unlimited": [
+            193,
+            193
+          ]
+        }
+      },
+      {
+        "answer_sha256": "b358bd8e88c32cc0e50539df3fb2529d1364517b9dda011abd14c52376b40b8f",
+        "frames": 37,
+        "name": "d-route-directory",
+        "outputs": 646,
+        "peak": 84,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            646,
+            646
+          ],
+          "direct": [
+            646,
+            646
+          ],
+          "larger": [
+            646,
+            646
+          ],
+          "lru": [
+            646,
+            646
+          ],
+          "unlimited": [
+            646,
+            646
+          ]
+        }
+      },
+      {
+        "answer_sha256": "38d8223d17fc95eba3913e50032a6c77fb630b659c5b0fed219e84f4c585f046",
+        "frames": 90,
+        "name": "e-queue-seconds",
+        "outputs": 1129,
+        "peak": 45,
+        "preserve": 45,
+        "required": 45,
+        "work": {
+          "chain": [
+            45,
+            45
+          ],
+          "direct": [
+            1129,
+            45
+          ],
+          "larger": [
+            45,
+            45
+          ],
+          "lru": [
+            45,
+            45
+          ],
+          "unlimited": [
+            45,
+            45
+          ]
+        }
+      },
+      {
+        "answer_sha256": "c55c694851fb1d54b71d99971dd730c752d1a4233b1c7131a4328bd79a311f6b",
+        "frames": 25,
+        "name": "e-album-cards",
+        "outputs": 600,
+        "peak": 88,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            600,
+            600
+          ],
+          "direct": [
+            600,
+            600
+          ],
+          "larger": [
+            600,
+            600
+          ],
+          "lru": [
+            600,
+            600
+          ],
+          "unlimited": [
+            600,
+            600
+          ]
+        }
+      },
+      {
+        "answer_sha256": "3951ad478cce89cbe717c906372de50a9eca29360b237cfce8c03736acbd9869",
+        "frames": 180,
+        "name": "f-ingredient-picker",
+        "outputs": 869,
+        "peak": 68,
+        "preserve": 68,
+        "required": 68,
+        "work": {
+          "chain": [
+            77,
+            69
+          ],
+          "direct": [
+            869,
+            69
+          ],
+          "larger": [
+            69,
+            69
+          ],
+          "lru": [
+            79,
+            69
+          ],
+          "unlimited": [
+            69,
+            69
+          ]
+        }
+      },
+      {
+        "answer_sha256": "a813d2faf38b68610c0dbb7d43f6a884539a5b5d9479291999a2b563401fe14d",
+        "frames": 21,
+        "name": "f-recipe-cards",
+        "outputs": 846,
+        "peak": 130,
+        "preserve": 124,
+        "required": 104,
+        "work": {
+          "chain": [
+            738,
+            540
+          ],
+          "direct": [
+            846,
+            540
+          ],
+          "larger": [
+            678,
+            540
+          ],
+          "lru": [
+            813,
+            540
+          ],
+          "unlimited": [
+            540,
+            540
+          ]
+        }
+      },
+      {
+        "answer_sha256": "784c211047c32c51865b34e5b814cea857e52ac969e66f2252f649191bf021ee",
+        "frames": 56,
+        "name": "g-advances",
+        "outputs": 1015,
+        "peak": 52,
+        "preserve": 52,
+        "required": 52,
+        "work": {
+          "chain": [
+            52,
+            52
+          ],
+          "direct": [
+            1015,
+            52
+          ],
+          "larger": [
+            52,
+            52
+          ],
+          "lru": [
+            52,
+            52
+          ],
+          "unlimited": [
+            52,
+            52
+          ]
+        }
+      },
+      {
+        "answer_sha256": "eadcb72f9a532e94cc5d79619349e1972448009ac1322ed6159dac60468d4464",
+        "frames": 32,
+        "name": "g-proofing",
+        "outputs": 768,
+        "peak": 88,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            768,
+            672
+          ],
+          "direct": [
+            768,
+            672
+          ],
+          "larger": [
+            768,
+            672
+          ],
+          "lru": [
+            768,
+            672
+          ],
+          "unlimited": [
+            672,
+            672
+          ]
+        }
+      },
+      {
+        "answer_sha256": "7664831123cc7911d35d90f0a956917dec1621e1d7f2781aab581fe3f20ce291",
+        "frames": 72,
+        "name": "h-dashboard",
+        "outputs": 864,
+        "peak": 73,
+        "preserve": 66,
+        "required": 66,
+        "work": {
+          "chain": [
+            163,
+            81
+          ],
+          "direct": [
+            864,
+            81
+          ],
+          "larger": [
+            115,
+            81
+          ],
+          "lru": [
+            181,
+            81
+          ],
+          "unlimited": [
+            81,
+            81
+          ]
+        }
+      },
+      {
+        "answer_sha256": "028ae340ff36fa27665e4ab9364c9f6202acf9ed6916f58e3178dde960918fc6",
+        "frames": 24,
+        "name": "h-gauge-reports",
+        "outputs": 672,
+        "peak": 92,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            672,
+            672
+          ],
+          "direct": [
+            672,
+            672
+          ],
+          "larger": [
+            672,
+            672
+          ],
+          "lru": [
+            672,
+            672
+          ],
+          "unlimited": [
+            672,
+            672
+          ]
+        }
+      },
+      {
+        "answer_sha256": "c6bc83022d58a5f8f001976a1236f6ec4e10a4c818f62b16cc4287e1f1249ad8",
+        "frames": 72,
+        "name": "i-twill",
+        "outputs": 1728,
+        "peak": 13,
+        "preserve": 5,
+        "required": 5,
+        "work": {
+          "chain": [
+            13,
+            13
+          ],
+          "direct": [
+            1728,
+            13
+          ],
+          "larger": [
+            13,
+            13
+          ],
+          "lru": [
+            13,
+            13
+          ],
+          "unlimited": [
+            13,
+            13
+          ]
+        }
+      },
+      {
+        "answer_sha256": "d8136535c212fa44155ca37f967fd49030c3fcfd9d3a77b9416eac3ac98288b3",
+        "frames": 30,
+        "name": "i-dabs",
+        "outputs": 1200,
+        "peak": 104,
+        "preserve": 80,
+        "required": 80,
+        "work": {
+          "chain": [
+            1099,
+            820
+          ],
+          "direct": [
+            1200,
+            820
+          ],
+          "larger": [
+            1071,
+            820
+          ],
+          "lru": [
+            1127,
+            820
+          ],
+          "unlimited": [
+            820,
+            820
+          ]
+        }
+      },
+      {
+        "answer_sha256": "6dfbdfdc486a4a38715a02eb3abbc51af9bd15013b503e563cb623df0c48d2b1",
+        "frames": 36,
+        "name": "j-item-plurals",
+        "outputs": 849,
+        "peak": 92,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            849,
+            849
+          ],
+          "direct": [
+            849,
+            849
+          ],
+          "larger": [
+            849,
+            849
+          ],
+          "lru": [
+            849,
+            849
+          ],
+          "unlimited": [
+            849,
+            849
+          ]
+        }
+      },
+      {
+        "answer_sha256": "36dcc6286ddef5aec0c865b3dbf1af9efe587cb82a9b53d291c55c7415474b3c",
+        "frames": 60,
+        "name": "j-gloss-cards",
+        "outputs": 854,
+        "peak": 72,
+        "preserve": 32,
+        "required": 32,
+        "work": {
+          "chain": [
+            96,
+            96
+          ],
+          "direct": [
+            854,
+            96
+          ],
+          "larger": [
+            96,
+            96
+          ],
+          "lru": [
+            96,
+            96
+          ],
+          "unlimited": [
+            96,
+            96
+          ]
+        }
+      },
+      {
+        "answer_sha256": "c717d96ca3a4330df5804f37f0dce7ccdda42acb7eb9f3959a60e547456147dd",
+        "frames": 18,
+        "name": "k-recipe-permalinks",
+        "outputs": 723,
+        "peak": 118,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            723,
+            723
+          ],
+          "direct": [
+            723,
+            723
+          ],
+          "larger": [
+            723,
+            723
+          ],
+          "lru": [
+            723,
+            723
+          ],
+          "unlimited": [
+            723,
+            723
+          ]
+        }
+      },
+      {
+        "answer_sha256": "eeefb6ce7178ffb9749ddb4b89a880db5e1a9355cf16ee7f3a206fe932006f99",
+        "frames": 68,
+        "name": "k-handbook-links",
+        "outputs": 1052,
+        "peak": 72,
+        "preserve": 17,
+        "required": 17,
+        "work": {
+          "chain": [
+            81,
+            81
+          ],
+          "direct": [
+            1052,
+            81
+          ],
+          "larger": [
+            81,
+            81
+          ],
+          "lru": [
+            81,
+            81
+          ],
+          "unlimited": [
+            81,
+            81
+          ]
+        }
+      },
+      {
+        "answer_sha256": "5a17b816b787d7ee6dc808720f7e65bbbc27abed68ebe138d86e741dee5293cb",
+        "frames": 49,
+        "name": "l-electricity-reports",
+        "outputs": 1372,
+        "peak": 71,
+        "preserve": 21,
+        "required": 21,
+        "work": {
+          "chain": [
+            364,
+            364
+          ],
+          "direct": [
+            1372,
+            364
+          ],
+          "larger": [
+            364,
+            364
+          ],
+          "lru": [
+            364,
+            364
+          ],
+          "unlimited": [
+            364,
+            364
+          ]
+        }
+      },
+      {
+        "answer_sha256": "cb456baa3e0d4dc410f0eed4e76b1cb0cc096011f140cb48a599a6ad619ca524",
+        "frames": 20,
+        "name": "l-water-display",
+        "outputs": 1200,
+        "peak": 124,
+        "preserve": 1,
+        "required": 1,
+        "work": {
+          "chain": [
+            1135,
+            1135
+          ],
+          "direct": [
+            1200,
+            1135
+          ],
+          "larger": [
+            1135,
+            1135
+          ],
+          "lru": [
+            1135,
+            1135
+          ],
+          "unlimited": [
+            1135,
+            1135
+          ]
+        }
+      },
+      {
+        "answer_sha256": "93d56076a24e2e8b198ee3b84488ce90794dd833268ea0a67adccb25ae38093b",
+        "frames": 14,
+        "name": "m-pool-standings",
+        "outputs": 1008,
+        "peak": 76,
+        "preserve": 12,
+        "required": 12,
+        "work": {
+          "chain": [
+            84,
+            84
+          ],
+          "direct": [
+            1008,
+            84
+          ],
+          "larger": [
+            84,
+            84
+          ],
+          "lru": [
+            84,
+            84
+          ],
+          "unlimited": [
+            84,
+            84
+          ]
+        }
+      },
+      {
+        "answer_sha256": "1ab0543c42d826448bd161cd5ebed1b14e40d47de8a0bd0f41ac5d70b4d54323",
+        "frames": 161,
+        "name": "m-handball-display",
+        "outputs": 966,
+        "peak": 70,
+        "preserve": 6,
+        "required": 6,
+        "work": {
+          "chain": [
+            832,
+            832
+          ],
+          "direct": [
+            966,
+            832
+          ],
+          "larger": [
+            832,
+            832
+          ],
+          "lru": [
+            832,
+            832
+          ],
+          "unlimited": [
+            832,
+            832
+          ]
+        }
+      },
+      {
+        "answer_sha256": "83ad06a83bb05c01c861998a8516a0372e4bbc7b656a75632000ca82a056f4a7",
+        "frames": 30,
+        "name": "n-ruler-redraw",
+        "outputs": 1020,
+        "peak": 74,
+        "preserve": 62,
+        "required": 62,
+        "work": {
+          "chain": [
+            83,
+            83
+          ],
+          "direct": [
+            1020,
+            83
+          ],
+          "larger": [
+            83,
+            83
+          ],
+          "lru": [
+            83,
+            83
+          ],
+          "unlimited": [
+            83,
+            83
+          ]
+        }
+      },
+      {
+        "answer_sha256": "cb2058fc86058d7fe2952cad03884ec9403f5e2985f04e2ab16f68419dd9d343",
+        "frames": 24,
+        "name": "n-hatch-export",
+        "outputs": 890,
+        "peak": 113,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            890,
+            890
+          ],
+          "direct": [
+            890,
+            890
+          ],
+          "larger": [
+            890,
+            890
+          ],
+          "lru": [
+            890,
+            890
+          ],
+          "unlimited": [
+            890,
+            890
+          ]
+        }
+      }
+    ],
+    "familiar-16-325741": [
+      {
+        "answer_sha256": "5df93e1ae5080c535d3a3caf79fbf3290e6cc76d405ec8c9a0b568bf9ba7db91",
+        "frames": 60,
+        "name": "g-receipts",
+        "outputs": 888,
+        "peak": 30,
+        "preserve": 27,
+        "required": 21,
+        "work": {
+          "chain": [
+            513,
+            136
+          ],
+          "direct": [
+            888,
+            136
+          ],
+          "larger": [
+            393,
+            136
+          ],
+          "lru": [
+            580,
+            136
+          ],
+          "unlimited": [
+            136,
+            136
+          ]
+        }
+      },
+      {
+        "answer_sha256": "4b3d6ff1120fd77f23b57b146156e7185b368b60a1acdba848bfa414a3fa218c",
+        "frames": 32,
+        "name": "g-restock",
+        "outputs": 945,
+        "peak": 46,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            945,
+            900
+          ],
+          "direct": [
+            945,
+            900
+          ],
+          "larger": [
+            945,
+            900
+          ],
+          "lru": [
+            945,
+            900
+          ],
+          "unlimited": [
+            900,
+            900
+          ]
+        }
+      },
+      {
+        "answer_sha256": "701db831dab6acc399a91a3cb758309ca785fddfd73656ac5d9b64cae42368f3",
+        "frames": 30,
+        "name": "i-highlights",
+        "outputs": 558,
+        "peak": 26,
+        "preserve": 20,
+        "required": 19,
+        "work": {
+          "chain": [
+            85,
+            38
+          ],
+          "direct": [
+            558,
+            38
+          ],
+          "larger": [
+            48,
+            38
+          ],
+          "lru": [
+            166,
+            38
+          ],
+          "unlimited": [
+            38,
+            38
+          ]
+        }
+      },
+      {
+        "answer_sha256": "6fcdad23176419c42e33cfdde6fa28b5b048a80adf56e8cedc87a43156a9a0f5",
+        "frames": 45,
+        "name": "i-pages",
+        "outputs": 1610,
+        "peak": 37,
+        "preserve": 26,
+        "required": 23,
+        "work": {
+          "chain": [
+            573,
+            558
+          ],
+          "direct": [
+            1610,
+            558
+          ],
+          "larger": [
+            558,
+            558
+          ],
+          "lru": [
+            617,
+            558
+          ],
+          "unlimited": [
+            558,
+            558
+          ]
+        }
+      },
+      {
+        "answer_sha256": "774e0efccc4f4705e4a902c050af96b39476c9b604c73b18f7320cdea6486af5",
+        "frames": 72,
+        "name": "j-billing",
+        "outputs": 2052,
+        "peak": 35,
+        "preserve": 33,
+        "required": 26,
+        "work": {
+          "chain": [
+            911,
+            210
+          ],
+          "direct": [
+            2052,
+            210
+          ],
+          "larger": [
+            522,
+            210
+          ],
+          "lru": [
+            1382,
+            210
+          ],
+          "unlimited": [
+            210,
+            210
+          ]
+        }
+      },
+      {
+        "answer_sha256": "9eec876850a1138c83cc977e3adb266d2b560f40ac7ca0897888a91f7efe01af",
+        "frames": 50,
+        "name": "j-parcels",
+        "outputs": 2047,
+        "peak": 72,
+        "preserve": 52,
+        "required": 34,
+        "work": {
+          "chain": [
+            1967,
+            1885
+          ],
+          "direct": [
+            2047,
+            1885
+          ],
+          "larger": [
+            1923,
+            1885
+          ],
+          "lru": [
+            2012,
+            1885
+          ],
+          "unlimited": [
+            1885,
+            1885
+          ]
+        }
+      },
+      {
+        "answer_sha256": "de192c8c030a5828005ca3f0044d97efd3997a2a9dfa8c29f2dcc30a89e428aa",
+        "frames": 27,
+        "name": "k-catalog-swatch",
+        "outputs": 486,
+        "peak": 30,
+        "preserve": 17,
+        "required": 17,
+        "work": {
+          "chain": [
+            125,
+            123
+          ],
+          "direct": [
+            486,
+            123
+          ],
+          "larger": [
+            123,
+            123
+          ],
+          "lru": [
+            126,
+            123
+          ],
+          "unlimited": [
+            123,
+            123
+          ]
+        }
+      },
+      {
+        "answer_sha256": "491fb5b4f060769b830cfe9b4de901130ccb66a443f5d52d19631bc584248cde",
+        "frames": 69,
+        "name": "k-click-duration",
+        "outputs": 1836,
+        "peak": 46,
+        "preserve": 21,
+        "required": 20,
+        "work": {
+          "chain": [
+            1831,
+            1729
+          ],
+          "direct": [
+            1836,
+            1729
+          ],
+          "larger": [
+            1820,
+            1729
+          ],
+          "lru": [
+            1833,
+            1729
+          ],
+          "unlimited": [
+            1729,
+            1729
+          ]
+        }
+      },
+      {
+        "answer_sha256": "3ffccea2204b94f0528e8bfcffd940d06f499d3806293f2e771728e8a26e39a7",
+        "frames": 42,
+        "name": "l-visit-labels",
+        "outputs": 1352,
+        "peak": 26,
+        "preserve": 10,
+        "required": 10,
+        "work": {
+          "chain": [
+            410,
+            124
+          ],
+          "direct": [
+            1352,
+            124
+          ],
+          "larger": [
+            410,
+            124
+          ],
+          "lru": [
+            410,
+            124
+          ],
+          "unlimited": [
+            124,
+            124
+          ]
+        }
+      },
+      {
+        "answer_sha256": "0b53e201b54e5d065c8eb7367542a7e018da4b8a90f0abccaf8e69b129de549e",
+        "frames": 70,
+        "name": "l-index-ruler",
+        "outputs": 3044,
+        "peak": 89,
+        "preserve": 27,
+        "required": 27,
+        "work": {
+          "chain": [
+            3042,
+            2905
+          ],
+          "direct": [
+            3044,
+            2905
+          ],
+          "larger": [
+            2931,
+            2905
+          ],
+          "lru": [
+            3044,
+            2905
+          ],
+          "unlimited": [
+            2905,
+            2905
+          ]
+        }
+      },
+      {
+        "answer_sha256": "4921d5efe2f6626ba57d0c9055e8c72aa51f6e0b500316aa8915bb2fcfeef575",
+        "frames": 54,
+        "name": "m-transfer-windows",
+        "outputs": 1700,
+        "peak": 36,
+        "preserve": 24,
+        "required": 20,
+        "work": {
+          "chain": [
+            650,
+            641
+          ],
+          "direct": [
+            1700,
+            641
+          ],
+          "larger": [
+            641,
+            641
+          ],
+          "lru": [
+            679,
+            641
+          ],
+          "unlimited": [
+            641,
+            641
+          ]
+        }
+      },
+      {
+        "answer_sha256": "7d613007db2a18312c4299980b4af909c29e17a15760564edf114c61ef0d55b3",
+        "frames": 49,
+        "name": "m-parcel-sort",
+        "outputs": 2119,
+        "peak": 72,
+        "preserve": 31,
+        "required": 23,
+        "work": {
+          "chain": [
+            1984,
+            1847
+          ],
+          "direct": [
+            2119,
+            1847
+          ],
+          "larger": [
+            1959,
+            1847
+          ],
+          "lru": [
+            1992,
+            1847
+          ],
+          "unlimited": [
+            1847,
+            1847
+          ]
+        }
+      }
+    ],
+    "familiar-16-918353": [
+      {
+        "answer_sha256": "8485c8b2861ffa22706b8725a94d6df22d378fe8e5a28ca10b69586c2fe6afd3",
+        "frames": 60,
+        "name": "g-receipts",
+        "outputs": 888,
+        "peak": 29,
+        "preserve": 26,
+        "required": 21,
+        "work": {
+          "chain": [
+            513,
+            138
+          ],
+          "direct": [
+            888,
+            138
+          ],
+          "larger": [
+            420,
+            138
+          ],
+          "lru": [
+            562,
+            138
+          ],
+          "unlimited": [
+            138,
+            138
+          ]
+        }
+      },
+      {
+        "answer_sha256": "acd1025bf9fba17e5bc4d9aeb0d4edd4b9416185e2559095ef75eef77e6ac643",
+        "frames": 32,
+        "name": "g-restock",
+        "outputs": 945,
+        "peak": 46,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            945,
+            900
+          ],
+          "direct": [
+            945,
+            900
+          ],
+          "larger": [
+            945,
+            900
+          ],
+          "lru": [
+            945,
+            900
+          ],
+          "unlimited": [
+            900,
+            900
+          ]
+        }
+      },
+      {
+        "answer_sha256": "72f6aba1bfa20aa879b749d9c693ea53bd08d2daae3870e975de26a89eba081a",
+        "frames": 30,
+        "name": "i-highlights",
+        "outputs": 558,
+        "peak": 24,
+        "preserve": 20,
+        "required": 19,
+        "work": {
+          "chain": [
+            72,
+            35
+          ],
+          "direct": [
+            558,
+            35
+          ],
+          "larger": [
+            57,
+            35
+          ],
+          "lru": [
+            154,
+            35
+          ],
+          "unlimited": [
+            35,
+            35
+          ]
+        }
+      },
+      {
+        "answer_sha256": "082c75e9e2a028e1a655d911a650d7d450f3df2f5a789a8b806f82c339077757",
+        "frames": 45,
+        "name": "i-pages",
+        "outputs": 1480,
+        "peak": 35,
+        "preserve": 25,
+        "required": 21,
+        "work": {
+          "chain": [
+            480,
+            466
+          ],
+          "direct": [
+            1480,
+            466
+          ],
+          "larger": [
+            466,
+            466
+          ],
+          "lru": [
+            503,
+            466
+          ],
+          "unlimited": [
+            466,
+            466
+          ]
+        }
+      },
+      {
+        "answer_sha256": "2985cbe0f8b2f8e617997ac20773abf22b308113b22347d217fc2d91923c1084",
+        "frames": 72,
+        "name": "j-billing",
+        "outputs": 2268,
+        "peak": 33,
+        "preserve": 30,
+        "required": 24,
+        "work": {
+          "chain": [
+            857,
+            252
+          ],
+          "direct": [
+            2268,
+            252
+          ],
+          "larger": [
+            654,
+            252
+          ],
+          "lru": [
+            1202,
+            252
+          ],
+          "unlimited": [
+            252,
+            252
+          ]
+        }
+      },
+      {
+        "answer_sha256": "1bc2eaf5202118015769a70a1597e28c822a26750cf9078c58b5a1c2e2ab1960",
+        "frames": 50,
+        "name": "j-parcels",
+        "outputs": 2071,
+        "peak": 72,
+        "preserve": 56,
+        "required": 31,
+        "work": {
+          "chain": [
+            1971,
+            1888
+          ],
+          "direct": [
+            2071,
+            1888
+          ],
+          "larger": [
+            1920,
+            1888
+          ],
+          "lru": [
+            2013,
+            1888
+          ],
+          "unlimited": [
+            1888,
+            1888
+          ]
+        }
+      },
+      {
+        "answer_sha256": "68c09e4598105bd2910d604718cee4a7a6a1eca1241a6dbc065876463fc5c300",
+        "frames": 27,
+        "name": "k-catalog-swatch",
+        "outputs": 497,
+        "peak": 30,
+        "preserve": 18,
+        "required": 17,
+        "work": {
+          "chain": [
+            139,
+            132
+          ],
+          "direct": [
+            497,
+            132
+          ],
+          "larger": [
+            132,
+            132
+          ],
+          "lru": [
+            143,
+            132
+          ],
+          "unlimited": [
+            132,
+            132
+          ]
+        }
+      },
+      {
+        "answer_sha256": "37dc0fa63cff86816f7ffe26bcb75b9b0efbdb3f1ab6d7d690bb8844c4d793dd",
+        "frames": 70,
+        "name": "k-click-duration",
+        "outputs": 1807,
+        "peak": 46,
+        "preserve": 23,
+        "required": 23,
+        "work": {
+          "chain": [
+            1801,
+            1714
+          ],
+          "direct": [
+            1807,
+            1714
+          ],
+          "larger": [
+            1795,
+            1714
+          ],
+          "lru": [
+            1803,
+            1714
+          ],
+          "unlimited": [
+            1714,
+            1714
+          ]
+        }
+      },
+      {
+        "answer_sha256": "88f9a78db7bb91a2c882b9c19ab30b07f2f710d08866b09862882bd1efe63e9d",
+        "frames": 42,
+        "name": "l-visit-labels",
+        "outputs": 1318,
+        "peak": 26,
+        "preserve": 10,
+        "required": 10,
+        "work": {
+          "chain": [
+            410,
+            132
+          ],
+          "direct": [
+            1318,
+            132
+          ],
+          "larger": [
+            410,
+            132
+          ],
+          "lru": [
+            410,
+            132
+          ],
+          "unlimited": [
+            132,
+            132
+          ]
+        }
+      },
+      {
+        "answer_sha256": "a6e202c9cd9f1aa130ccb668f582e75ca82de5141fad62cdcaed387152fd70c8",
+        "frames": 73,
+        "name": "l-index-ruler",
+        "outputs": 3026,
+        "peak": 89,
+        "preserve": 30,
+        "required": 26,
+        "work": {
+          "chain": [
+            3023,
+            2833
+          ],
+          "direct": [
+            3026,
+            2833
+          ],
+          "larger": [
+            2855,
+            2833
+          ],
+          "lru": [
+            3026,
+            2833
+          ],
+          "unlimited": [
+            2833,
+            2833
+          ]
+        }
+      },
+      {
+        "answer_sha256": "b5449893d43bc9d0e1cd17dc8b12f28bb99375cc89fcdc968132309f52fa832a",
+        "frames": 54,
+        "name": "m-transfer-windows",
+        "outputs": 1649,
+        "peak": 35,
+        "preserve": 20,
+        "required": 18,
+        "work": {
+          "chain": [
+            617,
+            610
+          ],
+          "direct": [
+            1649,
+            610
+          ],
+          "larger": [
+            610,
+            610
+          ],
+          "lru": [
+            638,
+            610
+          ],
+          "unlimited": [
+            610,
+            610
+          ]
+        }
+      },
+      {
+        "answer_sha256": "234b4a176a475cd1ab2ce125ab0d89d29bfc2ea66146c1368413e49a94ef8996",
+        "frames": 49,
+        "name": "m-parcel-sort",
+        "outputs": 2024,
+        "peak": 71,
+        "preserve": 32,
+        "required": 24,
+        "work": {
+          "chain": [
+            1917,
+            1780
+          ],
+          "direct": [
+            2024,
+            1780
+          ],
+          "larger": [
+            1890,
+            1780
+          ],
+          "lru": [
+            1921,
+            1780
+          ],
+          "unlimited": [
+            1780,
+            1780
+          ]
+        }
+      }
+    ],
+    "familiar-64-325741": [
+      {
+        "answer_sha256": "5df93e1ae5080c535d3a3caf79fbf3290e6cc76d405ec8c9a0b568bf9ba7db91",
+        "frames": 60,
+        "name": "g-receipts",
+        "outputs": 888,
+        "peak": 71,
+        "preserve": 67,
+        "required": 67,
+        "work": {
+          "chain": [
+            241,
+            136
+          ],
+          "direct": [
+            888,
+            136
+          ],
+          "larger": [
+            236,
+            136
+          ],
+          "lru": [
+            245,
+            136
+          ],
+          "unlimited": [
+            136,
+            136
+          ]
+        }
+      },
+      {
+        "answer_sha256": "4b3d6ff1120fd77f23b57b146156e7185b368b60a1acdba848bfa414a3fa218c",
+        "frames": 32,
+        "name": "g-restock",
+        "outputs": 945,
+        "peak": 94,
+        "preserve": 87,
+        "required": 77,
+        "work": {
+          "chain": [
+            943,
+            900
+          ],
+          "direct": [
+            945,
+            900
+          ],
+          "larger": [
+            942,
+            900
+          ],
+          "lru": [
+            945,
+            900
+          ],
+          "unlimited": [
+            900,
+            900
+          ]
+        }
+      },
+      {
+        "answer_sha256": "701db831dab6acc399a91a3cb758309ca785fddfd73656ac5d9b64cae42368f3",
+        "frames": 30,
+        "name": "i-highlights",
+        "outputs": 558,
+        "peak": 38,
+        "preserve": 35,
+        "required": 35,
+        "work": {
+          "chain": [
+            38,
+            38
+          ],
+          "direct": [
+            558,
+            38
+          ],
+          "larger": [
+            38,
+            38
+          ],
+          "lru": [
+            38,
+            38
+          ],
+          "unlimited": [
+            38,
+            38
+          ]
+        }
+      },
+      {
+        "answer_sha256": "6fcdad23176419c42e33cfdde6fa28b5b048a80adf56e8cedc87a43156a9a0f5",
+        "frames": 45,
+        "name": "i-pages",
+        "outputs": 1610,
+        "peak": 85,
+        "preserve": 34,
+        "required": 34,
+        "work": {
+          "chain": [
+            558,
+            558
+          ],
+          "direct": [
+            1610,
+            558
+          ],
+          "larger": [
+            558,
+            558
+          ],
+          "lru": [
+            558,
+            558
+          ],
+          "unlimited": [
+            558,
+            558
+          ]
+        }
+      },
+      {
+        "answer_sha256": "774e0efccc4f4705e4a902c050af96b39476c9b604c73b18f7320cdea6486af5",
+        "frames": 72,
+        "name": "j-billing",
+        "outputs": 2052,
+        "peak": 74,
+        "preserve": 54,
+        "required": 54,
+        "work": {
+          "chain": [
+            210,
+            210
+          ],
+          "direct": [
+            2052,
+            210
+          ],
+          "larger": [
+            210,
+            210
+          ],
+          "lru": [
+            210,
+            210
+          ],
+          "unlimited": [
+            210,
+            210
+          ]
+        }
+      },
+      {
+        "answer_sha256": "9eec876850a1138c83cc977e3adb266d2b560f40ac7ca0897888a91f7efe01af",
+        "frames": 50,
+        "name": "j-parcels",
+        "outputs": 2047,
+        "peak": 117,
+        "preserve": 103,
+        "required": 81,
+        "work": {
+          "chain": [
+            1912,
+            1885
+          ],
+          "direct": [
+            2047,
+            1885
+          ],
+          "larger": [
+            1900,
+            1885
+          ],
+          "lru": [
+            1931,
+            1885
+          ],
+          "unlimited": [
+            1885,
+            1885
+          ]
+        }
+      },
+      {
+        "answer_sha256": "de192c8c030a5828005ca3f0044d97efd3997a2a9dfa8c29f2dcc30a89e428aa",
+        "frames": 27,
+        "name": "k-catalog-swatch",
+        "outputs": 486,
+        "peak": 78,
+        "preserve": 20,
+        "required": 20,
+        "work": {
+          "chain": [
+            123,
+            123
+          ],
+          "direct": [
+            486,
+            123
+          ],
+          "larger": [
+            123,
+            123
+          ],
+          "lru": [
+            123,
+            123
+          ],
+          "unlimited": [
+            123,
+            123
+          ]
+        }
+      },
+      {
+        "answer_sha256": "491fb5b4f060769b830cfe9b4de901130ccb66a443f5d52d19631bc584248cde",
+        "frames": 69,
+        "name": "k-click-duration",
+        "outputs": 1836,
+        "peak": 94,
+        "preserve": 72,
+        "required": 69,
+        "work": {
+          "chain": [
+            1808,
+            1729
+          ],
+          "direct": [
+            1836,
+            1729
+          ],
+          "larger": [
+            1791,
+            1729
+          ],
+          "lru": [
+            1812,
+            1729
+          ],
+          "unlimited": [
+            1729,
+            1729
+          ]
+        }
+      },
+      {
+        "answer_sha256": "3ffccea2204b94f0528e8bfcffd940d06f499d3806293f2e771728e8a26e39a7",
+        "frames": 42,
+        "name": "l-visit-labels",
+        "outputs": 1352,
+        "peak": 70,
+        "preserve": 70,
+        "required": 68,
+        "work": {
+          "chain": [
+            234,
+            124
+          ],
+          "direct": [
+            1352,
+            124
+          ],
+          "larger": [
+            128,
+            124
+          ],
+          "lru": [
+            318,
+            124
+          ],
+          "unlimited": [
+            124,
+            124
+          ]
+        }
+      },
+      {
+        "answer_sha256": "0b53e201b54e5d065c8eb7367542a7e018da4b8a90f0abccaf8e69b129de549e",
+        "frames": 70,
+        "name": "l-index-ruler",
+        "outputs": 3044,
+        "peak": 137,
+        "preserve": 73,
+        "required": 71,
+        "work": {
+          "chain": [
+            2974,
+            2905
+          ],
+          "direct": [
+            3044,
+            2905
+          ],
+          "larger": [
+            2905,
+            2905
+          ],
+          "lru": [
+            2985,
+            2905
+          ],
+          "unlimited": [
+            2905,
+            2905
+          ]
+        }
+      },
+      {
+        "answer_sha256": "4921d5efe2f6626ba57d0c9055e8c72aa51f6e0b500316aa8915bb2fcfeef575",
+        "frames": 54,
+        "name": "m-transfer-windows",
+        "outputs": 1700,
+        "peak": 84,
+        "preserve": 25,
+        "required": 25,
+        "work": {
+          "chain": [
+            641,
+            641
+          ],
+          "direct": [
+            1700,
+            641
+          ],
+          "larger": [
+            641,
+            641
+          ],
+          "lru": [
+            641,
+            641
+          ],
+          "unlimited": [
+            641,
+            641
+          ]
+        }
+      },
+      {
+        "answer_sha256": "7d613007db2a18312c4299980b4af909c29e17a15760564edf114c61ef0d55b3",
+        "frames": 49,
+        "name": "m-parcel-sort",
+        "outputs": 2119,
+        "peak": 120,
+        "preserve": 77,
+        "required": 75,
+        "work": {
+          "chain": [
+            1958,
+            1847
+          ],
+          "direct": [
+            2119,
+            1847
+          ],
+          "larger": [
+            1927,
+            1847
+          ],
+          "lru": [
+            1962,
+            1847
+          ],
+          "unlimited": [
+            1847,
+            1847
+          ]
+        }
+      }
+    ],
+    "familiar-64-918353": [
+      {
+        "answer_sha256": "8485c8b2861ffa22706b8725a94d6df22d378fe8e5a28ca10b69586c2fe6afd3",
+        "frames": 60,
+        "name": "g-receipts",
+        "outputs": 888,
+        "peak": 72,
+        "preserve": 68,
+        "required": 67,
+        "work": {
+          "chain": [
+            275,
+            138
+          ],
+          "direct": [
+            888,
+            138
+          ],
+          "larger": [
+            265,
+            138
+          ],
+          "lru": [
+            283,
+            138
+          ],
+          "unlimited": [
+            138,
+            138
+          ]
+        }
+      },
+      {
+        "answer_sha256": "acd1025bf9fba17e5bc4d9aeb0d4edd4b9416185e2559095ef75eef77e6ac643",
+        "frames": 32,
+        "name": "g-restock",
+        "outputs": 945,
+        "peak": 94,
+        "preserve": 0,
+        "required": 1,
+        "work": {
+          "chain": [
+            945,
+            900
+          ],
+          "direct": [
+            945,
+            900
+          ],
+          "larger": [
+            945,
+            900
+          ],
+          "lru": [
+            945,
+            900
+          ],
+          "unlimited": [
+            900,
+            900
+          ]
+        }
+      },
+      {
+        "answer_sha256": "72f6aba1bfa20aa879b749d9c693ea53bd08d2daae3870e975de26a89eba081a",
+        "frames": 30,
+        "name": "i-highlights",
+        "outputs": 558,
+        "peak": 35,
+        "preserve": 31,
+        "required": 31,
+        "work": {
+          "chain": [
+            35,
+            35
+          ],
+          "direct": [
+            558,
+            35
+          ],
+          "larger": [
+            35,
+            35
+          ],
+          "lru": [
+            35,
+            35
+          ],
+          "unlimited": [
+            35,
+            35
+          ]
+        }
+      },
+      {
+        "answer_sha256": "082c75e9e2a028e1a655d911a650d7d450f3df2f5a789a8b806f82c339077757",
+        "frames": 45,
+        "name": "i-pages",
+        "outputs": 1480,
+        "peak": 83,
+        "preserve": 27,
+        "required": 27,
+        "work": {
+          "chain": [
+            466,
+            466
+          ],
+          "direct": [
+            1480,
+            466
+          ],
+          "larger": [
+            466,
+            466
+          ],
+          "lru": [
+            466,
+            466
+          ],
+          "unlimited": [
+            466,
+            466
+          ]
+        }
+      },
+      {
+        "answer_sha256": "2985cbe0f8b2f8e617997ac20773abf22b308113b22347d217fc2d91923c1084",
+        "frames": 72,
+        "name": "j-billing",
+        "outputs": 2268,
+        "peak": 71,
+        "preserve": 60,
+        "required": 60,
+        "work": {
+          "chain": [
+            252,
+            252
+          ],
+          "direct": [
+            2268,
+            252
+          ],
+          "larger": [
+            252,
+            252
+          ],
+          "lru": [
+            252,
+            252
+          ],
+          "unlimited": [
+            252,
+            252
+          ]
+        }
+      },
+      {
+        "answer_sha256": "1bc2eaf5202118015769a70a1597e28c822a26750cf9078c58b5a1c2e2ab1960",
+        "frames": 50,
+        "name": "j-parcels",
+        "outputs": 2071,
+        "peak": 120,
+        "preserve": 102,
+        "required": 77,
+        "work": {
+          "chain": [
+            1918,
+            1888
+          ],
+          "direct": [
+            2071,
+            1888
+          ],
+          "larger": [
+            1900,
+            1888
+          ],
+          "lru": [
+            1928,
+            1888
+          ],
+          "unlimited": [
+            1888,
+            1888
+          ]
+        }
+      },
+      {
+        "answer_sha256": "68c09e4598105bd2910d604718cee4a7a6a1eca1241a6dbc065876463fc5c300",
+        "frames": 27,
+        "name": "k-catalog-swatch",
+        "outputs": 497,
+        "peak": 77,
+        "preserve": 20,
+        "required": 20,
+        "work": {
+          "chain": [
+            132,
+            132
+          ],
+          "direct": [
+            497,
+            132
+          ],
+          "larger": [
+            132,
+            132
+          ],
+          "lru": [
+            132,
+            132
+          ],
+          "unlimited": [
+            132,
+            132
+          ]
+        }
+      },
+      {
+        "answer_sha256": "37dc0fa63cff86816f7ffe26bcb75b9b0efbdb3f1ab6d7d690bb8844c4d793dd",
+        "frames": 70,
+        "name": "k-click-duration",
+        "outputs": 1807,
+        "peak": 94,
+        "preserve": 70,
+        "required": 70,
+        "work": {
+          "chain": [
+            1782,
+            1714
+          ],
+          "direct": [
+            1807,
+            1714
+          ],
+          "larger": [
+            1775,
+            1714
+          ],
+          "lru": [
+            1787,
+            1714
+          ],
+          "unlimited": [
+            1714,
+            1714
+          ]
+        }
+      },
+      {
+        "answer_sha256": "88f9a78db7bb91a2c882b9c19ab30b07f2f710d08866b09862882bd1efe63e9d",
+        "frames": 42,
+        "name": "l-visit-labels",
+        "outputs": 1318,
+        "peak": 70,
+        "preserve": 70,
+        "required": 68,
+        "work": {
+          "chain": [
+            234,
+            132
+          ],
+          "direct": [
+            1318,
+            132
+          ],
+          "larger": [
+            140,
+            132
+          ],
+          "lru": [
+            320,
+            132
+          ],
+          "unlimited": [
+            132,
+            132
+          ]
+        }
+      },
+      {
+        "answer_sha256": "a6e202c9cd9f1aa130ccb668f582e75ca82de5141fad62cdcaed387152fd70c8",
+        "frames": 73,
+        "name": "l-index-ruler",
+        "outputs": 3026,
+        "peak": 137,
+        "preserve": 76,
+        "required": 74,
+        "work": {
+          "chain": [
+            2933,
+            2833
+          ],
+          "direct": [
+            3026,
+            2833
+          ],
+          "larger": [
+            2833,
+            2833
+          ],
+          "lru": [
+            2949,
+            2833
+          ],
+          "unlimited": [
+            2833,
+            2833
+          ]
+        }
+      },
+      {
+        "answer_sha256": "b5449893d43bc9d0e1cd17dc8b12f28bb99375cc89fcdc968132309f52fa832a",
+        "frames": 54,
+        "name": "m-transfer-windows",
+        "outputs": 1649,
+        "peak": 83,
+        "preserve": 23,
+        "required": 23,
+        "work": {
+          "chain": [
+            610,
+            610
+          ],
+          "direct": [
+            1649,
+            610
+          ],
+          "larger": [
+            610,
+            610
+          ],
+          "lru": [
+            610,
+            610
+          ],
+          "unlimited": [
+            610,
+            610
+          ]
+        }
+      },
+      {
+        "answer_sha256": "234b4a176a475cd1ab2ce125ab0d89d29bfc2ea66146c1368413e49a94ef8996",
+        "frames": 49,
+        "name": "m-parcel-sort",
+        "outputs": 2024,
+        "peak": 119,
+        "preserve": 74,
+        "required": 68,
+        "work": {
+          "chain": [
+            1891,
+            1780
+          ],
+          "direct": [
+            2024,
+            1780
+          ],
+          "larger": [
+            1860,
+            1780
+          ],
+          "lru": [
+            1893,
+            1780
+          ],
+          "unlimited": [
+            1780,
+            1780
+          ]
+        }
+      }
+    ]
+  }
+}
