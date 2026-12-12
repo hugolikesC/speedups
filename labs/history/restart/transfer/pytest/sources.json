@@ -1,0 +1,14 @@
+{
+  "../git_history.py": "a26b8e2fad0c3e451c7a1b01bc81c08a0dd8612580404828db19a0b07952ea08",
+  "../incremental.py": "c3fd4d055c0af61c386f661b8e2cfef579e7cbd7f59da5ef3b5be4b4cbeb0357",
+  "../strong/control.py": "7ea3be678ddb00ab448d79ca32ecf0b0ac329054bfe2154f9f3bcca8610a785b",
+  "PLAN.md": "ae776f65f92f7dd5c21b7477181ea5da74e0bed2e3bd164dd0cb8a9196b636e6",
+  "inventory.json": "db5832bded771ff336cd13a30ce63f6170e1c224c22fe5f2b12fff42a739986b",
+  "once/batch.py": "9670c5c969b0d22c8897b09699f87a5cdb098b5442e3db09f5a9a748ee74963e",
+  "oracle/reference.py": "78ec098b2eb121991f0768fba0f8096ab7f9c68bfe42bfe7308a0a72cd89ab24",
+  "revisions.txt": "2c397ff4e606ccc2ada0bfa39a7a6c062bbe101774370e3cf009fd251dd57852",
+  "snapshot.py": "f35df1d6c69e1e70d047a57c2009068077e7ea80333606780a7b41eba4cbff0e",
+  "store/store.py": "65a371e4c193e645090db1e3b2db0aa1ed472bfdbba1ef4f3ddea696d0c5c147",
+  "trial.py": "71df5832e4069739c549a6b07dd447daecb171d1f8b90b9709467fc9fe4ba422",
+  "work.py": "d5a3c951afa544ad9d71f8f748c3a08fb3fc59d9d59f48f6eb25b046bc5ce980"
+}
