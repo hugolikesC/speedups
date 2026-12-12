@@ -1,0 +1,787 @@
+{
+  "direct": {
+    "cases": 1818,
+    "observations": {
+      "owners": {
+        "abandon": {
+          "iterator_dropped": {
+            "evaluator": true,
+            "source": true
+          },
+          "iterator_held": {
+            "evaluator": false,
+            "source": false
+          }
+        },
+        "close": {
+          "iterator_dropped": {
+            "evaluator": true,
+            "source": true
+          },
+          "iterator_held": {
+            "evaluator": true,
+            "source": true
+          }
+        },
+        "exhaust": {
+          "iterator_dropped": {
+            "evaluator": true,
+            "source": true
+          },
+          "iterator_held": {
+            "evaluator": true,
+            "source": true
+          }
+        }
+      },
+      "small_clear": {
+        "after_drop_iterator": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "after_empty": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "at_next_pull": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "capacity": 1,
+        "collected": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "dropped": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "exhausted": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "extra_list_refs": 0,
+        "ids": 2,
+        "same_objects": true
+      },
+      "small_drop": {
+        "after_drop_iterator": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "after_empty": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "at_next_pull": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "capacity": 1,
+        "collected": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "dropped": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "exhausted": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "extra_list_refs": 0,
+        "ids": 2,
+        "same_objects": true
+      },
+      "wide_clear": {
+        "after_drop_iterator": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "after_empty": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "at_next_pull": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "capacity": 16,
+        "collected": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "dropped": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "exhausted": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "extra_list_refs": 0,
+        "ids": 64,
+        "same_objects": true
+      },
+      "wide_drop": {
+        "after_drop_iterator": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "after_empty": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "at_next_pull": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "capacity": 16,
+        "collected": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "dropped": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "exhausted": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "extra_list_refs": 0,
+        "ids": 64,
+        "same_objects": true
+      }
+    }
+  },
+  "lru": {
+    "cases": 1818,
+    "observations": {
+      "owners": {
+        "abandon": {
+          "iterator_dropped": {
+            "evaluator": true,
+            "source": true
+          },
+          "iterator_held": {
+            "evaluator": false,
+            "source": false
+          }
+        },
+        "close": {
+          "iterator_dropped": {
+            "evaluator": true,
+            "source": true
+          },
+          "iterator_held": {
+            "evaluator": true,
+            "source": true
+          }
+        },
+        "exhaust": {
+          "iterator_dropped": {
+            "evaluator": true,
+            "source": true
+          },
+          "iterator_held": {
+            "evaluator": true,
+            "source": true
+          }
+        }
+      },
+      "small_clear": {
+        "after_drop_iterator": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "after_empty": {
+          "distinct": 1,
+          "outside": 0
+        },
+        "at_next_pull": {
+          "distinct": 1,
+          "outside": 0
+        },
+        "capacity": 1,
+        "collected": {
+          "distinct": 1,
+          "outside": 0
+        },
+        "dropped": {
+          "distinct": 1,
+          "outside": 0
+        },
+        "exhausted": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "extra_list_refs": 0,
+        "ids": 2,
+        "same_objects": true
+      },
+      "small_drop": {
+        "after_drop_iterator": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "after_empty": {
+          "distinct": 1,
+          "outside": 0
+        },
+        "at_next_pull": {
+          "distinct": 1,
+          "outside": 0
+        },
+        "capacity": 1,
+        "collected": {
+          "distinct": 1,
+          "outside": 0
+        },
+        "dropped": {
+          "distinct": 1,
+          "outside": 0
+        },
+        "exhausted": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "extra_list_refs": 0,
+        "ids": 2,
+        "same_objects": true
+      },
+      "wide_clear": {
+        "after_drop_iterator": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "after_empty": {
+          "distinct": 16,
+          "outside": 0
+        },
+        "at_next_pull": {
+          "distinct": 16,
+          "outside": 0
+        },
+        "capacity": 16,
+        "collected": {
+          "distinct": 16,
+          "outside": 0
+        },
+        "dropped": {
+          "distinct": 16,
+          "outside": 0
+        },
+        "exhausted": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "extra_list_refs": 0,
+        "ids": 64,
+        "same_objects": true
+      },
+      "wide_drop": {
+        "after_drop_iterator": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "after_empty": {
+          "distinct": 16,
+          "outside": 0
+        },
+        "at_next_pull": {
+          "distinct": 16,
+          "outside": 0
+        },
+        "capacity": 16,
+        "collected": {
+          "distinct": 16,
+          "outside": 0
+        },
+        "dropped": {
+          "distinct": 16,
+          "outside": 0
+        },
+        "exhausted": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "extra_list_refs": 0,
+        "ids": 64,
+        "same_objects": true
+      }
+    }
+  },
+  "ordered": {
+    "cases": 1818,
+    "observations": {
+      "owners": {
+        "abandon": {
+          "iterator_dropped": {
+            "evaluator": true,
+            "source": true
+          },
+          "iterator_held": {
+            "evaluator": false,
+            "source": false
+          }
+        },
+        "close": {
+          "iterator_dropped": {
+            "evaluator": true,
+            "source": true
+          },
+          "iterator_held": {
+            "evaluator": true,
+            "source": true
+          }
+        },
+        "exhaust": {
+          "iterator_dropped": {
+            "evaluator": true,
+            "source": true
+          },
+          "iterator_held": {
+            "evaluator": true,
+            "source": true
+          }
+        }
+      },
+      "small_clear": {
+        "after_drop_iterator": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "after_empty": {
+          "distinct": 1,
+          "outside": 0
+        },
+        "at_next_pull": {
+          "distinct": 1,
+          "outside": 0
+        },
+        "capacity": 1,
+        "collected": {
+          "distinct": 1,
+          "outside": 0
+        },
+        "dropped": {
+          "distinct": 1,
+          "outside": 0
+        },
+        "exhausted": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "extra_list_refs": 1,
+        "ids": 2,
+        "same_objects": true
+      },
+      "small_drop": {
+        "after_drop_iterator": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "after_empty": {
+          "distinct": 1,
+          "outside": 0
+        },
+        "at_next_pull": {
+          "distinct": 2,
+          "outside": 1
+        },
+        "capacity": 1,
+        "collected": {
+          "distinct": 2,
+          "outside": 1
+        },
+        "dropped": {
+          "distinct": 2,
+          "outside": 1
+        },
+        "exhausted": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "extra_list_refs": 1,
+        "ids": 2,
+        "same_objects": true
+      },
+      "wide_clear": {
+        "after_drop_iterator": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "after_empty": {
+          "distinct": 16,
+          "outside": 0
+        },
+        "at_next_pull": {
+          "distinct": 16,
+          "outside": 0
+        },
+        "capacity": 16,
+        "collected": {
+          "distinct": 16,
+          "outside": 0
+        },
+        "dropped": {
+          "distinct": 16,
+          "outside": 0
+        },
+        "exhausted": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "extra_list_refs": 1,
+        "ids": 64,
+        "same_objects": true
+      },
+      "wide_drop": {
+        "after_drop_iterator": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "after_empty": {
+          "distinct": 16,
+          "outside": 0
+        },
+        "at_next_pull": {
+          "distinct": 64,
+          "outside": 48
+        },
+        "capacity": 16,
+        "collected": {
+          "distinct": 64,
+          "outside": 48
+        },
+        "dropped": {
+          "distinct": 64,
+          "outside": 48
+        },
+        "exhausted": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "extra_list_refs": 1,
+        "ids": 64,
+        "same_objects": true
+      }
+    }
+  },
+  "release": {
+    "cases": 1818,
+    "observations": {
+      "owners": {
+        "abandon": {
+          "iterator_dropped": {
+            "evaluator": true,
+            "source": true
+          },
+          "iterator_held": {
+            "evaluator": false,
+            "source": false
+          }
+        },
+        "close": {
+          "iterator_dropped": {
+            "evaluator": true,
+            "source": true
+          },
+          "iterator_held": {
+            "evaluator": true,
+            "source": true
+          }
+        },
+        "exhaust": {
+          "iterator_dropped": {
+            "evaluator": true,
+            "source": true
+          },
+          "iterator_held": {
+            "evaluator": true,
+            "source": true
+          }
+        }
+      },
+      "small_clear": {
+        "after_drop_iterator": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "after_empty": {
+          "distinct": 1,
+          "outside": 0
+        },
+        "at_next_pull": {
+          "distinct": 1,
+          "outside": 0
+        },
+        "capacity": 1,
+        "collected": {
+          "distinct": 1,
+          "outside": 0
+        },
+        "dropped": {
+          "distinct": 1,
+          "outside": 0
+        },
+        "exhausted": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "extra_list_refs": 0,
+        "ids": 2,
+        "same_objects": true
+      },
+      "small_drop": {
+        "after_drop_iterator": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "after_empty": {
+          "distinct": 1,
+          "outside": 0
+        },
+        "at_next_pull": {
+          "distinct": 1,
+          "outside": 0
+        },
+        "capacity": 1,
+        "collected": {
+          "distinct": 1,
+          "outside": 0
+        },
+        "dropped": {
+          "distinct": 1,
+          "outside": 0
+        },
+        "exhausted": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "extra_list_refs": 0,
+        "ids": 2,
+        "same_objects": true
+      },
+      "wide_clear": {
+        "after_drop_iterator": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "after_empty": {
+          "distinct": 16,
+          "outside": 0
+        },
+        "at_next_pull": {
+          "distinct": 16,
+          "outside": 0
+        },
+        "capacity": 16,
+        "collected": {
+          "distinct": 16,
+          "outside": 0
+        },
+        "dropped": {
+          "distinct": 16,
+          "outside": 0
+        },
+        "exhausted": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "extra_list_refs": 0,
+        "ids": 64,
+        "same_objects": true
+      },
+      "wide_drop": {
+        "after_drop_iterator": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "after_empty": {
+          "distinct": 16,
+          "outside": 0
+        },
+        "at_next_pull": {
+          "distinct": 16,
+          "outside": 0
+        },
+        "capacity": 16,
+        "collected": {
+          "distinct": 16,
+          "outside": 0
+        },
+        "dropped": {
+          "distinct": 16,
+          "outside": 0
+        },
+        "exhausted": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "extra_list_refs": 0,
+        "ids": 64,
+        "same_objects": true
+      }
+    }
+  },
+  "scratch": {
+    "cases": 1818,
+    "observations": {
+      "owners": {
+        "abandon": {
+          "iterator_dropped": {
+            "evaluator": true,
+            "source": true
+          },
+          "iterator_held": {
+            "evaluator": false,
+            "source": false
+          }
+        },
+        "close": {
+          "iterator_dropped": {
+            "evaluator": true,
+            "source": true
+          },
+          "iterator_held": {
+            "evaluator": true,
+            "source": true
+          }
+        },
+        "exhaust": {
+          "iterator_dropped": {
+            "evaluator": true,
+            "source": true
+          },
+          "iterator_held": {
+            "evaluator": true,
+            "source": true
+          }
+        }
+      },
+      "small_clear": {
+        "after_drop_iterator": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "after_empty": {
+          "distinct": 1,
+          "outside": 0
+        },
+        "at_next_pull": {
+          "distinct": 1,
+          "outside": 0
+        },
+        "capacity": 1,
+        "collected": {
+          "distinct": 1,
+          "outside": 0
+        },
+        "dropped": {
+          "distinct": 1,
+          "outside": 0
+        },
+        "exhausted": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "extra_list_refs": 1,
+        "ids": 2,
+        "same_objects": true
+      },
+      "small_drop": {
+        "after_drop_iterator": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "after_empty": {
+          "distinct": 1,
+          "outside": 0
+        },
+        "at_next_pull": {
+          "distinct": 2,
+          "outside": 1
+        },
+        "capacity": 1,
+        "collected": {
+          "distinct": 2,
+          "outside": 1
+        },
+        "dropped": {
+          "distinct": 2,
+          "outside": 1
+        },
+        "exhausted": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "extra_list_refs": 1,
+        "ids": 2,
+        "same_objects": true
+      },
+      "wide_clear": {
+        "after_drop_iterator": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "after_empty": {
+          "distinct": 16,
+          "outside": 0
+        },
+        "at_next_pull": {
+          "distinct": 16,
+          "outside": 0
+        },
+        "capacity": 16,
+        "collected": {
+          "distinct": 16,
+          "outside": 0
+        },
+        "dropped": {
+          "distinct": 16,
+          "outside": 0
+        },
+        "exhausted": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "extra_list_refs": 1,
+        "ids": 64,
+        "same_objects": true
+      },
+      "wide_drop": {
+        "after_drop_iterator": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "after_empty": {
+          "distinct": 16,
+          "outside": 0
+        },
+        "at_next_pull": {
+          "distinct": 64,
+          "outside": 48
+        },
+        "capacity": 16,
+        "collected": {
+          "distinct": 64,
+          "outside": 48
+        },
+        "dropped": {
+          "distinct": 64,
+          "outside": 48
+        },
+        "exhausted": {
+          "distinct": 0,
+          "outside": 0
+        },
+        "extra_list_refs": 1,
+        "ids": 64,
+        "same_objects": true
+      }
+    }
+  }
+}
