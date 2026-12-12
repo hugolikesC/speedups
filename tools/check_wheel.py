@@ -184,6 +184,7 @@ def smoke(wheel, version, native):
             destination = Path("rows-build").resolve()
             destination.mkdir()
             library = fastrows.build(destination)
+            rows_binary = library
             writer = fastrows.load(library)(("x",))
             require(writer.encode((1,)) == b'[["x",1]]\n', "fastrows")
             print("Native fastrows passed.")
@@ -197,6 +198,12 @@ def smoke(wheel, version, native):
             require(engine.apply({2: 0}, (3, 1, 3)) == (17, 22, 17), "changed path")
             engine.clear()
             require(engine.apply({}, (3,)) == (17,), "lost current input")
+            if hasattr(s, "prebuilt"):
+                fast_make = s.prebuilt.load_queries(library)
+                with_edits = fast_make((11, 13), 1, lambda q, read, ask: read(0) * read(1))
+                send = s.prebuilt.load_rows(rows_binary)
+                require(send(("x",)).encode(with_edits.apply({0: 3}, (0,))) ==
+                        b'[["x",39]]\n', "prebuilt extensions")
             print("Native fastqueries passed.")
 
 

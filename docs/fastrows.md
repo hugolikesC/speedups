@@ -128,3 +128,10 @@ also timed that earlier library through the explicit helper from a fresh
 process. It won 11 of 12 rounds against the better direct method for 32
 passes on each interpreter and one of 12 for a single pass. The helper
 and direct import used the same prebuilt binary.
+
+A [new comparison in full programs](../benchmarks/pipeline/accelerated/next/transfer/RESULTS.md)
+holds the calculator fixed. Replacing 0.15 with 0.16 cut the sum of
+medians by about 2% on CPython 3.13 and 2.5% on 3.15 in 22 applications.
+The change is larger when measuring just the output step in eight
+prepared project views. Those exports fell from 0.186 to 0.106 ms and
+from 0.179 to 0.105 ms respectively.

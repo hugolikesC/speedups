@@ -284,6 +284,7 @@ def main():
     run("-I", "-S", "-bb", engines + "/audit/check.py", "--reference")
     generated_report(engines, "tables.py", "RESULTS.md")
     generated_report(engines + "/memory", "tables.py", "RESULTS.md")
+    generated_report(engines + "/startup", "tables.py", "RESULTS.md")
     run("-I", "-S", "-bb", engines + "/review/check.py")
     run(records + "/verification/check.py")
     run("-bb", records + "/edits/trial.py", "--audit")
@@ -311,6 +312,7 @@ def main():
     generated_report(fast, "tables.py", "RESULTS.md")
     generated_report(fast, "tables.py", "TRANSFER.md", "--transfer")
     generated_report(fast + "/next", "tables.py", "RESULTS.md")
+    generated_report(fast + "/next/transfer", "tables.py", "RESULTS.md")
     generated_report(fast + "/libraries", "tables.py", "RESULTS.md")
     startup = fast + "/startup"
     generated_report(startup, "trial.py", "RESULTS.md", "--report",
@@ -326,6 +328,8 @@ def main():
             engines + "/py313.json", engines + "/py315.json")
         current = fast + "/next"
         run("-I", "-S", "-bb", current + "/portable/check.py")
+        run("-I", "-S", "-bb", current + "/transfer/driver.py", "--replay",
+            *(f"{current}/transfer/{g}-{v}.json" for g in ("apps", "views") for v in ("313", "315")))
         run("-I", "-S", "-bb", current + "/select_rows.py", "--audit")
         run("-I", "-S", current + "/select_rows.py", "--replay",
             *(current + "/" + f for f in ("development.json", "test-313.json", "test-315.json")))

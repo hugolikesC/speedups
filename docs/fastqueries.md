@@ -58,3 +58,8 @@ The [measured implementation](../benchmarks/requests/native/masked/README.md) co
 The first nonempty request reserves a table for **all possible questions**. It typically takes 40 to 160 bytes per question on the tested 64-bit build, plus stored answers, inputs and up to 8 KiB of timestamps. [Memory traces](../benchmarks/requests/native/memory/RESULTS.md) show what remains after a clear. Consider a direct loop for mostly unused question ranges or inexpensive calculations.
 
 On the [22 most recent streams in the 50-stream trial](../benchmarks/requests/native/RESULTS.md), the sum of complete medians fell from 363.379 to 62.727 ms versus checked Python on CPython 3.13 and from 309.774 to 54.951 ms on 3.15. The simpler C memo won two streams on each version. Application-specific code won all 22. The clock starts with the extension already loaded. The observations are from one arm64 Mac. Linux execution is unverified.
+
+In the [fresh-process basket trial](../benchmarks/requests/native/startup/RESULTS.md),
+the checked native path lost to checked Python for 2, 16 and 256 updates.
+At 4,096 updates it beat checked Python on both versions and lost to
+trusted Python. Each worker loaded a fresh copy of a prebuilt file.
