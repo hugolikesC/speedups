@@ -85,6 +85,7 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 - [Similar repeat rates, opposite results](../benchmarks/confirmation/N/SUMMARY.md)
 - [When a file is cheaper to inspect than to hash](../benchmarks/confirmation/O/SUMMARY.md)
 - [Three ways to map a pure function over a batch](../benchmarks/confirmation/R/SUMMARY.md)
+- [Can a checked writer beat a specialist?](../benchmarks/pipeline/accelerated/SUMMARY.md)
 
 ## Additional workload tests
 
