@@ -20,3 +20,33 @@ read for a request are a subset of the current snapshot. A field read while
 absent is recorded explicitly. A failed validation replaces the old read
 set even when the output stays equal. The measurement includes the cost of
 tracking that history.
+
+## Methods and checks
+
+The coordinator kept all new inputs sealed through the method freeze. The [workload
+digests](workloads.json) include the supplementary source generator.
+The [source manifest](sources.json) fixes the implementations, timing code,
+checkers and eligibility results in the same commit. The original methods
+are pinned to the [previous study](../sources.json).
+
+* [W](W/README.md) indexes fields to find requests affected by an edit.
+* [X](X/README.md) replays an ordered row and repairs changed positions.
+* [Y](Y/README.md) chooses a reuse strategy without keeping a saved panel.
+* [Z](Z/README.md) targets mixtures of recurring and one-off requests.
+
+The [new independent tests](Q/README.md) and [two further regressions](audit/README.md)
+join the original audits and [dashboard test](../check_dashboard.py).
+Only E failed on [3.15](eligibility.json), [3.10](eligibility-310.json) and
+[3.13](eligibility-313.json). The runner restricts all measurements to methods passing every screen on
+all three interpreters. It records the number of evaluations on separate
+instrumented runs. A timing decision may change during instrumentation.
+The [offline cache bound](H/README.md) asks how many calls could be skipped
+with a given capacity if the whole request history were known. It uses
+future information and does not enter the online timing comparison.
+
+~~~sh
+PYTHONHASHSEED=280173 python3 -B benchmarks/changes/retest/benchmark.py --eligibility
+python3 -B benchmarks/changes/retest/Q/check.py
+python3 -B benchmarks/changes/retest/audit/check.py
+python3 -B benchmarks/changes/retest/H/check.py
+~~~
