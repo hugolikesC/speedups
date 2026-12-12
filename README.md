@@ -52,6 +52,10 @@ A [wider comparison](benchmarks/universal/README.md) chose an experimental metho
 
 A [second test with seven fixed methods](benchmarks/confirmation/SUMMARY.md) locked a choice before opening sixteen more batches. Across two seeds on CPython 3.15, the selected method K took 18.30 ms in total. The better direct loop per batch took 30.01 ms and the best single fixed method took 27.49 ms. Picking the best fixed method separately per batch with hindsight took 17.43 ms. [Three Python versions](benchmarks/confirmation/RESULTS.md) show the same tradeoff. [A later audit](benchmarks/confirmation/verification/README.md) found wrong answers with custom list equality and large slowdowns on expensive keys. Use the linked adapter for list subclasses.
 
+## Reuse within complete request lists
+
+[map_batches](docs/batched.md) keeps at most K reusable answers between lists and temporarily holds each distinct answer a list needs. In a [17-ID cycle](benchmarks/batched-cache/cycle/SUMMARY.md) of JSON computations, grouping 64 requests at a time reduced 16.42 ms to 0.76 ms. A seventeenth permanent cache slot took only 0.20 ms. The [broader application test](benchmarks/batched-cache/SUMMARY.md) favored Python's built-in LRU. Use it as the first baseline.
+
 ## Reuse answers after edits
 
 When the set of fields and request IDs is small enough to retain, [map_edits](docs/validated.md) checks just the inputs a request used last time. On a [source-history pair](benchmarks/changes/validated/README.md) the package took 6.60 ms versus 24.63 ms for direct execution and 6.71 ms for a simple validation loop.
