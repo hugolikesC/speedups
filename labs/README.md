@@ -5,6 +5,8 @@ Each folder includes its own implementation, correctness checks, workload genera
 | Lab | What it accelerates | Default run |
 |---|---|---|
 | [clock](clock/README.md) | Repeated modular counter updates and ordered phase schedules | Python, optional C++17 |
+| [delta](delta/README.md) | Exact versioned log updates and binary document patches | Python 3.10+ |
+| [orbits](orbits/README.md) | Iterated integer maps and summaries of packed bit sequences | Python 3.9+ |
 | [tools](tools/README.md) | Parallel function batches with dependency tracking and exact reuse | Python 3.10+ |
 
 From the repository root, run a single experiment or omit its name to run all of them.

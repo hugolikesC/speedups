@@ -7,6 +7,29 @@
       "--python-only"
     ]
   },
+  "delta": {
+    "description": "Exact versioned log updates and binary document patches",
+    "requires": "Python 3.10+",
+    "bench": [
+      "--rounds",
+      "1",
+      "--versions",
+      "32",
+      "--pairs",
+      "5",
+      "--size",
+      "8192"
+    ]
+  },
+  "orbits": {
+    "description": "Iterated integer maps and summaries of packed bit sequences",
+    "requires": "Python 3.9+",
+    "bench": [
+      "--quick",
+      "--repeats",
+      "1"
+    ]
+  },
   "tools": {
     "description": "Parallel function batches with dependency tracking and exact reuse",
     "requires": "Python 3.10+",
