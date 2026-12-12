@@ -14,7 +14,7 @@ dependencies = []
 packages = ["speedups"]
 
 [tool.setuptools.package-data]
-speedups = ["pair.c", "rows.c"]
+speedups = ["pair.c", "rows.c", "queries.c"]
 
 [project.optional-dependencies]
 numpy = ["numpy>=2.0"]

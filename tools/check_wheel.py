@@ -65,8 +65,9 @@ def verify_archive(wheel, root):
 
     src = root / "speedups"
     paths = [*src.rglob("*.py"), src / "pair.c"]
-    if (src / "rows.c").is_file():
-        paths.append(src / "rows.c")
+    for source in ("rows.c", "queries.c"):
+        if (src / source).is_file():
+            paths.append(src / source)
     wanted = {p.relative_to(root).as_posix(): p for p in paths}
     actual = {p for p in files if not p.startswith(info)}
     require(actual == wanted.keys(), f"package file differences {sorted(actual ^ wanted.keys())}")
@@ -122,6 +123,10 @@ def smoke(wheel, version, native):
         source = bundled.joinpath("pair.c").read_bytes()
         require(source == archive.read("speedups/pair.c"), "wrong pair.c resource")
         fast = "speedups/fastrows.py" in archive.namelist()
+        queries = "speedups/fastqueries.py" in archive.namelist()
+        if queries:
+            contents = bundled.joinpath("queries.c").read_bytes()
+            require(contents == archive.read("speedups/queries.c"), "wrong queries.c resource")
         if fast:
             rows = bundled.joinpath("rows.c").read_bytes()
             require(rows == archive.read("speedups/rows.c"), "wrong rows.c resource")
@@ -182,6 +187,17 @@ def smoke(wheel, version, native):
             writer = fastrows.load(library)(("x",))
             require(writer.encode((1,)) == b'[["x",1]]\n', "fastrows")
             print("Native fastrows passed.")
+        if queries:
+            from speedups import fastqueries
+
+            library = fastqueries.build("query-build")
+            make = fastqueries.load(library)
+            engine = make((17, 22, 1), 4, lambda q, read, ask: read(q) if q < 3 else ask(ask(2)))
+            require(engine.apply({}, (3,)) == (22,), "initial selection")
+            require(engine.apply({2: 0}, (3, 1, 3)) == (17, 22, 17), "changed path")
+            engine.clear()
+            require(engine.apply({}, (3,)) == (17,), "lost current input")
+            print("Native fastqueries passed.")
 
 
 def main():

@@ -19,15 +19,15 @@ and the static project fields in `pyproject.toml`.
   SHA-256 and byte length of every file except RECORD itself, whose own
   digest and size must be empty.
 * Compare the archive payload byte for byte with the package's Python
-  files, `pair.c` and `rows.c` when present.
+  files and bundled `pair.c`, `rows.c` and `queries.c` when present.
 * Start a fresh isolated interpreter in temporary storage. Import every
   package module directly from the copied wheel and check its ZIP origin.
   Exercise examples including both graph interfaces, JSON writers, range
   queries, batch reuse and the built-in byte counter.
 
 For an additional native smoke check on macOS or Linux, use a local C11
-compiler named `cc`. The JSON extension also needs a supported CPython
-interpreter and its development headers. On macOS install the command
+compiler named `cc`. The JSON and query extensions also need a supported
+CPython interpreter and its development headers. On macOS install the command
 line tools before running the check.
 
 ```sh
@@ -37,6 +37,8 @@ python3 -I -B -S tools/check_wheel.py --native "$wheel"
 This builds the bundled byte counter from the wheel resource and checks
 buffers, prefixes and a file against built-in counts. Wheels with
 `speedups.fastrows` also build the JSON writer in a fresh directory and
-encode a row through the loaded extension. These checks exercise the
+encode a row through the loaded extension. With `speedups.fastqueries`,
+the checker builds a third library and switches the active dependency
+before clearing and reloading answers. These checks exercise the
 current machine only. Archive consistency alone cannot establish who
 built a wheel or whether its code is safe to execute.

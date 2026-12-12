@@ -10,6 +10,10 @@ Across the most recent 22 known streams the checked native engine took 62.727 ms
 
 The entire gain cannot be attributed to tracking dependencies. Against a checked C memo that discards everything on a real change, tracking won 20 of the 22 streams on both versions. It avoided 265,377 calls to the underlying calculation. Some older programs benefited less. And the custom code using application knowledge was faster on every stream with such a comparison, including all 22 in the new group.
 
+## Memory and release
+
+The [allocation comparison](memory/RESULTS.md) found that a table for 8,192 possible questions and 4,096 inputs retained 1,352,088 traced bytes on CPython 3.13 after answering just 32 roots with borrowed values. The direct C memo retained 172,360 and Python retained 684,901. Calling clear reduced the masked engine to 33,176 bytes while keeping the current inputs. This measurement excludes untracked storage and uses a separate synthetic workload.
+
 ## Repeat the checks
 
 Run these from this directory using Python 3.10+. The first command rebuilds reference answers, checks source fingerprints and verifies the timing records without native code. The second produces the report.

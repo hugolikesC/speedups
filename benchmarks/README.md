@@ -7,6 +7,10 @@ For a saved check under `batched-cache` or `changes` that pins the original pack
 | Workload | Command | Recorded data |
 |---|---|---|
 | Compare eager and deferred imports | `python3 -B benchmarks/imports/trial.py --report benchmarks/imports/py313.json benchmarks/imports/py315.json` | [Fresh Python processes](imports/RESULTS.md) |
+| Encode fixed labels after changing the C writer | `python3 -B benchmarks/pipeline/accelerated/next/tables.py` | [44 new streams](pipeline/accelerated/next/README.md) |
+| Produce exactly the same bytes with two external libraries | `python3 -B benchmarks/pipeline/accelerated/libraries/tables.py` | [Compatible streams and exclusions](pipeline/accelerated/libraries/RESULTS.md) |
+| Compare native calculation engines | `python3 -B benchmarks/requests/native/tables.py` | [50 streams](requests/native/README.md) and [traced memory](requests/native/memory/RESULTS.md) |
+| Check stronger Python query controls | `python3 -B benchmarks/requests/transfer/tables.py` | [Controls and specialists](requests/transfer/RESULTS.md) |
 | Evaluate nested questions as inputs change | `python3 -B benchmarks/requests/tables.py` | [Six families](requests/README.md) |
 | Check the native writer against application specialists | `python3 -B benchmarks/pipeline/accelerated/tables.py` | [44 new streams](pipeline/accelerated/RESULTS.md) · [Fresh processes](pipeline/accelerated/startup/RESULTS.md) |
 | Format complete reports after calculations | `python3 -B benchmarks/pipeline/tables.py --replay` | [Eleven applications](pipeline/README.md) · [Package](pipeline/package/RESULTS.md) |

@@ -5,6 +5,9 @@ depends on values discovered along the way. Supply a function that computes
 one answer. The engine tracks the inputs it uses, including those used by
 other questions it asks.
 
+The [optional native engine](fastqueries.md) can run the same checked
+calculation with an explicit local build.
+
 Here two suppliers start at the same price. Changing the chosen supplier
 still changes which price the quote depends on.
 
