@@ -286,6 +286,7 @@ def main():
     startup = fast + "/startup"
     generated_report(startup, "trial.py", "RESULTS.md", "--report",
                      startup + "/py313.json", startup + "/py315.json")
+    generated_report(startup, "package.py", "PACKAGE.md", "--report")
     if (args.native and sys.implementation.name == "cpython"
             and sys.platform in ("darwin", "linux")
             and sysconfig.get_config_var("Py_GIL_DISABLED") not in (1, "1")):

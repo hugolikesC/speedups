@@ -8,6 +8,10 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 
 [The short answer](reports/universal.md) explains why no method can beat every correct program on every input. The [broader trial](benchmarks/universal/README.md) tests how often one automatic policy helps on unfamiliar workloads.
 
+## Speed up short programs
+
+The package [loads each tool on first use](docs/imports.md). A fresh Python process exporting four dashboards took about 45 ms with this change, down from about 90 ms with eager imports on CPython 3.13 and 3.15. The [six-way comparison](benchmarks/pipeline/accelerated/startup/PACKAGE.md) includes reading the prepared input and writing 233,585 bytes. The faster direct script still beat the checked Python path on a single pass in both versions.
+
 ## Choose by workload
 
 | Workload | Start here | When to skip it |

@@ -105,3 +105,9 @@ with the extension already loaded. The [process test](../benchmarks/pipeline/acc
 includes a direct import of a prebuilt extension. It does not include the
 Python helper's path handling. Keep compilation outside the request path and
 measure startup on the machine you plan to use.
+
+The [six-way process comparison](../benchmarks/pipeline/accelerated/startup/PACKAGE.md)
+also times the explicit helper from a fresh process. It wins 11 of 12
+rounds against the better direct method for 32 passes on each interpreter
+and one of 12 for a single pass. It uses the same prebuilt binary for
+the direct import and helper paths.

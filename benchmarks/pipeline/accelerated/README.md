@@ -14,6 +14,8 @@ The new trials measure the writer alone. The [earlier applications](../README.md
 
 A separate [fresh-process test](startup/PLAN.md) includes interpreter startup, imports, reading the prepared file, writing every byte to a regular file and shutting down. It uses direct import of the prebuilt extension. A single export won five of eight rounds on each interpreter. Thirty-two consecutive exports won all eight on each. The same four histories are reused on each pass. No speed claim here includes building the extension for each request.
 
+The [original startup recording](startup/RESULTS.md) used the package's earlier eager imports. The initializer is [preserved here](../../imports/eager.py). Use commit `7e662046378221b46f9f9d6d8a91b28c13257fb9` for the same Python sources. A [new six-way trial](startup/PACKAGE.md) compares both package initializers in matched rounds, adds the explicit native loader and keeps both direct controls. From this directory run `python3 -B startup/package.py --report` to verify it or `python3 -B startup/package.py --out my-processes.json` for new data on the tested source revision.
+
 ## Reproduce
 
 Run the following in this directory. Python 3.10+ can verify results offline without a compiler.
