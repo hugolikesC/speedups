@@ -1,6 +1,6 @@
 # Which speedups would we use again?
 
-The largest practical gain came from reusing earlier work. How much that saves depends on what the program already remembers. These local comparisons hold the answers fixed.
+Our strongest practical gains came from reusing earlier work. How much that saves depends on what the program already remembers. These local comparisons hold the answers fixed.
 
 ## Start with a complete workflow
 
@@ -8,13 +8,13 @@ A [Git history scan](../labs/history/SUMMARY.md) produced Python outlines for 6,
 
 That is 13.88× over the rebuild and 1.39× over ordinary reuse. How much came from processing fewer paths? In a [second comparison](../labs/history/strong/README.md) both plans reused answers and launched the same three Git processes. Reading changes won by 1.095× on this history and 1.022× on an earlier one. A result that depends on imports, neighboring files or a path needs a more complete key.
 
-On [16 newer revisions](restarts.md), reuse across separate Python processes gave 5.06× for outlines.
+On [16 newer revisions](restarts.md), reuse across independent Python processes gave 5.06× for Python outlines.
 
 ## Make an exact calculation cheaper
 
 The [search planner](planning.md) considers eight ways to order 338 files. It returns both a fixed order and a distribution over orders. Integer comparisons preserve the ordering of rational events without repeatedly reducing fractions. On Python 3.15, preparing both outputs fell from 12.42 ms to 1.62 ms. That 7.67× gain covers planning. File reads cost extra. All six test inputs improved across three Python versions, with ratios from 4.31× to 9.23×.
 
-A more specialized [arithmetic test](../labs/arithmetic/TRANSFER_SUMMARY.md) often settles a rounding decision by examining just the low bits. With varying 4,096-bit operands, the gain over direct arithmetic was 57.3× for prepared pairs and 9.30× when generating fresh inputs. Direct arithmetic won at 64 bits. The rule answers one yes-or-no question about a product.
+A [low-bit test](../labs/arithmetic/TRANSFER_SUMMARY.md) answers a yes-or-no question about a product. With a tiny threshold of 2^47 + 39 and batches of eight varying 4,096-bit pairs, the CPU gain was 57.3× over direct arithmetic and 9.30× including input generation. A middle threshold gave about 2× for prepared pairs. Direct arithmetic won at 64 bits.
 
 ## Keep just enough state
 

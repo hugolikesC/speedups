@@ -2,7 +2,7 @@
 
 Imagine a local code browser that lists all top-level functions and classes in each revision. It gets one new commit, produces a complete list and exits. Tomorrow it starts from scratch. A previously [measured shortcut](../labs/history/SUMMARY.md) let the browser see the entire history at once. How much of the benefit survives when it has to answer before the next commit arrives?
 
-We [fixed a new test](../labs/history/restart/PLAN.md) on 16 later revisions of this repository. The first contained 775 Python files. Subsequent commits added 92 and changed the contents of nine existing paths. Across all revisions there were 13,254 path appearances and 876 distinct file contents. No Python path disappeared. This is a favorable workload for reuse.
+We [fixed a new test](../labs/history/restart/PLAN.md) on 16 later revisions of this repository. The earliest contained 775 Python files. Later commits made 92 additions and nine content edits to existing paths. Across all revisions there were 13,254 path appearances and 876 distinct file contents. No Python path disappeared. This is a favorable workload for reuse.
 
 ## What crosses the process boundary?
 

@@ -6,6 +6,9 @@ can exit between commits. A copy or rename can share an existing result.
 The [measurements](RESULTS.md) cover both individual requests and the
 case where the entire sequence is available together.
 
+A [follow-up comparison](transfer/README.md) applies the same scans to
+the release histories of Requests, Flask and pytest.
+
 ## Run on your own checkout
 
 Run from the top level of this project with Python 3.10+ and a recent

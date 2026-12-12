@@ -96,6 +96,8 @@ def main():
         print("Git unavailable, skipping the temporary repository fixture", flush=True)
     run(restart + "/report.py", "--check")
     generated_report(restart, "report.py", "RESULTS.md")
+    run(restart + "/transfer/tables.py", "--check")
+    generated_report(restart + "/transfer", "tables.py", "RESULTS.md")
     run("labs/validation/transfer.py", "--check")
     run("labs/validation/hybrid.py", "--check")
     run("labs/validation/next.py", "--check")

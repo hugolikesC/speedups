@@ -102,6 +102,8 @@ A [scan of 16 Git revisions](labs/history/SUMMARY.md) produced 6,454 Python file
 
 If commits arrive one at a time, the [command-line tool](labs/history/restart/README.md) remembers just the last revision. On [16 later revisions](reports/restarts.md), running a fresh Python process each time took 13.585 s for full outlines and 2.687 s with reuse, including the first fill, all cache reads and writes, and JSON output. With all revisions available together the same answers took 0.959 s. The [tables](labs/history/restart/RESULTS.md) also cover a cheaper check that benefited less from the saved state.
 
+On [three other projects](reports/release-windows.md), keeping the previous results sped up the same outline job by 1.29× on Requests, 1.51× on Flask and 2.68× on pytest. All 18 measured rounds favored reuse. For cheap byte and line counts on Requests, [1.9 ms of extra delay per handoff](labs/history/restart/transfer/RESULTS.md) would erase the median gain.
+
 ## Use a known list to avoid evicting the next answer
 
 When a [dashboard with 18 trays](reports/lookahead.md) had room for 16 answers, looking ahead cut calls from 844 to 206. The same replay took 1.52 ms against 5.17 ms for ordinary eviction and 3.23 ms for direct computation. Across the entire mixed suite, direct evaluation was faster. The [pointwise guarantee](benchmarks/changes/retest/window/README.md) covers evaluations at equal capacity. Planning also costs time.
