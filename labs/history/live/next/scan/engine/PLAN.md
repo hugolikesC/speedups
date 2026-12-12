@@ -1,0 +1,7 @@
+# Does a faster byte counter shorten the whole Git session?
+
+Compare two built-in counts with two C builds through the same Python wrapper. One build requests portable C, leaving compiler vectorization enabled. The other uses explicit NEON on compatible ARM targets. The host compiler may generate equally good machine code from either. Let the observations decide.
+
+Test the familiar 1 GiB generated transfer and the sixteen earlier speedups commits. Keep the latter as a check on the cost of loading a library to read mostly small files. Compare the original memory plan, verified Python chunks, portable and default builds. All return the same complete sorted array for each revision, one request at a time. The memory plan trusts Git's IDs. The chunk plans all verify each received object.
+
+The primary measurement is whole-session wall time from launching the worker to collecting the exit status. Count library loading, startup, full outputs and shutdown. Build the libraries once outside the clock and record compilation separately. Exclude one warm pass and keep eight counterbalanced rounds using the prior four-method schedule. Use CPython 3.13 and 3.15 on the same host. Recheck all bytes by full recomputation and all work against independent counts. Compare the fastest whole-process and native alternatives, including losses. These histories are familiar. This is a test of how much of an isolated improvement survives integration.

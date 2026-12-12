@@ -1,0 +1,14 @@
+{
+  "../sequence_trials.py": "24929cf8f8851cfe392358b8902207fd6fa819191450522f7fe36bbfe3e3df06",
+  "A/candidate.py": "b51bee0f5b6cfc8b8491679a4565486f02ba1fb95dc9cb68aade0187f7103f0c",
+  "B/candidate.py": "bb0adcef181cb1042af762763de2acd78474f3da4c73b0cb90c54793031a2369",
+  "C/candidate.py": "e3e8140ddc71fe1ede3cb9e7c79d7683efd1c6bcdc58904eddf0da41ba962d1e",
+  "D/candidate.py": "afa284222140f799a29830c0e0779279ec6526e57c35f5ded917c4af320db71d",
+  "E/candidate.py": "ee0e60ba2002bcc3012ba936389461edd5d77c37fc1f6b8e0ccfd9781b86729d",
+  "F/candidate.py": "e6f93698aeae15142d8c6dabf217e54de3a1c1ea7832a2b045819822f34bcd05",
+  "G/audit.py": "7666e08c824e46352b089caebf9f7624e0132eb9ce866a1d3282965b876cd0ed",
+  "H/audit.py": "f65cdea5c237acc5b1754231fea1b00837ccade8a243f4d0921cf93522aa2e34",
+  "PLAN.md": "1a25fe1ec46d846219ed2b51573b0c812f82f5f33a45fa61a7252c98f130676c",
+  "compare.py": "450b49599efcf4d26d16036959635bef4561deb4e4f170aa7be41e56ee8efd26",
+  "direct.py": "526d4ba99ffb93291e0b2a292264422939e38511da9c9081caf61bd0320dcfb6"
+}
