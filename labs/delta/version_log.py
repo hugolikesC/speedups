@@ -41,12 +41,17 @@ def _validate(value, active: set[int]) -> None:
     active.remove(marker)
 
 
-def _line(value: dict) -> bytes:
+def _line(value: dict, *, from_json: bool = False) -> bytes:
     if type(value) is not dict:
         raise TypeError("Log entries must be JSON objects")
-    _validate(value, set())
-    text = json.dumps(value, ensure_ascii=False, allow_nan=False,
-                      separators=(",", ":"))
+    try:
+        # json.loads already produced only JSON types with string keys.
+        if not from_json:
+            _validate(value, set())
+        text = json.dumps(value, ensure_ascii=False, allow_nan=False,
+                          separators=(",", ":"))
+    except RecursionError as exc:
+        raise ValueError("JSON nesting limit exceeded") from exc
     return (text + "\n").encode("utf-8")
 
 
@@ -144,15 +149,24 @@ def common(a: Cursor, b: Cursor) -> int:
     k = shared(a, b)
     if k == n or a.prefix(k + 1)._line != b.prefix(k + 1)._line:
         return k
-    # A copied branch can have a long run of equal entries. Walk back
-    # once, recording every mismatch. The last seen is the earliest.
-    a, b = a.prefix(n), b.prefix(n)
-    first = n
-    while a._count > k + 1:
-        if a._line != b._line:
-            first = a._count - 1
-        a, b = a._parent, b._parent
-    return first
+    # Seek the end of each block and compare backwards. An early
+    # mismatch in an independently rebuilt history need not force a
+    # walk over its entire tail. A block pays for both depth lookups.
+    start = k + 1
+    step = max(8, max(len(a), len(b)).bit_length())
+    while start < n:
+        end = min(n, start + step)
+        left, right = a.prefix(end), b.prefix(end)
+        first = end
+        while left._count > start:
+            if left._line != right._line:
+                first = left._count - 1
+            left, right = left._parent, right._parent
+        if first < end:
+            return first
+        start = end
+        step *= 2
+    return n
 
 
 def equal(a: Cursor, b: Cursor) -> bool:
@@ -170,6 +184,10 @@ def equal(a: Cursor, b: Cursor) -> bool:
 
 def diff(base: Cursor, target: Cursor) -> bytes:
     """Encode an append, a truncation, or a change to another branch."""
+    if target._parent is base:
+        return _HEADER.pack(_MAGIC, len(base), base._digest, target._digest) + target._line
+    if target is base:
+        return _HEADER.pack(_MAGIC, len(base), base._digest, base._digest)
     k = common(base, target)
     header = _HEADER.pack(_MAGIC, k, base._digest, target._digest)
     lines = target._tail(k)
@@ -184,7 +202,7 @@ def _extend_lines(node: Cursor, data: bytes, start: int) -> Cursor:
             raise ValueError("Unterminated JSON line")
         line = data[start:end + 1]
         try:
-            rebuilt = _line(json.loads(line))
+            rebuilt = _line(json.loads(line.decode("utf-8")), from_json=True)
         except (TypeError, ValueError, RecursionError) as exc:
             raise ValueError("Invalid JSON log entry") from exc
         if rebuilt != line:
@@ -201,15 +219,27 @@ def load(data: bytes) -> Cursor:
     return _extend_lines(ROOT, data, 0)
 
 
-def restore(base: Cursor, patch: bytes, max_bytes: int | None = None) -> Cursor:
-    """Verify base, size, complete new records and resulting content ID."""
+def _header(patch: bytes) -> tuple[int, bytes, bytes]:
     if type(patch) is not bytes:
         raise TypeError("Expected a byte delta")
     if len(patch) < _HEADER.size:
         raise ValueError("Truncated log delta")
     magic, keep, before, after = _HEADER.unpack_from(patch)
-    if magic != _MAGIC or before != base._digest:
-        raise ValueError("Incorrect format or base log")
+    if magic != _MAGIC:
+        raise ValueError("Unknown log format")
+    return keep, before, after
+
+
+def restore(base: Cursor, patch: bytes, max_bytes: int | None = None) -> Cursor:
+    """Verify base, size, complete new records and resulting content ID."""
+    keep, before, after = _header(patch)
+    if before != base._digest:
+        raise ValueError("Incorrect base log")
+    return _apply(base, patch, keep, after, max_bytes)
+
+
+def _apply(base: Cursor, patch: bytes, keep: int, after: bytes,
+           max_bytes: int | None) -> Cursor:
     node = base.prefix(keep)
     if max_bytes is not None:
         if type(max_bytes) is not int or max_bytes < 0:
@@ -220,3 +250,38 @@ def restore(base: Cursor, patch: bytes, max_bytes: int | None = None) -> Cursor:
     if node._digest != after:
         raise ValueError("Log delta failed its integrity check")
     return node
+
+
+class Archive:
+    """Receiver retaining named revisions for future branch updates.
+
+    Retain one cursor per distinct encoded version. Explicitly discard
+    obsolete bases when no pending patch depends on them.
+    """
+
+    def __init__(self, base: Cursor = ROOT):
+        self._known = {base._digest: base}
+
+    def __len__(self) -> int:
+        return len(self._known)
+
+    def add(self, cursor: Cursor) -> Cursor:
+        """Return the canonical stored cursor, checking duplicate content."""
+        other = self._known.setdefault(cursor._digest, cursor)
+        if other is not cursor and not equal(other, cursor):
+            raise ValueError("Ambiguous log digest")
+        return other
+
+    def discard(self, cursor: Cursor) -> None:
+        other = self._known.get(cursor._digest)
+        if other is not None and equal(other, cursor):
+            del self._known[cursor._digest]
+
+    def apply(self, patch: bytes, max_bytes: int | None = None) -> Cursor:
+        """Find the parent from the frame. Only commit a validated version."""
+        keep, before, after = _header(patch)
+        base = self._known.get(before)
+        if base is None:
+            raise ValueError("Missing base log")
+        node = _apply(base, patch, keep, after, max_bytes)
+        return self.add(node)

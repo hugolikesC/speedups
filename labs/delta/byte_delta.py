@@ -8,13 +8,14 @@ The wire format uses big-endian integers. Header fields in order are
 four magic/version bytes, a one-byte mode, two uint32 lengths (base and
 target), and the first 16 bytes of each document's SHA-256 digest in the
 same order. A uint32 CRC-32 of the header followed by the body sits
-between them. These checks detect accidental damage, not forgery.
+between them. These checks detect accidental damage. They do not authenticate the sender.
 
 Mode 0 stores the literal target. Mode 1 stores a strictly smaller body.
 Each uint32 command has a nonzero length in its lower 31 bits. A clear
 top bit appends that many literal bytes from the patch. A set top bit
 appends a range from the base, with its uint32 offset following the
-command. The entire body must be consumed. Decoding never executes code.
+command. Copies must be at least 16 bytes and adjacent literals are
+invalid. The entire body must be consumed.
 """
 
 from __future__ import annotations
@@ -45,11 +46,15 @@ class DeltaError(ValueError):
     """Invalid, damaged, oversized or incompatible byte delta."""
 
 
-def _document(data: bytes, name: str) -> None:
+def _document(data: bytes, name: str) -> bytes:
     if not isinstance(data, bytes):
         raise TypeError(f"{name} must be bytes")
+    # Subclasses may redefine equality, length, indexing and slicing.
+    if type(data) is not bytes:
+        data = memoryview(data).tobytes()
     if len(data) > _MAX_DOCUMENT:
         raise ValueError(f"{name} exceeds the format limit")
+    return data
 
 
 def _digest(data: bytes) -> bytes:
@@ -65,13 +70,17 @@ def _forward(base: bytes, i: int, target: memoryview, j: int, limit: int) -> int
     left, right = 1, min(limit, 128)
     while right < limit and base.startswith(target[j+left:j+right], i+left):
         left, right = right, min(limit, right * 2)
-    while right > left + 1:
+    while right > left + 96:
         mid = (left + right) // 2
         if base.startswith(target[j+left:j+mid], i+left):
             left = mid
         else:
             right = mid
-    return left
+    # The most significant differing bit gives the first changed byte
+    # without a Python loop over this short final interval.
+    diff = (int.from_bytes(base[i+left:i+right], "big")
+            ^ int.from_bytes(target[j+left:j+right], "big"))
+    return right - (diff.bit_length()+7)//8
 
 
 def _backward(base: bytes, i: int, target: memoryview, j: int, limit: int) -> int:
@@ -83,22 +92,23 @@ def _backward(base: bytes, i: int, target: memoryview, j: int, limit: int) -> in
     left, right = 1, min(limit, 128)
     while right < limit and base.endswith(target[j-right:j-left], 0, i-left):
         left, right = right, min(limit, right * 2)
-    while right > left + 1:
+    while right > left + 96:
         mid = (left + right) // 2
         if base.endswith(target[j-mid:j-left], 0, i-left):
             left = mid
         else:
             right = mid
-    return left
+    diff = (int.from_bytes(base[i-right:i-left], "little")
+            ^ int.from_bytes(target[j-right:j-left], "little"))
+    return right - (diff.bit_length()+7)//8
 
 
 def _nearby(base: bytes, expected: int, target: bytes, pos: int, end: int):
-    """Try long seeds first to disambiguate repeated lines and headers."""
-    short = None
-    for skip in (0, 32, 128, 512, 2048, 8192):
+    """Prefer early seeds, then use a longer probe to distinguish repeated lines."""
+    for skip in (1, 0, 4, 16, 32, 128, 384):
         j = pos + skip
         if j + _ANCHOR > end:
-            break
+            continue
         probe = target[j:min(end, j+160)]
         guess = expected + skip
         if base.startswith(probe, guess):
@@ -108,17 +118,17 @@ def _nearby(base: bytes, expected: int, target: bytes, pos: int, end: int):
         i = base.find(probe, low, high+len(probe))
         if i >= 0:
             return i, j
-        if short is None and len(probe) > _ANCHOR:
+        if len(probe) > _ANCHOR:
             small = probe[:_ANCHOR]
             if base.startswith(small, guess):
-                short = (guess, j)
-            else:
-                i = base.find(small, low, high+_ANCHOR)
-                if i >= 0:
-                    short = (i, j)
-        if short is not None and skip >= 128:
-            break
-    return short
+                return guess, j
+            i = base.find(small, guess, high+_ANCHOR)
+            if i >= 0:
+                return i, j
+            i = base.rfind(small, low, guess+_ANCHOR)
+            if i >= 0:
+                return i, j
+    return None
 
 
 def _positions(data: bytes, start: int, end: int, stride: int, marker: bytes):
@@ -178,14 +188,14 @@ class DeltaIndex:
     __slots__ = ("_base", "_base_hash", "_anchors", "_stride", "_marker")
 
     def __init__(self, base: bytes):
-        _document(base, "base")
+        base = _document(base, "base")
         self._base = base
         self._base_hash = _digest(base)
         self._anchors = None
         self._stride = max(_STRIDE, (len(base) + _MAX_BLOCKS - 1) // _MAX_BLOCKS)
         self._marker = b"\n"
 
-    def _global(self, target: bytes, start: int, end: int):
+    def _global(self, target: bytes, start: int, end: int, expected: int):
         if self._anchors is None:
             sample = self._base[:8192]
             # Prefer the newline in ordinary text. In single-line text or
@@ -197,6 +207,11 @@ class DeltaIndex:
             for i in _positions(self._base, 0, len(self._base), self._stride, self._marker):
                 anchors.setdefault(self._base[i:i+_ANCHOR], i)
             self._anchors = anchors
+        for j in (start, start + (-expected % self._stride)):
+            if j + _ANCHOR <= end:
+                i = self._anchors.get(target[j:j+_ANCHOR])
+                if i is not None:
+                    return i, j
         for j in _positions(target, start, end, self._stride, self._marker):
             i = self._anchors.get(target[j:j+_ANCHOR])
             if i is not None:
@@ -209,8 +224,6 @@ class DeltaIndex:
         limit = min(len(base), size)
         if limit < _MIN_COPY:
             return _LITERAL, target
-        if base == target:
-            return _DELTA, _PAIR.pack(_COPY | size, 0)
         view = memoryview(target)
         prefix = _forward(base, 0, view, 0, limit)
         if prefix < _MIN_COPY:
@@ -223,23 +236,34 @@ class DeltaIndex:
         if prefix:
             body.write(_PAIR.pack(_COPY | prefix, 0))
         pos = expected = prefix
+        gap = step = length = 0
         while end - pos >= _ANCHOR:
-            found = _nearby(base, expected, target, pos, end)
-            if found is None:
-                found = self._global(target, pos, end)
+            # Regularly spaced changes in records often repeat the last
+            # literal and copy lengths. Every proposed copy is compared.
+            i, j = expected + step, pos + gap
+            if (length and j+length < end and 0 <= i and i+length < len(base)
+                    and base[i+length] != target[j+length]
+                    and (not gap or not i or base[i-1] != target[j-1])
+                    and base.startswith(view[j:j+length], i)):
+                left, offset = j, i
+            else:
+                found = _nearby(base, expected, target, pos, end)
                 if found is None:
-                    break
-            i, j = found
-            back = _backward(base, i, view, j, min(i, j-pos))
-            ahead = _forward(base, i+_ANCHOR, view, j+_ANCHOR,
-                             min(len(base)-i, end-j) - _ANCHOR)
-            left = j - back
-            if left > pos:
-                body.write(_WORD.pack(left-pos))
+                    found = self._global(target, pos, end, expected)
+                    if found is None:
+                        break
+                i, j = found
+                back = _backward(base, i, view, j, min(i, j-pos))
+                ahead = _forward(base, i+_ANCHOR, view, j+_ANCHOR,
+                                 min(len(base)-i, end-j) - _ANCHOR)
+                left, offset = j-back, i-back
+                gap, step = left-pos, offset-expected
+                length = back + _ANCHOR + ahead
+            if gap:
+                body.write(_WORD.pack(gap))
                 body.write(view[pos:left])
-            length = back + _ANCHOR + ahead
-            body.write(_PAIR.pack(_COPY | length, i-back))
-            expected, pos = i + _ANCHOR + ahead, j + _ANCHOR + ahead
+            body.write(_PAIR.pack(_COPY | length, offset))
+            expected, pos = offset+length, left+length
         if not suffix and not body.tell():
             return _LITERAL, target
         if end > pos:
@@ -253,9 +277,13 @@ class DeltaIndex:
 
     def encode(self, target: bytes) -> bytes:
         """Return a self-contained patch relative to this exact base."""
-        _document(target, "target")
-        mode, body = self._body(target)
-        target_hash = self._base_hash if target is self._base else _digest(target)
+        target = _document(target, "target")
+        if target == self._base and len(target) >= _MIN_COPY:
+            mode, body = _DELTA, _PAIR.pack(_COPY | len(target), 0)
+            target_hash = self._base_hash
+        else:
+            mode, body = self._body(target)
+            target_hash = _digest(target)
         head = _HEADER.pack(_MAGIC, mode, len(self._base), len(target),
                             self._base_hash, target_hash)
         check = _WORD.pack(crc32(body, crc32(head)))
@@ -269,6 +297,8 @@ class DeltaIndex:
             raise ValueError("max_output_size must be nonnegative")
         if not isinstance(patch, bytes):
             raise TypeError("patch must be bytes")
+        if type(patch) is not bytes:
+            patch = memoryview(patch).tobytes()
         if len(patch) < _START:
             raise DeltaError("truncated header")
         magic, mode, base_size, size, base_hash, target_hash = _HEADER.unpack_from(patch)
@@ -284,6 +314,10 @@ class DeltaIndex:
         check = _WORD.unpack_from(patch, _HEADER.size)[0]
         if crc32(body, crc32(patch[:_HEADER.size])) != check:
             raise DeltaError("patch checksum mismatch")
+        if (mode == _DELTA and size == base_size and size >= _MIN_COPY
+                and target_hash == base_hash and len(body) == 8
+                and _PAIR.unpack_from(body) == (_COPY | size, 0)):
+            return self._base
         result = bytes(body) if mode == _LITERAL else _restore(self._base, body, size)
         if _digest(result) != target_hash:
             raise DeltaError("output checksum mismatch")

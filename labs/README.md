@@ -15,12 +15,14 @@ Each folder includes its own implementation, correctness checks, workload genera
 | [documents](documents/README.md) | Reusing computations across edited UTF-8 files | Python 3.10+ with SQLite |
 | [evaluation](evaluation/README.md) | Incremental scores, ranked measures and text comparisons | Python 3.10+ |
 | [grammar](grammar/README.md) | Lossless compression, indexed reads and search over repeated byte records | Python 3.10+ |
+| [image_windows](image_windows/README.md) | Sliding rectangular minimum and maximum on images and grids | Python 3.9+, optional C99 |
 | [means](means/README.md) | Memory-constrained arithmetic–geometric mean with resumption | 64-bit POSIX, Python 3.9+, C11 and GMP 6.2+ |
 | [orbits](orbits/README.md) | Iterated integer maps and summaries of packed bit sequences | Python 3.9+ |
 | [records](records/README.md) | Searching, hashing and storing records with shared prefixes | Python 3.10+ |
 | [retrieval](retrieval/README.md) | Local BM25 text search with exact ranking and score checks | Python 3.10+, optional C++ |
 | [scheduling](scheduling/README.md) | Offline packing, quota-aware scheduling and result recovery | Python 3.10+ |
 | [structured](structured/README.md) | Lossless JSON compaction and selective table reads | Python 3.10+ |
+| [tape](tape/README.md) | Fast-forwarding deterministic binary read/write programs | Python 3.10+ and C++17 with 128-bit integers |
 | [tools](tools/README.md) | Parallel function batches with dependency tracking and exact reuse | Python 3.10+ |
 | [validation](validation/README.md) | Reuse validation work on repeated JSON records and sliding arrays | Python 3.10+ |
 | [vectors](vectors/README.md) | Exact ordered top-k search on dense, sparse and integer data | Python 3.10+, optional C11 |

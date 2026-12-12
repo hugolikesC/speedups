@@ -7,14 +7,19 @@ from pathlib import Path
 import sys
 
 if __package__:
-    from . import byte_delta, version_log
+    from . import byte_delta, paged, version_log
 else:
     import byte_delta
+    import paged
     import version_log
 
 
-def pack(before: bytes, after: bytes, log: bool = False) -> bytes:
-    """Use the log format only for exact compact JSONL snapshots."""
+def pack(before: bytes, after: bytes, log: bool = False, *, pages: bool = False) -> bytes:
+    """Select one of three formats. Arbitrary files use BDL1 by default."""
+    if pages:
+        if log:
+            raise ValueError("Select either page or log encoding")
+        return paged.diff(paged.Snapshot.from_bytes(before), paged.Snapshot.from_bytes(after))
     if log:
         return version_log.diff(version_log.load(before), version_log.load(after))
     return byte_delta.encode(before, after)
@@ -24,6 +29,8 @@ def apply(before: bytes, patch: bytes, limit: int) -> bytes:
     if patch.startswith(b"JLD1"):
         base = version_log.load(before)
         return version_log.restore(base, patch, max_bytes=limit).dump()
+    if patch.startswith(b"PGD1"):
+        return paged.restore(paged.Snapshot.from_bytes(before), patch, max_bytes=limit).dump()
     if patch.startswith(b"BDL1"):
         return byte_delta.decode(before, patch, max_output_size=limit)
     raise ValueError("Unknown patch format")
@@ -44,7 +51,9 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     create = commands.add_parser("pack", help="write a delta against a base file")
-    create.add_argument("--log", action="store_true", help="require compact JSON Lines")
+    mode = create.add_mutually_exclusive_group()
+    mode.add_argument("--paged", action="store_true", help="require files of equal length")
+    mode.add_argument("--log", action="store_true", help="require compact JSON Lines")
     create.add_argument("base", type=Path)
     create.add_argument("target", type=Path)
     create.add_argument("patch", type=Path)
@@ -65,7 +74,8 @@ def main(argv=None) -> int:
             print("equal" if same else "different")
             return 0 if same else 1
         if args.action == "pack":
-            result = pack(args.base.read_bytes(), args.target.read_bytes(), args.log)
+            result = pack(args.base.read_bytes(), args.target.read_bytes(), args.log,
+                          pages=args.paged)
             output = args.patch
         else:
             result = apply(args.base.read_bytes(), args.patch.read_bytes(), args.max_bytes)

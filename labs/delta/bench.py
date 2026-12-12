@@ -17,10 +17,13 @@ import zlib
 
 if __package__:
     from . import byte_delta as binary, version_log as log
+    from . import log_controls as ctl, bench_paged
     from .workload import Config, edits, generate
 else:
     import byte_delta as binary
     import version_log as log
+    import log_controls as ctl
+    import bench_paged
     from workload import Config, edits, generate
 
 
@@ -81,13 +84,23 @@ def log_case(seed, versions, start_bytes, linear, rounds):
     # The receiver has its own cursor objects. A branch switch must work
     # even if its exact destination has never been seen on this receiver.
     replica = log.load(start)
-    saved = []
-    for i, v in enumerate(trace):
+    archive = log.Archive(log.load(start))
+    prior = [raw_root] + rows[:-1]
+    flat = [ctl.flat_patch(a, b) for a, b in zip(prior, rows)]
+    flat_receiver = ctl.FlatLog(start)
+    for i in range(len(trace)):
         replica = log.restore(replica, patches[i])
-        base = root if v["parent"] < 0 else saved[v["parent"]]
-        saved.append(log.restore(base, parent_patches[i]))
-        require(replica.dump() == tips[i].dump() == saved[-1].dump()
-                == full[i] == zlib.decompress(zipped[i]))
+        received = archive.apply(parent_patches[i])
+        flat_receiver.apply(flat[i])
+        require(replica.dump() == tips[i].dump() == received.dump()
+                == full[i] == zlib.decompress(zipped[i]) == flat_receiver.dump())
+
+    def restore_flat(data, append=False):
+        target = ctl.FlatLog(start)
+        apply = target.append if append else target.apply
+        for frame in data:
+            apply(frame)
+        return target.byte_size
 
     def restore_latest(dump):
         cursor = root
@@ -97,12 +110,13 @@ def log_case(seed, versions, start_bytes, linear, rounds):
             size += len(cursor.dump()) if dump else cursor.byte_size
         return size
 
-    def restore_parents():
-        received = []
-        for v, patch in zip(trace, parent_patches):
-            base = root if v["parent"] < 0 else received[v["parent"]]
-            received.append(log.restore(base, patch))
-        return len(received)
+    def restore_parents(dump):
+        receiver = log.Archive(root)
+        size = 0
+        for patch in parent_patches:
+            cursor = receiver.apply(patch)
+            size += len(cursor.dump()) if dump else cursor.byte_size
+        return size
 
     def entry(name, data, write, read=None):
         return dict(method=name, bytes=sum(map(len, data)),
@@ -113,28 +127,56 @@ def log_case(seed, versions, start_bytes, linear, rounds):
         entry("join encoded rows", full, lambda: sum(len(b"".join(x)) for x in rows)),
         entry("zlib 1", zipped, lambda: sum(len(zlib.compress(x, 1)) for x in full),
               lambda: sum(len(zlib.decompress(x)) for x in zipped)),
+        entry("flat / previous", flat,
+              lambda: sum(len(ctl.flat_patch(a, b)) for a, b in zip(prior, rows)),
+              lambda: restore_flat(flat)),
         entry("log / previous", patches,
               lambda: sum(len(log.diff(a, b)) for a, b in zip(old, tips)),
               lambda: restore_latest(False)),
         entry("log / parent", parent_patches,
               lambda: sum(len(log.diff(a, b)) for a, b in zip(parents, tips)),
-              restore_parents),
+              lambda: restore_parents(False)),
     ]
-    # An unframed append stream is a useful lower bound for linear traces.
-    # It assumes both endpoints already agree on the base and the order.
+    # An ordered stream can also compress delta frames. Keep the checks
+    # in the measured path. This trades away independent frame decoding.
+    packed = list(ctl.sync_pack(patches))
+    require(list(ctl.sync_unpack(packed)) == patches)
+
+    def compressed_log():
+        frames = [log.diff(a, b) for a, b in zip(old, tips)]
+        return sum(map(len, ctl.sync_pack(frames)))
+
+    def restored_log():
+        cursor = root
+        for frame in ctl.sync_unpack(packed):
+            cursor = log.restore(cursor, frame)
+        return cursor.byte_size
+
+    cases.append(entry("stream + log", packed, compressed_log, restored_log))
+    # The clean append controls assume a known base, ordering and framing.
     if linear:
-        fresh = [row[len(prev):] for row, prev in zip(rows, [raw_root] + rows[:-1])]
+        fresh = [row[len(prev):] for row, prev in zip(rows, prior)]
         streams = [b"".join(chunk) for chunk in fresh]
         require(start + b"".join(streams) == full[-1])
+        frames = list(ctl.sync_pack(streams))
+        require(list(ctl.sync_unpack(frames)) == streams)
         cases.append(entry("known new rows", streams,
-                           lambda: sum(len(b"".join(x)) for x in fresh)))
+                           lambda: sum(len(b"".join(x)) for x in fresh),
+                           lambda: restore_flat(streams, True)))
+        cases.append(entry("stream + new rows", frames,
+                           lambda: sum(map(len, ctl.sync_pack(streams))),
+                           lambda: restore_flat(ctl.sync_unpack(frames), True)))
     phases = dict(load_initial_log_ms=timed(lambda: log.load(start), rounds),
+                  flat_initial_buffer_ms=timed(lambda: ctl.FlatLog(start), rounds),
                   flat_build_ms=timed(flat_build, rounds),
                   log_build_ms=timed(persistent_build, rounds),
-                  previous_restore_and_dump_ms=timed(lambda: restore_latest(True), rounds))
+                  previous_restore_and_dump_ms=timed(lambda: restore_latest(True), rounds),
+                  parent_restore_and_dump_ms=timed(lambda: restore_parents(True), rounds))
     return dict(workload="linear log" if linear else "branching log",
                 count=len(tips), initial_bytes=len(start),
                 switches=sum(x["parent"] != x["seq"] - 1 for x in trace),
+                prev_tail_events=sum(len(b) - log.common(a, b) for a, b in zip(old, tips)),
+                parent_tail_events=sum(len(b) - len(a) for a, b in zip(parents, tips)),
                 setup=phases, results=cases)
 
 
@@ -188,6 +230,7 @@ def byte_case(title, documents, rounds):
             ("one splice", span_pack, span_restore),
             ("zlib 1", lambda _, t: zlib.compress(t, 1), lambda _, p: zlib.decompress(p)),
             ("zlib 1 + base", zdict_pack, zdict_restore),
+            ("aligned zlib 1", ctl.aligned_pack, ctl.aligned_unpack),
             ("byte delta", binary.encode, binary.decode)):
         patches = [pack(a, b) for a, b in pairs]
         for (a, b), p in zip(pairs, patches):
@@ -228,8 +271,8 @@ def compare_case(seed, size, rounds):
                 shared_log_ms=timed(persistent, rounds))
 
 
-def benchmark(seed=7, versions=96, pairs=16, size=65536, rounds=3):
-    if min(versions, pairs, rounds, size) < 1:
+def benchmark(seed=7, versions=96, pairs=16, size=65536, rounds=3, page_mib=1):
+    if min(versions, pairs, rounds, size, page_mib) < 1:
         raise ValueError("Counts and document size must be positive")
     reports = [log_case(seed, versions, size // 2, linear, rounds)
                for linear in (True, False)]
@@ -239,6 +282,7 @@ def benchmark(seed=7, versions=96, pairs=16, size=65536, rounds=3):
     rng = Random(seed)
     noise = [rng.randbytes(size) for _ in range(pairs + 1)]
     reports.append(byte_case("unrelated binary", noise, rounds))
+    reports.append(bench_paged.run(seed, pairs, rounds, timed, page_mib << 20))
     return dict(python=sys.version.split()[0], zlib=zlib.ZLIB_RUNTIME_VERSION,
                 seed=seed, rounds=rounds, size=size, reports=reports,
                 comparison=compare_case(seed, size, rounds))
@@ -253,6 +297,8 @@ def display(report):
             print(f"   {group['raw_bytes']:,} raw target bytes")
         else:
             print(f"   {group['initial_bytes']:,} initial bytes   {group['switches']} switches")
+            print(f"  new records from previous {group['prev_tail_events']}, "
+                  f"from retained parent {group['parent_tail_events']}")
         print(f"{'method':<20} {'bytes':>12} {'encode':>11} {'restore':>11}")
         for r in group["results"]:
             read = "-" if r["restore_ms"] is None else f"{r['restore_ms']:.3f}"
@@ -273,9 +319,12 @@ def main():
     parser.add_argument("--size", type=int, default=65536,
                         help="approximate starting document size in bytes")
     parser.add_argument("--rounds", type=int, default=3)
+    parser.add_argument("--page-mib", type=int, default=1,
+                        help="MiB per fixed-size snapshot in the known-write control")
     parser.add_argument("--json", action="store_true", help="emit JSON")
     args = parser.parse_args()
-    report = benchmark(args.seed, args.versions, args.pairs, args.size, args.rounds)
+    report = benchmark(args.seed, args.versions, args.pairs, args.size, args.rounds,
+                       args.page_mib)
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
     else:

@@ -110,6 +110,21 @@
       "12"
     ]
   },
+  "image_windows": {
+    "description": "Sliding rectangular minimum and maximum on images and grids",
+    "requires": "Python 3.9+, optional C99",
+    "bench": [
+      "--quick",
+      "--native",
+      "off",
+      "--repeats",
+      "1"
+    ],
+    "check": [
+      "--native",
+      "off"
+    ]
+  },
   "means": {
     "description": "Memory-constrained arithmetic–geometric mean with resumption",
     "requires": "64-bit POSIX, Python 3.9+, C11 and GMP 6.2+",
@@ -171,6 +186,19 @@
       "--rows",
       "128"
     ]
+  },
+  "tape": {
+    "description": "Fast-forwarding deterministic binary read/write programs",
+    "requires": "Python 3.10+ and C++17 with 128-bit integers",
+    "bench": [
+      "--steps",
+      "50000",
+      "--trials",
+      "1",
+      "--batch",
+      "1"
+    ],
+    "native": true
   },
   "tools": {
     "description": "Parallel function batches with dependency tracking and exact reuse",

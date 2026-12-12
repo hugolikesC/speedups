@@ -166,6 +166,7 @@ class AgreementTests(unittest.TestCase):
         reference = {0: (0, 1), 2: (2, 2), 3: (3, 3)}
         for invalid, error in [
             ((1, 1, 1), KeyError), ((True, 1, 2), TypeError),
+            ((0, frozenset({1}), {1}), TypeError),
             ((0, 2, []), TypeError), ((2, float("nan"), 2), ValueError),
             ((0, 2), ValueError),
         ]:
@@ -182,6 +183,33 @@ class AgreementTests(unittest.TestCase):
         self.check(table, reference)
         table.batch_update([(3, 0, 0), (0, 2, 2), (3, 4, 3)])
         self.check(table, {0: (2, 2), 2: (2, 2), 3: (4, 3)})
+
+    def test_batch_uses_values_left_by_reentrant_iterator(self):
+        table = IncrementalScores([("a", "a")])
+        table.scores()
+
+        def changes():
+            yield 0, "b", "b"
+            table.update(0, "c", "d")
+
+        table.batch_update(changes())
+        self.check(table, {0: ("b", "b")})
+        table.remove(0)
+        self.check(table, {})
+
+    def test_reentrant_removal_aborts_all_staged_edits(self):
+        table = IncrementalScores([("a", "a"), ("b", "b")])
+        table.scores()
+
+        def changes():
+            yield 0, "x", "y"
+            yield 1, "c", "c"
+            table.remove(1)
+            table.append("k", "l")
+
+        with self.assertRaises(KeyError):
+            table.batch_update(changes())
+        self.check(table, {0: ("a", "a"), 2: ("k", "l")})
 
     def test_random_batches_match_sequential_updates_and_rescan(self):
         rng = random.Random(298)

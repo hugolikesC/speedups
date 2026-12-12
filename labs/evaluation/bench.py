@@ -6,16 +6,22 @@ always start from the same data. Every timed result is checked.
 """
 import argparse
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import dataclass
 from fractions import Fraction
+from functools import lru_cache
 from itertools import compress
 from math import isqrt, lcm
 import json
-from operator import eq
+from operator import eq, getitem
 import platform
 from random import Random
 from statistics import median
 from time import perf_counter_ns, process_time_ns
+
+
+def identity(value):
+    return value
 
 
 @dataclass
@@ -23,8 +29,9 @@ class Case:
     name: str
     count: int
     unit: str
-    reference: object
-    candidate: object
+    reference: Callable
+    candidate: Callable
+    observe: Callable = identity
 
 
 def ready(function):
@@ -33,8 +40,8 @@ def ready(function):
 
 
 def measure(case, repeat):
-    expected = case.reference()()
-    if case.candidate()() != expected:
+    expected = case.observe(case.reference()())
+    if case.observe(case.candidate()()) != expected:
         raise AssertionError(f"{case.name}: warm-up mismatch")
     wall = [[], []]
     cpu = [[], []]
@@ -46,17 +53,17 @@ def measure(case, repeat):
             value = work()
             t1 = perf_counter_ns()
             p1 = process_time_ns()
-            if value != expected:
+            if case.observe(value) != expected:
                 raise AssertionError(f"{case.name}: timed mismatch on side {side}")
             del value, work
             wall[side].append(max(1, t1 - t0))
-            cpu[side].append(max(1, p1 - p0))
+            cpu[side].append(p1 - p0)
     a, b = map(median, wall)
     ca, cb = map(median, cpu)
     return dict(case=case.name, count=case.count, unit=case.unit,
                 reference_ms=a / 1e6, candidate_ms=b / 1e6, speedup=a / b,
                 reference_per_s=1e9 * case.count / a, candidate_per_s=1e9 * case.count / b,
-                cpu_speedup=ca / cb, wall_ns=wall, cpu_ns=cpu)
+                cpu_speedup=ca / cb if ca and cb else None, wall_ns=wall, cpu_ns=cpu)
 
 
 def packed_cases(opt):
@@ -186,10 +193,16 @@ def incremental_cases(opt):
                 c, d = x[i], y[i]
                 support[c] -= 1
                 support[d] -= 1
+                if not support[c]:
+                    del support[c]
+                if c != d and not support[d]:
+                    del support[d]
                 support[a] += 1
                 support[b] += 1
                 if c == d:
                     matched[c] -= 1
+                    if not matched[c]:
+                        del matched[c]
                 if a == b:
                     matched[a] += 1
                 x[i], y[i] = a, b
@@ -203,18 +216,20 @@ def incremental_cases(opt):
 
 
 def rank_cases(opt):
-    from ranks import RankTable, Report
+    from ranks import Frontier, RankTable, Report, _histogram
     r = Random(opt.seed + 2)
     n, bins = opt.rows, opt.bins
     def row():
         s = r.randrange(bins)
-        return s, r.randrange(bins) <= s
+        return s, r.randrange(bins + 1) <= s
     rows = [row() for _ in range(n)]
     copy = rows.copy()
     moves = []
     for _ in range(opt.edits):
         i = r.randrange(n)
         v = row()
+        if v == copy[i]:
+            v = (v[0], not v[1])
         moves.append((copy[i], v))
         copy[i] = v
 
@@ -300,6 +315,146 @@ def rank_cases(opt):
     yield Case("ranks.vs_histogram", len(moves), "edits", flat, tree)
     yield Case("ranks.vs_blocks", len(moves), "edits", blocks, tree)
 
+    # Try many reward and penalty settings on one frozen snapshot. The
+    # comparison already knows the cumulative counts at every distinct score.
+    settings = [(r.randrange(1, 1000), r.randrange(1, 1000)) for _ in moves]
+    def cumulative(validate=False):
+        y, z = _histogram(bins, rows) if validate else histogram()
+        cuts = [(bins, 0, 0)]
+        a = b = 0
+        for i in range(bins - 1, -1, -1):
+            if y[i] or z[i]:
+                a += y[i]
+                b += z[i]
+                cuts.append((i, a, b))
+        return cuts
+
+    def cost_scan(cuts):
+        result = []
+        for reward, penalty in settings:
+            best = 0
+            winner = cuts[0]
+            for point in cuts:
+                gain = reward * point[1] - penalty * point[2]
+                if gain >= best:
+                    winner, best = point, gain
+            result.append(winner)
+        return result
+
+    def cost_hull(hull):
+        return hull.best_many(settings)
+
+    def monotone(cuts):
+        # The rightmost winner never moves left as reward/penalty
+        # increases. Divide the sorted queries at their middle winner.
+        # Scaling by the square of the maximum denominator sorts exactly.
+        scale = max(p for _, p in settings)**2
+        order = sorted(range(len(settings)), key=lambda j:
+                       settings[j][0] * scale // settings[j][1])
+        out = [None] * len(order)
+
+        def solve(first, stop, lo, hi):
+            if first == stop:
+                return
+            mid = (first + stop) // 2
+            reward, penalty = settings[order[mid]]
+            winner = lo
+            best = reward * cuts[lo][1] - penalty * cuts[lo][2]
+            for i in range(lo + 1, hi + 1):
+                _, a, b = cuts[i]
+                gain = reward * a - penalty * b
+                if gain >= best:
+                    best, winner = gain, i
+            out[order[mid]] = cuts[winner]
+            solve(first, mid, lo, winner)
+            solve(mid + 1, stop, winner, hi)
+        solve(0, len(order), 0, len(cuts) - 1)
+        return out
+
+    def make_hull():
+        return Frontier.from_rows(bins, rows)
+
+    def inspect(index):
+        # Compare setup by querying the completed structures outside timing.
+        return cost_hull(index) if isinstance(index, Frontier) else monotone(index)
+
+    cuts = cumulative()
+    hull = make_hull()
+    vertices = hull.vertices
+    slopes = [(d-b, c-a) for (_, a, b), (_, c, d) in zip(vertices, vertices[1:])]
+
+    def rational_search():
+        # The reference also has the complete hull and cached edge slopes.
+        out = []
+        for r, p in settings:
+            left, right = 0, len(slopes)
+            while left < right:
+                mid = (left + right) // 2
+                x, y = slopes[mid]
+                if r * y >= p * x:
+                    left = mid + 1
+                else:
+                    right = mid
+            out.append(vertices[left])
+        return out
+
+    # A sorted batch admits a linear sweep over the precomputed slopes.
+    def sort_key(values):
+        scale = max(b for _, b in values)**2
+        return lambda j: values[j][0] * scale // values[j][1]
+
+    def sweep():
+        result = [None] * len(settings)
+        i = 0
+        for j in sorted(range(len(settings)), key=sort_key(settings)):
+            r, p = settings[j]
+            while i < len(slopes) and r * slopes[i][1] >= p * slopes[i][0]:
+                i += 1
+            result[j] = vertices[i]
+        return result
+
+    ordered = [settings[j] for j in sorted(range(len(settings)), key=sort_key(settings))]
+    def presorted():
+        out = []
+        i = 0
+        for r, p in ordered:
+            while i < len(slopes) and r * slopes[i][1] >= p * slopes[i][0]:
+                i += 1
+            out.append(vertices[i])
+        return out
+
+    cold = ready(lambda: cost_hull(make_hull()))
+    warm = ready(lambda: cost_hull(hull))
+    q = len(settings)
+    yield Case("ranks.grid_setup", n, "rows", ready(cumulative), ready(make_hull), inspect)
+    yield Case("ranks.grid_cold", q, "cuts", ready(lambda: cost_scan(cumulative())), cold)
+    yield Case("ranks.monotone_cold", q, "cuts", ready(lambda: monotone(cumulative())), cold)
+    yield Case("ranks.checked_cold", q, "cuts", ready(lambda: monotone(cumulative(True))), cold)
+    yield Case("ranks.cost_grid", q, "cuts", ready(lambda: cost_scan(cuts)), warm)
+    yield Case("ranks.vs_monotone", q, "cuts", ready(lambda: monotone(cuts)), warm)
+    yield Case("ranks.vs_hull", q, "cuts", ready(rational_search), warm)
+    yield Case("ranks.vs_sweep", q, "cuts", ready(sweep), warm)
+    yield Case("ranks.presorted", q, "cuts", ready(presorted),
+               ready(lambda: hull.best_many(ordered)))
+
+    ratios = [Fraction(u, v) for u, v in settings]
+    def f_scan():
+        result = []
+        total = cuts[-1][1]
+        for beta2 in ratios:
+            u, v = beta2.numerator, beta2.denominator
+            offset = u * total
+            good, den, winner = 0, 1, cuts[0]
+            for point in cuts:
+                _, a, b = point
+                d = offset + v * (a + b)
+                if a * den >= good * d:
+                    good, den, winner = a, d, point
+            result.append((winner, Fraction((u+v)*good, den) if total else Fraction(0)))
+        return result
+    yield Case("ranks.f_grid", len(settings), "cuts", ready(f_scan),
+               ready(lambda: [hull.best_f(q) for q in ratios]))
+
 
 def text_cases(opt):
     from textscore import TextScorer, score_answer
@@ -324,21 +479,29 @@ def text_cases(opt):
     def warm():
         return pre.score_many(values)
 
-    # A full-pair cache is a strong comparison on this low-cardinality input.
-    cache = {(v, k): score_answer(v, k) for v, k in set(zip(values, keys))}
+    def scalar_cache():
+        memo = lru_cache(maxsize=1024)(score_answer)
+        return list(map(memo, values, keys))
+
+    # Give the lookup reference every required raw pair in advance, plus
+    # one pre-aligned dictionary pointer per row. No misses or evictions.
+    bank = {}
+    for v, k in set(zip(values, keys)):
+        bank.setdefault(k, {})[v] = score_answer(v, k)
+    aligned = list(map(bank.__getitem__, keys))
     def lookup():
-        return [cache[v, k] for v, k in zip(values, keys)]
+        return list(map(getitem, aligned, values))
 
     yield Case("text.cold", len(keys), "rows", ready(plain), ready(cold))
+    yield Case("text.vs_cold_memo", len(keys), "rows", ready(scalar_cache), ready(cold))
     yield Case("text.vs_scalar", len(keys), "rows", ready(plain), ready(warm))
     yield Case("text.vs_pair_lookup", len(keys), "rows", ready(lookup), ready(warm))
 
-    # Exercise the opposite extreme. Every row and reference is distinct,
-    # and each full pass exceeds the bounded cache once n > 128.
+    # The opposite extreme. Every pair is distinct, with caching disabled.
     size = min(opt.rows, 8192)
     unique = [f"Rack {i} level {i % 16}" for i in range(size)]
     changed = [f"Rack {i} level {i % 16 + 1}" for i in range(size)]
-    once = TextScorer(unique, cache_size=128)
+    once = TextScorer(unique, cache_size=0)
     yield Case("text.distinct", size, "rows",
                ready(lambda: [score_answer(v, k) for v, k in zip(changed, unique)]),
                ready(lambda: once.score_many(changed)))
@@ -388,8 +551,9 @@ def main(argv=None):
     print(f"{'case':24} {'ref ms':>9} {'index ms':>9} {'wall x':>8} {'CPU x':>8}"
           f" {'ref/s':>12} {'index/s':>12}  unit")
     for x in results:
+        cpu = f"{x['cpu_speedup']:.2f}" if x["cpu_speedup"] is not None else "n/a"
         print(f"{x['case']:24} {x['reference_ms']:9.3f} {x['candidate_ms']:9.3f}"
-              f" {x['speedup']:8.2f} {x['cpu_speedup']:8.2f}"
+              f" {x['speedup']:8.2f} {cpu:>8}"
               f" {x['reference_per_s']:12,.0f} {x['candidate_per_s']:12,.0f}  {x['unit']}")
 
 

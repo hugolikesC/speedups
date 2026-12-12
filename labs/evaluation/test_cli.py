@@ -1,7 +1,7 @@
 """Small end-to-end checks for the CSV adapter and benchmark fixtures."""
 from contextlib import redirect_stdout
 from fractions import Fraction
-from io import StringIO
+from io import BytesIO, StringIO, TextIOWrapper
 import json
 from pathlib import Path
 from random import Random
@@ -54,6 +54,24 @@ class CommandTests(unittest.TestCase):
             invoke("text", "-", "value", "ref", text='value,ref\n"One,\n two","one, TWO"\n'),
             {"rows": 1, "exact_match": "1", "f1": "1"})
 
+    def test_binary_stdin(self):
+        for data, valid in ((b"\xef\xbb\xbfa,b\rX,X\r", True), (b"a,b\nX,\xff\n", False)):
+            with TextIOWrapper(BytesIO(data), encoding="latin-1") as stream:
+                with patch("sys.stdin", stream), redirect_stdout(StringIO()) as output:
+                    if valid:
+                        score.main(["pairs", "-", "a", "b"])
+                        self.assertEqual(json.loads(output.getvalue())["accuracy"], "1")
+                    else:
+                        with self.assertRaises(SystemExit):
+                            score.main(["pairs", "-", "a", "b"])
+                    self.assertFalse(stream.buffer.closed)
+
+    def test_large_exact_json_fraction(self):
+        value = Fraction(-1, 10**5017 + 1)
+        result = json.loads(json.dumps(value, default=score._fraction))
+        self.assertEqual(result, "-1/1" + "0" * 5016 + "1")
+        self.assertEqual(score._fraction(Fraction(1)), "1")
+
     def test_rejections(self):
         for table in ("a,b,b\n1,2,3\n", "a,b\n1\n", "a,b\n1,2,3\n",
                       "id,b\n0,1\n", 'a,b\n"1,2\n'):
@@ -85,7 +103,7 @@ class CommandTests(unittest.TestCase):
                                         "--groups", "3", "--edits", "9"])
             for case in bench.cases(settings):
                 with self.subTest(case=case.name, rows=n):
-                    self.assertEqual(case.reference()(), case.candidate()())
+                    self.assertEqual(case.observe(case.reference()()), case.observe(case.candidate()()))
 
 
 if __name__ == "__main__":

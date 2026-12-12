@@ -11,7 +11,7 @@ Only equality and hashing are needed. Labels may be mixed types and never
 need sorting. Use Python 3.10 or later.
 """
 
-from collections import Counter
+from collections import Counter, defaultdict
 from collections.abc import Hashable, Iterable, Sequence
 from fractions import Fraction
 from itertools import compress
@@ -19,26 +19,36 @@ from math import gcd
 from operator import eq
 
 _Row = tuple[Hashable, Hashable]
-_Counts = dict[Hashable, tuple[int, int]]
+_Delta = defaultdict[Hashable, list[int]]
 _Scores = tuple[Fraction, Fraction]
 _ZERO = Fraction(0)
 
 
-def _validate(label: Hashable) -> None:
-    hash(label)
+def _check_label(label: Hashable) -> None:
     if not label == label:
         raise ValueError("labels must equal themselves, use a sentinel for missing values")
 
 
-def _count_pair(counts: _Counts, left: Hashable, right: Hashable, step: int) -> None:
-    """Accumulate (total appearances, agreements) for one signed pair."""
-    total, hits = counts.get(left, (0, 0))
-    if left == right:
-        counts[left] = (total + 2 * step, hits + step)
-    else:
-        counts[left] = (total + step, hits)
-        total, hits = counts.get(right, (0, 0))
-        counts[right] = (total + step, hits)
+def _zero_pair() -> list[int]:
+    return [0, 0]
+
+
+def _change(delta: _Delta, old: _Row | None, new: _Row | None) -> None:
+    # Access both keys even for agreements, so each value must be hashable.
+    if old is not None:
+        a, b = old
+        delta[a][0] -= 1
+        delta[b][0] -= 1
+        if a == b:
+            delta[a][1] -= 1
+    if new is not None:
+        a, b = new
+        _check_label(a)
+        _check_label(b)
+        delta[a][0] += 1
+        delta[b][0] += 1
+        if a == b:
+            delta[a][1] += 1
 
 
 def _add_weight(weights: dict[int, int], total: int, delta: int) -> None:
@@ -112,10 +122,10 @@ class IncrementalScores:
         totals = Counter(left)
         totals.update(right)
         matches = Counter(compress(left, map(eq, left, right)))
-        counts: _Counts = {}
+        counts: dict[Hashable, tuple[int, int]] = {}
         pending: dict[int, int] = {}
         for label, total in totals.items():
-            _validate(label)
+            _check_label(label)
             hits = matches.get(label, 0)
             counts[label] = (total, hits)
             _add_weight(pending, total, hits)
@@ -148,19 +158,12 @@ class IncrementalScores:
             self._appended[row_id] = row
 
     def _edit(self, old: _Row | None, new: _Row | None) -> None:
-        # Resolve the inputs and all affected classes before committing changes.
-        delta: _Counts = {}
-        if new is not None:
-            _validate(new[0])
-            _validate(new[1])
-        if old is not None:
-            _count_pair(delta, *old, -1)
-        if new is not None:
-            _count_pair(delta, *new, 1)
-
+        delta = defaultdict(_zero_pair)
+        _change(delta, old, new)
         self._apply(delta)
 
-    def _apply(self, delta: _Counts) -> None:
+    def _apply(self, delta: _Delta) -> None:
+        # Resolve every affected key before committing a single change.
         plan = []
         for label, (dt, dh) in delta.items():
             if dt or dh:
@@ -200,20 +203,25 @@ class IncrementalScores:
     def batch_update(self, changes: Iterable[tuple[int, Hashable, Hashable]]) -> None:
         """Replace existing pairs atomically. The last edit for each ID wins.
 
-        Stage all (row_id, left, right) triples before touching the table.
-        Invalid IDs, invalid labels or an interrupted iterable leave it unchanged.
+        Stage all (row_id, left, right) triples before applying the batch.
+        The iterable may itself edit this table. Those edits stand independently,
+        even if an invalid entry or interruption prevents the batch from applying.
         """
         replacements: dict[int, _Row] = {}
-        delta: _Counts = {}
         for row_id, left, right in changes:
-            old = self._lookup(row_id)
-            _validate(left)
-            _validate(right)
-            if row_id not in replacements:
-                _count_pair(delta, *old, -1)
+            # Validate even replacements that a later entry will supersede.
+            self._lookup(row_id)
+            hash(left)
+            hash(right)
+            _check_label(left)
+            _check_label(right)
             replacements[row_id] = (left, right)
-        for row in replacements.values():
-            _count_pair(delta, *row, 1)
+
+        # The iterator may have changed or removed an earlier staged row.
+        # Resolve all old values against the table left by the iterator.
+        delta = defaultdict(_zero_pair)
+        for row_id, row in replacements.items():
+            _change(delta, self._lookup(row_id), row)
         self._apply(delta)
         for row_id, row in replacements.items():
             self._write(row_id, row)
@@ -225,6 +233,10 @@ class IncrementalScores:
         if row_id < len(self._left):
             self._left[row_id] = self._right[row_id] = None
             self._removed.add(row_id)
+            if len(self._removed) == len(self._left):
+                self._left.clear()
+                self._right.clear()
+                self._removed.clear()
         else:
             del self._appended[row_id]
 

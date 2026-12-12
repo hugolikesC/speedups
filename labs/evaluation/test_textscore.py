@@ -44,6 +44,9 @@ class TextScoreTests(unittest.TestCase):
             ("A\u030a  Å  Σ ς σ", "å å σ σ σ"),
             ("one—two\u200bthree", "one—two\u200bthree"),
             ("\u01f0", "\u01f0"),
+            ("İ I ı i", "i\u0307 i ı i"),
+            ("K ﬂower Ａ", "k flower ａ"),
+            ("東京\u3000雪  👩\u200d🔬", "東京 雪 👩\u200d🔬"),
         ]
         for original, expected in labels:
             self.assertEqual(normalize(original), expected)
@@ -132,6 +135,37 @@ class TextScoreTests(unittest.TestCase):
         for cache in other.cache_info().values():
             self.assertEqual((cache.currsize, cache.hits), (0, 0))
 
+    def test_shared_fifo_eviction(self):
+        scorer = TextScorer([["oak", "red"], "elm", ["RED", "oak"]], cache_size=2)
+        results = [scorer.score(i, text) for i, text in
+                   [(0, "red"), (1, "red"), (2, "red"), (0, "blue"), (1, "red"), (2, "red")]]
+        self.assertEqual(results, [(1, 1), (0, 0), (1, 1), (0, 0), (0, 0), (1, 1)])
+        info = scorer.cache_info()["pairs"]
+        self.assertEqual((info.hits, info.misses, info.currsize), (2, 4, 2))
+        scorer.clear_cache()
+        self.assertEqual(scorer.cache_info()["pairs"].currsize, 0)
+        self.assertEqual(scorer.score_many(("red", "elm", "red")), [(1, 1)] * 3)
+        self.assertEqual(scorer.cache_info()["pairs"].hits, 1)
+        with self.assertRaises(TypeError):
+            scorer.score_many(["red", None, "elm"])
+        info = scorer.cache_info()["pairs"]
+        self.assertEqual(info.hits + info.misses, 4)
+        self.assertEqual(scorer.score_many(["elm", "elm", "elm"]), [(0, 0), (1, 1), (0, 0)])
+
+    def test_repeated_catalog_with_churn(self):
+        catalog = [["café", "blue mug"], ["C++", "a/b"], ["elm oak", "maple"], [""]]
+        keys = [catalog[i % len(catalog)] for i in range(300)]
+        scorer = TextScorer(keys, cache_size=5)
+        for step in range(4):
+            values = [("CAFE\u0301", "c++", "oak elm", " ", str(i + step))[i % 5]
+                      for i in range(len(keys))]
+            expected = [brute(text, refs) for text, refs in zip(values, keys)]
+            self.assertEqual(scorer.score_many(values), expected)
+            self.assertEqual(scorer.score_many(tuple(values)), expected)
+            self.assertEqual(list(scorer.iter_scores(iter(values))), expected)
+            for cache in scorer.cache_info().values():
+                self.assertLessEqual(cache.currsize, 5)
+
     def test_half_even_and_exact_means(self):
         scorer = TextScorer(["north"] * 8)
         for hits, expected in ((1, "0.12"), (3, "0.38"), (5, "0.62"), (7, "0.88")):
@@ -173,8 +207,9 @@ class TextScoreTests(unittest.TestCase):
         scorer = TextScorer(["a", "b"])
         for answers in ([], ["a"], ["a", "b", "c"]):
             for call in (scorer.score_many, scorer.mean, scorer.evaluate):
-                with self.assertRaises(ValueError):
-                    call(iter(answers))
+                for records in (answers, tuple(answers), iter(answers)):
+                    with self.assertRaises(ValueError):
+                        call(records)
         for bad in ("ab", ["a", 7], [b"a", "b"]):
             with self.assertRaises(TypeError):
                 scorer.score_many(bad)

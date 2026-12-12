@@ -148,10 +148,77 @@ def test_changes():
         previous = codec.decode(previous, patch)
 
 
+def test_dense_and_shifted():
+    rng = Random(418)
+    size = 1 << 16
+    b = rng.randbytes(size)
+    for step in (16, 31, 32, 64, 128, 255, 1024, 8192):
+        v = bytearray(b)
+        for j in range(step//2, size, step):
+            v[j] ^= 1
+        p = _roundtrip(b, bytes(v))
+        if step >= 32:
+            assert len(p) < size//2
+        _roundtrip(b, b"shift" + bytes(v))
+    p = _roundtrip(b"A"*size, (b"A"*63 + b"B") * (size//64))
+    assert len(p) < size//3
+    _roundtrip((b"A"*31+b"X")*1024, (b"A"*31+b"Y")*1024)
+    _roundtrip((b"1234"*16+b"6789"*16)*512, (b"1234"*16+b"6789"*8)*682)
+    for shift in (1, 7, 257, 8193, 31001):
+        p = _roundtrip(b, b[shift:] + b[:shift])
+        assert len(p) < 1024
+    huge = b"\0"*(2**20)
+    for target in (huge+b"\1", huge[:-1]+b"\1", b"\1"+huge):
+        assert len(_roundtrip(huge, target)) < 128
+
+
+def test_colliding_anchors():
+    # Force every sparse dictionary key into the same hash bucket. The
+    # original bytes must still be compared for equality on every match.
+    class Colliding(bytes):
+        def __hash__(self):
+            return 0
+
+        def __getitem__(self, key):
+            value = super().__getitem__(key)
+            return Colliding(value) if isinstance(key, slice) else value
+
+    rng = Random(136)
+    data = rng.randbytes(32768)
+    base = Colliding(data)
+    rotated = Colliding(data[16384:] + data[:16384])
+    assert hash(base[:24]) == hash(base[16384:16408]) and base[:24] != base[16384:16408]
+    index = codec.DeltaIndex(base)
+    # Public methods normalize bytes subclasses. Inject collision keys
+    # immediately before the internal matcher to exercise its dictionary.
+    index._base = base
+    mode, body = index._body(rotated)
+    assert index._anchors and len(index._anchors) > 2
+    patch = _frame(data, bytes(rotated), body, mode)
+    assert len(patch) < 256
+    assert index.decode(patch) == rotated
+    assert codec.decode(data, patch) == rotated
+    _roundtrip(base, Colliding(rng.randbytes(len(data))))
+
+
+def test_overridden_equality():
+    class Caseless(bytes):
+        def __eq__(self, other):
+            return self.lower() == other.lower()
+
+    old = b"abcdefghijklmnop"
+    target = Caseless(old.upper())
+    assert old == target
+    patch = codec.encode(old, target)
+    assert codec.decode(old, patch) == old.upper()
+    assert codec.decode(Caseless(old), Caseless(patch)) == old.upper()
+
+
 def run():
     if not __debug__:
         raise RuntimeError("Run these tests with assertions enabled")
-    tests = (test_wire, test_edges, test_reuse, test_corruption, test_changes)
+    tests = (test_wire, test_edges, test_reuse, test_corruption, test_changes,
+             test_dense_and_shifted, test_colliding_anchors, test_overridden_equality)
     for test in tests:
         test()
     return len(tests)

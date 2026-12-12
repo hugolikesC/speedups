@@ -55,6 +55,8 @@ controller, runtime, operating system and stack.
 
 ## Try it
 
+The example runs offline and generates both operands locally.
+
 Use a 64-bit POSIX machine with Python 3.9 or later, a C11 compiler and
 GMP development files. In this directory, run the following commands.
 

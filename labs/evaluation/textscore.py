@@ -25,11 +25,14 @@ used. Python 3.10 or later, standard library only.
 
 from __future__ import annotations
 
-from collections import Counter
+from collections import Counter, deque, namedtuple
 from collections.abc import Iterable, Iterator
 from decimal import Decimal
 from fractions import Fraction
 from functools import lru_cache
+from operator import getitem
+from threading import RLock
+from weakref import proxy
 from unicodedata import normalize as _unicode_normalize
 
 __all__ = ["TextScorer", "normalize", "score_answer"]
@@ -204,6 +207,39 @@ def _fixed(value: Fraction, places: int) -> str:
     return digits[:-places] + "." + digits[-places:]
 
 
+_CacheInfo = namedtuple("CacheInfo", "hits misses maxsize currsize")
+
+
+class _Lookup(dict):
+    """The compiled key identifies the table, so hits hash only one string."""
+
+    __slots__ = ("key", "owner")
+
+    def __init__(self, key, owner):
+        self.key = key
+        self.owner = owner
+
+    def __missing__(self, text):
+        return self.owner._insert(self, text)
+
+
+def _tables(keys, owner, capacity):
+    # Limit the number of dictionaries as well as the total entries.
+    # A single shared LRU is more compact for high-cardinality keys.
+    if not capacity or not keys:
+        return None
+    tables = {}
+    for key in keys:
+        tables[key] = None
+        if len(tables) > capacity:
+            return None
+    # Avoid a reference cycle through the eviction queue and these tables.
+    weak_owner = proxy(owner)
+    for key in tables:
+        tables[key] = _Lookup(key, weak_owner)
+    return tuple(map(tables.__getitem__, keys))
+
+
 class TextScorer:
     """Compile aligned reference keys once for repeated comparisons.
 
@@ -211,9 +247,12 @@ class TextScorer:
     to designate an empty reference. An empty reference collection is
     invalid. Row indices start at zero and must be nonnegative.
 
-    Two per-instance LRU caches each retain at most cache_size entries,
-    one for parsed input strings and one for (compiled key, input string)
-    scores. The bound counts entries, not bytes. Zero disables both caches.
+    Two per-instance caches each retain at most cache_size entries.
+    Parsed strings use LRU eviction. For up to cache_size distinct compiled
+    keys, score tables share a single FIFO budget across all keys. This
+    avoids hashing the key again or maintaining a recency list on hits.
+    Larger catalogs use one LRU of (compiled key, text) pairs instead.
+    The bound counts entries, not bytes. Zero disables both caches.
     The compiled keys and reference indexes live for the scorer's lifetime.
     Input strings that miss the caches are never added to the reference
     indexes. Construction uses temporary maps for reference deduplication.
@@ -236,6 +275,30 @@ class TextScorer:
 
         self._parsed = parsed
         self._compare = compare
+        self._queue = None
+        rows = _tables(self._keys, self, cache_size)
+        if rows is not None:
+            self._keys = rows
+            self._compare = getitem
+            self._queue = deque()
+            self._capacity = cache_size
+            self._calls = self._misses = 0
+            self._lock = RLock()
+
+    def _insert(self, table, text):
+        value = _compare(table.key, self._parsed(text))
+        with self._lock:
+            self._misses += 1
+            if text in table:  # A concurrent miss may have filled it.
+                return table[text]
+            if len(self._queue) == self._capacity:
+                previous, raw = self._queue.popleft()
+                del previous[raw]
+                if not previous:
+                    previous.clear()  # Release storage for an inactive key.
+            table[text] = value
+            self._queue.append((table, text))
+        return value
 
     def __len__(self) -> int:
         return len(self._keys)
@@ -246,7 +309,10 @@ class TextScorer:
             raise TypeError("index must be an integer")
         if index < 0:
             raise IndexError("negative row index")
-        return self._compare(self._keys[index], answer)
+        result = self._compare(self._keys[index], answer)
+        if self._queue is not None:
+            self._calls += 1
+        return result
 
     def iter_scores(self, answers: Iterable[str]) -> Iterator[Score]:
         """Stream ordered score pairs. Exhaust the stream to verify its length."""
@@ -254,14 +320,28 @@ class TextScorer:
             raise TypeError("answers must contain one string per row")
         compare = self._compare
         for key, text in zip(self._keys, answers, strict=True):
-            yield compare(key, text)
+            value = compare(key, text)
+            if self._queue is not None:
+                self._calls += 1
+            yield value
 
     def score_many(self, answers: Iterable[str]) -> list[Score]:
         """Return exact score pairs in input order, requiring one text per row."""
-        if isinstance(answers, (str, bytes)):
-            raise TypeError("answers must contain one string per row")
-        compare = self._compare
-        return [compare(key, text) for key, text in zip(self._keys, answers, strict=True)]
+        if type(answers) not in (list, tuple):
+            return list(self.iter_scores(answers))
+        if len(answers) != len(self._keys):
+            raise ValueError("expected one string per row")
+        # Exact built-ins have known lengths, so a C-level map is safe.
+        # For arbitrary iterables the strict zip in iter_scores checks both ends.
+        results = []
+        try:
+            results.extend(map(self._compare, self._keys, answers))
+        finally:
+            if self._queue is not None:
+                self._calls += len(results)
+        if len(results) != len(self._keys) or len(answers) != len(self._keys):
+            raise ValueError("record count changed during comparison")
+        return results
 
     def mean(self, answers: Iterable[str]) -> Score:
         """Compute exact arithmetic means without retaining individual results."""
@@ -288,9 +368,21 @@ class TextScorer:
 
     def cache_info(self) -> dict:
         """Return independent cache statistics for parsed strings and scores."""
-        return {"strings": self._parsed.cache_info(), "pairs": self._compare.cache_info()}
+        if self._queue is None:
+            pairs = self._compare.cache_info()
+        else:
+            pairs = _CacheInfo(self._calls - self._misses, self._misses,
+                               self._capacity, len(self._queue))
+        return {"strings": self._parsed.cache_info(), "pairs": pairs}
 
     def clear_cache(self) -> None:
         """Drop remembered input strings and scores while keeping compiled keys."""
         self._parsed.cache_clear()
-        self._compare.cache_clear()
+        if self._queue is None:
+            self._compare.cache_clear()
+            return
+        with self._lock:
+            for table, _ in self._queue:
+                table.clear()
+            self._queue.clear()
+            self._calls = self._misses = 0

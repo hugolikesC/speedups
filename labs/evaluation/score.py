@@ -3,10 +3,12 @@
 Examples are in README.md. A dash in place of a filename reads standard input.
 """
 import argparse
-from contextlib import nullcontext
+from contextlib import contextmanager
 import csv
 from dataclasses import asdict
+from decimal import Decimal
 from fractions import Fraction
+from io import TextIOWrapper
 from itertools import islice
 import json
 import sys
@@ -17,9 +19,33 @@ from ranks import RankTable
 from textscore import TextScorer
 
 
+@contextmanager
+def _source(path):
+    if path != "-":
+        with open(path, encoding="utf-8-sig", newline="") as stream:
+            yield stream
+    elif hasattr(sys.stdin, "buffer"):
+        # Avoid locale, replacement decoding and newline differences on pipes.
+        stream = TextIOWrapper(sys.stdin.buffer, encoding="utf-8-sig", newline="")
+        try:
+            yield stream
+        finally:
+            stream.detach()
+    else:
+        yield sys.stdin
+
+
+def _fraction(value):
+    if not isinstance(value, Fraction):
+        raise TypeError(f"cannot serialize {type(value).__name__}")
+    # Decimal(int) is exact and can print fractions with very large common
+    # denominators without modifying the interpreter's int-to-string limit.
+    n = format(Decimal(value.numerator), "f")
+    return n if value.denominator == 1 else n + "/" + format(Decimal(value.denominator), "f")
+
+
 def _rows(path, requested):
-    stream = nullcontext(sys.stdin) if path == "-" else open(path, encoding="utf-8-sig", newline="")
-    with stream as source:
+    with _source(path) as source:
         reader = csv.reader(source, strict=True)
         header = next(reader, None)
         if not header or "" in header or len(set(header)) != len(header):
@@ -171,7 +197,7 @@ def main(argv=None):
     opt = arguments(argv)
     try:
         result = opt.run(opt)
-        print(json.dumps(result, default=str, sort_keys=True))
+        print(json.dumps(result, default=_fraction, sort_keys=True))
     except (OSError, ValueError, csv.Error) as exc:
         raise SystemExit(f"score: {exc}") from None
 

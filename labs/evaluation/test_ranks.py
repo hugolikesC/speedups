@@ -4,7 +4,7 @@ from itertools import combinations_with_replacement, product
 from random import Random
 import unittest
 
-from ranks import RankTable, Report
+from ranks import Frontier, RankTable, Report, Selection
 
 
 def brute(rows, bins, reward, penalty):
@@ -26,6 +26,77 @@ def selected(rows, threshold):
 
 
 class RankTests(unittest.TestCase):
+    def test_frontier_against_every_cut(self):
+        rng = Random(74291)
+        for bins in (1, 2, 3, 8, 17):
+            for _ in range(55):
+                rows = [(rng.randrange(bins), bool(rng.getrandbits(1)))
+                        for _ in range(rng.randrange(43))]
+                table = RankTable(bins, rows)
+                hull = table.frontier()
+                self.assertEqual(hull.vertices, Frontier.from_rows(bins, iter(rows)).vertices)
+                table.adjust([(0, True, 15)])  # The snapshot must stay fixed.
+                cuts = [Selection(s, *selected(rows, s)) for s in range(bins + 1)]
+                total = cuts[0].positive
+                policies = [(1, 0), (1, 1), (3, 2), (2, 5), (1, 1000), (10**30, 9)]
+                self.assertEqual(hull.best_many(iter(policies)), [hull.best(*k) for k in policies])
+                for r, p in policies:
+                    choice = max(cuts, key=lambda t: (
+                        r*t.positive - p*t.negative, t.positive + t.negative, t.threshold))
+                    self.assertEqual(hull.best(r, p), choice)
+                for u, v in ((1, 4), (1, 1), (4, 1), (5, 7), (1, 10**30)):
+                    def score(t):
+                        return (Fraction((u+v)*t.positive, u*total + v*(t.positive + t.negative))
+                                if total else Fraction(0))
+                    winner = max(cuts, key=lambda t: (
+                        score(t), t.positive + t.negative, t.threshold))
+                    self.assertEqual(hull.best_f(Fraction(u, v)), (winner, score(winner)))
+                self.assertIn(hull.best(), hull.vertices)
+
+    def test_arbitrary_denominator_inside_one_lookup_cell(self):
+        # The second edge starts at (N,P)=(0,1) and gains (1,3).
+        # Its cost cutoff is 1/3. The F cutoff is beta² = 1/12.
+        h = Frontier.from_rows(4, [(3, True)] + [(1, True)] * 3 + [(1, False)])
+        unit = 10**200
+        before, after = Selection(3, 1, 0), Selection(1, 4, 1)
+        self.assertEqual(h.best(unit, 3*unit + 1), before)
+        self.assertEqual(h.best(1, 3), after)
+        self.assertEqual(h.best(unit, 3*unit - 1), after)
+        self.assertEqual(h.best_many([(unit, 3*unit+1), (1, 3), (1, 0)]), [before, after, after])
+        with self.assertRaises(TypeError):
+            h.best_many([(3, 1), (True, 1)])
+        with self.assertRaises(ValueError):
+            h.best_many([(1, -1)])
+        self.assertEqual(h.best_f(Fraction(unit, 12*unit + 1))[0], before)
+        self.assertEqual(h.best_f(Fraction(1, 12))[0], after)
+        self.assertEqual(h.best_f(Fraction(unit, 12*unit - 1))[0], after)
+        # The first hull had an integral scaled key. Here the second
+        # denominator is 3 but the largest rise is 4, so S=16.
+        h = Frontier.from_rows(4, [(3, True)] * 4 + [(1, True)] * 3 + [(1, False)])
+        self.assertEqual(h.best(unit, 3*unit + 1), Selection(3, 4, 0))
+        self.assertEqual(h.best(1, 3), Selection(1, 7, 1))
+        self.assertEqual(h.best_f(Fraction(4*unit, 21*unit + 1))[0], Selection(3, 4, 0))
+        self.assertEqual(h.best_f(Fraction(4, 21))[0], Selection(1, 7, 1))
+
+    def test_frontier_extremes(self):
+        table = RankTable(9)
+        self.assertEqual(table.frontier().best_f(), (Selection(9, 0, 0), 0))
+        table.adjust([(7, False, 12), (4, False, 13)])
+        self.assertEqual(table.frontier().best_f(), (Selection(4, 0, 25), 0))
+        self.assertEqual(table.frontier().best(), Selection(9, 0, 0))
+        table.adjust([(8, True, 10**70), (7, True, 12), (4, True, 13)])
+        hull = table.frontier()
+        self.assertEqual(len(hull.vertices), 3)
+        self.assertEqual(hull.best(), Selection(4, 10**70 + 25, 25))
+        self.assertEqual(hull.best(1, 2), Selection(8, 10**70, 0))
+        for bad in (True, 1.0, "2"):
+            with self.assertRaises(TypeError):
+                hull.best_f(bad)
+        with self.assertRaises(ValueError):
+            hull.best_f(0)
+        with self.assertRaises(ValueError):
+            hull.best(0, 1)
+
     def test_enumerated(self):
         for bins in (1, 3, 4):
             items = list(product(range(bins), (True, False)))
@@ -90,6 +161,15 @@ class RankTests(unittest.TestCase):
         t.adjust([(1, False, -4), (1, False, 5)])
         self.assertEqual(t.report().threshold, 7)
         self.assertIsNone(t.report().auc)
+
+    def test_read_counts_after_iterator(self):
+        t = RankTable(4)
+        def changes():
+            yield (1, True, 1)
+            t.adjust([(1, True, 100)])
+            yield (1, True, 1)
+        t.adjust(changes())
+        self.assertEqual(t.at(1), (102, 0))
 
     def test_bad_input_does_not_change_data(self):
         table = RankTable(9, [(1, True), (4, False)])
