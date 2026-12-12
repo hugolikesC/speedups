@@ -6,6 +6,7 @@ Each folder includes its own implementation, correctness checks, workload genera
 |---|---|---|
 | [arithmetic](arithmetic/README.md) | Bounded multiplication, integer comparisons, ranking and modular arithmetic | Python 3.10+, optional C11 and GMP |
 | [bulk](bulk/README.md) | Bit-parallel filters, thresholds and weighted totals for changing queries | Python 3.10+, optional C++ |
+| [byte_scan](byte_scan/README.md) | Sparse record indexing and tail reads on large files | Python 3.9+ on POSIX, optional C11 |
 | [cascade](cascade/README.md) | Exact filters, projections and aggregates on dictionary rows | Python 3.10+ |
 | [clock](clock/README.md) | Repeated modular counter updates and ordered phase schedules | Python, optional C++17 |
 | [concurrency](concurrency/README.md) | Bounded asynchronous I/O with fair admission and backoff | Python 3.10+ |
@@ -22,6 +23,7 @@ Each folder includes its own implementation, correctness checks, workload genera
 | [replay](replay/README.md) | Reusing unchanged steps in local data pipelines | Python 3.10+ |
 | [retrieval](retrieval/README.md) | Local BM25 text search with exact ranking and score checks | Python 3.10+, optional C++ |
 | [scheduling](scheduling/README.md) | Offline packing, quota-aware scheduling and result recovery | Python 3.10+ |
+| [streaming](streaming/README.md) | Chunked SSE, log and JSON Lines parsing with incremental aggregates | Python 3.10+, optional C11 |
 | [structured](structured/README.md) | Lossless JSON compaction and selective table reads | Python 3.10+ |
 | [tape](tape/README.md) | Fast-forwarding deterministic binary read/write programs | Python 3.10+ and C++17 with 128-bit integers |
 | [tools](tools/README.md) | Parallel function batches with dependency tracking and exact reuse | Python 3.10+ |

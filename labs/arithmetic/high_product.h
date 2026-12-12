@@ -34,7 +34,7 @@ static inline int arithmetic_mul_shift(mpz_ptr out, mpz_srcptr a,
             const size_t k = total - drop / 64 + 2;
             const size_t u = x < k ? x : k;
             const size_t v = y < k ? y : k;
-            const unsigned missing = (x > u) + (y > v);
+            const unsigned missing = (unsigned)(x > u) + (unsigned)(y > v);
             if (missing && u + v <= INT_MAX) {
                 const size_t skip = u + v - k;
                 const mp_srcptr p = mpz_limbs_read(a) + (x - u);
@@ -52,8 +52,31 @@ static inline int arithmetic_mul_shift(mpz_ptr out, mpz_srcptr a,
                  * If the two low words absorb this entire interval,
                  * every remaining high bit is fixed.
                  */
-                const int certain = z[skip+1] != GMP_NUMB_MASK ||
-                                    z[skip] <= GMP_NUMB_MASK - missing;
+                int certain = z[skip+1] != GMP_NUMB_MASK ||
+                              z[skip] <= GMP_NUMB_MASK - missing;
+                if (!certain) {
+                    /* A carry out of two whole guard limbs can still be
+                     * absorbed by a partial guard limb. k >= 3. */
+                    const mp_limb_t mask = ((mp_limb_t)1 << (drop % 64)) - 1;
+                    certain = (z[skip+2] & mask) != mask;
+                }
+                if (!certain) {
+                    /*
+                     * Tighten using the strict upper endpoint. In units
+                     * of the retained product A*C, floor((A+tail_a) *
+                     * (C+tail_b)) is at most A*C + A + C if both tails
+                     * are present, or A*C + C - 1 if only A has a tail.
+                     * Modify only words which are going to be dropped.
+                     * Each added prefix has skip limbs. A subtraction
+                     * cannot borrow out because z[skip+1] is all ones.
+                     */
+                    const mp_size_t low = (mp_size_t)(skip + 2);
+                    mp_limb_t carry = 0;
+                    if (missing == 1) mpn_sub_1(z, z, low, 1);
+                    if (x > u) carry |= mpn_add(z, z, low, q, (mp_size_t)v);
+                    if (y > v) carry |= mpn_add(z, z, low, p, (mp_size_t)u);
+                    certain = !carry;
+                }
                 size_t len = u + v;
                 while (len && !z[len-1]) --len;
                 mpz_limbs_finish(out, (mp_size_t)len);

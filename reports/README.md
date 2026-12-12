@@ -10,7 +10,9 @@ These short reports describe the workload, the actual comparison and the point a
 
 ## Standalone experiments
 
+- [An exact threshold test using the low 64 bits of a large product](../labs/arithmetic/SUMMARY.md) · [Code and commands](../labs/arithmetic/README.md)
 - [Counting and scoring many groups of records](../labs/bulk/SUMMARY.md) · [Code and commands](../labs/bulk/README.md)
+- [Find records without storing every line position](../labs/byte_scan/SUMMARY.md) · [Code and commands](../labs/byte_scan/README.md)
 - [Cascade speeds up repeated queries on ordinary Python rows](../labs/cascade/SUMMARY.md) · [Code and commands](../labs/cascade/README.md)
 - [Advancing a simulation without replaying every step](../labs/clock/SUMMARY.md) · [Code and commands](../labs/clock/README.md)
 - [Choosing how many I/O jobs to run at once](../labs/concurrency/SUMMARY.md) · [Code and commands](../labs/concurrency/README.md)
@@ -27,6 +29,7 @@ These short reports describe the workload, the actual comparison and the point a
 - [Reuse work when a data pipeline changes](../labs/replay/SUMMARY.md) · [Code and commands](../labs/replay/README.md)
 - [Faster exact BM25 search on local text](../labs/retrieval/SUMMARY.md) · [Code and commands](../labs/retrieval/README.md)
 - [Faster batch packing under two resource limits](../labs/scheduling/SUMMARY.md) · [Code and commands](../labs/scheduling/README.md)
+- [Deliver the first useful record sooner](../labs/streaming/SUMMARY.md) · [Code and commands](../labs/streaming/README.md)
 - [Group repeating records without expanding their joint period](../labs/structured/SUMMARY.md) · [Code and commands](../labs/structured/README.md)
 - [Fast-forwarding a binary tape program](../labs/tape/SUMMARY.md) · [Code and commands](../labs/tape/README.md)
 - [Do the work once, deliver every result](../labs/tools/SUMMARY.md) · [Code and commands](../labs/tools/README.md)

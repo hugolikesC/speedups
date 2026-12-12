@@ -311,8 +311,8 @@ def bench(quick=True) -> list[dict]:
     """Compare exact operations on identical inputs using alternating CPU trials.
 
     All operand generation and validation occur outside the timing loop.
-    There are no product caches. The last rows illustrate cases where the
-    guard adds overhead or the ordinary multiplication is still necessary.
+    There are no product caches. The short-shift and dense-carry workloads
+    exercise the direct path. The nearest-even trials include signed ties.
     """
     from random import Random
     from statistics import median
@@ -370,20 +370,24 @@ def bench(quick=True) -> list[dict]:
         for a, b, shift in data:
             if fast(a, b, shift) != base(a, b, shift):
                 raise AssertionError(("benchmark mismatch", name))
-        estimate = sum(time_one(fn, data, 1) for fn in methods)
-        # The shortest prefix needs extra observations for coarse CPU clocks.
-        target = 3 * budget if name == "top 128 bits" else budget
-        # Avoid excessive repetitions if the process clock cannot resolve
-        # a calibration pass. A zero trial then signals insufficient precision.
-        repeats = max(1, target // (estimate or target))
+        # A full product can take thousands of times longer than a prefix.
+        # Calibrate the methods separately over the identical fixture.
+        repeats = {}
+        for fn in methods:
+            batch = 1
+            estimate = time_one(fn, data, batch)
+            while estimate < 50_000 and batch < 256:
+                batch *= 2
+                estimate = time_one(fn, data, batch)
+            repeats[fn] = max(1, min(4096, batch*budget//(2*max(estimate, 1))))
         times = {fn: [] for fn in methods}
         for trial in range(trials):
             for fn in (methods if trial % 2 == 0 else methods[::-1]):
-                ns = time_one(fn, data, repeats)
-                times[fn].append(ns / (repeats * len(data)))
+                ns = time_one(fn, data, repeats[fn])
+                times[fn].append(ns / (repeats[fn] * len(data)))
         rows.append({"name": name, "bits": max(m, n), "a_bits": m, "b_bits": n,
                      "shift": s, "result_bits_bound": m+n-s+int(methods == nearest),
                      "base_ns": median(times[base]),
                      "fast_ns": median(times[fast]), "trials": trials,
-                     "ops_per_trial": repeats * len(data)})
+                     "ops_per_trial": [repeats[fn]*len(data) for fn in methods]})
     return rows

@@ -39,12 +39,12 @@ def main():
         print(json.dumps(report,sort_keys=True))
         return
     print(report["python"],report["system"],report["machine"],report["mode"],report["clock"])
-    print(f"{'family':9} {'bits':>8} {'direct ns':>12} {'bounded ns':>12} {'ratio':>10}  workload")
+    print(f"{'family':9} {'bits':>8} {'baseline ns':>12} {'bounded ns':>12} {'ratio':>10}  workload")
     for r in report["rows"]:
         label = r["name"] + (" / " + r["case"] if r.get("case") else "")
         print(f"{r['family']:9} {r['bits']:8,d} {r['base_ns']:12,.0f} {r['fast_ns']:12,.0f} "
               f"{r['speedup']:9.2f}x  {label}")
-    print("Ratio is direct CPU time divided by bounded CPU time. Below 1x means slower.")
+    print("Ratio is baseline CPU time divided by bounded CPU time. Below 1x means slower.")
 
 
 if __name__ == "__main__":

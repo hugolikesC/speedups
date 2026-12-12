@@ -18,6 +18,17 @@
       "--extras"
     ]
   },
+  "byte_scan": {
+    "description": "Sparse record indexing and tail reads on large files",
+    "requires": "Python 3.9+ on POSIX, optional C11",
+    "bench": [
+      "--python-only",
+      "--quick"
+    ],
+    "check": [
+      "--python-only"
+    ]
+  },
   "cascade": {
     "description": "Exact filters, projections and aggregates on dictionary rows",
     "requires": "Python 3.10+",
@@ -184,6 +195,16 @@
       "--jobs",
       "256",
       "--index-jobs",
+      "128",
+      "--repeats",
+      "1"
+    ]
+  },
+  "streaming": {
+    "description": "Chunked SSE, log and JSON Lines parsing with incremental aggregates",
+    "requires": "Python 3.10+, optional C11",
+    "bench": [
+      "--events",
       "128",
       "--repeats",
       "1"

@@ -44,6 +44,8 @@ def _cross_check():
             q = bounded.mul_div(a,b,1<<s)
             if q != shifted or q != x >> s:
                 raise AssertionError("inconsistent product floors")
+            if prefix.high_product_round_even(a,b,s) != ratios.scaled_round_even(x,1,-s):
+                raise AssertionError("inconsistent product rounding")
             if bounded.compare_products(a,b,q,1<<s) < 0:
                 raise AssertionError("lower quotient boundary exceeded")
             if bounded.compare_products(a,b,q+1,1<<s) >= 0:

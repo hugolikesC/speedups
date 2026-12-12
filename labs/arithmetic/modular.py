@@ -176,8 +176,43 @@ def distance_words(a, b, bits):
     return _words(_distance(a, b, bits))
 
 
-def distance_at_least(a, b, bits, threshold):
-    """Decide min_k |a*b - k*2**bits| >= threshold exactly."""
+def _low_threshold(a, b, bits, threshold):
+    """Answer from a smaller modulus when possible, otherwise return None.
+
+    For k < n, both 2**n Z and 2**(n-1) + 2**n Z are subsets of 2**k Z.
+    Their distances from a*b are D_n and 2**(n-1)-D_n. Thus each is at
+    least D_k. For a threshold near half, adding one to the reflected
+    threshold makes the rejection strict, preserving equality.
+    """
+    near_half = threshold.bit_length() >= bits-1
+    goal = (1 << (bits-1))-threshold+1 if near_half else threshold
+    if goal <= 0:
+        return False
+    k = max(64, goal.bit_length()+16)
+    if k >= bits//2:
+        return None
+    mask = (1 << k)-1
+    x, y = a & mask, b & mask
+    if k <= 1024:
+        r = (x*y) & mask
+        if goal <= r <= (1 << k)-goal:
+            return not near_half
+        if not r:
+            # Both inputs are nonzero. Their product is divisible by
+            # 2**k. At scale n it can equal zero or the midpoint only
+            # when the total valuation is >= n or exactly n-1.
+            z = (a & -a).bit_length()+(b & -b).bit_length()-2
+            return z == bits-1 if near_half else z < bits
+    elif min(x.bit_length(), y.bit_length()) >= 128:
+        interval = _interval(x, y, k)
+        if interval is not None:
+            lo, _, _, drop = interval
+            if (goal-1) >> drop < lo:
+                return not near_half
+    return None
+
+
+def _threshold(a, b, bits, threshold, screen):
     a, b, bits = _operands(a, b, bits)
     threshold = index(threshold)
     if threshold <= 0:
@@ -185,6 +220,10 @@ def distance_at_least(a, b, bits, threshold):
     if threshold.bit_length() > bits:
         return False
     if not _direct(a, b, bits):
+        if screen and a.bit_length()+b.bit_length() > bits+32:
+            answer = _low_threshold(a, b, bits, threshold)
+            if answer is not None:
+                return answer
         interval = _interval(a, b, bits)
         if interval is not None:
             lo, hi, _, shift = interval
@@ -194,6 +233,20 @@ def distance_at_least(a, b, bits, threshold):
             if previous >= hi:
                 return False
     return _distance(a, b, bits) >= threshold
+
+
+def distance_at_least(a, b, bits, threshold):
+    """Decide min_k |a*b - k*2**bits| >= threshold exactly.
+
+    A short low product can settle loose thresholds near zero or half.
+    Otherwise use the guarded interval with full multiplication on doubt.
+    """
+    return _threshold(a, b, bits, threshold, True)
+
+
+def _guarded_threshold(a, b, bits, threshold):
+    """Same full-width guard, skipping the low-modulus shortcut."""
+    return _threshold(a, b, bits, threshold, False)
 
 
 def modular_high(a, b, bits, width=64):
@@ -295,7 +348,12 @@ def check():
                 lo, hi, _, drop = band
                 if not lo << drop <= d <= hi << drop:
                     raise AssertionError(("enclosure", cases, bits))
-        for t in (d-1, d, d+1, modulus//5):
+        targets = (d-1, d, d+1, modulus//5)
+        if bits in (4096, 8193):
+            half = modulus//2
+            edge = (1, 1 << 47, 1 << 1007, 1 << 1008, 1 << 1234)
+            targets += edge + tuple(half-t+1 for t in edge) + (half+1,)
+        for t in targets:
             if distance_at_least(a, b, bits, t) != (d >= t):
                 raise AssertionError(("threshold", cases, bits))
             thresholds += 1
@@ -315,6 +373,14 @@ def check():
             pass
         else:
             raise AssertionError("Negative exponent accepted")
+    # Force a zero low product at three distinct full-modulus outcomes.
+    for valuation in (4094, 4095, 4096):
+        a, b = (1 << 4095)+(1 << 2048), -(1 << (valuation-2048))
+        d = 1 << valuation if valuation < 4096 else 0
+        for t in (1, 1 << 4095):
+            if distance_at_least(a, b, 4096, t) != (d >= t):
+                raise AssertionError("Zero low product")
+            thresholds += 1
     for width in (-1, 65):
         try:
             modular_high(1, 2, 64, width)
@@ -344,10 +410,29 @@ def _bench_rows(quick):
             (65536, 8, 9, "unreduced"), (32768, 8, 9, "ambiguous"))
 
 
-def _measure(quick, funcs, label):
-    from random import Random
+def _time_pair(funcs, data, repeats, label, bits):
     from statistics import median
     from time import process_time_ns
+    count = len(data)
+    times = ([], [])
+    for r in range(repeats):
+        results = [None, None]
+        for j in (r%2, 1-r%2):
+            fn = funcs[j]
+            start = process_time_ns()
+            values = [fn(*args) for args in data]
+            elapsed = process_time_ns()-start
+            times[j].append(elapsed/count)
+            results[j] = values
+        if results[0] != results[1]:
+            raise AssertionError(("paired timings", bits, r))
+    return {"name":label, "bits":bits,
+                 "base_ns":float(median(times[0])), "fast_ns":float(median(times[1])),
+                 "modulus_bits":data[0][2], "repeats":repeats, "per_trial":count}
+
+
+def _measure(quick, funcs, label):
+    from random import Random
     rng = Random(891707)
     rows = []
     for bits, count, repeats, kind in _bench_rows(quick):
@@ -359,27 +444,46 @@ def _measure(quick, funcs, label):
             modulus_bits = 2*bits+1 if kind == "unreduced" else bits
             data = [(top | rng.getrandbits(bits-1), -(top | rng.getrandbits(bits-1)), modulus_bits)
                     for _ in range(count)]
-        times = ([], [])
-        for r in range(repeats):
-            results = [None, None]
-            for j in (r%2, 1-r%2):
-                fn = funcs[j]
-                start = process_time_ns()
-                values = [fn(*args) for args in data]
-                elapsed = process_time_ns()-start
-                times[j].append(elapsed/count)
-                results[j] = values
-            if results[0] != results[1]:
-                raise AssertionError(("paired timings", bits, r))
-        rows.append({"name":label+"."+kind, "bits":bits,
-                     "base_ns":float(median(times[0])), "fast_ns":float(median(times[1])),
-                     "modulus_bits":data[0][2], "repeats":repeats, "per_trial":count})
+        rows.append(_time_pair(funcs, data, repeats, label+"."+kind, bits))
     return rows
 
 
 def bench(quick=True):
     """Median CPU nanoseconds over paired trials with alternating order."""
-    return _measure(quick, (full_words, distance_words), "modular.distance_words")
+    from random import Random
+    rows = _measure(quick, (full_words, distance_words), "modular.distance_words")
+    bits, count, repeats = (65537, 8, 5) if quick else (131072, 12, 7)
+    from statistics import median
+    from time import process_time_ns
+
+    def make_pairs():
+        top = 1 << (bits-1)
+        rng = Random(354293)
+        return [(top | rng.getrandbits(bits-1), -(top | rng.getrandbits(bits-1)))
+                for _ in range(count)]
+
+    # Time construction of the whole reproducible fixture separately.
+    # The library itself builds no index or persistent table.
+    top = 1 << (bits-1)
+    setup = []
+    for _ in range(repeats):
+        start = process_time_ns()
+        pairs = make_pairs()
+        setup.append(process_time_ns()-start)
+    # Independent full products validate both bounded methods outside timing.
+    exact = [_distance(a, -b, bits) for a,b in pairs]
+    for tag, target in (("small", (1 << 47)+39), ("eighth", 1 << (bits//8)),
+                        ("near_half", top-(1 << 34)), ("middle", top//3)):
+        data = [(a, b, bits, target) for a, b in pairs]
+        expected = [d >= target for d in exact]
+        if [distance_at_least(*args) for args in data] != expected:
+            raise AssertionError(("threshold reference", tag))
+        screened = sum(_low_threshold(a, -b, bits, target) is not None for a,b in pairs)
+        row = _time_pair((_guarded_threshold, distance_at_least), data, repeats,
+                         "modular.guarded_vs_low."+tag, bits)
+        row.update(fixture_setup_ns=median(setup), screened=screened, accepted=sum(expected))
+        rows.append(row)
+    return rows
 
 
 @contextmanager
@@ -392,6 +496,7 @@ def native_words():
     """
     import ctypes as ct
     import os
+    import shlex
     from pathlib import Path
     import subprocess
     import sys
@@ -406,7 +511,7 @@ def native_words():
             environ["SDKROOT"] = subprocess.check_output(
                 ["xcrun", "--show-sdk-path"], text=True, env=environ).strip()
         flags = ["-dynamiclib"] if sys.platform == "darwin" else ["-fPIC", "-shared"]
-        command = [os.environ.get("CC", "cc"), "-std=c11", "-O3", "-Wall", "-Wextra",
+        command = [*shlex.split(os.environ.get("CC", "cc")), "-std=c11", "-O3", "-Wall", "-Wextra",
                    *flags, str(source), "-o", str(library)]
         subprocess.run(command, check=True, env=environ)
         engine = ct.CDLL(str(library)).modular_words

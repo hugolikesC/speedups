@@ -64,14 +64,16 @@ def bench(quick=True):
     n = 32768 if quick else 262144
     with _compile() as lib:
         for bits,keep,edge in [(1024,128,0),(n,128,0),(n,n//8,0),
-                               (n,n//2,0),(n,n,0),(n,128,1)]:
-            times=(ct.c_double*(trials*2))()
-            meta=(ct.c_ulong*3)()
+                               (n,n//2,0),(n,n,0),(n,128,1),(n,128,2)]:
+            times=(ct.c_double*(trials*3))()
+            meta=(ct.c_ulong*4)()
             if not lib.arithmetic_bench(bits,keep,edge,trials,times,meta):
                 raise ArithmeticError("invalid native fixture")
-            label = f"GMP top {keep}" + (" carry fallback" if edge else "")
-            rows.append({"name":label, "bits":bits, "kept":keep, "trials":trials,
-                         "base_ns":median(times[::2]),"fast_ns":median(times[1::2]),
-                         "ops_per_trial":list(meta[1:]),"inputs":4,"shortcut":meta[0],
-                         "gmp":lib.arithmetic_gmp_version().decode()})
+            label = f"GMP top {keep}" + ("", " near max", " boundary")[edge]
+            for m,base in ((0,"full"),(2,"prefix")):
+                rows.append({"name":label, "bits":bits, "kept":keep, "trials":trials,
+                             "case":"vs "+base, "base_ns":median(times[m::3]),
+                             "fast_ns":median(times[1::3]), "inputs":4,"shortcut":meta[0],
+                             "ops_per_trial":[meta[1+m],meta[2]],
+                             "gmp":lib.arithmetic_gmp_version().decode()})
     return rows
