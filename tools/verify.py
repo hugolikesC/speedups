@@ -82,6 +82,7 @@ def main():
         parser.error("Python 3.10 or newer required")
     documents()
     run("-m", "unittest", "discover", "-s", "tests")
+    run("benchmarks/flight-transfer/check.py")
     run("benchmarks/queries/check.py", "--quick")
     run("labs/validation/transfer.py", "--check")
     run("labs/validation/hybrid.py", "--check")

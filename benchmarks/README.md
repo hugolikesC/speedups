@@ -15,6 +15,7 @@ Run these from a source checkout. The tables below link to raw measurements. Sev
 | Race on 27 unfamiliar requests | `python3 -B benchmarks/independent-races/compare.py` | [Two runs](independent-races/RESULTS.md) · [Analysis](independent-races/SUMMARY.md) |
 | Delay index setup across datasets | `python3 -B benchmarks/queries/groups.py --json` | [Timing grid](queries/mixed.json) · [Proof](queries/README.md) |
 | Simultaneous reads of compressed blocks | `python3 -B benchmarks/flight.py` | [Updated paths](flight-v04.json) · [Original](flight.json) |
+| Compare local SQL reads of different costs | `python3 -B benchmarks/flight-transfer/check.py` | [Transfer test](flight-transfer/README.md) · [Summary](flight-transfer/SUMMARY.md) |
 | Percentiles on arbitrary windows | `python3 -B benchmarks/ranges.py --numpy` | [Updated paths](ranges-v04.json) · [Original](ranges.json) |
 | Utilization from overlapping intervals | `python3 -B benchmarks/intervals.py --time-direct` | [Original interval index](intervals.json) |
 | Setup cost versus number of queries | `python3 -B benchmarks/interval_grid.py` | [Original query grid](interval_grid.json) |

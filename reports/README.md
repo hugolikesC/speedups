@@ -15,6 +15,7 @@ Start with [the most useful results](highlights.md) for measured improvements an
 - [Deciding when to prepare an index](queries.md) studies one-off and repeated queries on separate datasets.
 - [Testing setup on a parcel log](../benchmarks/queries/SENSITIVITY.md) checks how calibration and window lengths affect the result.
 - [Sharing simultaneous reads](flight.md) covers independent calls, grouping and a plain worker pool.
+- [Which SQL reads are worth sharing?](../benchmarks/flight-transfer/SUMMARY.md) holds the repeated request count fixed and changes what it costs.
 - [Exact range queries](ranges.md) compares sorting, selection, histograms and a wavelet matrix.
 - [Utilization from booking histories](intervals.md) compares clipped sweeps, sparse tables and blocks.
 
