@@ -54,7 +54,7 @@ All eight submitted methods and the [earlier selector](../holdout2/frozen/speedu
 * [M · Tab labels, monthly visits and carton quotes](M/README.md) · [Source](M/cases.py)
 * [N · Offline catalogue operations with shifting demand](N/README.md) · [Source](N/cases.py)
 
-The [manifest](sources.json) pins implementations, cases, eligibility, statistics and measurement code. The selection runner uses only the six groups listed above. The separate final set remains closed until a decision is recorded.
+The [manifest](sources.json) pins implementations, cases, eligibility, statistics and measurement code. The selection runner uses only the six groups listed above. The [original commit](https://github.com/hugolikesC/speedups/commit/0b2d1527adc47cf147214b211e70ccd388e7fe55) records the decision before the final cases were opened.
 
 ~~~sh
 python3 -B benchmarks/universal/check.py
@@ -72,4 +72,29 @@ The [choice](selected.json) is **method E**. It had the largest product of case 
 
 ~~~sh
 python3 -B benchmarks/universal/analyze.py benchmarks/universal/selection.json
+~~~
+
+## Final cases and source operations
+
+* [O · Geometry batches](O/README.md) · [Source](O/cases.py)
+* [P · Three batches of local work](P/README.md) · [Source](P/cases.py)
+* [Q · In-memory logs, icons and manifests](Q/README.md) · [Source](Q/cases.py)
+
+On nine new batches, E won eight comparisons against direct execution on each seed. Six wins per run exceeded 10%. The sum of medians decreased from 9.386 to 4.146 ms, then from 9.542 to 4.075 ms. The strongest fixed policy across the entire mix was one-pass reuse on each seed, with totals of 4.711 and 4.692 ms. Choosing the best fixed method afresh for each case gave 4.027 and 3.995 ms. Against this last comparison, E won only twice per run.
+
+The [extra source test](real_cases.py) used a consecutive 192-file span from a fixed [source revision](https://github.com/hugolikesC/speedups/commit/e28835cc2b0d0aa1d36b77d0e83bac28f60967a6) per seed. Windows can overlap. There is no artificial repetition. We check four operations on previously extracted records. The timed methods exclude reading, tokenizing, window selection and preparing inputs. Counting and digesting files and rendering lines both took longer with E. Splitting identifier words and parsing import statements were faster. On this set, always caching had a lower sum of medians than E in both runs.
+
+| Set | First run | Second run |
+|---|---|---|
+| Selection | [18 batches](selection.json) | [18 batches](selection-repeat.json) |
+| Final | [9 batches](final.json) | [9 batches](final-repeat.json) |
+| Source | [4 operations](real.json) | [4 operations](real-repeat.json) |
+
+Use Python 3.10 or newer at the repository root. Only repeating the source measurement needs Git and the named commit to be available locally. The scripts use the original recorded decision. Repeating a comparison on different hardware does not change that decision.
+
+~~~sh
+PYTHONHASHSEED=280173 python3 -B benchmarks/universal/compare.py --split final > final-local.json
+python3 -B benchmarks/universal/analyze.py final-local.json
+PYTHONHASHSEED=280173 python3 -B benchmarks/universal/real.py > source-local.json
+python3 -B benchmarks/universal/real.py --report source-local.json
 ~~~
