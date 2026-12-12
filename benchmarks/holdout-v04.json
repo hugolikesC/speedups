@@ -1,0 +1,3794 @@
+{
+  "cases": [
+    {
+      "best_baseline": "map",
+      "distinct": 10,
+      "inputs": 11,
+      "methods": {
+        "adaptive": {
+          "avoided": 1,
+          "max_avoided": 1,
+          "median_ns": 3125,
+          "min_avoided": 1,
+          "strategies": {
+            "sample": 11
+          }
+        },
+        "cache": {
+          "avoided": 1,
+          "max_avoided": 1,
+          "median_ns": 3417,
+          "min_avoided": 1,
+          "strategies": {
+            "cache": 11
+          }
+        },
+        "group": {
+          "avoided": 1,
+          "max_avoided": 1,
+          "median_ns": 1375,
+          "min_avoided": 1,
+          "strategies": {
+            "group": 11
+          }
+        },
+        "map": {
+          "avoided": 0,
+          "max_avoided": 0,
+          "median_ns": 500,
+          "min_avoided": 0,
+          "strategies": {
+            "map": 11
+          }
+        }
+      },
+      "name": "tiny-palette",
+      "rounds": [
+        {
+          "order": [
+            "adaptive",
+            "map",
+            "group",
+            "cache"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 1,
+              "ns": 3500,
+              "strategy": "sample"
+            },
+            "cache": {
+              "avoided": 1,
+              "ns": 3708,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1,
+              "ns": 1500,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 541,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "group",
+            "map",
+            "cache",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 1,
+              "ns": 3083,
+              "strategy": "sample"
+            },
+            "cache": {
+              "avoided": 1,
+              "ns": 3417,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1,
+              "ns": 1458,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 458,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "adaptive",
+            "map",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 1,
+              "ns": 3209,
+              "strategy": "sample"
+            },
+            "cache": {
+              "avoided": 1,
+              "ns": 3292,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1,
+              "ns": 1333,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 458,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "group",
+            "map",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 1,
+              "ns": 3416,
+              "strategy": "sample"
+            },
+            "cache": {
+              "avoided": 1,
+              "ns": 3334,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1,
+              "ns": 1791,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 542,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "adaptive",
+            "map",
+            "group",
+            "cache"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 1,
+              "ns": 3417,
+              "strategy": "sample"
+            },
+            "cache": {
+              "avoided": 1,
+              "ns": 3833,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1,
+              "ns": 1666,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 500,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "adaptive",
+            "group",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 1,
+              "ns": 3167,
+              "strategy": "sample"
+            },
+            "cache": {
+              "avoided": 1,
+              "ns": 3458,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1,
+              "ns": 1333,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 500,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "adaptive",
+            "map",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 1,
+              "ns": 3125,
+              "strategy": "sample"
+            },
+            "cache": {
+              "avoided": 1,
+              "ns": 3458,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1,
+              "ns": 1292,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 459,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "group",
+            "adaptive",
+            "cache",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 1,
+              "ns": 2834,
+              "strategy": "sample"
+            },
+            "cache": {
+              "avoided": 1,
+              "ns": 3500,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1,
+              "ns": 1375,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 458,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "adaptive",
+            "group",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 1,
+              "ns": 3042,
+              "strategy": "sample"
+            },
+            "cache": {
+              "avoided": 1,
+              "ns": 3209,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1,
+              "ns": 1292,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 500,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "group",
+            "adaptive",
+            "map",
+            "cache"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 1,
+              "ns": 3000,
+              "strategy": "sample"
+            },
+            "cache": {
+              "avoided": 1,
+              "ns": 3375,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1,
+              "ns": 1333,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 625,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "adaptive",
+            "group",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 1,
+              "ns": 3084,
+              "strategy": "sample"
+            },
+            "cache": {
+              "avoided": 1,
+              "ns": 3208,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1,
+              "ns": 1459,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 459,
+              "strategy": "map"
+            }
+          }
+        }
+      ],
+      "versus_best": 0.16,
+      "versus_map": 0.16
+    },
+    {
+      "best_baseline": "map",
+      "distinct": 24,
+      "inputs": 8192,
+      "methods": {
+        "adaptive": {
+          "avoided": 42,
+          "max_avoided": 8168,
+          "median_ns": 195334,
+          "min_avoided": 42,
+          "strategies": {
+            "direct": 10,
+            "reuse": 1
+          }
+        },
+        "cache": {
+          "avoided": 8168,
+          "max_avoided": 8168,
+          "median_ns": 501333,
+          "min_avoided": 8168,
+          "strategies": {
+            "cache": 11
+          }
+        },
+        "group": {
+          "avoided": 8168,
+          "max_avoided": 8168,
+          "median_ns": 468417,
+          "min_avoided": 8168,
+          "strategies": {
+            "group": 11
+          }
+        },
+        "map": {
+          "avoided": 0,
+          "max_avoided": 0,
+          "median_ns": 166791,
+          "min_avoided": 0,
+          "strategies": {
+            "map": 11
+          }
+        }
+      },
+      "name": "hot-palette",
+      "rounds": [
+        {
+          "order": [
+            "cache",
+            "adaptive",
+            "map",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 42,
+              "ns": 195334,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 8168,
+              "ns": 463208,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 8168,
+              "ns": 535583,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 164042,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "adaptive",
+            "cache",
+            "map",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 42,
+              "ns": 186042,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 8168,
+              "ns": 641791,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 8168,
+              "ns": 494666,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 203959,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "group",
+            "adaptive",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 42,
+              "ns": 189917,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 8168,
+              "ns": 536375,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 8168,
+              "ns": 531916,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 163125,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "map",
+            "group",
+            "adaptive",
+            "cache"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 42,
+              "ns": 187375,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 8168,
+              "ns": 503500,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 8168,
+              "ns": 454000,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 160083,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "group",
+            "adaptive",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 42,
+              "ns": 474875,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 8168,
+              "ns": 512250,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 8168,
+              "ns": 467291,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 175958,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "adaptive",
+            "cache",
+            "group",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 42,
+              "ns": 197250,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 8168,
+              "ns": 479500,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 8168,
+              "ns": 495417,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 166791,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "map",
+            "group",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 42,
+              "ns": 359708,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 8168,
+              "ns": 501333,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 8168,
+              "ns": 468417,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 173208,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "adaptive",
+            "map",
+            "group",
+            "cache"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 42,
+              "ns": 193042,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 8168,
+              "ns": 620125,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 8168,
+              "ns": 451041,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 171375,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "group",
+            "map",
+            "cache",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 42,
+              "ns": 183583,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 8168,
+              "ns": 467750,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 8168,
+              "ns": 511083,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 167084,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "map",
+            "cache",
+            "group",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 42,
+              "ns": 221084,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 8168,
+              "ns": 466750,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 8168,
+              "ns": 437208,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 162250,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "map",
+            "group",
+            "adaptive",
+            "cache"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 8168,
+              "ns": 576667,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 8168,
+              "ns": 482417,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 8168,
+              "ns": 455625,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 165917,
+              "strategy": "map"
+            }
+          }
+        }
+      ],
+      "versus_best": 0.8538759253381388,
+      "versus_map": 0.8538759253381388
+    },
+    {
+      "best_baseline": "map",
+      "distinct": 8192,
+      "inputs": 8192,
+      "methods": {
+        "adaptive": {
+          "avoided": 0,
+          "max_avoided": 0,
+          "median_ns": 442375,
+          "min_avoided": 0,
+          "strategies": {
+            "direct": 11
+          }
+        },
+        "cache": {
+          "avoided": 0,
+          "max_avoided": 0,
+          "median_ns": 792042,
+          "min_avoided": 0,
+          "strategies": {
+            "cache": 11
+          }
+        },
+        "group": {
+          "avoided": 0,
+          "max_avoided": 0,
+          "median_ns": 933875,
+          "min_avoided": 0,
+          "strategies": {
+            "group": 11
+          }
+        },
+        "map": {
+          "avoided": 0,
+          "max_avoided": 0,
+          "median_ns": 429041,
+          "min_avoided": 0,
+          "strategies": {
+            "map": 11
+          }
+        }
+      },
+      "name": "unique-durations",
+      "rounds": [
+        {
+          "order": [
+            "cache",
+            "group",
+            "adaptive",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 1090667,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 0,
+              "ns": 1108834,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 0,
+              "ns": 3217041,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 824875,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "adaptive",
+            "map",
+            "cache",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 620416,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 0,
+              "ns": 881208,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 0,
+              "ns": 1370000,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 474708,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "map",
+            "group",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 479208,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 0,
+              "ns": 1631459,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 0,
+              "ns": 846500,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 424042,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "group",
+            "cache",
+            "map",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 516917,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 0,
+              "ns": 1054417,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 0,
+              "ns": 1237666,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 430291,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "adaptive",
+            "cache",
+            "map",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 642084,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 0,
+              "ns": 792042,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 0,
+              "ns": 897709,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 454750,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "adaptive",
+            "cache",
+            "map",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 432459,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 0,
+              "ns": 770291,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 0,
+              "ns": 938125,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 429583,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "map",
+            "cache",
+            "group",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 426292,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 0,
+              "ns": 811208,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 0,
+              "ns": 1246500,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 429041,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "group",
+            "map",
+            "cache",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 442375,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 0,
+              "ns": 732958,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 0,
+              "ns": 787042,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 408583,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "adaptive",
+            "group",
+            "map",
+            "cache"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 426209,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 0,
+              "ns": 754625,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 0,
+              "ns": 933875,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 427209,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "map",
+            "cache",
+            "group",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 422833,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 0,
+              "ns": 732666,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 0,
+              "ns": 802000,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 412542,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "adaptive",
+            "cache",
+            "map",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 417833,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 0,
+              "ns": 738834,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 0,
+              "ns": 825375,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 416791,
+              "strategy": "map"
+            }
+          }
+        }
+      ],
+      "versus_best": 0.9698581520203448,
+      "versus_map": 0.9698581520203448
+    },
+    {
+      "best_baseline": "cache",
+      "distinct": 1632,
+      "inputs": 6144,
+      "methods": {
+        "adaptive": {
+          "avoided": 8,
+          "max_avoided": 8,
+          "median_ns": 1237375,
+          "min_avoided": 8,
+          "strategies": {
+            "direct": 11
+          }
+        },
+        "cache": {
+          "avoided": 4512,
+          "max_avoided": 4512,
+          "median_ns": 616625,
+          "min_avoided": 4512,
+          "strategies": {
+            "cache": 11
+          }
+        },
+        "group": {
+          "avoided": 4512,
+          "max_avoided": 4512,
+          "median_ns": 644375,
+          "min_avoided": 4512,
+          "strategies": {
+            "group": 11
+          }
+        },
+        "map": {
+          "avoided": 0,
+          "max_avoided": 0,
+          "median_ns": 1189583,
+          "min_avoided": 0,
+          "strategies": {
+            "map": 11
+          }
+        }
+      },
+      "name": "mixed-dates",
+      "rounds": [
+        {
+          "order": [
+            "cache",
+            "map",
+            "group",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 8,
+              "ns": 1483167,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 4512,
+              "ns": 580958,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 4512,
+              "ns": 701083,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 1181000,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "map",
+            "cache",
+            "group",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 8,
+              "ns": 1188667,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 4512,
+              "ns": 594167,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 4512,
+              "ns": 619875,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 1186416,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "map",
+            "group",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 8,
+              "ns": 1339792,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 4512,
+              "ns": 581625,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 4512,
+              "ns": 622958,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 1186708,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "group",
+            "adaptive",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 8,
+              "ns": 1188125,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 4512,
+              "ns": 606250,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 4512,
+              "ns": 650000,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 1188250,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "adaptive",
+            "group",
+            "cache",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 8,
+              "ns": 1359083,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 4512,
+              "ns": 616625,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 4512,
+              "ns": 1138916,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 1184625,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "adaptive",
+            "cache",
+            "map",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 8,
+              "ns": 1228834,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 4512,
+              "ns": 620917,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 4512,
+              "ns": 622250,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 1200875,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "adaptive",
+            "group",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 8,
+              "ns": 1237375,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 4512,
+              "ns": 580542,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 4512,
+              "ns": 644375,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 2856333,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "map",
+            "group",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 8,
+              "ns": 1238166,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 4512,
+              "ns": 1742541,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 4512,
+              "ns": 680375,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 2122709,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "group",
+            "map",
+            "cache",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 8,
+              "ns": 1238250,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 4512,
+              "ns": 628875,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 4512,
+              "ns": 639333,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 1220417,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "adaptive",
+            "map",
+            "cache",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 8,
+              "ns": 1223958,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 4512,
+              "ns": 668375,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 4512,
+              "ns": 630167,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 1189583,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "adaptive",
+            "map",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 8,
+              "ns": 1229334,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 4512,
+              "ns": 746250,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 4512,
+              "ns": 718000,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 1205750,
+              "strategy": "map"
+            }
+          }
+        }
+      ],
+      "versus_best": 0.4983331649661582,
+      "versus_map": 0.9613763006364279
+    },
+    {
+      "best_baseline": "map",
+      "distinct": 4104,
+      "inputs": 6144,
+      "methods": {
+        "adaptive": {
+          "avoided": 56,
+          "max_avoided": 56,
+          "median_ns": 1071542,
+          "min_avoided": 56,
+          "strategies": {
+            "direct": 11
+          }
+        },
+        "cache": {
+          "avoided": 2040,
+          "max_avoided": 2040,
+          "median_ns": 1106167,
+          "min_avoided": 2040,
+          "strategies": {
+            "cache": 11
+          }
+        },
+        "group": {
+          "avoided": 2040,
+          "max_avoided": 2040,
+          "median_ns": 1128958,
+          "min_avoided": 2040,
+          "strategies": {
+            "group": 11
+          }
+        },
+        "map": {
+          "avoided": 0,
+          "max_avoided": 0,
+          "median_ns": 1061000,
+          "min_avoided": 0,
+          "strategies": {
+            "map": 11
+          }
+        }
+      },
+      "name": "stems-hot-to-unique",
+      "rounds": [
+        {
+          "order": [
+            "adaptive",
+            "group",
+            "cache",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 56,
+              "ns": 1088000,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 2040,
+              "ns": 1104458,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 2040,
+              "ns": 1122500,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 1043542,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "adaptive",
+            "group",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 56,
+              "ns": 1065167,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 2040,
+              "ns": 1133583,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 2040,
+              "ns": 1107208,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 1246125,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "map",
+            "adaptive",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 56,
+              "ns": 1060667,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 2040,
+              "ns": 1102875,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 2040,
+              "ns": 1144167,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 1059208,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "adaptive",
+            "cache",
+            "group",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 56,
+              "ns": 1066625,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 2040,
+              "ns": 1106167,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 2040,
+              "ns": 1105166,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 1060000,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "group",
+            "adaptive",
+            "map",
+            "cache"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 56,
+              "ns": 1075833,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 2040,
+              "ns": 1129917,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 2040,
+              "ns": 1150833,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 1054542,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "map",
+            "adaptive",
+            "cache",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 56,
+              "ns": 1617000,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 2040,
+              "ns": 2064459,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 2040,
+              "ns": 1231333,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 1076042,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "adaptive",
+            "map",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 56,
+              "ns": 1056958,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 2040,
+              "ns": 1098958,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 2040,
+              "ns": 1127375,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 1061000,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "map",
+            "group",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 56,
+              "ns": 1071542,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 2040,
+              "ns": 1105667,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 2040,
+              "ns": 1276875,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 1079166,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "group",
+            "cache",
+            "map",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 56,
+              "ns": 1072750,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 2040,
+              "ns": 1124875,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 2040,
+              "ns": 1119292,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 1165208,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "group",
+            "map",
+            "adaptive",
+            "cache"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 56,
+              "ns": 1075834,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 2040,
+              "ns": 1131291,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 2040,
+              "ns": 1184834,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 1289125,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "group",
+            "map",
+            "adaptive",
+            "cache"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 56,
+              "ns": 1053208,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 2040,
+              "ns": 1093000,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 2040,
+              "ns": 1128958,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 1051375,
+              "strategy": "map"
+            }
+          }
+        }
+      ],
+      "versus_best": 0.990161841533043,
+      "versus_map": 0.990161841533043
+    },
+    {
+      "best_baseline": "group",
+      "distinct": 2064,
+      "inputs": 6144,
+      "methods": {
+        "adaptive": {
+          "avoided": 0,
+          "max_avoided": 4080,
+          "median_ns": 4957166,
+          "min_avoided": 0,
+          "strategies": {
+            "direct": 10,
+            "reuse": 1
+          }
+        },
+        "cache": {
+          "avoided": 4080,
+          "max_avoided": 4080,
+          "median_ns": 2231417,
+          "min_avoided": 4080,
+          "strategies": {
+            "cache": 11
+          }
+        },
+        "group": {
+          "avoided": 4080,
+          "max_avoided": 4080,
+          "median_ns": 2188209,
+          "min_avoided": 4080,
+          "strategies": {
+            "group": 11
+          }
+        },
+        "map": {
+          "avoided": 0,
+          "max_avoided": 0,
+          "median_ns": 4914167,
+          "min_avoided": 0,
+          "strategies": {
+            "map": 11
+          }
+        }
+      },
+      "name": "titles-unique-to-hot",
+      "rounds": [
+        {
+          "order": [
+            "cache",
+            "map",
+            "group",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 4957166,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 4080,
+              "ns": 2171833,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 4080,
+              "ns": 2206000,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 4864917,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "map",
+            "cache",
+            "adaptive",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 5042042,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 4080,
+              "ns": 2160458,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 4080,
+              "ns": 2173834,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 4883250,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "group",
+            "cache",
+            "adaptive",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 5124208,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 4080,
+              "ns": 2143542,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 4080,
+              "ns": 2163167,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 4886917,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "map",
+            "group",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 5068792,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 4080,
+              "ns": 2231417,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 4080,
+              "ns": 2221333,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 5197917,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "group",
+            "adaptive",
+            "cache",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 5144375,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 4080,
+              "ns": 2247875,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 4080,
+              "ns": 2230125,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 4914167,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "map",
+            "cache",
+            "group",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 4908542,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 4080,
+              "ns": 2310792,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 4080,
+              "ns": 2188209,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 5006041,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "adaptive",
+            "group",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 8223500,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 4080,
+              "ns": 6645708,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 4080,
+              "ns": 4542416,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 7867292,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "adaptive",
+            "group",
+            "map",
+            "cache"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 4080,
+              "ns": 4891958,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 4080,
+              "ns": 2163917,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 4080,
+              "ns": 2186583,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 4885834,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "map",
+            "cache",
+            "adaptive",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 4945625,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 4080,
+              "ns": 2166500,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 4080,
+              "ns": 2184583,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 5117167,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "adaptive",
+            "group",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 4922292,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 4080,
+              "ns": 2407792,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 4080,
+              "ns": 2175917,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 5206458,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "map",
+            "group",
+            "adaptive",
+            "cache"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 4939917,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 4080,
+              "ns": 2258916,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 4080,
+              "ns": 2231541,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 4890625,
+              "strategy": "map"
+            }
+          }
+        }
+      ],
+      "versus_best": 0.4414233858620026,
+      "versus_map": 0.9913258906399341
+    },
+    {
+      "best_baseline": "group",
+      "distinct": 32,
+      "inputs": 3072,
+      "methods": {
+        "adaptive": {
+          "avoided": 3040,
+          "max_avoided": 3040,
+          "median_ns": 204084,
+          "min_avoided": 3040,
+          "strategies": {
+            "reuse": 11
+          }
+        },
+        "cache": {
+          "avoided": 3040,
+          "max_avoided": 3040,
+          "median_ns": 259417,
+          "min_avoided": 3040,
+          "strategies": {
+            "cache": 11
+          }
+        },
+        "group": {
+          "avoided": 3040,
+          "max_avoided": 3040,
+          "median_ns": 257292,
+          "min_avoided": 3040,
+          "strategies": {
+            "group": 11
+          }
+        },
+        "map": {
+          "avoided": 0,
+          "max_avoided": 0,
+          "median_ns": 5055167,
+          "min_avoided": 0,
+          "strategies": {
+            "map": 11
+          }
+        }
+      },
+      "name": "hot-receipts",
+      "rounds": [
+        {
+          "order": [
+            "cache",
+            "map",
+            "group",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 3040,
+              "ns": 221625,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 3040,
+              "ns": 255750,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 3040,
+              "ns": 277208,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 5467375,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "adaptive",
+            "cache",
+            "map",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 3040,
+              "ns": 201500,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 3040,
+              "ns": 263000,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 3040,
+              "ns": 257000,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 4910375,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "group",
+            "adaptive",
+            "map",
+            "cache"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 3040,
+              "ns": 197917,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 3040,
+              "ns": 263000,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 3040,
+              "ns": 254500,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 5090209,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "map",
+            "group",
+            "adaptive",
+            "cache"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 3040,
+              "ns": 203167,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 3040,
+              "ns": 254250,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 3040,
+              "ns": 257292,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 4880625,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "map",
+            "group",
+            "cache",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 3040,
+              "ns": 214917,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 3040,
+              "ns": 266375,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 3040,
+              "ns": 277667,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 5061583,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "adaptive",
+            "cache",
+            "group",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 3040,
+              "ns": 196417,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 3040,
+              "ns": 254667,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 3040,
+              "ns": 247166,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 5243750,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "map",
+            "adaptive",
+            "cache",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 3040,
+              "ns": 215542,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 3040,
+              "ns": 269333,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 3040,
+              "ns": 257625,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 5166000,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "group",
+            "cache",
+            "adaptive",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 3040,
+              "ns": 205959,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 3040,
+              "ns": 253000,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 3040,
+              "ns": 253792,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 4936833,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "adaptive",
+            "cache",
+            "group",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 3040,
+              "ns": 203458,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 3040,
+              "ns": 262250,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 3040,
+              "ns": 258000,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 5040167,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "adaptive",
+            "cache",
+            "group",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 3040,
+              "ns": 204084,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 3040,
+              "ns": 256709,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 3040,
+              "ns": 255541,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 5055167,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "map",
+            "group",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 3040,
+              "ns": 210792,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 3040,
+              "ns": 259417,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 3040,
+              "ns": 259792,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 4945584,
+              "strategy": "map"
+            }
+          }
+        }
+      ],
+      "versus_best": 1.260716175692362,
+      "versus_map": 24.770030967640775
+    },
+    {
+      "best_baseline": "map",
+      "distinct": 3072,
+      "inputs": 3072,
+      "methods": {
+        "adaptive": {
+          "avoided": 0,
+          "max_avoided": 0,
+          "median_ns": 5349792,
+          "min_avoided": 0,
+          "strategies": {
+            "direct": 1,
+            "reuse": 10
+          }
+        },
+        "cache": {
+          "avoided": 0,
+          "max_avoided": 0,
+          "median_ns": 5282667,
+          "min_avoided": 0,
+          "strategies": {
+            "cache": 11
+          }
+        },
+        "group": {
+          "avoided": 0,
+          "max_avoided": 0,
+          "median_ns": 5249792,
+          "min_avoided": 0,
+          "strategies": {
+            "group": 11
+          }
+        },
+        "map": {
+          "avoided": 0,
+          "max_avoided": 0,
+          "median_ns": 4972084,
+          "min_avoided": 0,
+          "strategies": {
+            "map": 11
+          }
+        }
+      },
+      "name": "unique-receipts",
+      "rounds": [
+        {
+          "order": [
+            "adaptive",
+            "map",
+            "group",
+            "cache"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 4983417,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 0,
+              "ns": 5281625,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 0,
+              "ns": 5630417,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 4945375,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "map",
+            "group",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 5361875,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 0,
+              "ns": 5253875,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 0,
+              "ns": 5392208,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 5124083,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "adaptive",
+            "cache",
+            "map",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 5345292,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 0,
+              "ns": 5275750,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 0,
+              "ns": 5181042,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 5061083,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "adaptive",
+            "map",
+            "group",
+            "cache"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 5221417,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 0,
+              "ns": 5337292,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 0,
+              "ns": 5249792,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 4984000,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "group",
+            "map",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 5463750,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 0,
+              "ns": 5848417,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 0,
+              "ns": 5230042,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 4900250,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "map",
+            "group",
+            "adaptive",
+            "cache"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 5504209,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 0,
+              "ns": 5243875,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 0,
+              "ns": 5351625,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 5064167,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "adaptive",
+            "map",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 5369916,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 0,
+              "ns": 5605250,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 0,
+              "ns": 5360500,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 4960666,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "group",
+            "cache",
+            "map",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 5329958,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 0,
+              "ns": 5282667,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 0,
+              "ns": 5169959,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 5102375,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "map",
+            "adaptive",
+            "cache",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 5498417,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 0,
+              "ns": 5331250,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 0,
+              "ns": 5227416,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 4972084,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "adaptive",
+            "group",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 5337209,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 0,
+              "ns": 5275125,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 0,
+              "ns": 5366875,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 4968625,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "group",
+            "cache",
+            "map",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 5349792,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 0,
+              "ns": 5490334,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 0,
+              "ns": 5193042,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 4953375,
+              "strategy": "map"
+            }
+          }
+        }
+      ],
+      "versus_best": 0.9293976289171616,
+      "versus_map": 0.9293976289171616
+    },
+    {
+      "best_baseline": "group",
+      "distinct": 1548,
+      "inputs": 3072,
+      "methods": {
+        "adaptive": {
+          "avoided": 1524,
+          "max_avoided": 1524,
+          "median_ns": 2738416,
+          "min_avoided": 1524,
+          "strategies": {
+            "reuse": 11
+          }
+        },
+        "cache": {
+          "avoided": 1524,
+          "max_avoided": 1524,
+          "median_ns": 2755000,
+          "min_avoided": 1524,
+          "strategies": {
+            "cache": 11
+          }
+        },
+        "group": {
+          "avoided": 1524,
+          "max_avoided": 1524,
+          "median_ns": 2699333,
+          "min_avoided": 1524,
+          "strategies": {
+            "group": 11
+          }
+        },
+        "map": {
+          "avoided": 0,
+          "max_avoided": 0,
+          "median_ns": 4937917,
+          "min_avoided": 0,
+          "strategies": {
+            "map": 11
+          }
+        }
+      },
+      "name": "receipt-waves",
+      "rounds": [
+        {
+          "order": [
+            "map",
+            "group",
+            "adaptive",
+            "cache"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 1524,
+              "ns": 2765000,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 1524,
+              "ns": 2759291,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1524,
+              "ns": 2687375,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 4957334,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "map",
+            "cache",
+            "adaptive",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 1524,
+              "ns": 2743875,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 1524,
+              "ns": 2800334,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1524,
+              "ns": 2699333,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 4942375,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "map",
+            "cache",
+            "group",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 1524,
+              "ns": 2738416,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 1524,
+              "ns": 2760917,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1524,
+              "ns": 2669334,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 4955041,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "adaptive",
+            "cache",
+            "group",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 1524,
+              "ns": 2834583,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 1524,
+              "ns": 2716750,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1524,
+              "ns": 2688875,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 4937917,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "group",
+            "cache",
+            "adaptive",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 1524,
+              "ns": 2692958,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 1524,
+              "ns": 2698084,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1524,
+              "ns": 2807667,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 4874334,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "map",
+            "cache",
+            "adaptive",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 1524,
+              "ns": 2740625,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 1524,
+              "ns": 2777459,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1524,
+              "ns": 2673167,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 5073875,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "group",
+            "adaptive",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 1524,
+              "ns": 2735333,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 1524,
+              "ns": 2755000,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1524,
+              "ns": 2673792,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 4910542,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "map",
+            "cache",
+            "adaptive",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 1524,
+              "ns": 2712208,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 1524,
+              "ns": 2725458,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1524,
+              "ns": 3436959,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 4867833,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "group",
+            "map",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 1524,
+              "ns": 2783791,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 1524,
+              "ns": 4084625,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1524,
+              "ns": 4074375,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 6147667,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "map",
+            "cache",
+            "adaptive",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 1524,
+              "ns": 2714000,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 1524,
+              "ns": 2727583,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1524,
+              "ns": 2711166,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 4898500,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "group",
+            "cache",
+            "adaptive",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 1524,
+              "ns": 2725375,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 1524,
+              "ns": 2711042,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1524,
+              "ns": 2921333,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 4843917,
+              "strategy": "map"
+            }
+          }
+        }
+      ],
+      "versus_best": 0.9857278806434084,
+      "versus_map": 1.8032019240319952
+    },
+    {
+      "best_baseline": "cache",
+      "distinct": 2752,
+      "inputs": 4096,
+      "methods": {
+        "adaptive": {
+          "avoided": 0,
+          "max_avoided": 1344,
+          "median_ns": 5597750,
+          "min_avoided": 0,
+          "strategies": {
+            "direct": 8,
+            "reuse": 3
+          }
+        },
+        "cache": {
+          "avoided": 1344,
+          "max_avoided": 1344,
+          "median_ns": 4171084,
+          "min_avoided": 1344,
+          "strategies": {
+            "cache": 11
+          }
+        },
+        "group": {
+          "avoided": 1344,
+          "max_avoided": 1344,
+          "median_ns": 4193417,
+          "min_avoided": 1344,
+          "strategies": {
+            "group": 11
+          }
+        },
+        "map": {
+          "avoided": 0,
+          "max_avoided": 0,
+          "median_ns": 5694000,
+          "min_avoided": 0,
+          "strategies": {
+            "map": 11
+          }
+        }
+      },
+      "name": "mixed-sort",
+      "rounds": [
+        {
+          "order": [
+            "adaptive",
+            "group",
+            "cache",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 1344,
+              "ns": 4440083,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 1344,
+              "ns": 4287041,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1344,
+              "ns": 4026417,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 5590625,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "adaptive",
+            "map",
+            "group",
+            "cache"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 5612708,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 1344,
+              "ns": 4390250,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1344,
+              "ns": 4315792,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 5861708,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "adaptive",
+            "group",
+            "cache",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 5536875,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 1344,
+              "ns": 4171084,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1344,
+              "ns": 4252958,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 5730334,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "group",
+            "adaptive",
+            "cache",
+            "map"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 5597750,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 1344,
+              "ns": 4180792,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1344,
+              "ns": 4271667,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 5545083,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "map",
+            "adaptive",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 5590334,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 1344,
+              "ns": 4090167,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1344,
+              "ns": 4148708,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 5753583,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "group",
+            "map",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 5673708,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 1344,
+              "ns": 4076667,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1344,
+              "ns": 4085917,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 5815125,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "cache",
+            "adaptive",
+            "map",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 1344,
+              "ns": 4322833,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 1344,
+              "ns": 4157209,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1344,
+              "ns": 4289625,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 5694000,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "map",
+            "adaptive",
+            "group",
+            "cache"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 1344,
+              "ns": 4513958,
+              "strategy": "reuse"
+            },
+            "cache": {
+              "avoided": 1344,
+              "ns": 4119666,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1344,
+              "ns": 4081208,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 5603834,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "map",
+            "cache",
+            "adaptive",
+            "group"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 5880458,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 1344,
+              "ns": 4044583,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1344,
+              "ns": 4193417,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 5679459,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "group",
+            "adaptive",
+            "map",
+            "cache"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 5948958,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 1344,
+              "ns": 4534500,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1344,
+              "ns": 4126000,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 5661375,
+              "strategy": "map"
+            }
+          }
+        },
+        {
+          "order": [
+            "map",
+            "group",
+            "cache",
+            "adaptive"
+          ],
+          "samples": {
+            "adaptive": {
+              "avoided": 0,
+              "ns": 5764666,
+              "strategy": "direct"
+            },
+            "cache": {
+              "avoided": 1344,
+              "ns": 5053166,
+              "strategy": "cache"
+            },
+            "group": {
+              "avoided": 1344,
+              "ns": 4783166,
+              "strategy": "group"
+            },
+            "map": {
+              "avoided": 0,
+              "ns": 5965917,
+              "strategy": "map"
+            }
+          }
+        }
+      ],
+      "versus_best": 0.7451358134964942,
+      "versus_map": 1.0171944084676878
+    }
+  ],
+  "machine": "arm64",
+  "os": "Darwin",
+  "python": "3.15.3",
+  "seed": 630491,
+  "trials": 11,
+  "warmup": 2
+}

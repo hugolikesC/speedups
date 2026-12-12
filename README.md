@@ -9,6 +9,7 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 | Workload | Start here | When to skip it |
 |---|---|---|
 | A batch of pure function calls with unknown repetition | [AdaptiveMap](docs/adaptive.md) | Calls have side effects or equal keys can give different answers |
+| Unknown number of future queries on the same data | [AdaptiveQuery](benchmarks/queries/README.md) | You already know which method is cheaper |
 | Concurrent calls requesting the same data | [SingleFlight](docs/flight.md) | Keys almost never repeat |
 | Many percentile or count queries on a static series | [RangeIndex](docs/ranges.md) | Very short slices or one query |
 | Bookings, job queues and resource utilization | [IntervalIndex](docs/intervals.md) | You only need a single report |
@@ -27,6 +28,12 @@ assert total.last.evaluations == 2
 ~~~
 
 The selector uses a short sample of the real input and chooses whether to keep sharing results. Across seven trials on a repetitive JSON workload it took 0.187 ms versus 38.62 ms for recomputation and 0.199 ms for grouping with a dictionary. On 100,000 cheap unique operations it took 1.44 ms versus 1.43 ms for direct mapping. The [eleven-workload comparison](reports/adaptive.md) includes shifting input distributions. For long inputs use the bounded [streaming interface](docs/adaptive.md).
+
+**Independent test.** The original selector beat plain mapping on 3 of 10 [additional workloads](benchmarks/holdout-v04.json) using fresh inputs, and beat the fastest fixed alternative on one. Late repetition was difficult to spot. See [how to interpret both tests](benchmarks/README.md).
+
+## Delay expensive setup
+
+[AdaptiveQuery](benchmarks/queries/README.md) decides when a sequence of requests justifies building an index. You supply two equivalent methods and their estimated costs. In a [mixed workload](reports/queries.md) with eight datasets and one heavily used dataset, it took 0.64 ms compared with 1.67 ms for preparing everything and 8.06 ms for always scanning. Preparing everything won when all eight datasets saw heavy use.
 
 ## Summarize a job history
 

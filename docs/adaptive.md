@@ -43,4 +43,4 @@ The first 64 items or the entire shorter input form the sample. Repeated keys th
 
 The chooser estimates whether saved evaluations can repay dictionary lookups. It can still make the wrong choice. Timing noise, changing input order, expensive hashing or changes in the cost of one call can all shift the result. In particular, many unique and expensive inputs can create a dictionary with little reuse. Use `stream` to bound memory. For already understood workloads a plain loop, explicit grouping or [the standard-library cache baseline](../benchmarks/adaptive.py) can be simpler.
 
-See the [performance report](../reports/adaptive.md) and [complete samples](../benchmarks/adaptive.json). Run `python3 -B benchmarks/adaptive.py` from the repository root to reproduce the comparison on synthetic data.
+The first [independent test](../benchmarks/README.md) found several losses when the input changed partway through. See the [performance report](../reports/adaptive.md) and [complete samples](../benchmarks/adaptive.json). Run `python3 -B benchmarks/adaptive.py` from the repository root to reproduce the comparison on synthetic data.

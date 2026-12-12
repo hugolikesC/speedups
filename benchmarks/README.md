@@ -5,6 +5,8 @@ Run these from a source checkout. Each script prints JSON. Timing differences be
 | Workload | Command | Recorded data |
 |---|---|---|
 | Choose between direct execution and reuse | `python3 -B benchmarks/adaptive.py` | [Eleven workloads](adaptive.json) |
+| Independently designed input distributions | `python3 -B benchmarks/automap_holdout.py` | [First results](holdout-v04.json) |
+| Delay index setup across datasets | `python3 -B benchmarks/queries/groups.py --json` | [Timing grid](queries/mixed.json) · [Proof](queries/README.md) |
 | Simultaneous reads of compressed blocks | `python3 -B benchmarks/flight.py` | [Updated paths](flight-v04.json) · [Original](flight.json) |
 | Percentiles on arbitrary windows | `python3 -B benchmarks/ranges.py --numpy` | [Updated paths](ranges-v04.json) · [Original](ranges.json) |
 | Utilization from overlapping intervals | `python3 -B benchmarks/intervals.py --time-direct` | [Original interval index](intervals.json) |
@@ -12,6 +14,16 @@ Run these from a source checkout. Each script prints JSON. Timing differences be
 | Compare two versions back to back | `python3 -B benchmarks/paired.py --suites batch array interval` | [Raw paired trials](paired.json) |
 
 The array suite and `--numpy` require NumPy 2 or later. Without it, omit `--numpy` and run the paired test with `--suites batch interval`. The paired script needs the project’s full Git history available locally. It reads four Python files from [the 0.3 package](https://github.com/hugolikesC/speedups/commit/e7dd54373c064dab8bb6f0b7bb8fb467cc8fe484), verifies their SHA-256 hashes, then imports them from a temporary directory. It never fetches code.
+
+## A separate test of automatic reuse
+
+The 0.4 [automatic mapper](../speedups/adaptive.py) was fixed before the independent [ten-case test](automap_holdout.py) was run. The second experiment included seven different functions, fresh string and byte objects, two warmup rounds, eleven timed trials and separate checks on the number of function calls. These conditions differ from the original benchmark.
+
+The initial selector beat direct mapping on three workloads and the best fixed method on one. For hot receipts the medians were 204 µs for the selector, 257 µs for grouping and 5,055 µs for direct evaluation. The selector skipped 3,040 of 3,072 evaluations. It also missed the repeated tail of a title workload, taking 4,957 µs against 2,188 µs for grouping. A batch of eleven color conversions took 3.12 µs against 0.50 µs directly. There is no speed guarantee for an arbitrary function.
+
+A [second run](holdout-v04-alt.json) changed the key order and hash seed. The initial selector won five of ten comparisons against direct mapping and two against the best fixed method. It still missed repeated dates, the shifted title distribution and mixed sorting keys.
+
+Run `python3 -B benchmarks/automap_holdout.py --report benchmarks/holdout-v04.json` to see the complete recorded table. Future changes informed by this test turn it into a regression fixture. Independent evidence for those changes requires different inputs.
 
 ## What the paired run found
 
