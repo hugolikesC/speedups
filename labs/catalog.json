@@ -131,6 +131,15 @@
       "12"
     ]
   },
+  "history": {
+    "description": "Pure checks on changing Git trees and repeated blobs",
+    "requires": "Python 3.10+, optional local Git history",
+    "bench": [
+      "--quick",
+      "--rounds",
+      "3"
+    ]
+  },
   "image_windows": {
     "description": "Sliding rectangular minimum and maximum on images and grids",
     "requires": "Python 3.9+, optional C99",

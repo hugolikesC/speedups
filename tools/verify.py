@@ -70,6 +70,7 @@ def main():
     run("-m", "unittest", "discover", "-s", "tests")
     run("benchmarks/queries/check.py", "--quick")
     run("labs/validation/transfer.py", "--check")
+    run("labs/validation/hybrid.py", "--check")
     for probe in ("check.py", "check_review.py"):
         run("benchmarks/map-guard/" + probe, *(["--native"] if args.native else []))
     run("benchmarks/race/verify.py")

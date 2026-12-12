@@ -17,6 +17,7 @@ Each folder includes its own implementation, correctness checks, workload genera
 | [edit_search](edit_search/README.md) | Exact edit-distance lookup in catalogs and spelling dictionaries | 64-bit POSIX, Python 3.9+, C++17 |
 | [evaluation](evaluation/README.md) | Incremental scores, ranked measures and text comparisons | Python 3.10+ |
 | [grammar](grammar/README.md) | Lossless compression, indexed reads and search over repeated byte records | Python 3.10+ |
+| [history](history/README.md) | Pure checks on changing Git trees and repeated blobs | Python 3.10+, optional local Git history |
 | [image_windows](image_windows/README.md) | Sliding rectangular minimum and maximum on images and grids | Python 3.9+, optional C99 |
 | [means](means/README.md) | Memory-constrained arithmetic–geometric mean with resumption | 64-bit POSIX, Python 3.9+, C11 and GMP 6.2+ |
 | [orbits](orbits/README.md) | Iterated integer maps and summaries of packed bit sequences | Python 3.9+ |

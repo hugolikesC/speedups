@@ -34,6 +34,7 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 - [Faster exact spelling and catalog searches](../labs/edit_search/SUMMARY.md) · [Code and commands](../labs/edit_search/README.md)
 - [Choosing exact thresholds for a changing inspection queue](../labs/evaluation/SUMMARY.md) · [Code and commands](../labs/evaluation/README.md)
 - [Count shared bytes once, then test the shortcut](../labs/grammar/SUMMARY.md) · [Code and commands](../labs/grammar/README.md)
+- [When only a few files change, how much work can a history scan skip?](../labs/history/SUMMARY.md) · [Code and commands](../labs/history/README.md)
 - [Minimum and maximum filters for wide image windows](../labs/image_windows/SUMMARY.md) · [Code and commands](../labs/image_windows/README.md)
 - [Fitting a high-precision mean into less memory](../labs/means/SUMMARY.md) · [Code and commands](../labs/means/README.md)
 - [Jump through long integer recurrences](../labs/orbits/SUMMARY.md) · [Code and commands](../labs/orbits/README.md)

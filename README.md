@@ -1,6 +1,6 @@
 # Speedups
 
-Reusable algorithms for ordinary software, with differential tests and measured baselines. The examples run locally on generated data. The core package uses only the Python standard library.
+Reusable algorithms for ordinary software, with differential tests and measured baselines. The examples run locally on generated data and earlier versions of this project's public source tree. The core package uses only the Python standard library.
 
 [Highlights](reports/highlights.md) · [Performance reports](reports/README.md) · [Experiment catalog](labs/README.md) · [Benchmarks](benchmarks/README.md) · [Independent tests](labs/CHALLENGES.md)
 
@@ -22,6 +22,8 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 | Concurrent calls requesting the same data | [SingleFlight](docs/flight.md) | Keys almost never repeat |
 | Many percentile or count queries on a static series | [RangeIndex](docs/ranges.md) | Very short slices or one query |
 | Bookings, job queues and resource utilization | [IntervalIndex](docs/intervals.md) | You only need a single report |
+| A pure per-file check over several Git revisions | [History](labs/history/README.md) | The result depends on neighbors or on the file path |
+| Repeated validation of independently editable events | [Calendar](labs/validation/HYBRID.md) | A change can invalidate other events |
 | File changes, filters, arithmetic and scheduling | [Standalone experiments](labs/README.md) | Check each lab’s setup and baseline |
 
 ## Decide when to reuse work
@@ -40,7 +42,11 @@ Version 0.6 measures a pilot of up to 64 items and checks up to 512 additional k
 
 **Does it transfer?** On 11 [previously unseen workloads](benchmarks/holdout2/REPORT.md), the revised selector beat plain mapping six times in each of two runs. It beat the fastest fixed alternative once in the first run and zero times in the second. On two 1,024-item HTML batches the selector avoided the same 749 calls. When the expensive strings repeated, it finished in 0.37 ms versus 9.19 ms directly. When the expensive strings were unique, it took 3.20 ms versus 3.15 ms directly. Which work disappears matters more than a count of repetitions.
 
-The [earlier results](reports/adaptive.md) and [test plan for a wider comparison](benchmarks/universal/README.md) explain how these experiments fit together.
+A [wider comparison](benchmarks/universal/README.md) chose an experimental method on 18 batches before testing nine more. It beat direct execution on eight of the nine and the fastest fixed method per case on two. On four operations over this repository's source it helped two and slowed two. The [experimental code](benchmarks/universal/E/README.md) is separate from the packaged selector. See the [earlier results](reports/adaptive.md) for context.
+
+## Skip unchanged source files
+
+A [scan of 16 Git revisions](labs/history/SUMMARY.md) produced 6,454 Python file outlines. Reading everything and parsing each occurrence took 7.60 s. Caching by Git blob ID took 0.759 s. Reusing content and asking Git for changed paths in one batch took 0.548 s, including startup, lookups and complete output. Most files were unchanged. In generated snapshots where every file changed, direct execution won the cheap line-count test.
 
 ## Try two approaches on a single request
 
