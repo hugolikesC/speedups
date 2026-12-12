@@ -263,9 +263,15 @@ def main():
     records = "benchmarks/record-output"
     graph = "benchmarks/graph-edits"
     pipeline = "benchmarks/pipeline"
-    for folder in (records, graph):
+    requests = "benchmarks/requests"
+    for folder in (records, graph, requests):
         run("-bb", folder + "/compare.py", "--audit")
         generated_report(folder, "tables.py", "RESULTS.md")
+    run("-bb", requests + "/verification/review.py")
+    for letter in "ABCDEF":
+        run("-bb", requests + "/verification/review.py", requests + "/" + letter + "/candidate.py")
+    run("-I", "-S", "-bb", requests + "/project/check.py")
+    run("-m", "examples.rows.try_rows")
     run(records + "/verification/check.py")
     run("-bb", records + "/edits/trial.py", "--audit")
     generated_report(records + "/edits", "tables.py", "RESULTS.md")
