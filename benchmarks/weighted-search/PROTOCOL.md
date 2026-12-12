@@ -1,0 +1,5 @@
+# How much can competing file orders save?
+
+The [manifest](plan.json) fixes the public source tree, paths, costs, literal patterns and eight orders before checking for hits. Ranking uses only path and size metadata. The result of a query is whether any file contains a pattern. We charge every byte of each assigned file, including the one that contains a hit. A miss touches all 2,509,154 bytes. This is a work comparison with no disk timing claim.
+
+In addition to these eight orders, compare a uniform draw among them, their fastest member per query and the best single order by total bytes. Merge by earliest solo completion cost for a deterministic order, breaking ties by block ID. Compare an optimal lottery for worst expected work relative to the best solo order. Evaluate all its outcomes by their exact probabilities. Include each query, equal-weight totals, per-query ratios and the worst singleton bound. A good worst case does not imply a good average on these queries. Any timed implementation study will be separate.

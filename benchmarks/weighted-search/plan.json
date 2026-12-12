@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "commit": "7dcd5d357cf0e5ba598617a386a899664e44ed0a",
+  "roots": [
+    "docs",
+    "examples",
+    "speedups",
+    "tests",
+    "labs/arithmetic",
+    "labs/bulk",
+    "labs/byte_scan",
+    "labs/concurrency",
+    "labs/connectivity",
+    "labs/delta",
+    "labs/dependencies",
+    "labs/documents",
+    "labs/edit_search",
+    "labs/grammar",
+    "labs/means",
+    "labs/records",
+    "labs/scheduling",
+    "labs/streaming",
+    "labs/structured",
+    "labs/vectors"
+  ],
+  "suffixes": [
+    ".py",
+    ".md",
+    ".c",
+    ".h",
+    ".cpp",
+    ".inc"
+  ],
+  "scope": "All regular files recursively under these roots with a listed case-sensitive suffix. No working-tree inputs.",
+  "inventory": {
+    "blocks": 338,
+    "bytes": 2509154,
+    "sha256": "cd081bdc89cd261d3a0449de0b6326afc6d8b5b3fbe8781a24a3a54537a11c34",
+    "encoding": "sha256 of compact ASCII JSON of sorted [path,bytes,git_blob_id] rows, no newline"
+  },
+  "block": "One full file per block, offset zero. IDs are zero-based ascending repository-relative paths.",
+  "cost": "Whole uncompressed blob byte length known in advance. Read a full file before testing. Stop after the first matching file or after all files for a miss.",
+  "match": "Literal case-sensitive UTF-8 byte substring of the file. Whitespace in each pattern is significant.",
+  "orders": {
+    "natural": {
+      "sort": "path"
+    },
+    "small_first": {
+      "sort": "bytes"
+    },
+    "large_first": {
+      "sort": "-bytes"
+    },
+    "implementation_first": {
+      "sort": "preferred",
+      "include": [
+        "speedups/*.py",
+        "labs/*.py"
+      ],
+      "exclude": [
+        "*/__init__.py",
+        "*/__main__.py",
+        "tests/*.py",
+        "*/tests/*.py",
+        "*/test_*.py",
+        "*/check*.py",
+        "*/*_checks.py",
+        "*/*_tests.py",
+        "*bench*.py",
+        "*/challenge.py"
+      ]
+    },
+    "checks_first": {
+      "sort": "preferred",
+      "include": [
+        "tests/*.py",
+        "*/tests/*.py",
+        "*/test_*.py",
+        "*/check*.py",
+        "*/*_checks.py",
+        "*/*_tests.py"
+      ]
+    },
+    "documentation_first": {
+      "sort": "preferred",
+      "include": [
+        "*.md"
+      ]
+    },
+    "measurement_first": {
+      "sort": "preferred",
+      "include": [
+        "*bench*.py",
+        "*/challenge.py"
+      ]
+    },
+    "component_round_robin": {
+      "sort": "component_rank"
+    }
+  },
+  "order_rules": "All ties use path. Preferred puts matches of any include glob first unless an exclude glob matches. Use fnmatchcase on the entire path, including slashes. Component rank is the zero-based path rank among files in the same root.",
+  "queries": [
+    {
+      "name": "binary_search",
+      "family": "algorithms",
+      "pattern": "bisect_left("
+    },
+    {
+      "name": "heap_push",
+      "family": "algorithms",
+      "pattern": "heappush("
+    },
+    {
+      "name": "default_dictionary",
+      "family": "algorithms",
+      "pattern": "defaultdict("
+    },
+    {
+      "name": "population_count",
+      "family": "algorithms",
+      "pattern": ".bit_count("
+    },
+    {
+      "name": "bounded_cache",
+      "family": "algorithms",
+      "pattern": "@lru_cache"
+    },
+    {
+      "name": "generator_delegation",
+      "family": "algorithms",
+      "pattern": "yield from "
+    },
+    {
+      "name": "buffer_view",
+      "family": "algorithms",
+      "pattern": "memoryview("
+    },
+    {
+      "name": "integer_bytes",
+      "family": "algorithms",
+      "pattern": "int.from_bytes("
+    },
+    {
+      "name": "async_functions",
+      "family": "runtime",
+      "pattern": "async def "
+    },
+    {
+      "name": "thread_executor",
+      "family": "runtime",
+      "pattern": "ThreadPoolExecutor"
+    },
+    {
+      "name": "temporary_directory",
+      "family": "runtime",
+      "pattern": "TemporaryDirectory("
+    },
+    {
+      "name": "json_parser",
+      "family": "runtime",
+      "pattern": "json.loads("
+    },
+    {
+      "name": "heap_trace",
+      "family": "runtime",
+      "pattern": "tracemalloc."
+    },
+    {
+      "name": "timing",
+      "family": "runtime",
+      "pattern": "perf_counter_ns("
+    },
+    {
+      "name": "exception_assertion",
+      "family": "tests_and_dependencies",
+      "pattern": "assertRaises("
+    },
+    {
+      "name": "parameterized_test",
+      "family": "tests_and_dependencies",
+      "pattern": "@pytest.mark.parametrize"
+    },
+    {
+      "name": "numpy_alias",
+      "family": "tests_and_dependencies",
+      "pattern": "import numpy as np"
+    },
+    {
+      "name": "pandas_alias",
+      "family": "tests_and_dependencies",
+      "pattern": "import pandas as pd"
+    },
+    {
+      "name": "tensorflow_alias",
+      "family": "tests_and_dependencies",
+      "pattern": "import tensorflow as tf"
+    },
+    {
+      "name": "local_rng",
+      "family": "tests_and_dependencies",
+      "pattern": "random.Random("
+    },
+    {
+      "name": "limitations_heading",
+      "family": "documentation",
+      "pattern": "## Limitations"
+    },
+    {
+      "name": "linearithmic",
+      "family": "documentation",
+      "pattern": "O(n log n)"
+    },
+    {
+      "name": "warmup_word",
+      "family": "documentation",
+      "pattern": "warm-up"
+    },
+    {
+      "name": "nonempty_word",
+      "family": "documentation",
+      "pattern": "nonempty"
+    },
+    {
+      "name": "bytecode_disabled",
+      "family": "documentation",
+      "pattern": "python3 -B"
+    },
+    {
+      "name": "elapsed_time_word",
+      "family": "documentation",
+      "pattern": "wall-clock"
+    },
+    {
+      "name": "fixed_width_header",
+      "family": "native_shift",
+      "pattern": "#include <stdint.h>"
+    },
+    {
+      "name": "unsigned_64",
+      "family": "native_shift",
+      "pattern": "uint64_t"
+    },
+    {
+      "name": "copy_bytes",
+      "family": "native_shift",
+      "pattern": "memcpy("
+    },
+    {
+      "name": "cpp_vector",
+      "family": "native_shift",
+      "pattern": "std::vector<"
+    },
+    {
+      "name": "openmp",
+      "family": "native_shift",
+      "pattern": "#pragma omp"
+    },
+    {
+      "name": "cuda_header",
+      "family": "native_shift",
+      "pattern": "#include <cuda_runtime.h>"
+    }
+  ],
+  "distribution_shift": "The last six probes target C and C++ idioms. No supplied priority order promotes native files as a category.",
+  "expected_miss_probes": [
+    "pandas_alias",
+    "tensorflow_alias",
+    "cuda_header"
+  ],
+  "evaluation": "All 32 queries have equal weight. Keep all misses, every family and every supplied order. Report total bytes and per-query costs. Compare natural, best single order by total, best order per query, and exact expected cost of a uniform random order chosen from the supplied set. Also report the native_shift family separately. Include ties. No timing interpretation."
+}
