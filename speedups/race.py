@@ -4,6 +4,7 @@ from __future__ import annotations
 from collections.abc import Callable, Generator, Mapping
 from contextlib import ExitStack
 from dataclasses import dataclass
+from inspect import GEN_CREATED, getgeneratorstate
 from types import GeneratorType
 from typing import Generic, TypeVar
 
@@ -87,6 +88,8 @@ def race(
                         raise TypeError(f"{name} did not create a Python generator")
                     if any(task is other for other in tasks):
                         raise ValueError("each candidate needs its own generator")
+                    if getgeneratorstate(task) != GEN_CREATED:
+                        raise ValueError("each factory must return a fresh generator")
                     cleanup.callback(task.close)
                     tasks[i] = task
                 budget = allotments[i] if left is None else min(left, allotments[i])

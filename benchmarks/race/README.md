@@ -37,7 +37,9 @@ Suppose method *i* would return on its *nᵢ*th advance alone. Put *W* equal to 
 Cᵢ = aᵢ q W + q Pᵢ + bᵢ + 1
 ```
 
-There are *aᵢ* full rounds, a partial round up to its turn, then the final advances. The actual finish is the minimum of these positions among terminating candidates. The formula assumes a step eventually gives back control. For the first method, *P₁ = 0*, so the total is at most *n₁ W / w₁*. With weights 9 and 1, at most one extra step is spent per nine completed steps of the first method. With equal weights, two methods take at most twice as many advances as the faster one in isolation.
+There are *aᵢ* full rounds, a partial round up to its turn, then the final advances. The actual finish is the minimum of these positions among terminating candidates. The formula assumes a step eventually gives back control. For the first method, *P₁ = 0*, so the total is at most *n₁ W / w₁*. With weights 9 and 1, at most one extra step is spent per nine completed steps of the first method. With one advance per turn, two methods take at most twice as many advances as the faster one in isolation.
+
+Longer turns allow the first method a head start. For *k* methods receiving the same *L = q w* advances per turn, let *n* be the shortest isolated run. The sharp bound is *k n + (k − 1)(L − 1)*. To see it, write *n = a L + r*, with *1 ≤ r ≤ L*. Even if the fastest candidate is last, its answer appears by *a k L + (k − 1)L + r*. The difference from *k n* is *(k − 1)(L − r)*. For example, turns of ten and isolated lengths of 100 and one require eleven advances. The second method waits through all ten advances of the first. This correction narrows an earlier statement that omitted the turn length.
 
 Pass `weights={"first": 9}` to protect the first method. Pass `limit=1000` to allow at most 1,000 advances. If no answer arrives within the budget, `WorkLimitExceeded.counts` gives each method’s count. On success the same counts are available on the result. Exceptions abort execution and the scheduler closes started generators. Factories must return fresh Python generators that can be closed safely. They must agree on their result, including how ties are handled. A race cannot check this promise.
 
@@ -45,7 +47,7 @@ Pass `weights={"first": 9}` to protect the first method. Pass `limit=1000` to al
 
 ## Results on generated data
 
-The table gives median microseconds over eleven timed trials after two warmups, with method order shuffled on each trial on CPython 3.15.3. A ratio above one favors the equal race. Plain uses bidirectional search for routes, a freshly built set for IDs, and native byte containment for logs. First and second run the two generators to completion separately. Equal and 9 to 1 include the full scheduling call and closing the loser.
+The [measured version](https://github.com/hugolikesC/speedups/commit/da704e1873922a0b7e90f4e1c50ee93360a88ef9) preceded an additional validation check for factories returning previously started generators. All measured factories create fresh generators. The table gives median microseconds over eleven timed trials after two warmups, with method order shuffled on each trial on CPython 3.15.3. A ratio above one favors the equal race. Plain uses bidirectional search for routes, a freshly built set for IDs, and native byte containment for logs. First and second run the two generators to completion separately. Equal and 9 to 1 include the full scheduling call and closing the loser.
 
 Case | Plain | First | Second | Equal | 9 to 1 | Plain / equal
 ---|---:|---:|---:|---:|---:|---:
@@ -59,6 +61,8 @@ log-late | 992.79 | 1,051.58 | 33.62 | 81.83 | 421.29 | 12.13×
 log-none | 1,018.50 | 1,075.92 | 1,092.88 | 2,220.04 | 1,209.79 | 0.46×
 
 The equal schedule won against the plain method on two of eight workloads. It found a late marker in 81.83 µs versus 992.79 µs for native containment. Knowing in advance to search backward took only 33.62 µs. With no marker, both generators searched practically the entire log. Plain containment won by about 2.18×. The sparse manifest improved 6.39× over building a set, but a fixed binary probe won that case. The [Python 3.10](python-310.json), [3.13](python-313.json) and [3.15](python-315.json) runs expose the dependence on interpreter and implementation.
+
+After adding the fresh-generator check, a [second 3.15 run](recheck-315.json) gave 11.70× over direct for the late marker and 6.22× for the sparse manifest. Direct containment was still 2.13× faster on the absent marker.
 
 ## Reproduce
 

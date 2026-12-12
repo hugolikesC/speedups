@@ -18,6 +18,8 @@ def verify(rounds=20_000):
         q = rng.randint(1, 8)
         labels = [f"m{i}" for i in range(candidates)]
         weights = {k: rng.randint(1, 12) for k in labels}
+        if iteration % 3 == 0:
+            weights = dict.fromkeys(labels, weights[labels[0]])
         times = {k: rng.randint(1, 240) for k in labels}
         costs = {}
         prior = 0
@@ -25,6 +27,11 @@ def verify(rounds=20_000):
             complete, last = divmod(times[k] - 1, q * weights[k])
             costs[k] = complete * q * sum(weights.values()) + q * prior + last + 1
             prior += weights[k]
+        if len(set(weights.values())) == 1:
+            block = q * weights[labels[0]]
+            bound = candidates * min(times.values()) + (candidates - 1) * (block - 1)
+            if min(costs.values()) > bound:
+                raise AssertionError("equal share bound")
         first = min(costs, key=costs.get)
         finish = costs[first]
         limit = (None, finish - 1, finish, finish + 1, rng.randrange(finish + 1))[iteration % 5]

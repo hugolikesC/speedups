@@ -32,6 +32,28 @@ class ShareTests(unittest.TestCase):
                     self.assertEqual(result.total, min(positions))
                     self.assertEqual(int(result.winner), positions.index(min(positions)))
 
+    def test_long_turn_bound_includes_its_head_start(self):
+        for k in (2, 3, 4):
+            for quantum in (1, 5, 10):
+                for weight in (1, 3):
+                    entries = {str(i): lambda: finish(200) for i in range(k - 1)}
+                    entries["last"] = lambda: finish(1)
+                    result = race(entries, weights=dict.fromkeys(entries, weight),
+                                  quantum=quantum)
+                    self.assertEqual(result.winner, "last")
+                    self.assertEqual(result.total, k + (k - 1) * (quantum * weight - 1))
+
+    def test_rejects_suspended_and_exhausted_before_adoption(self):
+        it = finish(2)
+        next(it)
+        with self.assertRaisesRegex(ValueError, "fresh generator"):
+            race({"active": lambda: it})
+        with self.assertRaises(StopIteration) as end:
+            next(it)
+        self.assertEqual(end.exception.value, 17)
+        with self.assertRaisesRegex(ValueError, "fresh generator"):
+            race({"finished": lambda: it})
+
     def test_empty_and_zero_budget(self):
         with self.assertRaises(ValueError):
             race({})
