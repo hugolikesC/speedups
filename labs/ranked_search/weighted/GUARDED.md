@@ -114,3 +114,9 @@ python3 -B guard_test/check.py
 The first test checks small instances against factorial enumeration for the deterministic optimum and all disjoint subset assignments for the expected optimum. It also checks every probability, realized mean and cap on larger instances. The second uses independent small linear systems and includes cases just below and at a change in the optimal deterministic order. The [file example](../../../benchmarks/weighted-search/GUARDED.md) repeats the comparison with two choices of favorite.
 
 The [sharp scan example](SCANS.md) constructs inputs requiring exactly one more scan than the number of blocks, including the last feasibility check.
+
+For a logarithmic bound on the number of scans, use
+`from planners import protect_fast` and pass it the same arguments.
+The [second solver](FAST.md) sorts the breakpoints and recovers the exact
+optimum between them. Use [check_planners.py](check_planners.py) to compare
+the returned orders and lottery distributions, including empty inputs.

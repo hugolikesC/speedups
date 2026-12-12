@@ -97,6 +97,8 @@ def main():
         run("benchmarks/map-guard/" + probe, *(["--native"] if args.native else []))
     run("benchmarks/weighted-search/check.py")
     run("labs/ranked_search/weighted/check_scans.py", "--quick")
+    run("labs/ranked_search/weighted/check_fast.py", "--quick")
+    run("labs/ranked_search/weighted/check_planners.py")
     generated_report("benchmarks/weighted-search/time", "report.py", "RESULTS.md",
                      "benchmarks/weighted-search/time/result.json")
     run("labs/ranked_search/weighted/check_guarded.py", "--quick")
