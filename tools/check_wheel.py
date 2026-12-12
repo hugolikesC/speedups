@@ -142,6 +142,18 @@ def smoke(wheel, version, native):
     require(values == indexed.apply({1: 3}) == (21, 3), "edited graph")
     report = s.FixedRows(("units", "total"))
     require(report.encode((values[1], values[0])) == b'[["total",21],["units",3]]\n', "FixedRows")
+    from speedups.nested import NestedQueries
+
+    def choose(q, read, ask):
+        return read(q) if q < 3 else ask(ask(2))
+
+    for trust in (False, True):
+        calc = NestedQueries((7, 7, 0), 4, choose, trusted=trust)
+        require(calc.apply({}, (3,)) == (7,), "initial price")
+        require(calc.apply({2: 1}, (3,)) == (7,), "switch supplier")
+        require(calc.apply({1: 8}, (3, 2)) == (8, 1), "changed supplier")
+        calc.clear()
+        require(calc.apply({}, (3,)) == (8,), "price after clear")
     snapshots = s.SnapshotEncoder()
     require(snapshots.encode({"b": 7, "a": 7}, {7: 15}) == b'[["a",15],["b",15]]\n',
             "SnapshotEncoder")
