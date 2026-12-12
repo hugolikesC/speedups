@@ -142,6 +142,14 @@ def main():
     generated_report(batches, "report.py", "RESULTS.md")
     generated_report(batches, "certify.py", "BOUNDS.md")
     generated_report(batches + "/package", "report.py", "RESULTS.md")
+    native_cache = batches + "/native"
+    run(native_cache + "/transfer/check.py")
+    run(native_cache + "/audit_native.py", *(["--replay"] if args.native else []))
+    generated_report(native_cache, "report.py", "RESULTS.md")
+    run(native_cache + "/sensitivity/check.py")
+    generated_report(native_cache + "/sensitivity", "sensitivity.py", "RESULTS.md")
+    if args.native:
+        run(native_cache + "/runner.py", "--screen", "--check-roster")
     run("benchmarks/changes/check.py")
     run("benchmarks/changes/Q/check.py")
     run("benchmarks/changes/check_dashboard.py")

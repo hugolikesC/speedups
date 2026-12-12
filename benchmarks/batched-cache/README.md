@@ -8,6 +8,7 @@ on the primary comparison. Direct execution took 27.06 ms on 3.15.3.
 
 [Short report](SUMMARY.md) · [All times](RESULTS.md) · [Work limits](BOUNDS.md)
 · [Package comparison](package/RESULTS.md) · [Memory](O/README.md)
+· [Compiled loops](native/SUMMARY.md)
 
 ## Protocol and limitations
 

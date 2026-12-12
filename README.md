@@ -2,7 +2,7 @@
 
 Reusable algorithms for ordinary software, with differential tests and measured baselines. The examples run locally on generated data and earlier versions of this project's public source tree. The core package uses only the Python standard library.
 
-[Highlights](reports/highlights.md) · [Performance reports](reports/README.md) · [Experiment catalog](labs/README.md) · [Benchmarks](benchmarks/README.md) · [Independent tests](labs/CHALLENGES.md)
+[Best results and tradeoffs](reports/best.md) · [Highlights](reports/highlights.md) · [Performance reports](reports/README.md) · [Experiment catalog](labs/README.md) · [Benchmarks](benchmarks/README.md) · [Independent tests](labs/CHALLENGES.md)
 
 ## Can one method speed up everything?
 
@@ -55,6 +55,8 @@ A [second test with seven fixed methods](benchmarks/confirmation/SUMMARY.md) loc
 ## Reuse within complete request lists
 
 [map_batches](docs/batched.md) keeps at most K reusable answers between lists and temporarily holds each distinct answer a list needs. In a [17-ID cycle](benchmarks/batched-cache/cycle/SUMMARY.md) of JSON computations, grouping 64 requests at a time reduced 16.42 ms to 0.76 ms. A seventeenth permanent cache slot took only 0.20 ms. The [broader application test](benchmarks/batched-cache/SUMMARY.md) favored Python's built-in LRU. Use it as the first baseline.
+
+An optional [compiled implementation](benchmarks/batched-cache/native/SUMMARY.md) cut the same 12-application mix from 19.74 ms with the built-in cache to 17.14 ms on Python 3.15 in a separate comparison at 16 entries. Its [source](benchmarks/batched-cache/native/chain/README.md) is experimental. It can temporarily hold more entries while serving a list. Plain computation won eight of the 24 comparisons against it.
 
 ## Reuse answers after edits
 

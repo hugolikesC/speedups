@@ -2,7 +2,7 @@
 
 These short reports describe the workload, the actual comparison and the point at which extra machinery stops helping. The timings apply to the inputs and machines described in each report. A storage ratio, a measured CPU time and a simulated schedule answer different questions.
 
-Start with [the most useful results](highlights.md) for measured improvements and cases where they lost. [What can a universal speedup promise?](universal.md) explains the limits of speeding up arbitrary programs and what the experiments actually measure.
+Start with [which speedups we would use again](best.md) for the strongest results and the alternatives that come close. The [earlier highlights](highlights.md) include narrow wins and counterexamples. [What can a universal speedup promise?](universal.md) explains the limits of speeding up arbitrary programs and what the experiments actually measure.
 
 ## Installable package
 
@@ -75,6 +75,7 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 ## Supplementary methods and workloads
 
 - [Before changing the algorithm, check the seventeenth key](../benchmarks/batched-cache/cycle/SUMMARY.md)
+- [When a compiled cache beats the built-in one](../benchmarks/batched-cache/native/SUMMARY.md)
 - [Which edits justify checking previous work?](../benchmarks/changes/retest/SUMMARY.md)
 - [When keeping the previous answer pays](../benchmarks/changes/validated/SUMMARY.md)
 - [How much repeated work is hiding in an import?](../benchmarks/confirmation/G/SUMMARY.md)
