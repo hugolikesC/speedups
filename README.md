@@ -2,7 +2,7 @@
 
 Reusable algorithms for ordinary software, with differential tests and measured baselines. The examples run locally on generated data. The core package uses only the Python standard library.
 
-[Performance reports](reports/README.md) · [Experiment catalog](labs/README.md) · [Benchmarks](benchmarks/README.md)
+[Performance reports](reports/README.md) · [Experiment catalog](labs/README.md) · [Benchmarks](benchmarks/README.md) · [Independent tests](labs/CHALLENGES.md)
 
 ## Choose by workload
 
@@ -27,9 +27,11 @@ assert answers == [5, 7, 5]
 assert total.last.evaluations == 2
 ~~~
 
-The selector uses a short sample of the real input and chooses whether to keep sharing results. Across seven trials on a repetitive JSON workload it took 0.187 ms versus 38.62 ms for recomputation and 0.199 ms for grouping with a dictionary. On 100,000 cheap unique operations it took 1.44 ms versus 1.43 ms for direct mapping. The [eleven-workload comparison](reports/adaptive.md) includes shifting input distributions. For long inputs use the bounded [streaming interface](docs/adaptive.md).
+Version 0.6 measures a pilot of up to 64 items and checks up to 512 additional keys before deciding whether future work should be shared. For long inputs use the bounded [streaming interface](docs/adaptive.md).
 
-**Independent test.** The original selector beat plain mapping on 3 of 10 [additional workloads](benchmarks/holdout-v04.json) using fresh inputs, and beat the fastest fixed alternative on one. Late repetition was difficult to spot. See [how to interpret both tests](benchmarks/README.md).
+**Does it transfer?** On 11 [previously unseen workloads](benchmarks/holdout2/REPORT.md), the revised selector beat plain mapping six times and the fastest fixed alternative once. On two 1,024-item HTML batches the selector avoided the same 749 calls. When the expensive strings repeated, it finished in 0.37 ms versus 9.19 ms directly. When the expensive strings were unique, it took 3.20 ms versus 3.15 ms directly. Which work disappears matters more than a count of repetitions.
+
+The [earlier results](reports/adaptive.md) and [test plan for a wider comparison](benchmarks/universal/README.md) explain how these experiments fit together.
 
 ## Delay expensive setup
 

@@ -1,11 +1,12 @@
 # Reproduce the measurements
 
-Run these from a source checkout. Each script prints JSON. Timing differences between separate sessions can reflect changing system load. Use paired comparisons to isolate code changes. No external services or private data are involved.
+Run these from a source checkout. The tables below link to raw measurements. Several scripts use `--json` to emit data. Timing differences between separate sessions can reflect changing system load. Use paired comparisons to isolate code changes. No external services or private data are involved.
 
 | Workload | Command | Recorded data |
 |---|---|---|
 | Choose between direct execution and reuse | `python3 -B benchmarks/adaptive.py` | [Eleven workloads](adaptive.json) |
 | Independently designed input distributions | `python3 -B benchmarks/automap_holdout.py` | [First results](holdout-v04.json) |
+| Sealed test of version 0.6 | `python3 -B benchmarks/holdout2/audit.py` | [Report](holdout2/REPORT.md) · [Raw timings](holdout2/result.json) |
 | Delay index setup across datasets | `python3 -B benchmarks/queries/groups.py --json` | [Timing grid](queries/mixed.json) · [Proof](queries/README.md) |
 | Simultaneous reads of compressed blocks | `python3 -B benchmarks/flight.py` | [Updated paths](flight-v04.json) · [Original](flight.json) |
 | Percentiles on arbitrary windows | `python3 -B benchmarks/ranges.py --numpy` | [Updated paths](ranges-v04.json) · [Original](ranges.json) |
@@ -35,6 +36,8 @@ The [revised selector](../docs/adaptive.md) uses up to 512 extra keys to estimat
 | Independent test | `11c82dc1325f03c2888d092b6e465512eb3ecba2772167a01043b1e5bdce07ab` |
 
 Report each case against both plain execution and the fastest fixed alternative. Include startup and work performed by the chooser, check answers, keep losses, and report the sample sizes. This is an internal test using generated data. Timing differences of a few percent can reflect noise.
+
+The [sealed results](holdout2/REPORT.md) cover 920 measured batches. The revised policy beat direct mapping on 6 of 11 workloads. It beat the fastest fixed alternative on one by 1.3%. A [wider comparison](universal/README.md) separates selection and final evaluation.
 
 ## What the paired run found
 

@@ -1,0 +1,23 @@
+# Can one policy speed up many kinds of work?
+
+This experiment asks whether a single policy can choose when to share work across **unfamiliar batches of pure functions**. The answer has to include what that policy costs on tiny, unique and changing inputs. This is a narrower test than accelerating arbitrary programs. The [previous sealed test](../holdout2/REPORT.md) motivated the design.
+
+## Plan fixed before measuring the entries
+
+Eight independent implementations compete with the existing [version 0.6 selector](../../speedups/adaptive.py). Nine separate contributors each supply three generated workloads. They have the interfaces and broad application areas, with no access to the competing implementations during design. Contributors use the same project, local hardware and model family. This is an internal blind comparison, not external replication. Participants work in separate directories. Hashes pin the submitted source before joint testing. The algorithm authors can use the already public tests for development.
+
+* **Selection set.** Six sets of three cases, 18 total. Select the automatic method with the highest geometric mean of the ratio below. Break exact ties by method name.
+* **Final set.** Three sets of three additional cases, nine total. Record the selected name before opening this set. No retuning or substitutions from the final results. Report all competitors so the cost of selecting the wrong one is visible.
+* **Baselines.** Direct mapping, full dictionary grouping, a cache, and a fixed one-pass dictionary. Every call starts empty. For a projected key the cache baseline memoizes the first representative of each key inside the batch. This allows unhashable items.
+* **Primary ratio.** For each case take the lowest median time of the four fixed policies and divide by the automatic policy's median time. Higher is better. Choosing the best baseline separately on each case gives it hindsight. Use equal weight per case in the geometric mean.
+* **Other views.** Compare with plain mapping, show every case, large wins and losses, worst slowdown, actual calls and the sum of the case medians. This last value represents one particular mix. It is not a jointly timed program. Report a second run on a different seed separately, without changing the original selection.
+* **Timing.** Use two warmup rounds and one complete randomized rotation of the methods per case. With 13 methods that gives 13 measured rounds, each method at each position once. Use fresh inputs, a monotonic nanosecond clock, and include per-batch setup, calls, result materialization and work counters. Exclude generating the data, importing modules and checking results. Compare numbers from the same run. Small differences can reflect timing noise.
+* **Correctness.** Compare against direct results and independently count calls on a separate audit pass. Run an additional correctness suite with adversarial inputs. A failing method is ineligible. Identify failures and keep their original source. A later correction must be reported separately. Never rank a wrong answer on speed.
+
+## What a candidate may do
+
+The interface is `run(fn, items, key=None) -> (answers, calls)`. Input is a finite list. The result is an ordered list, and the count is the number of actual evaluations. The operation must be deterministic, with immutable or safely shareable answers. An equal dictionary key must guarantee interchangeable results. A key function must be pure, stable and defined for all inputs. By default the item is the key.
+
+A candidate must evaluate the first occurrence of each key, use original inputs in order and evaluate at most once per position. It may inspect keys without computing answers. It cannot mutate inputs, keep state across calls, use multiple threads, inspect the function implementation or dispatch on the benchmark identity. A failed call must propagate an error, including protection against silently truncating a batch on `StopIteration`. All code uses the Python standard library.
+
+These constraints deliberately exclude side effects and workloads where correctness depends on fresh object identities. Even a method that wins every case here could lose elsewhere.

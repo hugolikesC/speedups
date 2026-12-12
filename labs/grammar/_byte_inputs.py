@@ -11,7 +11,8 @@ def exact_bytes(value, message="expected bytes"):
         raise TypeError(message)
     # bytes(value), ordinary slicing and even the buffer protocol can
     # invoke subclass methods. Call the built-in implementation directly.
-    return bytes.__bytes__(value)
+    # bytes.__bytes__ is absent on CPython 3.10.
+    return bytes.__getitem__(value, slice(None))
 
 
 def entry_limit(value):
