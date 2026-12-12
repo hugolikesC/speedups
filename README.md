@@ -13,6 +13,7 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 | Workload | Start here | When to skip it |
 |---|---|---|
 | A batch of pure function calls with unknown repetition | [AdaptiveMap](docs/adaptive.md) | Calls have side effects or equal keys can give different answers |
+| Repeated requests after sparse edits | [TrackedMap](docs/tracked.md) | Edits can go unreported, callbacks are cheap or most requests change |
 | Unknown number of future queries on the same data | [AdaptiveQuery](benchmarks/queries/README.md) | You already know which method is cheaper |
 | A single task with several resumable methods | [race](benchmarks/race/README.md) | A step could block or the answers might differ |
 | Search a range from both ends without duplicating work | [Shared search](labs/shared_search/README.md) | You need the very first occurrence or already know which end wins |
@@ -48,6 +49,23 @@ A [wider comparison](benchmarks/universal/README.md) chose an experimental metho
 [Stress tests of E and F](benchmarks/map-stress/SUMMARY.md) exposed severe slowdowns with colliding dictionary keys. On one constructed batch, E took 279 times as long as direct evaluation. Test key costs before using either method.
 
 A [second test with seven fixed methods](benchmarks/confirmation/SUMMARY.md) locked a choice before opening sixteen more batches. Across two seeds on CPython 3.15, the selected method K took 18.30 ms in total. The better direct loop per batch took 30.01 ms and the best single fixed method took 27.49 ms. Picking the best fixed method separately per batch with hindsight took 17.43 ms. [Three Python versions](benchmarks/confirmation/RESULTS.md) show the same tradeoff. [A later audit](benchmarks/confirmation/verification/README.md) found wrong answers with custom list equality and large slowdowns on expensive keys. Use the linked adapter for list subclasses.
+
+## Reuse answers after edits
+
+~~~python
+from speedups import TrackedMap
+
+def amount(item, read):
+    return read(item) * read("units")
+
+totals = TrackedMap(amount, {"units": 3, "tea": 5, "coffee": 7})
+assert totals(["tea", "coffee"]) == [15, 21]
+assert totals.update({"tea": 4}) == 1
+assert totals(["tea", "coffee"]) == [12, 21]
+assert totals.stats.hits == 1
+~~~
+
+[TrackedMap](docs/tracked.md) records the fields a request reads, including absent ones. Report every edit and use a deterministic function with shareable answers. The [package measurements](benchmarks/changes/package/RESULTS.md) on Python 3.15 include an import lookup that went from 9.54 ms to 2.34 ms. Checking previous reads on demand took 2.06 ms. Across twelve mixed workloads the mapper was slower overall. Prefer direct evaluation for cheap work or high churn.
 
 ## Reorder checks on new data
 

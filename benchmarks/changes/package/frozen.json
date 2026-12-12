@@ -1,0 +1,11 @@
+{
+  "speedups/tracked.py": "cb9a954f48c57fa499dbd357e97aa9a1aabc511b72bdc8bc6d7a8b477ada511c",
+  "speedups/__init__.py": "7e8ff3268f0d9787a8b1c712604c601db9bb105d2b06363aac51c3df25bb1bca",
+  "benchmarks/balance.py": "219abf346534261830b4c6b383671a695c935458f31a1049b06636d2a7be303a",
+  "benchmarks/changes/PLAN.md": "d6ba066d8a944a5b81b24ccc350dd237e9d9e1d8624db10e2a68beb8c69e16af",
+  "benchmarks/changes/check.py": "0080ce44d1e1bca2d380673e88a9af513c4ec64932cfa8bd020522d54dd59e92",
+  "benchmarks/changes/controls.py": "351afd6ce3008a2e93172930895f7c525dbb1bf28af5f7516fe0359a31ea0617",
+  "benchmarks/changes/measure.py": "a2dcc4c8b12edd5f3222ad43c335cad5b410f769fe658ecd331d4b7620b27789",
+  "compare.py": "b9ec2b37017876e8f2e80db9193a6219f8c9381581f1f7f7c41c198264dd62cd",
+  "scores.py": "4da27dc6def57f26d26a357d8768ed30bdcf0025bfbb5a8e20c1305f2c34a7b8"
+}

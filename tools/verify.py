@@ -120,6 +120,8 @@ def main():
     run("benchmarks/changes/check_dashboard.py")
     generated_report("benchmarks/changes", "report.py", "RESULTS.md")
     run("benchmarks/changes/trie/check.py")
+    run("benchmarks/changes/package/check_package.py")
+    generated_report("benchmarks/changes/package", "report.py", "RESULTS.md")
     run("benchmarks/confirmation/check_cached.py")
     run("benchmarks/confirmation/Q/check.py")
     run("benchmarks/confirmation/verification/I/check.py")
