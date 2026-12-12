@@ -10,7 +10,20 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 |---|---|---|
 | Concurrent calls requesting the same data | [SingleFlight](docs/flight.md) | Keys almost never repeat |
 | Many percentile or count queries on a static series | [RangeIndex](docs/ranges.md) | Very short slices or one query |
+| Bookings, job queues and resource utilization | [IntervalIndex](docs/intervals.md) | You only need a single report |
 | File changes, filters, arithmetic and scheduling | [Standalone experiments](labs/README.md) | Check each lab’s setup and baseline |
+
+## Summarize a job history
+
+~~~python
+from speedups import IntervalIndex
+
+jobs = IntervalIndex([(1, 5), (3, 7), (7, 10)])
+stats = jobs.query(2, 9)
+assert (stats.overlaps, stats.total, stats.covered, stats.peak) == (3, 9, 7, 2)
+~~~
+
+For 8,192 jobs and 256 wide windows, a blocked index took 9.59 ms including construction. A full sparse table took 13.57 ms and repeated sweeps took 888.94 ms. A direct sweep won on one query. See the [comparison](reports/intervals.md) and the [CSV example](docs/intervals.md).
 
 ## Repeated percentile queries
 
