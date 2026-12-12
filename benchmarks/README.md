@@ -4,6 +4,12 @@ Run these from a source checkout. The tables below link to raw measurements. Sev
 
 For a saved check under `batched-cache` or `changes` that pins the original package, insert `tools/historical.py` between the Python flags and script path. The [replay guide](archive/README.md) explains the source check and the temporary copy. The full verifier handles it automatically.
 
+## Unfinished experiments
+
+The [wider query engines](requests/native/wide/README.md), [UTF-8 record writers](objects/next/README.md) and [byte splice design](splices/README.md) are archived separately. These follow-ups stopped before timing and have no new measured speedups. The tables below refer to completed experiments.
+
+## Completed comparisons
+
 | Workload | Command | Recorded data |
 |---|---|---|
 | Encode changing dictionaries as UTF-8 | `python3 -B benchmarks/objects/tables.py` | [New applications and project exports](objects/README.md) |
