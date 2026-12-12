@@ -6,6 +6,8 @@ A calculation can read an input and ask a lower-numbered question. The answer ca
 
 ## What transferred?
 
+The subsequent [native experiment](native/README.md) saves checking costs and retains answers across longer gaps. It cut the checked Python time by 5.79× and 5.64× on 22 known streams. A simpler native method won two of those streams. All available custom calculations still won.
+
 **The choice of comparison changes the answer.** The [stronger controls](transfer/RESULTS.md) use the same local loop and can retain an entire memo over unchanged states. With that comparison the trusted package won 14 of the original 24 streams on CPython 3.13 and 15 on 3.15. In 22 new streams it won 11 and 12 respectively. The default checked mode won only four new streams on each runtime. Each new application’s custom method beat both package modes. The [history experiment](history/RESULTS.md) counts the costs and potential savings of keeping several past paths.
 
 We selected F from six methods on ten development streams, then kept it fixed on 24 more. It beat the faster of the two [per-frame memoization controls](direct.py) by median on all 24 streams in both Python versions. The sum of whole-stream medians improved by 1.50× on CPython 3.13 and 1.44× on CPython 3.15. F was the fastest candidate for 12 streams on each version. Alternative methods won some of the largest individual improvements. Both versions ran the same examples on one computer. The 24 test streams come from six synthetic application families, two scenarios and two seeds each.
