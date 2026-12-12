@@ -21,6 +21,20 @@
       "8192"
     ]
   },
+  "dependencies": {
+    "description": "Async pipelines that start a job when its own inputs are ready",
+    "requires": "Python 3.10+",
+    "bench": [
+      "--quick"
+    ]
+  },
+  "evaluation": {
+    "description": "Incremental scores, ranked measures and text comparisons",
+    "requires": "Python 3.10+",
+    "bench": [
+      "--quick"
+    ]
+  },
   "orbits": {
     "description": "Iterated integer maps and summaries of packed bit sequences",
     "requires": "Python 3.9+",

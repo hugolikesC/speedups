@@ -1,0 +1,7 @@
+family,reviewed,source,north,priority,positive,item,key,alias
+red,red,blue,1,5,1,"  BLUE oak  ",blue oak,old oak
+blue,red,blue,0,3,0,red clay,red red clay,terra cotta
+green,green,green,1,4,1,mill north,north mill,mill north
+red,blue,red,0,5,0,small box,large box,parcel
+blue,blue,blue,1,1,1,,,blank
+green,red,green,1,3,1,CÔTE,left coast,côte

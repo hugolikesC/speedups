@@ -6,6 +6,8 @@ Each folder includes its own implementation, correctness checks, workload genera
 |---|---|---|
 | [clock](clock/README.md) | Repeated modular counter updates and ordered phase schedules | Python, optional C++17 |
 | [delta](delta/README.md) | Exact versioned log updates and binary document patches | Python 3.10+ |
+| [dependencies](dependencies/README.md) | Async pipelines that start a job when its own inputs are ready | Python 3.10+ |
+| [evaluation](evaluation/README.md) | Incremental scores, ranked measures and text comparisons | Python 3.10+ |
 | [orbits](orbits/README.md) | Iterated integer maps and summaries of packed bit sequences | Python 3.9+ |
 | [tools](tools/README.md) | Parallel function batches with dependency tracking and exact reuse | Python 3.10+ |
 
