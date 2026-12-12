@@ -130,6 +130,11 @@ def main():
     run("benchmarks/changes/trie/check.py")
     run("benchmarks/changes/package/check_package.py")
     generated_report("benchmarks/changes/package", "report.py", "RESULTS.md")
+    run("-bb", "-m", "unittest", "discover", "-s", "tests", "-p", "test_validated.py")
+    run("benchmarks/changes/validated/compare.py", "--check")
+    run("benchmarks/changes/validated/compare.py", "--verify",
+        "benchmarks/changes/validated/retest-315-451719.json")
+    generated_report("benchmarks/changes/validated", "report.py", "RESULTS.md")
     run("benchmarks/changes/retest/P/check_repair.py")
     run("benchmarks/changes/retest/Q/check.py")
     run("benchmarks/changes/retest/H/check.py")

@@ -13,6 +13,7 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 | Workload | Start here | When to skip it |
 |---|---|---|
 | A batch of pure function calls with unknown repetition | [AdaptiveMap](docs/adaptive.md) | Calls have side effects or equal keys can give different answers |
+| Recurring requests over a finite set of fields | [map_edits](docs/validated.md) | The set of IDs grows without bound or callback inputs are hidden |
 | Repeated requests after sparse edits | [TrackedMap](docs/tracked.md) | Edits can go unreported, callbacks are cheap or most requests change |
 | Unknown number of future queries on the same data | [AdaptiveQuery](benchmarks/queries/README.md) | You already know which method is cheaper |
 | A single task with several resumable methods | [race](benchmarks/race/README.md) | A step could block or the answers might differ |
@@ -51,6 +52,21 @@ A [wider comparison](benchmarks/universal/README.md) chose an experimental metho
 A [second test with seven fixed methods](benchmarks/confirmation/SUMMARY.md) locked a choice before opening sixteen more batches. Across two seeds on CPython 3.15, the selected method K took 18.30 ms in total. The better direct loop per batch took 30.01 ms and the best single fixed method took 27.49 ms. Picking the best fixed method separately per batch with hindsight took 17.43 ms. [Three Python versions](benchmarks/confirmation/RESULTS.md) show the same tradeoff. [A later audit](benchmarks/confirmation/verification/README.md) found wrong answers with custom list equality and large slowdowns on expensive keys. Use the linked adapter for list subclasses.
 
 ## Reuse answers after edits
+
+When the set of fields and request IDs is small enough to retain, [map_edits](docs/validated.md) checks just the inputs a request used last time. On a [source-history pair](benchmarks/changes/validated/README.md) the package took 6.60 ms versus 24.63 ms for direct execution and 6.71 ms for a simple validation loop.
+
+~~~python
+from speedups.validated import map_edits
+
+def line_total(item, read):
+    return read(item) * read("count")
+
+initial = {"tea": 3, "count": 2}
+frames = [({}, ["tea"]), ({"count": 5}, ["tea", "tea"])]
+assert list(map_edits(line_total, initial, frames)) == [[6], [15, 15]]
+~~~
+
+For bounded storage, use the reverse dependency index.
 
 ~~~python
 from speedups import TrackedMap

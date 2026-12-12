@@ -22,6 +22,7 @@ Run these from a source checkout. The tables below link to raw measurements. Sev
 | Utilization from overlapping intervals | `python3 -B benchmarks/intervals.py --time-direct` | [Original interval index](intervals.json) |
 | Setup cost versus number of queries | `python3 -B benchmarks/interval_grid.py` | [Original query grid](interval_grid.json) |
 | Set cache limits after edits | `python3 -B benchmarks/changes/package/report.py` | [Default and small caches](changes/package/RESULTS.md) · [API](../docs/tracked.md) |
+| Check the installed validator | `python3 -B benchmarks/changes/validated/report.py` | [Five methods on four suites](changes/validated/README.md) |
 | Retest reuse after edits | `python3 -B benchmarks/changes/retest/report.py` | [Twelve methods](changes/retest/RESULTS.md) · [Failed primary](changes/retest/SUMMARY.md) · [Cache size](changes/retest/budget/README.md) |
 | Reuse answers after edits | `python3 -B benchmarks/changes/report.py` | [Eight methods](changes/RESULTS.md) · [Summary](changes/SUMMARY.md) · [Later failure](changes/README.md#later-failure-of-e) |
 | Compare a locked batch policy with seven fixed methods | `python3 -B benchmarks/confirmation/report.py` | [Three Python versions](confirmation/RESULTS.md) · [Summary](confirmation/SUMMARY.md) |
