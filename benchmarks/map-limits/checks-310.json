@@ -1,0 +1,140 @@
+{
+  "python": "3.10.22",
+  "system": "Darwin",
+  "machine": "arm64",
+  "trials": 0,
+  "source_sha256": "f24c86539555302b1ac6e077242b0c807ae58c4c51380a9a39f43aca1afec22a",
+  "cases": {
+    "hidden_repeats": {
+      "counts": {
+        "n": 4160,
+        "distinct": 576,
+        "probe": 512,
+        "probe_hits": 0,
+        "direct_calls": 4160,
+        "reuse_calls": 576
+      },
+      "untimed_trace": {
+        "route": "direct",
+        "calls": 4160,
+        "wide_hash_calls": 0,
+        "wide_integer_digits": 0
+      },
+      "custom_key_route": "direct"
+    },
+    "same_tail_shuffled": {
+      "counts": {
+        "n": 4160,
+        "distinct": 576,
+        "probe": 512,
+        "probe_hits": 453,
+        "direct_calls": 4160,
+        "reuse_calls": 576
+      },
+      "untimed_trace": {
+        "route": "reuse",
+        "calls": 576,
+        "wide_hash_calls": 0,
+        "wide_integer_digits": 0
+      },
+      "custom_key_route": "reuse"
+    },
+    "reverse_skew": {
+      "counts": {
+        "n": 4160,
+        "distinct": 3648,
+        "probe": 512,
+        "probe_hits": 512,
+        "direct_calls": 4160,
+        "reuse_calls": 3648
+      },
+      "untimed_trace": {
+        "route": "reuse",
+        "calls": 3648,
+        "wide_hash_calls": 7168,
+        "wide_integer_digits": 7834624
+      },
+      "custom_key_route": "reuse"
+    },
+    "wide_hash": {
+      "counts": {
+        "n": 64,
+        "distinct": 64,
+        "probe": 0,
+        "probe_hits": 0,
+        "direct_calls": 64,
+        "reuse_calls": 64
+      },
+      "untimed_trace": {
+        "route": "sample",
+        "calls": 64,
+        "wide_hash_calls": 128,
+        "wide_integer_digits": 1118592
+      },
+      "custom_key_route": "sample"
+    },
+    "one_gap": {
+      "counts": {
+        "n": 577,
+        "distinct": 576,
+        "probe": 512,
+        "probe_hits": 0,
+        "direct_calls": 577,
+        "reuse_calls": 576
+      },
+      "untimed_trace": {
+        "route": "direct",
+        "calls": 577,
+        "wide_hash_calls": 0,
+        "wide_integer_digits": 0
+      },
+      "custom_key_route": "direct"
+    },
+    "same_tail_swapped": {
+      "counts": {
+        "n": 577,
+        "distinct": 576,
+        "probe": 512,
+        "probe_hits": 1,
+        "direct_calls": 577,
+        "reuse_calls": 576
+      },
+      "untimed_trace": {
+        "route": "reuse",
+        "calls": 576,
+        "wide_hash_calls": 0,
+        "wide_integer_digits": 0
+      },
+      "custom_key_route": "reuse"
+    }
+  },
+  "exceptions": {
+    "ordinary_cases": 78,
+    "singleton": "RuntimeError",
+    "outer_map_of_batches": "RuntimeError",
+    "two_items": "RuntimeError",
+    "stream": "RuntimeError",
+    "explicit_key_head": "RuntimeError",
+    "reuse_default": "RuntimeError",
+    "reuse_explicit_key": "RuntimeError"
+  },
+  "outside_contract": {
+    "signed_zero_direct": [
+      -1.0,
+      1.0
+    ],
+    "signed_zero_default": [
+      -1.0,
+      -1.0
+    ],
+    "signed_zero_bit_key": [
+      -1.0,
+      1.0
+    ],
+    "parse_full_key": "ValueError",
+    "parse_coarse_key": [
+      1,
+      1
+    ]
+  }
+}

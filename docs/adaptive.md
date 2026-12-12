@@ -31,7 +31,7 @@ names = AdaptiveMap(lambda x: type(x).__name__, key=lambda x: (type(x), x))
 assert names([1, True, 1.0]) == ["int", "bool", "float"]
 ~~~
 
-A key function must itself be pure and defined for every input. Sampling may examine keys out of order. Exceptions from the main operation propagate. A callback raising `StopIteration` is treated as a `RuntimeError` so it cannot silently terminate a single batch or an outer iterator of batches. The last statistics then refer to the previous successful batch.
+A key function must itself be pure and defined for every input. Extraction, hashing and equality must be stable and nonthrowing. Equal keys must agree on whether the operation succeeds. Otherwise reuse can hide an error on the second record. Sampling may examine keys out of order. Exceptions from the main operation propagate. A callback raising `StopIteration` is treated as a `RuntimeError` so it cannot silently terminate a single batch or an outer iterator of batches. The last statistics then refer to the previous successful batch.
 
 ## Bounded streams
 
@@ -44,5 +44,7 @@ In version 0.6 the first 64 items or the entire shorter input form the pilot. Eq
 The decision rule estimates the work per item saved by reusing results. It chooses reuse when the estimated saving is at least 1.25 times the estimated lookup cost. That cost uses the time to extract and group the pilot keys with a 60 ns floor. A 200 ns allowance is deducted once from the measured calculation time for the pilot. These constants are heuristics. No additional calls to the operation are made for calibration. An explicit key function can run more than once for a sampled item.
 
 The chooser can still make the wrong choice. Repetition that falls between the sampled stretches can go undetected, and repetition confined to those stretches can be misleading. Timing noise, changing input order, expensive hashing or changes in the cost of one call can all shift the result. In particular, many unique and expensive inputs can create a dictionary with little reuse. Use `stream` to bound memory. For already understood workloads a plain loop, explicit grouping or [the standard-library cache baseline](../benchmarks/adaptive.py) can be simpler.
+
+The [counterexamples](../benchmarks/map-limits/REPORT.md) show that a fixed sample can miss arbitrarily many duplicates. Hashing large integers may also cost far more than the original calculation.
 
 The first [independent test](../benchmarks/README.md) found several losses when the input changed partway through. See the [performance report](../reports/adaptive.md) and [complete samples](../benchmarks/adaptive.json). Run `python3 -B benchmarks/adaptive.py` from the repository root to reproduce the comparison on synthetic data.

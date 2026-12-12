@@ -8,6 +8,7 @@ Run these from a source checkout. The tables below link to raw measurements. Sev
 | Independently designed input distributions | `python3 -B benchmarks/automap_holdout.py` | [First results](holdout-v04.json) |
 | Sealed test of version 0.6 | `python3 -B benchmarks/holdout2/audit.py` | [Report](holdout2/REPORT.md) · [Raw timings](holdout2/result.json) |
 | Race equivalent one-shot algorithms | `python3 -B benchmarks/race/measure.py` | [Work bound](race/README.md) · [Timings](race/python-315.json) |
+| Check adversarial order and expensive dictionary keys | `python3 -B benchmarks/map-limits/limits.py speedups/adaptive.py --trials 0` | [Limits](map-limits/REPORT.md) · [Timings](map-limits/timings.json) |
 | Delay index setup across datasets | `python3 -B benchmarks/queries/groups.py --json` | [Timing grid](queries/mixed.json) · [Proof](queries/README.md) |
 | Simultaneous reads of compressed blocks | `python3 -B benchmarks/flight.py` | [Updated paths](flight-v04.json) · [Original](flight.json) |
 | Percentiles on arbitrary windows | `python3 -B benchmarks/ranges.py --numpy` | [Updated paths](ranges-v04.json) · [Original](ranges.json) |

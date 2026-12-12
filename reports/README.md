@@ -5,6 +5,7 @@ These short reports describe the workload, the actual comparison and the point a
 ## Installable package
 
 - [Choosing when to reuse work](adaptive.md) tests one selector across unrelated workloads.
+- [Finding the limits of automatic reuse](../benchmarks/map-limits/REPORT.md) shows how fixed sampling and expensive keys can backfire.
 - [Giving two algorithms a turn](race.md) bounds extra steps on a single request.
 - [Deciding when to prepare an index](queries.md) studies one-off and repeated queries on separate datasets.
 - [Sharing simultaneous reads](flight.md) covers independent calls, grouping and a plain worker pool.

@@ -1,0 +1,362 @@
+{
+  "python": "3.13.18",
+  "system": "Darwin",
+  "machine": "arm64",
+  "trials": 7,
+  "source_sha256": "f24c86539555302b1ac6e077242b0c807ae58c4c51380a9a39f43aca1afec22a",
+  "cases": {
+    "hidden_repeats": {
+      "counts": {
+        "n": 4160,
+        "distinct": 576,
+        "probe": 512,
+        "probe_hits": 0,
+        "direct_calls": 4160,
+        "reuse_calls": 576
+      },
+      "untimed_trace": {
+        "route": "direct",
+        "calls": 4160,
+        "wide_hash_calls": 0,
+        "wide_integer_digits": 0
+      },
+      "custom_key_route": "direct",
+      "decisions": {
+        "direct": 7
+      },
+      "median_ms": {
+        "direct": 5.625708,
+        "cache": 1.283708,
+        "adaptive": 5.881
+      },
+      "samples_ns": {
+        "direct": [
+          5803333,
+          5600167,
+          5561541,
+          5596459,
+          5625708,
+          5637833,
+          5636917
+        ],
+        "cache": [
+          1328167,
+          1301042,
+          1283708,
+          1380792,
+          1256916,
+          1281084,
+          1243916
+        ],
+        "adaptive": [
+          5708250,
+          5998542,
+          5965458,
+          5880709,
+          5724583,
+          5881000,
+          5894667
+        ]
+      }
+    },
+    "same_tail_shuffled": {
+      "counts": {
+        "n": 4160,
+        "distinct": 576,
+        "probe": 512,
+        "probe_hits": 453,
+        "direct_calls": 4160,
+        "reuse_calls": 576
+      },
+      "untimed_trace": {
+        "route": "reuse",
+        "calls": 576,
+        "wide_hash_calls": 0,
+        "wide_integer_digits": 0
+      },
+      "custom_key_route": "reuse",
+      "decisions": {
+        "reuse": 7
+      },
+      "median_ms": {
+        "direct": 5.68025,
+        "cache": 1.33525,
+        "adaptive": 1.39625
+      },
+      "samples_ns": {
+        "direct": [
+          5680250,
+          5871375,
+          5628500,
+          5537166,
+          5988542,
+          5640541,
+          5938083
+        ],
+        "cache": [
+          1643542,
+          1335250,
+          1646125,
+          1287083,
+          1349417,
+          1255458,
+          1262458
+        ],
+        "adaptive": [
+          1489459,
+          1590125,
+          1434584,
+          1396250,
+          1342583,
+          1369833,
+          1368625
+        ]
+      }
+    },
+    "reverse_skew": {
+      "counts": {
+        "n": 4160,
+        "distinct": 3648,
+        "probe": 512,
+        "probe_hits": 512,
+        "direct_calls": 4160,
+        "reuse_calls": 3648
+      },
+      "untimed_trace": {
+        "route": "reuse",
+        "calls": 3648,
+        "wide_hash_calls": 7168,
+        "wide_integer_digits": 7834624
+      },
+      "custom_key_route": "reuse",
+      "decisions": {
+        "reuse": 7
+      },
+      "median_ms": {
+        "direct": 1.060417,
+        "cache": 8.283208,
+        "adaptive": 15.860542
+      },
+      "samples_ns": {
+        "direct": [
+          1045209,
+          1174750,
+          968333,
+          1060417,
+          1098750,
+          1123208,
+          1022917
+        ],
+        "cache": [
+          8636125,
+          8054458,
+          8172209,
+          8033250,
+          8468750,
+          8283208,
+          8371416
+        ],
+        "adaptive": [
+          15683083,
+          15729834,
+          15591250,
+          15903667,
+          15860542,
+          16238084,
+          15907541
+        ]
+      }
+    },
+    "wide_hash": {
+      "counts": {
+        "n": 64,
+        "distinct": 64,
+        "probe": 0,
+        "probe_hits": 0,
+        "direct_calls": 64,
+        "reuse_calls": 64
+      },
+      "untimed_trace": {
+        "route": "sample",
+        "calls": 64,
+        "wide_hash_calls": 128,
+        "wide_integer_digits": 1118592
+      },
+      "custom_key_route": "sample",
+      "decisions": {
+        "sample": 7
+      },
+      "median_ms": {
+        "direct": 0.001416,
+        "cache": 1.017917,
+        "adaptive": 2.06275
+      },
+      "samples_ns": {
+        "direct": [
+          1542,
+          3042,
+          1416,
+          1291,
+          1375,
+          1333,
+          3375
+        ],
+        "cache": [
+          1059333,
+          1017917,
+          1039167,
+          1012709,
+          1024750,
+          1017750,
+          1009208
+        ],
+        "adaptive": [
+          2107000,
+          2335708,
+          2014708,
+          2016458,
+          2023500,
+          2062750,
+          2315542
+        ]
+      }
+    },
+    "one_gap": {
+      "counts": {
+        "n": 577,
+        "distinct": 576,
+        "probe": 512,
+        "probe_hits": 0,
+        "direct_calls": 577,
+        "reuse_calls": 576
+      },
+      "untimed_trace": {
+        "route": "direct",
+        "calls": 577,
+        "wide_hash_calls": 0,
+        "wide_integer_digits": 0
+      },
+      "custom_key_route": "direct",
+      "decisions": {
+        "direct": 7
+      },
+      "median_ms": {
+        "direct": 19.492041,
+        "cache": 15.773667,
+        "adaptive": 19.451625
+      },
+      "samples_ns": {
+        "direct": [
+          19885792,
+          19492041,
+          19817625,
+          19487583,
+          20469792,
+          19489666,
+          19470667
+        ],
+        "cache": [
+          15505917,
+          15905959,
+          15440125,
+          15770417,
+          15773667,
+          16536292,
+          16258750
+        ],
+        "adaptive": [
+          19435583,
+          19201875,
+          19902416,
+          19420250,
+          19800875,
+          19584458,
+          19451625
+        ]
+      }
+    },
+    "same_tail_swapped": {
+      "counts": {
+        "n": 577,
+        "distinct": 576,
+        "probe": 512,
+        "probe_hits": 1,
+        "direct_calls": 577,
+        "reuse_calls": 576
+      },
+      "untimed_trace": {
+        "route": "reuse",
+        "calls": 576,
+        "wide_hash_calls": 0,
+        "wide_integer_digits": 0
+      },
+      "custom_key_route": "reuse",
+      "decisions": {
+        "reuse": 7
+      },
+      "median_ms": {
+        "direct": 19.685958,
+        "cache": 15.674625,
+        "adaptive": 15.846292
+      },
+      "samples_ns": {
+        "direct": [
+          20065167,
+          19500625,
+          19559625,
+          19917166,
+          19685958,
+          20912125,
+          19617916
+        ],
+        "cache": [
+          15674625,
+          15861084,
+          15401250,
+          15477042,
+          15455958,
+          16000458,
+          15898417
+        ],
+        "adaptive": [
+          15767000,
+          15846292,
+          15728917,
+          15712625,
+          15874084,
+          16787375,
+          15863000
+        ]
+      }
+    }
+  },
+  "exceptions": {
+    "ordinary_cases": 78,
+    "singleton": "RuntimeError",
+    "outer_map_of_batches": "RuntimeError",
+    "two_items": "RuntimeError",
+    "stream": "RuntimeError",
+    "explicit_key_head": "RuntimeError",
+    "reuse_default": "RuntimeError",
+    "reuse_explicit_key": "RuntimeError"
+  },
+  "outside_contract": {
+    "signed_zero_direct": [
+      -1.0,
+      1.0
+    ],
+    "signed_zero_default": [
+      -1.0,
+      -1.0
+    ],
+    "signed_zero_bit_key": [
+      -1.0,
+      1.0
+    ],
+    "parse_full_key": "ValueError",
+    "parse_coarse_key": [
+      1,
+      1
+    ]
+  }
+}
