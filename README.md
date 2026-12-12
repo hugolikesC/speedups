@@ -1,6 +1,26 @@
 # Speedups
 
-Reusable algorithms for ordinary software, with differential tests and measured baselines. The examples run locally on generated data. No service account or model is required.
+Reusable algorithms for ordinary software, with differential tests and measured baselines. The examples run locally on generated data. The core package uses only the Python standard library.
+
+## Choose by workload
+
+| Workload | Start here | When to skip it |
+|---|---|---|
+| Concurrent calls requesting the same data | [SingleFlight](docs/flight.md) | Keys almost never repeat |
+| Many percentile or count queries on a static series | [RangeIndex](docs/ranges.md) | Very short slices or one query |
+| File changes, filters, arithmetic and scheduling | [Standalone experiments](labs/README.md) | Check each lab’s setup and baseline |
+
+## Repeated percentile queries
+
+~~~python
+from speedups import RangeIndex
+
+ticks = RangeIndex([12, 8, 8, 150, 16, 90, 2])
+assert ticks.median_low(0, 4) == 8
+assert ticks.count(1, 6, 8, 90) == 3
+~~~
+
+For 256 wide windows over 32,768 integer samples, rebuilding the index and answering every query took 42.33 ms in plain Python and 6.71 ms with the optional NumPy batch path. A NumPy histogram took 11.25 ms, NumPy partition took 39.27 ms and sorting each Python slice took 793.70 ms. **Sorting won on short windows.** The [guide](docs/ranges.md) includes a command-line example, measured tradeoffs and the [individual trials](benchmarks/ranges.json).
 
 ## Avoid repeated work
 
