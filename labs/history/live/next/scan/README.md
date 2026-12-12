@@ -102,3 +102,19 @@ Loading a native library executes code. Use matching sources and a trusted
 local path. Build cost, Python call overhead and file I/O all matter.
 Small inputs can be quicker with two built-in counts. Reading, validation
 and other processing still contribute to total application time.
+
+## Reproduce the comparisons
+
+The [results](RESULTS.md) cover buffers, primed local files and complete Git
+sessions, including startup. Run the following from this directory to
+validate the ten saved recordings without compiling a library.
+
+~~~sh
+python3 -I -B -S tables.py --check
+python3 -I -B -S tables.py
+~~~
+
+For fresh measurements see the [two built-in counts](test/README.md),
+[simple C loops](controls/README.md), [eager loading](engine/PLAN.md),
+[deferred loading](lazy/PLAN.md) and [arbitrary pairs](pair/PLAN.md).
+The [BytePair wrapper](pair/README.md) also supports equal targets.

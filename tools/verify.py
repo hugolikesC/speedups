@@ -117,8 +117,15 @@ def main():
     for folder in (next_live, next_live + "/limits"):
         run(folder + "/tables.py", "--check")
         generated_report(folder, "tables.py", "RESULTS.md")
+    scan = next_live + "/scan"
+    generated_report(scan, "tables.py", "RESULTS.md")
+    run(scan + "/pair/check.py")
     if args.native:
-        run(next_live + "/scan/check.py", "--build")
+        for part in ("", "/controls", "/pair"):
+            run(scan + part + "/check.py", "--build")
+        if shutil.which("git") and os.name == "posix":
+            run(scan + "/engine/check.py")
+            run(scan + "/lazy/check.py")
     churn = live + "/churn"
     if shutil.which("git"):
         run(churn + "/fixtures/check.py")

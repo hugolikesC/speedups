@@ -29,6 +29,7 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 | Bookings, job queues and resource utilization | [IntervalIndex](docs/intervals.md) | You only need a single report |
 | A pure per-file check over several Git revisions | [History](labs/history/README.md) | The result depends on neighbors or on the file path |
 | One commit at a time, keeping a worker open | [Stream Git file checks](labs/history/live/README.md) | You need to release memory after every request |
+| Count two byte values in large files | [BytePair](labs/history/live/next/scan/pair/README.md) | Short buffers, a single small job or no trusted native build |
 | Count bytes, lines and tabs in large committed files | [Small working buffer](labs/history/live/next/README.md) | The analysis needs a full file or uncommitted changes |
 | A new process for each incoming commit | [Resume from one saved snapshot](labs/history/restart/README.md) | Cache handoff costs more than the avoided work |
 | Repeated validation of independently editable events | [Calendar](labs/validation/HYBRID.md) | A change can invalidate other events |
@@ -49,6 +50,8 @@ assert output.encode({"b": 8, "a": 7}, {7: 15, 8: 25}) == b'[["a",15],["b",25]]\
 ## Read large files in small pieces
 
 On a [one-GiB history](reports/live-next.md), switching from batches of whole blobs to a 64 KiB working buffer cut the worker’s peak resident memory from **149.53 to 20.73 MiB**. Each commit still returned its complete JSON inventory. The median run fell from 2.33 to 2.19 seconds. A [separate comparison](labs/history/live/next/RESULTS.md) also shows the first case where a simpler reader beat the persistent tree plan in every round. See the [commands and scope](labs/history/live/next/README.md) before choosing a worker.
+
+In a [follow-up on the same 1 GiB workload](reports/bytes.md), native newline and tab counting reduced median session time from **2.198 to 0.878 seconds** on CPython 3.13, with the same object verification. The smaller project history took 239 ms with that native build and 226 ms with direct counts. [See all ten recordings](labs/history/live/next/scan/RESULTS.md), including startup costs, two simpler C controls and six additional byte pairs.
 
 ## Decide when to reuse work
 
