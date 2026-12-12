@@ -23,6 +23,13 @@ class MapStats(NamedTuple):
         return self.inputs - self.evaluations
 
 
+def _check_count(actual: int, expected: int) -> None:
+    # A Python map iterator treats StopIteration from a callback as the
+    # end of the input. Never accept or cache a silently truncated answer.
+    if actual != expected:
+        raise RuntimeError("a callback raised StopIteration or the input changed")
+
+
 class _Memo(dict):
     """Resolve missing keys in order while keeping hits in dictionary code."""
 
@@ -60,13 +67,22 @@ class AdaptiveMap(Generic[T, V]):
             yield from self(batch)
 
     def __call__(self, items: Iterable[T]) -> list[V]:
-        seq = items if type(items) in (list, tuple) else tuple(items)
+        seq = items if type(items) is list or type(items) is tuple else tuple(items)
         n = len(seq)
         fn, key = self._fn, self._key
         if n < 2:
-            result = list(map(fn, seq))
+            result = [fn(value) for value in seq]
             self.last = MapStats("direct" if n else "empty", n, n, 0, 0)
             return result
+
+        if n <= 64 and key is None:
+            # Short batches have no tail to predict. Reuse without timing.
+            cache = _Memo()
+            cache.load = fn
+            out = list(map(cache.__getitem__, seq))
+            _check_count(len(out), n)
+            self.last = MapStats("sample", n, len(cache), n, len(cache))
+            return out
 
         # Use real input, never speculative extra executions. The pilot keeps
         # the first argument representing each key and evaluates in that order.
@@ -80,7 +96,7 @@ class AdaptiveMap(Generic[T, V]):
             keys = list(unique)
             args = keys
         else:
-            head_keys = list(map(key, head))
+            head_keys = [key(item) for item in head]
             first = {}
             for k, value in zip(head_keys, head):
                 first.setdefault(k, value)
@@ -90,31 +106,39 @@ class AdaptiveMap(Generic[T, V]):
         calculated = list(map(fn, args))
         elapsed = perf_counter_ns() - t1
         distinct = len(keys)
+        _check_count(len(calculated), distinct)
         cache = _Memo(zip(keys, calculated))
         out = [cache[k] for k in head_keys]
         if m == n:
             self.last = MapStats("sample", n, distinct, m, distinct)
             return out
 
-        # A very expensive function can repay a lookup even when the first
-        # repeated key is beyond the sample. These are heuristics, never a
-        # correctness condition. The minimum lookup estimate absorbs noise on
-        # small pilots. Sampling time includes key extraction and grouping.
-        cost = elapsed / distinct
-        lookup = max(70, (t1 - t0) / m)
-        repeated = m - distinct
-        # One fast call among many equal keys is a noisy timing sample.
-        # Inspect disjoint stretches of the tail without evaluating the function.
-        if n >= 512 and distinct < m // 2 and cost < 64 * lookup:
-            observed = set()
-            for end in (n // 3, 2 * n // 3, n):
-                block = seq[end - 24:end]
-                observed.update(block if key is None else map(key, block))
-            repeated = (72 - len(observed)) * m / 72
-        expensive = cost >= (64 if distinct < 4 else 16) * lookup
-        use_cache = expensive or repeated * cost >= 1.5 * m * lookup
+        # Estimate savings per remaining item. Timing one distinct call
+        # overstates its cost, so give the probe a fixed setup allowance.
+        cost = max(0, elapsed - 200) / distinct
+        lookup = max(60, (t1 - t0) / m)
+        use_cache = False
+        if cost >= 1.25 * lookup:
+            # Use at most 512 additional keys, with no more calls to fn.
+            # Count only hits with an earlier observed predecessor. Unseen
+            # predecessors and unevenly distributed repeats can bias this.
+            seen = set(keys)
+            tail_size = n - m
+            if tail_size <= 512:
+                block = seq[m:]
+                seen.update(block if key is None else [key(x) for x in block])
+                checked = tail_size
+            else:
+                for i in range(1, 9):
+                    end = m + i * tail_size // 8
+                    block = seq[end - 64:end]
+                    seen.update(block if key is None else [key(x) for x in block])
+                checked = 512
+            hits = checked - (len(seen) - distinct)
+            use_cache = cost * hits >= 1.25 * lookup * checked
         if not use_cache:
             out.extend(map(fn, remaining))
+            _check_count(len(out), n)
             self.last = MapStats("direct", n, distinct + n - m, m, distinct)
             return out
 
@@ -131,5 +155,6 @@ class AdaptiveMap(Generic[T, V]):
                 if existing is missing:
                     existing = cache[k] = fn(item)
                 append(existing)
+        _check_count(len(out), n)
         self.last = MapStats("reuse", n, len(cache), m, distinct)
         return cast(list[V], out)

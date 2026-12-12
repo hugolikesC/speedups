@@ -31,7 +31,7 @@ names = AdaptiveMap(lambda x: type(x).__name__, key=lambda x: (type(x), x))
 assert names([1, True, 1.0]) == ["int", "bool", "float"]
 ~~~
 
-A key function must itself be pure and defined for every input. Sampling may examine keys out of order. Exceptions from the main operation propagate. The last statistics then refer to the previous successful batch.
+A key function must itself be pure and defined for every input. Sampling may examine keys out of order. Exceptions from the main operation propagate. Avoid using `StopIteration` as a callback error. When the underlying map iterator consumes it, a length check raises `RuntimeError` instead of silently returning a partial batch. The last statistics then refer to the previous successful batch.
 
 ## Bounded streams
 
@@ -39,8 +39,10 @@ For a file or other long stream, use `operation.stream(items, batch_size=4096)`.
 
 ## What the selector observes
 
-The first 64 items or the entire shorter input form the sample. Repeated keys there share a calculation. The code compares elapsed time for the actual distinct calculations with grouping cost. When the head is highly repetitive and the sample cost is uncertain, it checks keys in three later stretches. No additional calls to the operation are needed for calibration.
+In version 0.6 the first 64 items or the entire shorter input form the pilot. Equal keys there share a calculation. For a longer batch the code compares the measured cost per distinct calculation with a lookup estimate. If the operation looks costly enough, the selector inspects up to 512 more keys. A short tail is checked in full. A longer tail contributes eight separate blocks of 64 keys, one near the end of each eighth. The probe counts only hits against the pilot or previously examined keys. The `sampled` and `sampled_distinct` fields describe the timed pilot, excluding these key-only checks.
 
-The chooser estimates whether saved evaluations can repay dictionary lookups. It can still make the wrong choice. Timing noise, changing input order, expensive hashing or changes in the cost of one call can all shift the result. In particular, many unique and expensive inputs can create a dictionary with little reuse. Use `stream` to bound memory. For already understood workloads a plain loop, explicit grouping or [the standard-library cache baseline](../benchmarks/adaptive.py) can be simpler.
+The decision rule estimates the work per item saved by reusing results. It chooses reuse when the estimated saving is at least 1.25 times the estimated lookup cost. That cost uses the time to extract and group the pilot keys with a 60 ns floor. A 200 ns allowance is deducted once from the measured calculation time for the pilot. These constants are heuristics. No additional calls to the operation are made for calibration. An explicit key function can run more than once for a sampled item.
+
+The chooser can still make the wrong choice. Repetition that falls between the sampled stretches can go undetected, and repetition confined to those stretches can be misleading. Timing noise, changing input order, expensive hashing or changes in the cost of one call can all shift the result. In particular, many unique and expensive inputs can create a dictionary with little reuse. Use `stream` to bound memory. For already understood workloads a plain loop, explicit grouping or [the standard-library cache baseline](../benchmarks/adaptive.py) can be simpler.
 
 The first [independent test](../benchmarks/README.md) found several losses when the input changed partway through. See the [performance report](../reports/adaptive.md) and [complete samples](../benchmarks/adaptive.json). Run `python3 -B benchmarks/adaptive.py` from the repository root to reproduce the comparison on synthetic data.

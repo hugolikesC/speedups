@@ -75,6 +75,49 @@ class AdaptiveTests(unittest.TestCase):
         self.assertEqual(f.last.strategy, "direct")
         self.assertEqual(f.last.avoided, 63)
 
+    def test_unseen_repeats_and_all_unique_tail(self):
+        for n in (65, 512, 576, 577, 600, 8192):
+            for last, strategy in ((None, "direct"), (7, "reuse")):
+                rows = list(range(n))
+                if last is not None:
+                    rows[64:] = [last] * (n - 64)
+                for key in (None, lambda x: (type(x), x)):
+                    with self.subTest(n=n, strategy=strategy, explicit=key is not None):
+                        with patch("speedups.adaptive.perf_counter_ns",
+                                   side_effect=[0, 3000, 1_000_000]):
+                            op = AdaptiveMap(lambda x: (x, x * x), key=key)
+                            self.assertEqual(op(rows), [(x, x * x) for x in rows])
+                        self.assertEqual(op.last.strategy, strategy)
+                        self.assertEqual(op.last.evaluations, len(set(rows)))
+
+    def test_probe_is_bounded_and_calls_no_extra_functions(self):
+        reads, calls = [], []
+        rows = list(range(20_000))
+        with patch("speedups.adaptive.perf_counter_ns", side_effect=[0, 500, 900_000]):
+            op = AdaptiveMap(lambda x: calls.append(x) or x, key=lambda x: reads.append(x) or x)
+            self.assertEqual(op(rows), rows)
+        self.assertEqual(calls, rows)
+        self.assertEqual(len(reads), 64 + 512)
+        self.assertEqual(len(set(reads)), len(reads))
+        self.assertEqual(reads[-1], rows[-1])
+
+    def test_callback_stop_iteration_cannot_truncate_the_batch(self):
+        for n, failing, elapsed in ((5, 3, 0), (64, 63, 0), (150, 40, 420),
+                                    (260, 210, 420), (2000, 180, 900_000)):
+            def evaluate(x):
+                if x == failing:
+                    raise StopIteration("missing")
+                return x
+
+            op = AdaptiveMap(evaluate)
+            rows = list(range(n))
+            if n == 2000:
+                rows[181:] = [4] * (n - 181)
+            with patch("speedups.adaptive.perf_counter_ns", side_effect=[0, 400, elapsed]):
+                with self.assertRaisesRegex(RuntimeError, "StopIteration"):
+                    op(rows)
+            self.assertEqual(op.last.inputs, 0)
+
     def test_stream_keeps_work_bounded(self):
         seen = []
 

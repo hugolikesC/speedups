@@ -25,6 +25,17 @@ A [second run](holdout-v04-alt.json) changed the key order and hash seed. The in
 
 Run `python3 -B benchmarks/automap_holdout.py --report benchmarks/holdout-v04.json` to see the complete recorded table. Future changes informed by this test turn it into a regression fixture. Independent evidence for those changes requires different inputs.
 
+### Version 0.6 test plan
+
+The [revised selector](../docs/adaptive.md) uses up to 512 extra keys to estimate the benefit of reuse. The earlier tests now serve as regression cases. A separate contributor designed the next test without seeing the revised implementation. The following SHA-256 digests fix both artifacts before running the new test.
+
+| Artifact | SHA-256 |
+|---|---|
+| Version 0.6 `speedups/adaptive.py` | `fe0fd5bfb073bf3119f23a4026b015fd6fd5195b2841aacc07287d8a1c378da5` |
+| Independent test | `11c82dc1325f03c2888d092b6e465512eb3ecba2772167a01043b1e5bdce07ab` |
+
+Report each case against both plain execution and the fastest fixed alternative. Include startup and work performed by the chooser, check answers, keep losses, and report the sample sizes. This is an internal test using generated data. Timing differences of a few percent can reflect noise.
+
 ## What the paired run found
 
 Both implementations received identical requests. Their order was randomized within each of nine pairs after warming up. The tables below give ratios of medians. The JSON also includes the median of the individual ratios, the count of positive pairs and every sample.
