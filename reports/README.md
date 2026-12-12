@@ -61,6 +61,7 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 
 ## Additional workload tests
 
+- [How far does the 223× result travel?](../labs/arithmetic/TRANSFER_SUMMARY.md)
 - [Exact minimum and maximum filters for image windows](../labs/image_windows/TRANSFER_SUMMARY.md)
 - [When a timetable change can skip route searches](../labs/replay/TRANSFER_SUMMARY.md)
 - [What survives a change of corpus?](../labs/retrieval/TRANSFER_SUMMARY.md)

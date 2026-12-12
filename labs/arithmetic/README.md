@@ -1,5 +1,7 @@
 # Exact arithmetic for large integers and short answers
 
+[What survives a stronger test of the 223× rounding result?](TRANSFER_SUMMARY.md) · [Measurements and reproduction](TRANSFER.md)
+
 When a calculation needs the sign of a cross product, a short quotient, or the first few bits of a product, much of the integer multiplication can often be skipped. These functions keep enough digits to bound the answer. If the bounds allow different answers, the functions refine the calculation or use ordinary integer arithmetic.
 
 [Read the short result and limitations](SUMMARY.md) or [see the timings](BENCHMARKS.md).
