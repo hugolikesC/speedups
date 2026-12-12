@@ -108,6 +108,8 @@ On [three other projects](reports/release-windows.md), keeping the previous resu
 
 When the caller can stay open, the [live Git worker](labs/history/live/README.md) returns one full answer before receiving the next commit. Compared with a Python worker that already cached file results, keeping Git open and reusing directory objects gave [1.45× to 3.31× for outlines](reports/live.md) and 3.07× to 4.95× for counts. Both methods computed the same file results. The live reader won all 64 measured comparisons across four known histories and two jobs. A [batch given every commit in advance](labs/history/live/RESULTS.md) still won the outline comparison on this project's history.
 
+What if all the files change? In [six generated histories](reports/replacements.md), the same reader won all 96 comparisons of complete eight-request runs. When all 32 files were replaced on every commit and each was 1 MiB, the advantage narrowed to 1.20× on counts and 1.12× on outlines. The [first outline response](labs/history/live/churn/RESULTS.md) was slower, 222 ms versus 212 ms. The files contain large, highly compressible comments.
+
 ## Use a known list to avoid evicting the next answer
 
 When a [dashboard with 18 trays](reports/lookahead.md) had room for 16 answers, looking ahead cut calls from 844 to 206. The same replay took 1.52 ms against 5.17 ms for ordinary eviction and 3.23 ms for direct computation. Across the entire mixed suite, direct evaluation was faster. The [pointwise guarantee](benchmarks/changes/retest/window/README.md) covers evaluations at equal capacity. Planning also costs time.

@@ -7,6 +7,10 @@ starts empty and stops when standard input closes. The [comparison](RESULTS.md)
 includes two live workers, a process that exits after each request and a
 batch that sees the whole sequence up front.
 
+The [size and replacement test](churn/README.md) compares the same live
+methods on larger changes. Its [timing table](churn/RESULTS.md) includes
+the first reply and the cost of the following seven requests.
+
 ## Try two requests
 
 Run from this repository with Python 3.10+ and Git. For another repository,

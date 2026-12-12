@@ -105,6 +105,12 @@ def main():
             run(live + "/" + file)
     run(live + "/tables.py", "--check")
     generated_report(live, "tables.py", "RESULTS.md")
+    churn = live + "/churn"
+    if shutil.which("git"):
+        run(churn + "/fixtures/check.py")
+        run(churn + "/expected/check.py")
+    run(churn + "/tables.py", "--check")
+    generated_report(churn, "tables.py", "RESULTS.md")
     run("labs/validation/transfer.py", "--check")
     run("labs/validation/hybrid.py", "--check")
     run("labs/validation/next.py", "--check")
