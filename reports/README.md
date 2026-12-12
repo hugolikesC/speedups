@@ -2,7 +2,7 @@
 
 These short reports describe the workload, the actual comparison and the point at which extra machinery stops helping. The timings apply to the inputs and machines described in each report. A storage ratio, a measured CPU time and a simulated schedule answer different questions.
 
-[What can a universal speedup promise?](universal.md) explains the limits of speeding up arbitrary programs and what the experiments actually measure.
+Start with [the most useful results](highlights.md) for measured improvements and cases where they lost. [What can a universal speedup promise?](universal.md) explains the limits of speeding up arbitrary programs and what the experiments actually measure.
 
 ## Installable package
 

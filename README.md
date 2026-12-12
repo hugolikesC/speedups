@@ -2,7 +2,7 @@
 
 Reusable algorithms for ordinary software, with differential tests and measured baselines. The examples run locally on generated data. The core package uses only the Python standard library.
 
-[Performance reports](reports/README.md) · [Experiment catalog](labs/README.md) · [Benchmarks](benchmarks/README.md) · [Independent tests](labs/CHALLENGES.md)
+[Highlights](reports/highlights.md) · [Performance reports](reports/README.md) · [Experiment catalog](labs/README.md) · [Benchmarks](benchmarks/README.md) · [Independent tests](labs/CHALLENGES.md)
 
 ## Can one method speed up everything?
 
