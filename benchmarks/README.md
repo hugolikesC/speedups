@@ -6,6 +6,8 @@ For a saved check under `batched-cache` or `changes` that pins the original pack
 
 | Workload | Command | Recorded data |
 |---|---|---|
+| Compare eager and deferred imports | `python3 -B benchmarks/imports/trial.py --report benchmarks/imports/py313.json benchmarks/imports/py315.json` | [Fresh Python processes](imports/RESULTS.md) |
+| Evaluate nested questions as inputs change | `python3 -B benchmarks/requests/tables.py` | [Six families](requests/README.md) |
 | Check the native writer against application specialists | `python3 -B benchmarks/pipeline/accelerated/tables.py` | [44 new streams](pipeline/accelerated/RESULTS.md) · [Fresh processes](pipeline/accelerated/startup/RESULTS.md) |
 | Format complete reports after calculations | `python3 -B benchmarks/pipeline/tables.py --replay` | [Eleven applications](pipeline/README.md) · [Package](pipeline/package/RESULTS.md) |
 | Recalculate a fixed graph after edits | `python3 -B benchmarks/graph-edits/tables.py` | [Selection and transfer](graph-edits/README.md) |

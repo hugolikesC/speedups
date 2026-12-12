@@ -272,6 +272,10 @@ def main():
         run("-bb", requests + "/verification/review.py", requests + "/" + letter + "/candidate.py")
     run("-I", "-S", "-bb", requests + "/project/check.py")
     run("-m", "examples.rows.try_rows")
+    imports = "benchmarks/imports"
+    generated_report(imports, "trial.py", "RESULTS.md", "--report",
+                     imports + "/py313.json", imports + "/py315.json")
+    run("-bb", requests + "/transfer/check.py")
     run(records + "/verification/check.py")
     run("-bb", records + "/edits/trial.py", "--audit")
     generated_report(records + "/edits", "tables.py", "RESULTS.md")

@@ -73,3 +73,12 @@ the [original input and timing rules](../benchmarks/pipeline/accelerated/startup
 with six methods and two blocks of six position-balanced orders. To
 replay the tables from saved records, run
 `python3 -B benchmarks/pipeline/accelerated/startup/package.py --report`.
+
+## Which tools benefit?
+
+In [832 fresh launches](../benchmarks/imports/RESULTS.md), a short graph
+calculation went from 95.91 to 44.00 ms on CPython 3.13 and 93.34 to
+45.57 ms on 3.15. Code that imports everything gained little. On 3.13
+it took 108.49 ms with deferred imports against 103.91 ms before.
+See the [design and source checks](../benchmarks/imports/PLAN.md) for the
+separate plain-process control and the matched launch order.

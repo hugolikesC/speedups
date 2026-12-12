@@ -2,7 +2,7 @@
 
 Reusable algorithms for ordinary software, with differential tests and measured baselines. The examples run locally on generated data and earlier versions of this project's public source tree. The core package uses only the Python standard library.
 
-[Best results and tradeoffs](reports/best.md) · [Highlights](reports/highlights.md) · [Performance reports](reports/README.md) · [Experiment catalog](labs/README.md) · [Benchmarks](benchmarks/README.md) · [Independent tests](labs/CHALLENGES.md)
+[Version 0.15.0 and wheel](https://github.com/hugolikesC/speedups/releases/tag/v0.15.0) · [Local timing demo](examples/rows/README.md) · [Best results and tradeoffs](reports/best.md) · [Highlights](reports/highlights.md) · [Performance reports](reports/README.md) · [Experiment catalog](labs/README.md) · [Benchmarks](benchmarks/README.md) · [Independent tests](labs/CHALLENGES.md)
 
 ## Can one method speed up everything?
 
@@ -10,13 +10,14 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 
 ## Speed up short programs
 
-The package [loads each tool on first use](docs/imports.md). A fresh Python process exporting four dashboards took about 45 ms with this change, down from about 90 ms with eager imports on CPython 3.13 and 3.15. The [six-way comparison](benchmarks/pipeline/accelerated/startup/PACKAGE.md) includes reading the prepared input and writing 233,585 bytes. The faster direct script still beat the checked Python path on a single pass in both versions.
+The package [loads each tool on first use](docs/imports.md). A fresh Python process exporting four dashboards took about 45 ms with this change, down from about 90 ms with eager imports on CPython 3.13 and 3.15. The [six-way comparison](benchmarks/pipeline/accelerated/startup/PACKAGE.md) includes reading the prepared input and writing 233,585 bytes. The faster direct script still beat the checked Python path on a single pass in both versions. [Additional tests](benchmarks/imports/RESULTS.md) compare eight tasks, including a program that loads every export.
 
 ## Choose by workload
 
 | Workload | Start here | When to skip it |
 |---|---|---|
 | The same JSON fields with new scalar values | [FixedRows](docs/fixed.md) or the [optional C writer](docs/fastrows.md) | Labels change, payloads are nested or you only need one reply |
+| Conditional calculations with changing requests | [Nested request study](benchmarks/requests/README.md) | Inputs have hidden side effects or work changes almost every time |
 | Fixed calculations after input changes | [Graph and EditGraph](docs/graph.md) | Dependencies cannot be declared or nearly every input changes |
 | Complete JSON replies from versioned records | [SnapshotEncoder](docs/snapshots.md) | A version can change its meaning, or you lack stable IDs |
 | A batch of pure function calls with unknown repetition | [AdaptiveMap](docs/adaptive.md) | Calls have side effects or equal keys can give different answers |
