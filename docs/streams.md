@@ -35,6 +35,31 @@ assert later(report) == expected
 
 Run `python3 -m speedups plan` for a complete [command-line example](command-line.md) with separate training and test reports. The [99-application check](../benchmarks/accelerator/STREAMS.md) verifies whole jobs and restored plans against an independent evaluator.
 
+## Serve the first job without training
+
+Use `jobs.first(job)` for an independent job when you have no earlier examples or do not want to pay for calibration. The caller can supply a complete existing function as a baseline. The following example uses it for a short report and checks a longer one with repeated inputs.
+
+~~~python
+from speedups.accelerator import Accelerator
+
+def old(job):
+    return tuple(tuple(x.strip().casefold() for x in batch) for batch in job)
+
+jobs = Accelerator().map(str.strip).then(str.casefold).streams(baseline=old)
+short = ((" OAK ", "pine"),)
+long = ((" Fir ", "oak", " Fir ", "pine") * 200,) * 4
+assert jobs.first(short) == old(short)
+assert jobs.first(long) == old(long)
+~~~
+
+A single call inspects at most 64 positions from the first and last batches, or just one prefix if there is one batch. It never runs your callback as a timing probe. It uses the reference for a sample below 32 positions, unsupported or mixed sampled types, or over 75% distinct sampled values. Direct mode and zero capacity always use the reference.
+
+* Plain maps with no key projections, ranking, output or domain declarations can share the **final** answer for identical plain integer, string or byte values across the job. The full input must be homogeneous, and the distinct keys must fit the accelerator's capacity. A late fallback calls the reference before any callback has run.
+* If `integers=True` and a matching [native integer engine](first-integers.md) is loaded, jobs with at least 2,048 slots of capacity can use its single-call implementation. Declared ranges, updates, ranking and the exact output still count. A watched program without starting fields uses the reference.
+* All other shapes use the reference. When supplied, your existing function owns validation on that route. Verification mode checks accelerated results against the reference. A disagreement or exception stops the call.
+
+This is a fixed heuristic. It can lose on cheap calculations, changes in distribution or expensive conversions. It builds no profile, retains no job state and performs no calibration. To process a single tuple without defining a stream, see [one batch](first.md). To reuse a measured choice over many future jobs, use `tune` and `restore` as above.
+
 ## Jobs and methods
 
 Start from a [map or watch program](accelerator.md), including any `then` stages, optional `top(k)` and optional [JSON output](accelerated-output.md). Call `program.streams(*, integers=False, size=None, baseline=None)` after committing any common updates. It captures the current fields and calculation. Later calls on the source, including resets, do not affect the plan.

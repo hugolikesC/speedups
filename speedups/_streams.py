@@ -131,6 +131,117 @@ class Streams:
             answers.append(reply if encode is None else encode(reply))
         return tuple(answers)
 
+    def first(self, job):
+        """Choose a route using only the input, with no calibration calls.
+
+        Prefer the original function in the absence of evidence for reuse.
+        Keep every table and any field state private to this job.
+        """
+        if type(job) is not tuple:
+            raise TypeError("a job must be a plain tuple of frames")
+        engine = self._engine
+        if not job or engine.strategy == "direct" or not engine.capacity:
+            return self.reference(job)
+        if self._integers:
+            # A watched program with no fields still expects a two-argument
+            # callback. It cannot use the compact plain-map representation.
+            native = engine._native
+            if (engine.capacity < 2048 or self._initial == {} or native is None
+                    or not getattr(native.program, "first", None)):
+                return self.reference(job)
+        elif (self._initial is not None or self._size is not None or
+              self._k is not None or self._emit is not None or self._first[1] is not None
+              or any(project is not None for _, project in self._steps)):
+            return self.reference(job)
+
+        # A bounded probe of actual values, never of callback execution.
+        sample = ()
+        for frame in ((job[0], job[-1]) if len(job) > 1 else (job[0],)):
+            if self._initial is not None:
+                if type(frame) is not tuple or len(frame) != 2:
+                    return self.reference(job)
+                frame = frame[0]
+            if type(frame) is not tuple:
+                return self.reference(job)
+            sample += frame[:64]
+        if len(sample) < 32:
+            return self.reference(job)
+        kind = type(sample[0])
+        if kind is not int and kind is not str and kind is not bytes:
+            return self.reference(job)
+        for item in sample:
+            if type(item) is not kind:
+                return self.reference(job)
+        if 4 * len(set(sample)) > 3 * len(sample):
+            return self.reference(job)
+
+        if self._integers:
+            result = self._first_integer(job)
+        else:
+            result = self._first_map(job, kind)
+            if result is None:
+                return self.reference(job)
+        if engine.verify:
+            from .accelerator import _stamp
+            if _stamp(result) != _stamp(self.reference(job)):
+                raise AssertionError("first job differs from the reference")
+        return result
+
+    def _first_map(self, job, kind):
+        # Confirm all keys before calling user code, so a late fallback
+        # never repeats a callback. The table holds final answers only.
+        values = {}
+        cap = self._engine.capacity
+        for frame in job:
+            if type(frame) is not tuple:
+                return None
+            for item in frame:
+                if type(item) is not kind:
+                    return None
+                values[item] = None
+                if len(values) > cap:
+                    return None
+        try:
+            for item in values:
+                value = self._first[0](item)
+                for post, _ in self._steps:
+                    value = post(value)
+                values[item] = value
+        except StopIteration as error:
+            raise RuntimeError("callback raised StopIteration") from error
+        get = values.__getitem__
+        return tuple(tuple(map(get, frame)) for frame in job)
+
+    def _first_integer(self, job):
+        initial = () if self._initial is None else tuple(self._initial.items())
+        frames = []
+        for frame in job:
+            if initial:
+                if type(frame) is not tuple or len(frame) != 2:
+                    raise TypeError("expected (items, changes)")
+                items, changes = frame
+                if changes is not None and type(changes) is not dict:
+                    raise TypeError("expected a plain dictionary of changes")
+                updates = () if changes is None else tuple(changes.items())
+            else:
+                items, updates = frame, ()
+            if type(items) is not tuple:
+                raise TypeError("items must be a plain tuple")
+            if self._size is not None:
+                for item in items:
+                    if type(item) is not int:
+                        raise TypeError("keys must be plain integers")
+                    if not 0 <= item < self._size:
+                        raise ValueError("key outside the declared domain")
+            frames.append((updates, items))
+        results = self._engine.first_integers(self._first[0], self._steps[0][0],
+                                              (initial, tuple(frames)), k=self._k)
+        if self._emit is None:
+            return results
+        from ._output import Output
+        encode = Output(self._engine, *self._emit).encode
+        return tuple(map(encode, results))
+
     def _alternatives(self):
         return {name: partial(self._run, name) for name in self._methods[1:]}
 
