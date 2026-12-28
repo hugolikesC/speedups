@@ -2,6 +2,10 @@
 
 This collection asks which shortcuts survive a change of application. The [measurement plan](PLAN.md) fixes how to compare each proposal with a direct method and a stronger alternative. The [driver](trial.py) checks exact output order, values and types. A proposal can lose. The letters identify the original submissions throughout the study.
 
+The [first comparison](RESULTS.md) identifies 64 of 99 leads across two Python builds. The [second study](challenge/README.md) adds a competing implementation. The [third](outsiders/README.md) changes the applications and includes a specialist. The [joint rules](replication/PLAN.md) say how to judge each result across all three tests. The [independent checks](reviews/README.md) focus on correctness and counterexamples.
+
+See also the [API audit](api-audit/README.md), [source history](histories/RESULTS.md), [event streams](convergence/README.md), [field and index reuse](portability/README.md) and [package trials](applications/README.md).
+
 Each row can have three separate artifacts. **Idea** explains the mechanism and the first work counts. **Program** contains three applications and an adverse example using the same shortcut. **Report** explains the assumptions and tradeoffs. An em dash marks work still awaiting checks. None of these links by itself establishes an elapsed-time gain.
 
 Programs use plain immutable inputs. They receive one full job and must construct and maintain their own state. Each submission has its own small demonstration. Run the checks in a trusted checkout, for example with the following commands from this directory, replacing the letter as needed.
@@ -16,17 +20,17 @@ python3 -I -B -S -bb trial.py --check CE
 
 | ID | Focus | Idea | Program | Report |
 |---|---|---|---|---|
-| A | Input dependencies | [Use the last answer to check only the writes](ideas/A/idea.md) | [Program](programs/A/README.md) | — |
+| A | Input dependencies | [Use the last answer to check only the writes](ideas/A/idea.md) | [Program](programs/A/README.md) | [Report](ideas/A/SUMMARY.md) |
 | B | Shared work | [One computation for several ordered requests](ideas/B/idea.md) | [Program](programs/B/README.md) | — |
 | C | Repeated actions | [Jump through a recurring schedule while totals keep changing](ideas/C/idea.md) | [Program](programs/C/README.md) | [Report](ideas/C/SUMMARY.md) |
-| D | Queued requests | [Sharing work across a short queue of changing ranges](ideas/D/idea.md) | [Program](programs/D/README.md) | — |
-| E | Demand-driven evaluation | [Run only the work that can affect the requested result](ideas/E/idea.md) | [Program](programs/E/README.md) | — |
-| F | Index admission | [Build an index only where two searches overlap](ideas/F/idea.md) | [Program](programs/F/README.md) | — |
+| D | Queued requests | [Sharing work across a short queue of changing ranges](ideas/D/idea.md) | [Program](programs/D/README.md) | [Report](ideas/D/SUMMARY.md) |
+| E | Demand-driven evaluation | [Run only the work that can affect the requested result](ideas/E/idea.md) | [Program](programs/E/README.md) | [Report](ideas/E/SUMMARY.md) |
+| F | Index admission | [Build an index only where two searches overlap](ideas/F/idea.md) | [Program](programs/F/README.md) | [Report](ideas/F/SUMMARY.md) |
 | G | Bounded caches | [Use the last results as an index for overlapping ranges](ideas/G/idea.md) | [Program](programs/G/README.md) | — |
 | H | Memory layout | [Compact packed rows in one call](ideas/H/idea.md) | [Program](programs/H/README.md) | [Report](ideas/H/SUMMARY.md) |
-| I | Ordering | [Try the check that failed near the last edit](ideas/I/idea.md) | [Program](programs/I/README.md) | — |
+| I | Ordering | [Try the check that failed near the last edit](ideas/I/idea.md) | [Program](programs/I/README.md) | [Report](ideas/I/SUMMARY.md) |
 | J | Certificates | [Check the last answer at the edited records](ideas/J/idea.md) | [Program](programs/J/README.md) | — |
-| K | Immutable snapshots | [Reuse one batch of immutable work](ideas/K/idea.md) | [Program](programs/K/README.md) | — |
+| K | Immutable snapshots | [Reuse one batch of immutable work](ideas/K/idea.md) | [Program](programs/K/README.md) | [Report](ideas/K/SUMMARY.md) |
 
 ## Rare edits
 
@@ -37,7 +41,7 @@ python3 -I -B -S -bb trial.py --check CE
 | N | Repeated actions | [Jumping across changing states in integer pipelines](ideas/N/idea.md) | [Program](programs/N/README.md) | — |
 | O | Queued requests | [Sharing change schedules across queued requests](ideas/O/idea.md) | [Program](programs/O/README.md) | — |
 | P | Demand-driven evaluation | [Proving a report survives a changed input](ideas/P/idea.md) | [Program](programs/P/README.md) | [Report](ideas/P/SUMMARY.md) |
-| Q | Index admission | [When to build a reverse index](ideas/Q/idea.md) | [Program](programs/Q/README.md) | — |
+| Q | Index admission | [When to build a reverse index](ideas/Q/idea.md) | [Program](programs/Q/README.md) | [Report](ideas/Q/SUMMARY.md) |
 | R | Bounded caches | [Reuse work before preparing the input](ideas/R/idea.md) | [Program](programs/R/README.md) | — |
 | S | Memory layout | [Convert a shared source once, then rebuild only the pages that change](ideas/S/idea.md) | [Program](programs/S/README.md) | [Report](ideas/S/SUMMARY.md) |
 | T | Ordering | [Group rows by the check that previously rejected them](ideas/T/idea.md) | [Program](programs/T/README.md) | [Report](ideas/T/SUMMARY.md) |

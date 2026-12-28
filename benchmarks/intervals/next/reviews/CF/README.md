@@ -1,0 +1,12 @@
+# Checking editable conveyor routes
+
+Run `python3 -B audit.py path/to/interval.py path/to/candidate.py` with the two reviewed sources. The script loads them directly. It stops at the first discrepancy with the stream, step and engine.
+
+Each conveyor gate maps the incoming lane to an exit. Crossing time includes the gate delay, a position adjustment and the distance between lanes. A report contains the crossing count, elapsed time, sum of arrival times and first and last 40 crossing records. Each record includes the absolute gate position, both lanes and a boolean priority flag. Appending a segment delays each of its arrivals by the elapsed time on the left. This gives an associative, order-sensitive join.
+
+A separate list receives edits in order. The oracle replays visits one at a time and weights each delay by the number of arrivals it affects. For huge counts on a known rotation it sums an arithmetic progression for each lane. Twelve smaller cases check that formula against replay. The script compares exact types and values for the whole reply, checks the supplied identity on empty requests and rechecks every saved reply after the final clear. Gate and report objects reject comparisons, truth testing and hashing.
+
+* The ordinary stream follows six lanes through 48 gates. It revisits overlapping spans and recirculates at individual gates while changing nearby routes.
+* The adverse stream uses 71 gates in blocks of five. It changes incoming lanes to force conflicts in previously cached subtrees, then edits inside those spans and at the clipped final leaf. This tests whether invalidation can safely stop at a missing child. Identical gate objects at distinct positions also exercise retirement of one-step entries. A replacement creates a path of 28 steps into a 33-cycle, a separate five-cycle and a fixed point. From lane 33 the path reaches the learned anchor after 60 steps. Counts around 60 and the 67-state threshold check the order of the path, laps and remainder.
+
+Both engines matched the oracle on 141 ordinary and 358 adverse operations apiece. Across both engines 944 saved replies passed reinspection. These checks cover the specified reports and streams. Reports longer than 80 visits omit interior records, so some interior changes could preserve every reported field. The largest counts cover only a rotation. Frequent changes of incoming lane may still force whole subtrees through the scanner. The audit measures no performance.
