@@ -34,6 +34,8 @@ STUDIES = {
                          "confirm313.json", "confirm315.json"), "check"),
     "imports": ("probe", PAIR, "tables"),
     "first-native": ("driver", PAIR, "file"),
+    "first-maps": ("driver", PAIR, "file"),
+    "on-demand": ("driver", PAIR, "file"),
 }
 HISTORY = {
     "deferred": ("driver", PAIR, "check"),
@@ -75,6 +77,8 @@ def check(name, runner, files, mode):
             compare(folder, target.read_bytes())
     else:
         raise ValueError(mode)
+    if name == "first-maps":
+        execute(folder, "calls.py", "--check", "CALLS.md")
     if name == "baseline":
         compare(folder, execute(folder, "pooled.py"), "POOLED.md")
     if name == "declared":

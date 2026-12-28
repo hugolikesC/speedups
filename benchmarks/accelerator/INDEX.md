@@ -4,7 +4,7 @@ Start with [the package guide](../../docs/accelerator.md) and [the installed dem
 
 ## Pick the closest comparison
 
-All eighteen studies below used synthetic inputs on one shared arm64 Mac with ordinary CPython 3.13.18 and 3.15.3. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
+All twenty studies below used synthetic inputs on one shared arm64 Mac with ordinary CPython 3.13.18 and 3.15.3. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
 
 | Question | What happened | Where to look |
 | --- | --- | --- |
@@ -26,14 +26,18 @@ All eighteen studies below used synthetic inputs on one shared arm64 Mac with or
 | Can a new rule choose on a single unseen frame? | On the 75 confirmation applications, CL cut summed ordinary first-frame time by about 11% against Direct. It lost the majority of individual comparisons and slowed down on adverse input. | [Screen](first/DEVELOPMENT.md) · [Confirmation](first/RESULTS.md) |
 | How much does importing the accelerator cost? | With bytecode installed, deferring statistics cut import plus a tiny map from 5.71 to 1.17 ms and from 6.86 to 1.24 ms. This excludes interpreter launch. Asking for the counters immediately used most of those savings. | [Fresh imports](imports/RESULTS.md) · [Method](imports/README.md) |
 | Does the new integer method help on one frame? | With a loaded extension, it beat Direct on 164 of 198 ordinary frames per build at about 1.36× in total. No individual frame paid for loading the separately built extension. | [First observation](first-native/RESULTS.md) · [Costs](first-native/README.md) |
+| Can one map call save time across 99 new tasks? | It used 35.07% fewer conversions and cut total time by about 27% against Direct on each build. It lost most jobs and trailed a simple dictionary overall. | [First batches](first-maps/RESULTS.md) · [Call counts](first-maps/CALLS.md) |
+| What if an existing function already handles a whole report? | Across 20 portable jobs, skipping training cut total time by 4.16% and 5.86% against the existing function. Two jobs drove the gains. Training anew took 203× and 194× as long as the no-training path. | [First report](on-demand/RESULTS.md) · [Method](on-demand/README.md) |
 
 The [review of 99 specialists](transfer/README.md) describes which ideas require extra facts about the problem. For example, a complete lookup table requires a guarantee that the function works for every key it will precompute. The review is a classification of code, separate from the timed experiments.
+
+The [first-use check](FIRST.md) runs independently evaluated complete integer jobs in a checkout or installed package, with optional native execution.
 
 The [99-application stream check](STREAMS.md) compares the built-in planner against independent answers for 198 jobs plus 66 UTF-8 JSON outputs. It covers the current package or a supplied wheel. It makes no performance claim.
 
 ## Read the numbers
 
-A time ratio above one means the candidate finished sooner. For example, 2× means half as much elapsed time. Totals above divide sums of paired job medians. A geometric mean gives each job equal weight. A count of wins answers a different question again. A single slow job can dominate the total even if most jobs win.
+A time ratio above one means the candidate finished sooner. For example, 2× means half as much elapsed time. Most totals above divide sums of paired job medians. The first-call studies also report sums of single observations as specified in their plans. A geometric mean gives each job equal weight. A count of wins answers a different question again. A single slow job can dominate the total even if most jobs win.
 
 The fastest control for each job is chosen after seeing measurements. It shows what a good alternative might achieve when the right method is known. The live selector must start from examples and pay for deciding. Count sample preparation, tuning, native compilation, loading and profile I/O where they matter to the caller. The native timing tables exclude compilation and loading unless stated otherwise.
 
