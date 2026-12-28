@@ -4,6 +4,14 @@ This experiment compares an ordinary per-item loop, a lazy dictionary, the check
 
 Run the commands from `benchmarks/accelerator/domains`. No installation, compiler, checkout change or network is required. Use only a trusted copy of this study and its pinned program code.
 
+## Published results
+
+[Full breakdown](RESULTS.md) · [CPython 3.13](py313.json) · [CPython 3.15](py315.json)
+
+Across the 14 full byte jobs the ratio of summed median times for Direct to Domain was 24.79× and 24.11×. Choosing the faster of Direct and Memo per job reduced those ratios to 3.34× and 3.60×. That control beat Domain in four byte jobs on each build. Tailored beat Domain in all 14.
+
+The eight tuple lookups and six rankings changed the overall result. Across all 28 complete streams, the faster general control took about 38% and 40% as long as Domain. On a changing sparse domain, computing unused values can dominate. Review the separate first-frame costs before choosing a method for a short job. Both full recordings passed the untimed replay. These figures describe one shared macOS arm64 system.
+
 ## Check and read a published comparison
 
 ```sh
