@@ -1,6 +1,6 @@
 # UTF-8 writer experiments — source snapshot
 
-**Status: paused before selection and transfer.** The [original plan](PLAN.md) compared [A](../A/README.md), [B](../B/README.md), [Reuse](../reuse/README.md), [Strings](../strings/README.md) and [Joint](../joint/README.md). No new winner was selected. The comparison driver and timing records for this follow-up were never produced. The input generators are published with the designs, so future experiments should treat these inputs as known.
+The [resumed comparison](RESUMPTION.md) uses the [original design](PLAN.md), [frozen sources](sources.json) and [new driver](compare.py). All five methods passed [the shared checks](writers.py) on CPython 3.10, 3.13 and 3.15. The four document streams and length diagnostics were published during an earlier pause. Treat them as known examples. The new applications are separate.
 
 The released [flat dictionary writer](../../../docs/fastobjects.md) still uses A. The [completed results](../RESULTS.md) and [fresh-process repeat](../repeat/RESULTS.md) belong to that earlier comparison.
 
