@@ -6,6 +6,7 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## Installable package
 
+- [Can the first answer arrive sooner?](../benchmarks/accelerator/startup/SUMMARY.md)
 - [One accelerator for different kinds of repeated work](combined.md)
 - [What if the fastest method is the one you already use?](../benchmarks/accelerator/baseline/SUMMARY.md)
 - [One calculation, several ways to run it](../benchmarks/accelerator/streams/SUMMARY.md)
