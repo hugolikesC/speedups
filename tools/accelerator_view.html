@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Speedups · Results explorer</title>
+<style>
+:root{color-scheme:light;--page:#f5f5ef;--ink:#132b2d;--muted:#52686b;--rule:#d9ded7;
+ --accent:#006b5d;--dark:#123839;--mint:#adf5d4;--loss:#a73f29;--gain:#00715b;--light:#eaf4ed}
+*{box-sizing:border-box}
+body{font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);margin:0;background:var(--page)}
+h1,h2,h3,p{margin:0}button,input,select{font:inherit;color:inherit}
+button,select,input[type=range],input[type=checkbox]{cursor:pointer}
+input,button,select{accent-color:var(--accent)}
+:focus-visible{outline:3px solid #d48b1a;outline-offset:3px}
+[hidden]{display:none!important}
+a{color:var(--accent);text-underline-offset:3px}
+main,header{width:min(1144px,94%);margin:auto}
+header,.line,nav,.twins,.meta{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:24px 0 20px;border-bottom:1px solid var(--rule)}
+.logo{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:750;letter-spacing:-.6px}
+.logo svg{display:block;flex-shrink:0}
+.meta{color:var(--muted);font-size:13px;flex-wrap:wrap}
+.intro{padding:33px 0 22px;display:flex;justify-content:space-between;gap:26px;align-items:center}
+h1{font-size:clamp(30px,3.9vw,49px);line-height:1.07;font-weight:680;letter-spacing:-.047em}
+.intro p{margin-top:9px;color:var(--muted);font-size:16px}
+nav{gap:0;background:#e3e8df;border:1px solid #dde4da;padding:4px;border-radius:12px;width:fit-content;flex-shrink:0}
+nav button{background:transparent;border:0;border-radius:8px;font-weight:640;padding:10px 16px;color:#3c5456}
+nav button[aria-pressed=true]{color:var(--dark);background:white;box-shadow:0 1px 4px #1d332415}
+.surface{background:white;border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+.controls{padding:20px 24px;display:grid;grid-template-columns:130px 1fr 1fr 1.22fr;gap:20px;align-items:end}
+label,.field{display:flex;flex-direction:column;gap:7px;font-weight:600;font-size:13px}
+select,input[type=search],input[type=number]{font-size:14px;min-width:0;border:1px solid #c5d0c7;border-radius:8px;background:white;font-weight:500;min-height:40px;padding:8px 10px}
+input[type=search]{width:225px}
+input[type=range]{accent-color:#007260;width:100%;margin:0;min-height:30px}
+output{font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent)}
+.ends{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:480}
+.field{gap:2px}
+.ticks{display:flex;align-items:center;gap:10px}
+.ticks input{width:100%}
+.ticks button{border:1px solid var(--rule);background:#e9f5ef;border-radius:8px;min-height:40px;padding:7px 12px;font-size:13px;white-space:nowrap;flex-shrink:0}
+.ticks button:hover{background:#ddf2e6}
+.stats{background:var(--dark);color:white;padding:26px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.stat{padding-left:24px;border-left:1px solid #416263;min-width:0}
+.stat:first-child{padding-left:0;border:0}
+.eyebrow{font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.12em;color:#b6cfcd}
+.stat strong{display:block;font-size:clamp(31px,3.5vw,49px);font-weight:610;letter-spacing:-.035em;line-height:1.26;font-variant-numeric:tabular-nums}
+.stat small{color:#d0e0de;font-size:13px;display:block;line-height:1.45}
+#ratio{color:var(--mint)}
+#ratio.loss{color:#ffc3ab}
+.chart{padding:21px 26px 19px}
+.track{display:grid;grid-template-columns:150px 1fr 100px;gap:10px;align-items:center;font-size:14px;margin:9px 0}
+.track b{font-variant-numeric:tabular-nums;text-align:right}
+.rail{background:#edf1ed;border-radius:4px;height:15px;overflow:hidden}
+.fill{display:flex;height:100%;min-width:2px;background:#8ca4a5;border-radius:4px}
+#methodBar{background:#00836b}
+#methodBar.loss{background:#c55536}
+#setupBar{background:repeating-linear-gradient(120deg,rgba(255,255,255,.50) 0 3px,transparent 3px 6px);margin-left:auto}
+.note{font-size:13px;color:var(--muted);max-width:970px;margin:16px 0 0}
+#why{border-top:1px solid var(--rule);padding:15px 25px;background:#f8faf7;color:#314f50;font-size:14px}
+.results{margin:22px 0 16px}
+.results>div.line{padding:19px 24px;flex-wrap:wrap}
+h2{font-size:22px;letter-spacing:-.6px}
+#shown{font-size:13px;color:var(--muted);font-weight:500}
+.scroll{overflow:auto;max-height:525px;border-top:1px solid var(--rule)}
+table{width:100%;border-spacing:0;text-align:left;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid #e7ebe6;padding:12px 13px}
+td:first-child,th:first-child{padding-left:24px}
+td:last-child,th:last-child{padding-right:24px}
+th{color:var(--muted);font-weight:630;font-size:12px;position:sticky;top:0;background:#f8faf7;z-index:1}
+td:nth-child(n+3),th:nth-child(n+3){text-align:right}
+tr:hover td{background:#f6faf6}
+td:nth-child(2){white-space:normal;min-width:230px;max-width:430px}
+td:first-child a{font:13px ui-monospace,monospace}
+span.gain,span.loss,span.even{display:inline-block;padding:3px 7px;border-radius:5px;font-weight:640;min-width:63px;text-align:center}
+span.gain{background:#e1f5eb;color:var(--gain)}
+span.loss{background:#fff0ea;color:var(--loss)}
+span.even{background:#eee;color:#455}
+#empty{padding:30px;text-align:center}
+details{font-size:14px;line-height:1.6;padding:17px 23px}
+summary{cursor:pointer;font-weight:640}
+details p{max-width:900px;margin:10px 0 2px;color:#41585b}
+footer{padding:18px 0 34px;font-size:13px;color:var(--muted)}
+footer .twins,.twins{flex-wrap:wrap}
+@media(max-width:920px){.intro{align-items:flex-start;flex-direction:column;gap:16px}.controls{grid-template-columns:1fr 1fr}.stats{gap:14px}.stat{padding-left:14px}}
+@media(max-width:620px){.meta span{display:none}.intro{padding:24px 0 18px}.intro p{font-size:14px}
+header{padding:16px 0}.logo{font-size:17px}nav{width:100%}nav button{flex:1;font-size:14px;padding:10px 6px}
+.controls{padding:16px;gap:14px;grid-template-columns:1fr 1fr}.controls>*{min-width:0}.controls .field{grid-column:1/-1}
+.controls label[for=baseline],.controls label[for=cost]{grid-column:1/-1}
+.stats{grid-template-columns:1fr 1fr;padding:17px;gap:16px 12px}.stat strong{font-size:31px}
+.stat:first-child{grid-column:1/-1;padding-bottom:11px;border-bottom:1px solid #416263}.stat:first-child strong{font-size:41px}.stat:nth-child(2){padding:0;border:0}
+.eyebrow{letter-spacing:.07em;font-size:10px}.stat small{font-size:12px}.chart{padding:13px 16px}
+.track{font-size:13px;grid-template-columns:1fr auto;gap:5px}.rail{grid-column:1/-1;grid-row:2;height:11px}
+#why{padding:13px 16px}.results>div.line{padding:14px 16px}.twins{gap:8px;width:100%}
+.twins>*{min-width:0;flex:1}input[type=search]{width:100%}td:first-child,th:first-child{padding-left:14px}td,th{padding:10px 8px}
+td:nth-child(2){min-width:157px}h2{font-size:20px}.scroll{max-height:470px}footer.line{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#123839"/><path d="M5 22H17L25 10M6 16H14L19 9M6 10H10" fill="none" stroke="#adf5d4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> Speedups / Results</div>
+<div class="meta"><span>macOS · arm64</span><a href="https://github.com/hugolikesC/speedups/blob/main/benchmarks/accelerator/INDEX.md">All studies ↗</a></div>
+</header>
+<main>
+<div class="intro">
+<div><h1>When does it pay off?</h1><p id="caption">Compare measured costs across 99 integer applications.</p></div>
+<nav aria-label="Comparison"><button type="button" id="integerTab" aria-pressed="true">Integer pipelines</button><button type="button" id="selectionTab" aria-pressed="false">Calibration</button></nav>
+</div>
+<section class="surface" aria-label="Comparison and totals">
+<div class="controls">
+<label>Python build<select id="build"><option value="3.13">3.13.18</option><option value="3.15">3.15.3</option></select></label>
+<label data-for="int">Candidate<select id="candidate"><option value="Native">Native integers</option><option value="Portable">Portable integers</option><option value="Forced">Native reuse</option><option value="Native0">Native direct</option><option value="Portable0">Portable direct</option></select></label>
+<label data-for="int" for="baseline">Baseline<select id="baseline"><option value="Direct">Direct calculation</option><option value="Frame">Frame cache</option><option value="Across">Across frames</option><option value="Integrated">Original pipeline</option><option value="General">Best generic</option><option value="Special">Specialist</option><option value="Best">Best available</option></select></label>
+<div data-for="int" class="field"><div class="line"><label for="share">Adverse inputs</label><output id="percent" for="share">0%</output></div><input id="share" type="range" min="0" max="100" step="1" value="0"><div class="ends"><span>All ordinary</span><span>All adverse</span></div></div>
+<label data-for="fit" hidden>Selection rule<select id="policy"><option value="Tuned">One per recipe</option><option value="Shape">Group by frames</option></select></label>
+<label data-for="fit" for="cost" hidden>Training cost<select id="cost"><option value="setup">Prepare and fit</option><option value="fit">Examples ready</option><option value="none">Already fitted</option></select></label>
+<div class="field" data-for="fit" hidden><label for="cycles">Four-job cycles</label><div class="ticks"><input aria-label="Cycles" id="cycles" type="number" min="1" max="10000" value="1" step="1"><button id="setBE" title="Use the pooled break-even cycle">Break-even</button></div></div>
+</div>
+<div class="stats" aria-live="polite" aria-atomic="true">
+<div class="stat"><div class="eyebrow">Baseline ÷ candidate</div><strong id="ratio"></strong><small id="delta"></small></div>
+<div class="stat"><div class="eyebrow" id="winTitle"></div><strong id="wins"></strong><small id="winNote"></small></div>
+<div class="stat"><div class="eyebrow" id="thirdTitle"></div><strong id="third"></strong><small id="thirdNote"></small></div>
+</div>
+<div class="chart">
+<div class="track"><span id="baseLabel"></span><div class="rail"><div class="fill" id="baseBar"></div></div><b id="baseTime"></b></div>
+<div class="track"><span id="methodLabel"></span><div class="rail"><div class="fill" id="methodBar"><div id="setupBar"></div></div></div><b id="methodTime"></b></div>
+<p class="note" id="boundary"></p>
+</div>
+<p id="why"></p>
+</section>
+<section class="surface results">
+<div class="line"><div><h2 id="tableTitle">Applications</h2><p id="shown"></p></div>
+<div class="twins">
+<input type="search" id="search" placeholder="Find a name or code" aria-label="Filter table by name or code">
+<select id="sort" aria-label="Sort table"><option value="order">Assignment order</option><option value="saved">Most time saved</option><option value="loss">Most time lost</option><option value="high">Highest ratio</option><option value="low">Lowest ratio</option></select>
+</div></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Individual comparisons">
+<table><thead><tr><th scope="col">ID</th><th scope="col">Workload</th><th scope="col" id="extra"></th><th scope="col">Baseline</th><th scope="col">Candidate</th><th scope="col">Ratio</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="empty" hidden>No results match your search.</p>
+</div></section>
+<details class="surface"><summary>How to read the comparison</summary>
+<p id="explain"></p>
+<p>The two panels use different sets of 99 applications. Their codes follow assignment order. A shared code across panels need not refer to the same calculation. Code links open the original implementation on GitHub.</p>
+<p>Ratios divide summed baseline times by candidate times. Above one means less time for the candidate. A higher ratio need not imply a larger number of milliseconds saved. Close differences can reflect noise.</p>
+<p>Both studies used synthetic data and pinned implementations on one shared arm64 Mac. These numbers describe those tested revisions. They cannot predict performance on other hardware or future inputs.</p>
+</details>
+<footer class="line"><span>Offline report · Figures computed from paired job medians</span><a id="raw" href="https://github.com/hugolikesC/speedups">Full measurements ↗</a></footer>
+<noscript>This interactive report needs local JavaScript. The full measurements are available on GitHub.</noscript>
+</main>
+<script type="application/json" id="measurements">__MEASUREMENTS__</script>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const put = (id,v) => {get(id).textContent = v};
+const repo = "https://github.com/hugolikesC/speedups/blob/main/benchmarks/accelerator/";
+const raw = get("measurements").textContent;
+if (!raw.startsWith("{")) {
+  document.querySelector("main").innerHTML =
+    "<h2>This is the template for the offline report.</h2><p>From the repository root, run <code>python3 -I -B -S tools/explore_accelerator.py --out results.html</code> and open the generated file.</p>";
+} else {
+const data = JSON.parse(raw);
+const sum = list => list.reduce((x,y)=>x+y,0);
+const total = (rows,key) => sum(rows.map(r=>r[key]));
+const label = key => get(key).selectedOptions[0].textContent;
+// Inputs are twice the recorded medians in nanoseconds.
+function time(x) {
+  const ms = x/2e6;
+  if(ms<.1)return (ms*1000).toFixed(2)+" µs";
+  if(ms<1000)return ms.toFixed(ms<10?3:2)+" ms";
+  if(ms<60000)return (ms/1000).toFixed(3)+" s";
+  return (ms/60000).toFixed(2)+" min";
+}
+function ratio(x){
+  const s=x.toFixed(x<.01?5:x<10?3:2);
+  if(x!==1 && Number(s)===1)return x<1?"<1.000×":">1.000×";
+  return s+"×";
+}
+function result(base,cost){return cost<base?"gain":cost>base?"loss":"even"}
+const cyclesToPay = (base,live,setup) => live>=base?null:Math.max(1,Math.ceil(setup/(base-live)));
+const count = value => value===null?"Never":value.toLocaleString("en-US");
+const groups={PLAIN:"Map",WATCH:"Watch",RANK:"Rank"};
+let tab="int", rows=[], payback=null;
+function integerRows(version){
+  const base=get("baseline").value, method=get("candidate").value, p=Number(get("share").value);
+  put("percent",p+"%");
+  return data.integers.map(r=>{
+    const build=r.builds[version];
+    const perSeed=(build,i,key)=>(build.ordinary[i][key]*(100-p)+build.adverse[i][key]*p)/100;
+    const pair=key=>perSeed(build,0,key)+perSeed(build,1,key);
+    const repeat=Object.values(r.builds).every(v=>[0,1].every(i=>perSeed(v,i,base)>perSeed(v,i,method)));
+    const a=pair(base),b=pair(method);
+    return {code:r.code,title:r.title,extra:groups[r.family],a,b,ratio:a/b,
+            setup:0,live:b,repeat,url:repo+r.code+"/workload.py"};
+  });
+}
+function selectionRows(version){
+  const policy=get("policy").value, key=get("cost").value;
+  const n=Math.max(1,Math.min(10000,Math.trunc(Number(get("cycles").value)||1)));
+  return data.selection.map(r=>{
+    const v=r.builds[version][policy], setup=key==="none"?0:v[key];
+    const a=n*v.base, b=n*v.live+setup, when=cyclesToPay(v.base,v.live,setup);
+    return {code:r.code,title:r.title,extra:count(when),a,b,ratio:a/b,
+            setup,live:v.live,base:v.base,when,url:repo+"recipes/"+r.code+"/example.py"};
+  });
+}
+function table(){
+  const q=get("search").value.toLowerCase().trim();
+  let visible=rows.filter(r=>!q||r.code.toLowerCase()===q||r.title.toLowerCase().includes(q));
+  const order={order:null,saved:r=>r.b-r.a,loss:r=>r.a-r.b,high:r=>-r.ratio,low:r=>r.ratio}[get("sort").value];
+  if(order)visible.sort((x,y)=>order(x)-order(y));
+  const body=document.createDocumentFragment();
+  for(const r of visible){
+    const tr=document.createElement("tr");
+    const link=document.createElement("a");
+    link.href=r.url;link.textContent=r.code;link.title="View "+r.title+" on GitHub";
+    link.target="_blank";link.rel="noopener noreferrer";
+    tr.insertCell().append(link);
+    for(const v of [r.title,r.extra,time(r.a),time(r.b)])tr.insertCell().textContent=v;
+    const badge=document.createElement("span");badge.className=result(r.a,r.b);
+    badge.textContent=ratio(r.ratio);tr.insertCell().append(badge);
+    body.append(tr);
+  }
+  get("rows").replaceChildren(body);
+  get("empty").hidden=visible.length!==0;
+  put("shown",visible.length+" of 99 shown. Filters affect this table only.");
+  document.querySelector(".scroll").scrollTop=0;
+}
+function update(){
+  const fit=tab==="fit",version=get("build").value;
+  rows=fit?selectionRows(version):integerRows(version);
+  const a=total(rows,"a"),b=total(rows,"b"),setup=total(rows,"setup");
+  const fraction=100*(b-a)/a, largest=Math.max(a,b);
+  const wins=rows.filter(r=>r.a>r.b).length, losses=rows.filter(r=>r.a<r.b).length;
+  put("ratio",ratio(a/b));
+  put("delta",fraction===0?"Equal elapsed time":
+      (Math.abs(fraction)<.05?"Under 0.05":Math.abs(fraction).toFixed(1))+"% "+(fraction>0?"more":"less")+" time");
+  put("winTitle",fit?"Recipes ahead":"Applications ahead");put("wins",wins+" / 99");
+  put("winNote",losses+" behind · "+(99-wins-losses)+" tied on this build");
+  put("tableTitle",fit?"Individual recipes":"Individual applications");
+  put("extra",fit?"Payback cycles":"Operation");
+  put("baseLabel",fit?"Reference":label("baseline"));put("baseTime",time(a));
+  put("methodLabel",fit?label("policy"):label("candidate"));put("methodTime",time(b));
+  get("baseBar").style.width=100*a/largest+"%";get("methodBar").style.width=100*b/largest+"%";
+  get("setupBar").style.width=100*setup/b+"%";
+  get("methodBar").className="fill "+result(a,b);get("ratio").className=result(a,b);
+  get("raw").href=repo+(fit?"selection":"integers")+"/RESULTS.md";
+  if(fit){
+    payback=cyclesToPay(total(rows,"base"),total(rows,"live"),setup);
+    put("caption","See when training pays for itself across 99 complete workflows.");
+    put("thirdTitle","Pooled break-even");put("third",count(payback));
+    put("thirdNote","Cycles · "+rows.filter(r=>r.when===null).length+" recipes never recover");
+    get("setBE").disabled=payback===null||payback>10000;
+    put("boundary","Each cycle includes four complete jobs per recipe. "+
+      (setup?"Stripes show "+time(setup)+" of setup, charged once.":"The plan is already fitted. Setup costs are excluded."));
+    put("why","One choice per recipe uses a single training group. Grouping by frames compares the first and last frames on each call. The displayed projections assume the same jobs repeat at the measured rates.");
+    put("explain","The selection experiment trained on four examples and tested on four new jobs per recipe. A cycle contains two local and two high-turnover jobs. Payback is the first whole cycle at which the pooled savings cover setup. A pooled win can hide losses on individual recipes. Training with examples ready includes fitting alone.");
+  }else{
+    const blend=Number(get("share").value);
+    put("caption","Compare measured costs across 99 integer applications.");
+    put("thirdTitle","Both seeds and builds");put("third",rows.filter(r=>r.repeat).length+" / 99");
+    put("thirdNote",blend===0||blend===100?"Won all four comparisons":"Won all four weighted comparisons");
+    put("boundary",blend===0||blend===100?
+      "Totals sum two measured job medians per application. Native compilation and loading are excluded.":
+      "Projection from two seeds per application. Each seed blends ordinary and adverse job medians. Native compilation and loading are excluded.");
+    put("why","Raise the adverse share to see the effect of workloads with less useful repetition. Best generic chooses the fastest of three general controls for each job. Best available also includes the original pipeline and a specialist.");
+    put("explain","Ordinary and adverse workloads were run separately. Intermediate mixes weight those measurements and assume constant costs. The second statistic counts applications whose combined time is lower on the selected build. The last statistic requires a win for each seed on both builds. Hindsight baselines use the fastest recorded median on each original job before blending.");
+  }
+  table();
+}
+function changeTab(next){
+  tab=next;
+  get("integerTab").setAttribute("aria-pressed",String(next==="int"));
+  get("selectionTab").setAttribute("aria-pressed",String(next==="fit"));
+  for(const el of document.querySelectorAll("[data-for]"))el.hidden=el.dataset.for!==next;
+  get("search").value="";get("sort").value="order";update();
+}
+get("integerTab").addEventListener("click",()=>changeTab("int"));
+get("selectionTab").addEventListener("click",()=>changeTab("fit"));
+get("setBE").addEventListener("click",()=>{if(payback){get("cycles").value=payback;update()}});
+get("cycles").addEventListener("change",()=>{
+  get("cycles").value=Math.max(1,Math.min(10000,Math.trunc(Number(get("cycles").value)||1)));update();
+});
+for(const key of ["build","candidate","baseline","share","policy","cost","cycles"])
+  get(key).addEventListener("input",update);
+get("search").addEventListener("input",table);
+get("sort").addEventListener("change",table);
+update();
+}
+</script>
+</body>
+</html>

@@ -32,6 +32,17 @@ A time ratio above one means the candidate finished sooner. For example, 2× mea
 
 The fastest control for each job is chosen after seeing measurements. It shows what a good alternative might achieve when the right method is known. The live selector must start from examples and pay for deciding. Count sample preparation, tuning, native compilation, loading and profile I/O where they matter to the caller. The native timing tables exclude compilation and loading unless stated otherwise.
 
+## Explore different workloads
+
+The [report generator](../../tools/explore_accelerator.py) produces one self-contained HTML file from the integer and selection studies. These two panels use different sets of 99 applications. A matching letter only indicates the order of entry.
+
+~~~sh
+python3 -I -B -S tools/explore_accelerator.py --out speedups-results.html
+python3 -I -B -S tools/explore_accelerator.py --check speedups-results.html
+~~~
+
+Open `speedups-results.html` locally. The controls and table need no network connection. Source links open GitHub. The integer panel lets you vary the share of adverse inputs and switch to stronger baselines. The calibration panel charges for training once and varies the number of four-job cycles. Intermediate traffic mixes and repeated cycles are projections from measured times. The search box only filters the table. All aggregate figures still cover the complete panel.
+
 ## Check the evidence offline
 
 Run from the root of a trusted source checkout with Python 3.10 or newer. The first command also works from an extracted source archive. The second includes the two experiments that read old package revisions from local Git history.
