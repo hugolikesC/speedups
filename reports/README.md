@@ -6,6 +6,8 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## Installable package
 
+- [How much is it worth to skip training?](../benchmarks/accelerator/on-demand/SUMMARY.md)
+- [Why the order of a batch can erase a speedup](../benchmarks/accelerator/first-maps/SUMMARY.md)
 - [A faster first frame still has to pay for loading](../benchmarks/accelerator/first-native/SUMMARY.md)
 - [The cost of asking for statistics](../benchmarks/accelerator/imports/SUMMARY.md)
 - [When can the first frame pay for itself?](../benchmarks/accelerator/first/SUMMARY.md)
