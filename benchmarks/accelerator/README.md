@@ -1,5 +1,7 @@
 # Benchmarking a composed accelerator
 
+[All accelerator studies and verification commands](INDEX.md) · [Package guide](../../docs/accelerator.md)
+
 A dashboard updates a few data fields. Its next request contains a mix of new and repeated items. Each needs a score followed by a transformation. Some applications must also rank the results. This study asks whether one public accelerator recipe helps when the entire response matters.
 
 The [plan](PLAN.md) locks the panel, methods, exact comparison rules and timing boundary. See [controls.py](controls.py) for the runnable controls, [oracle.py](oracle.py) for the independent reference, and [study.py](study.py) for the timed call. The driver imports a [frozen copy of the portable entry point](frozen/speedups/accelerator.py) and its two dependencies, copied byte-for-byte before admission. Only map, watch, then and top are exercised here. Other adapters require the full package. Application inputs and workload code are trusted local test material. No network, native build or third-party packages are needed.

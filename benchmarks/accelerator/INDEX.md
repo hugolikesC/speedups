@@ -1,0 +1,41 @@
+# What the combined accelerator speeds up
+
+Start with [the package guide](../../docs/accelerator.md) and [the installed demo](../../docs/command-line.md). For a new program, keep the current implementation as a control. Test your common inputs and at least one where almost everything changes.
+
+## Pick the closest comparison
+
+All twelve studies below used synthetic inputs on one shared arm64 Mac with ordinary CPython 3.13.18 and 3.15.3. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
+
+| Question | What happened | Where to look |
+| --- | --- | --- |
+| Does the original portable pipeline save work? | It beat direct evaluation on every ordinary repeat in 52 of 99 applications. None beat the strongest per-job choice consistently. | [First pipeline](RESULTS.md) · [Method](README.md) |
+| Does the integer loop help? | The native version beat direct evaluation in 87 of 99 applications on both ordinary seeds and builds. Five beat the best control including a specialist. Aggregate ratios against direct were **2.268× and 2.249×** on ordinary traffic and **0.883× and 0.875×** on adverse traffic. | [Integer pipelines](integers/RESULTS.md) · [Method](integers/README.md) |
+| Do different components compose well? | The default application beat the author's ordinary solution on both interpreters in 36 of 99 local cases. On high turnover that fell to two. | [Complete example programs](recipes/RESULTS.md) · [Sources](recipes/README.md) |
+| Is it worth translating an entire byte range? | Across 14 full byte jobs the ratio was 24.785× and 24.111× against a Python loop. Against the faster of the loop and lazy memoization it was 3.335× and 3.599×. A tailored implementation won all 14. | [Bytes and tables](domains/RESULTS.md) · [Method](domains/README.md) |
+| Should the library always compute all valid IDs? | Only 33 of 99 applications declared a finite range. The entire table lost to the native integer pipeline on all 132 tested streams per build. | [Declared ranges](declared/RESULTS.md) · [Coverage](declared/COVERAGE.md) |
+| Are fewer calls enough to win? | The original checked editor reduced work but lost all 14 explicit edit comparisons to the block editor on both builds. | [Initial ordered edits](edits/RESULTS.md) · [Findings](edits/FINDINGS.md) |
+| Which editing changes earned their place? | Both upgrades passed the predeclared tests on 14 streams. Native snapshots reduced aggregate time by a factor of 13.099 and 12.669 against the older checked version. Against the faster full-scan control, the factors were 1.088 and 1.025. | [Upgraded edits](edits/next/RESULTS.md) · [Criteria](edits/next/PLAN.md) |
+| What happened to the 99 proposed inner loops? | Six finalists ran on 40 new streams. The top candidate had a small geometric mean gain over the faster of two controls, with substantial individual losses. | [Screen](kernels/DEVELOPMENT.md) · [Confirmation](kernels/RESULTS.md) |
+| Did the screening winner transfer? | Trying delayed index construction in the checked engine caused a worst slowdown of 3.28×. The default stayed unchanged. | [Follow-up](deferred/RESULTS.md) · [Decision rule](deferred/PLAN.md) |
+| Can the library choose between complete implementations? | A single learned choice per recipe cut total time by 6.8% and 5.3% after training. Estimated payback took 258 and 331 four-job cycles per recipe with this mix. | [Whole-job selection](selection/RESULTS.md) · [Short report](selection/SUMMARY.md) |
+| Does application knowledge help? | With custom groups, total time after training fell by 16.4% and 15.2%. Charging for training, the reference won every first cycle. This experiment used a different pair of jobs per recipe. | [Per-application grouping](locality/RESULTS.md) · [Inputs](locality/README.md) |
+| Can a saved choice skip training? | Loading the bytes in memory took 6.1–8.5 µs across six task and runtime pairs. The sensor mix recovered setup in four cycles with training examples supplied. The header and pricing mixes never recovered it. | [Saved choices](profiles/RESULTS.md) · [Method](profiles/README.md) |
+
+The [review of 99 specialists](transfer/README.md) describes which ideas require extra facts about the problem. For example, a complete lookup table requires a guarantee that the function works for every key it will precompute. The review is a classification of code, separate from the timed experiments.
+
+## Read the numbers
+
+A time ratio above one means the candidate finished sooner. For example, 2× means half as much elapsed time. Totals above divide sums of paired job medians. A geometric mean gives each job equal weight. A count of wins answers a different question again. A single slow job can dominate the total even if most jobs win.
+
+The fastest control for each job is chosen after seeing measurements. It shows what a good alternative might achieve when the right method is known. The live selector must start from examples and pay for deciding. Count sample preparation, tuning, native compilation, loading and profile I/O where they matter to the caller. The native timing tables exclude compilation and loading unless stated otherwise.
+
+## Check the evidence offline
+
+Run from the root of a trusted source checkout with Python 3.10 or newer. The first command also works from an extracted source archive. The second includes the two experiments that read old package revisions from local Git history.
+
+~~~sh
+python3 -I -B -S tools/check_accelerator.py
+python3 -I -B -S tools/check_accelerator.py --history
+~~~
+
+The [checker](../../tools/check_accelerator.py) invokes each study's validator and regenerates its published tables. It uses temporary files and leaves the recordings intact. To execute the workloads again, use the replay commands in the individual guides with the specified interpreters and pinned sources. Replay can check answers and decisions. It cannot establish that another computer will reproduce the timings.

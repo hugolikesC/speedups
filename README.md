@@ -6,21 +6,34 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 
 ## One accelerator
 
-Use the [accelerator guide](docs/accelerator.md) to combine repeated work, changes to individual fields, shared transformations and a live ranking. The same interface supports document summaries, state machines, searches and word counts. The [complete application benchmark](benchmarks/accelerator/README.md) compares the portable calculation path against direct evaluation, two caching strategies and a solution written for each application.
+[Installable wheel](https://github.com/hugolikesC/speedups/releases/latest) · [Quick start](docs/command-line.md) · [All operations](docs/accelerator.md) · [Measured gains and losses](benchmarks/accelerator/INDEX.md)
 
-```python
+Install the portable wheel with Python 3.10 or later in a virtual environment. It has no required dependencies. The demo and the comparison run on local inputs.
+
+~~~sh
+python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.18.0/speedups_lab-0.18.0-py3-none-any.whl
+python3 -m speedups demo
+python3 -m speedups compare
+~~~
+
+A shop receives several orders for the same product. When a stock count changes, this program updates the affected calculation, ranks the order positions and returns a complete JSON reply. Equal scores favor earlier positions.
+
+~~~python
 from speedups.accelerator import Accelerator
 
-a = Accelerator(verify=True)
-totals = a.watch(lambda item, read: read(item), {"red": 18, "blue": 27})
-leaders = totals.then(lambda units: units // 3).top(2)
-assert leaders.apply(("red", "blue", "red")) == (1, 0)
-assert leaders.apply(("red", "blue", "red"), {"red": 30}) == (0, 2)
-```
+engine = Accelerator(verify=True)
+orders = (1, 2, 1)
+ranked = (engine.watch(lambda item, read: read(str(item)), {"1": 18, "2": 27})
+                .then(lambda units: units // 3)
+                .top(2))
+display = ranked.as_integers().emit(("first", "second"), style="object")
+assert display(orders) == b'{"first":1,"second":0}'
+assert display(orders, {"1": 30}) == b'{"first":0,"second":2}'
+~~~
 
-The [99-application results](benchmarks/accelerator/RESULTS.md) show repeatable ordinary-case gains over direct calculation in 52 applications. The fastest alternative for each workload remained ahead overall. Verification repeats the calculation independently. Turn it off for performance measurements. This is an opt-in Python library. Whether it saves time depends on how much work repeats, the cost of the callbacks and the overhead of maintaining indexes.
+[Verification](docs/accelerator.md) reruns the direct calculation to catch mismatches. Turn it off after checking your inputs when measuring speed. Use [plain Python programs](docs/accelerator.md), [specialized integers and JSON](docs/integer-output.md), [byte translation and tables](docs/tables.md), [ordered edits](docs/accelerated-edits.md), [document summaries](docs/accelerated-documents.md) or [state machines](docs/scan.md) from one engine. The [selection API](docs/tuning.md) measures alternatives against your original function and can save decisions for future runs.
 
-Use [explicit edits](docs/accelerated-edits.md) when the caller already knows what changed. [Integer programs](docs/integers.md) support an optional native loop for two stages. [Output composition](docs/accelerated-output.md) commits field changes only after the complete JSON response is ready. These newer APIs are available in the current source checkout.
+The optional native integer engine beat direct calculation in **87 of 99 applications** on both ordinary seeds and both Python builds. On adverse inputs its total time was 13–14% higher. Only five applications consistently beat the best available control on ordinary inputs, including the application-specific solution. The [integer trial](benchmarks/accelerator/integers/RESULTS.md) measured a pinned implementation before later additions. The [evidence guide](benchmarks/accelerator/INDEX.md) explains the baselines, training costs and how to check the results.
 
 ## Try the package
 

@@ -6,6 +6,8 @@ For a saved check under `batched-cache` or `changes` that pins the original pack
 
 ## Complete accelerator
 
+The [accelerator results guide](accelerator/INDEX.md) brings together whole-program comparisons, integer pipelines, editing workloads, automatic choices and the commands for checking the evidence offline.
+
 The [accelerator benchmark](accelerator/README.md) compares the same composed program with direct evaluation, per-frame grouping, cross-frame caching and an application-specific method. All 99 applications have an ordinary and an adverse stream. The [frozen plan](accelerator/PLAN.md) specifies admission, exact comparisons, what the timers include and how a win is counted.
 
 ## Editing experiments
