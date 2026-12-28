@@ -28,6 +28,7 @@ Run [the command-line demo](command-line.md) with `python3 -m speedups demo` aft
 
 | Work you have | Start here | What can be reused |
 | --- | --- | --- |
+| One calculation and sample streams | `program.streams().tune(samples)` | [A choice among built-in implementations](streams.md) |
 | Several ways to do the same job | `engine.tune(reference, alternatives, samples)` | [A measured choice for each input group](tuning.md) |
 | A saved set of choices | `engine.restore(reference, alternatives, data, revision=...)` | [Selected method names for each group](tuning.md#save-a-choice-for-a-future-run) |
 | A batch of independent items | `engine.map(fn)` | A repeated item or a whole batch |

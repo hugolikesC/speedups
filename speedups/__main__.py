@@ -79,6 +79,44 @@ def compare():
     return {"calibration_ns": choice.elapsed_ns, "jobs": rows}
 
 
+def plan(engine):
+    """Train from one declared calculation, then check two unseen reports."""
+    from json import loads
+
+    labels = tuple(f"stock-{i}" for i in range(32))
+    initial = {label: (i * 17 + 23) % 65 for i, label in enumerate(labels)}
+    ranked = (engine.watch(lambda item, read: read(labels[item]), initial)
+              .then(lambda n: n // 4)
+              .top(2)
+              .emit(("first", "second"), style="object"))
+    jobs = ranked.streams(integers=True, size=len(labels))
+
+    def report(count, width, offset):
+        orders = tuple((i * 7 + offset) % len(labels) for i in range(width))
+        return tuple((orders, {labels[(step + offset) % len(labels)]: 76 + 4 * step})
+                     for step in range(count))
+
+    def band(job):
+        return "long" if len(job) >= 4 else "short"
+
+    samples = (report(1, 6, 0), report(2, 9, 1),
+               report(6, 256, 2), report(8, 512, 3))
+    choice = jobs.tune(samples, group=band)
+    saved = choice.profile("stock-1")
+    later = jobs.restore(saved, revision="stock-1", group=band)
+    if later.timings or later.decisions != choice.decisions:
+        raise AssertionError("profile round trip changed the plan")
+    reports = []
+    for job in (report(1, 12, 4), report(10, 384, 5)):
+        expected = jobs.reference(job)
+        if choice(job) != expected or later(job) != expected:
+            raise AssertionError("held ranking changed")
+        reports.append({"group": band(job), "frames": len(job), "items": len(job[0][0]),
+                        "choice": later.name_for(job), "last": loads(expected[-1])})
+    return {"methods": jobs.methods, "profile_bytes": len(saved),
+            "calibration_ns": choice.elapsed_ns, "reports": reports}
+
+
 def main(argv=None):
     import argparse
     import json
@@ -88,8 +126,10 @@ def main(argv=None):
         prog="python -m speedups", description="Try the accelerator on local sample data.")
     modes = parser.add_subparsers(dest="command", required=True)
     example = modes.add_parser("demo", help="check a scanner and stock-ranking pipeline")
-    example.add_argument("--native", action="store_true",
-                         help="compile trusted bundled sources into a temporary folder")
+    planner = modes.add_parser("plan", help="select and restore a complete report pipeline")
+    for command in (example, planner):
+        command.add_argument("--native", action="store_true",
+                             help="compile trusted bundled sources into a temporary folder")
     local = modes.add_parser("compare", help="compare a local loop and a tuned translator")
     local.add_argument("--json", action="store_true", help="print machine-readable results")
     build = modes.add_parser("build", help="compile optional extensions and print their paths as JSON")
@@ -98,13 +138,15 @@ def main(argv=None):
     if args.command == "build":
         paths = Accelerator.build_all(args.directory)
         data = {name: str(value) for name, value in paths._asdict().items()}
-    elif args.command == "demo":
+    elif args.command in ("demo", "plan"):
+        verify = args.command == "demo"
+        run = demo if verify else plan
         if args.native:
             with TemporaryDirectory() as directory:
                 paths = Accelerator.build_all(directory)
-                data = demo(Accelerator.from_native(*paths, verify=True))
+                data = run(Accelerator.from_native(*paths, verify=verify))
         else:
-            data = demo(Accelerator(verify=True))
+            data = run(Accelerator(verify=verify))
     else:
         data = compare()
         if not args.json:

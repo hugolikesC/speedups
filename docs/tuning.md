@@ -1,5 +1,7 @@
 # Choose an implementation on your own jobs
 
+If you have a single map or watched program and want the library to supply its own implementations, start with [whole streams](streams.md). Use the interface below when you already have multiple functions, including an existing implementation to compare against.
+
 The same transformation can favor a short loop on a few records and a compiled table on a large block. Use `engine.tune` when you have equivalent implementations, representative examples and enough future work to repay calibration. It accepts a working reference, a dictionary of named alternatives and a finite iterable of sample jobs. Each function takes one job and returns the entire answer.
 
 ~~~python

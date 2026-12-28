@@ -28,6 +28,21 @@ class CommandTests(unittest.TestCase):
     def test_demo(self):
         self.check_demo(json.loads(self.call("demo")), "python")
 
+    def check_plan(self, result):
+        self.assertEqual(result["methods"], ["reference", "configured", "integers", "table"])
+        self.assertGreater(result["profile_bytes"], 0)
+        self.assertGreaterEqual(result["calibration_ns"], 0)
+        rows = result["reports"]
+        self.assertEqual([(r["group"], r["frames"], r["items"]) for r in rows],
+                         [("short", 1, 12), ("long", 10, 384)])
+        self.assertEqual([r["last"] for r in rows],
+                         [{"first": 0, "second": 10}, {"first": 15, "second": 47}])
+        for row in rows:
+            self.assertIn(row["choice"], result["methods"])
+
+    def test_plan(self):
+        self.check_plan(json.loads(self.call("plan")))
+
     def test_compare(self):
         data = json.loads(self.call("compare", "--json"))
         self.assertGreaterEqual(data["calibration_ns"], 0)
@@ -45,6 +60,7 @@ class CommandTests(unittest.TestCase):
     @unittest.skipUnless(os.environ.get("SPEEDUPS_BUILD_CLI") == "1", "optional local C builds")
     def test_native_and_build(self):
         self.check_demo(json.loads(self.call("demo", "--native")), "native")
+        self.check_plan(json.loads(self.call("plan", "--native")))
         with TemporaryDirectory() as directory:
             paths = json.loads(self.call("build", directory))
             for path in paths.values():

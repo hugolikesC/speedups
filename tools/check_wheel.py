@@ -155,7 +155,9 @@ def smoke(wheel, version, native):
     orders = ("oak", "pine", "maple") * 2
     require(leaders(orders) == (0, 3) and leaders(orders, {"maple": 132}) == (2, 5)
             and leaders.stats.evaluations == 1, "accelerated ranking")
-    from speedups.__main__ import demo
+    from speedups.__main__ import demo, plan
+    require(plan(engine)["reports"][-1]["last"] == {"first": 15, "second": 47},
+            "automatic stream plan")
     require(demo(engine)["frames"][-1]["evaluations"] == 0, "package demo")
     lookup = engine.map(lambda x: x % 2).top(2).table(4)
     require(lookup((0, 3, 1)) == (1, 2), "rank after lookup")
@@ -258,6 +260,8 @@ def smoke(wheel, version, native):
                 and ticket((3, -1, 2), {"factor": 4}) == b'{"first":0,"next":2}'
                 and seats.fields == {"factor": 0}, "derived native integer output")
         require(demo(engine)["integer_backend"] == "native", "combined native pipeline")
+        require(plan(engine)["reports"][0]["last"] == {"first": 0, "second": 10},
+                "automatic native stream plan")
         display = engine.watch(lambda x, r: r(x), {"A": 7, "B": 9}).emit(("a", "b"), style="object")
         require(display(("A", "B")) == b'{"a":7,"b":9}', "composed object writer")
         op = engine.map(abs).top(1)

@@ -167,7 +167,7 @@ class Program:
         if self._output is not None:
             raise ValueError("emit is terminal")
         if self._k is not None:
-            raise ValueError("only emit, table or as_integers may follow top")
+            raise ValueError("only emit, table, streams or as_integers may follow top")
         return Program(self._engine, (self._first, self._key), self._fields, steps, k)
 
     def then(self, post, *, key=None):
@@ -196,6 +196,11 @@ class Program:
         """Precompute the pipeline on range(size) and gather by integer key."""
         from ._table import Domain
         return Domain(self, size)
+
+    def streams(self, *, integers=False, size=None):
+        """Capture this calculation for fresh, independent jobs of complete frames."""
+        from ._streams import Streams
+        return Streams(self, integers, size)
 
     def bytes(self):
         """Translate each byte to a byte or delete it if the result is None."""

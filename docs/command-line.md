@@ -1,6 +1,6 @@
 # Try the accelerator from a terminal
 
-Use Python 3.10 or newer in an environment where the current package is installed, or run these commands at the root of the source checkout. All three commands use local data. Building the native extensions also needs regular GIL-enabled CPython, a C11 compiler and matching Python development headers on macOS or Linux.
+Use Python 3.10 or newer in an environment where the current package is installed, or run these commands at the root of the source checkout. All four commands use local data. Building the native extensions also needs regular GIL-enabled CPython, a C11 compiler and matching Python development headers on macOS or Linux.
 
 ## Check a complete pipeline
 
@@ -17,6 +17,17 @@ The scanner reads four order positions. A [byte transformation](tables.md) remov
 | Repeat the request | 2 and 0 | 0 |
 
 Positions start at zero. The two orders for A share a calculation but keep distinct positions. Independent verification runs for every frame and its extra calls are excluded from the counts. The output is JSON. Use `python3 -m speedups demo --native` to compile the optional extensions into a temporary directory and repeat the same check.
+
+## Choose a complete implementation
+
+~~~sh
+python3 -m speedups plan
+python3 -m speedups plan --native
+~~~
+
+This example defines one watched calculation over 32 product IDs. The [stream planner](streams.md) creates four ways to execute the same report. It can recompute each request, reuse work with the normal accelerator, specialize two integer stages or build a complete lookup table. The example explicitly declares that all 32 IDs are valid and that both stages produce integers.
+
+Four training reports supply short and long examples. The planner saves its choices in memory and restores them, then checks both versions against the entire direct JSON response on two new reports. The output includes calibration time in nanoseconds, the number of bytes in the profile, and the last reply for each new report. Positions start at zero. The two answers are always `0, 10` and `15, 47`. The chosen methods can vary. Native compilation and loading finish before calibration. Use this example to try the interface. See [the timing guide](tuning.md) for comparing against an existing program.
 
 ## Compare an ordinary loop with local selection
 
