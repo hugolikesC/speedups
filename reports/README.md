@@ -6,6 +6,7 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## Installable package
 
+- [What a shared accelerator saved across 99 applications](../benchmarks/accelerator/SUMMARY.md) compares one composed program with four methods, including a specialist for each use case.
 - [Choosing when to reuse work](adaptive.md) tests one selector across unrelated workloads.
 - [Choosing when to share work on unfamiliar batches](../benchmarks/universal/SUMMARY.md) tests nine policies, including 18 selection batches and nine final batches.
 - [Does one policy beat seven fixed loops?](../benchmarks/confirmation/SUMMARY.md) follows a locked choice onto sixteen new batches and three versions of Python.

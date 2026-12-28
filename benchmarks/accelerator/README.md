@@ -6,7 +6,7 @@ The [plan](PLAN.md) locks the panel, methods, exact comparison rules and timing 
 
 ## Published measurements
 
-[Full results](RESULTS.md) · [CPython 3.13 timings](py313.json) · [CPython 3.15 timings](py315.json) · [Eligibility](eligibility.json) · [Source lock](sources.json)
+[Short report](SUMMARY.md) · [Full results](RESULTS.md) · [CPython 3.13 timings](py313.json) · [CPython 3.15 timings](py315.json) · [Eligibility](eligibility.json) · [Source lock](sources.json)
 
 All 99 applications completed. The program reduced callback counts substantially on ordinary streams. It won consistently against direct recomputation in 52 applications and met the stricter 2× and adverse criteria in 15. Against the fastest alternative it achieved no repeated wins. The distinction matters when comparing an existing application with a general library. Measurements used CPython 3.13.18 and 3.15.3 with the GIL on macOS arm64. The nine groups of eleven were interleaved between versions, with the starting build alternating. Project timing jobs ran one at a time on a shared machine. Host activity can affect close comparisons.
 
