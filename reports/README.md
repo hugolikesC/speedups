@@ -218,6 +218,7 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 - [Finding the first minimum without scanning every interval](../benchmarks/lookups/SUMMARY.md) · [Methods and results](../benchmarks/lookups/README.md)
 - [How a simple row cache beat an incremental tree](../benchmarks/shared/SUMMARY.md) · [Methods and results](../benchmarks/shared/README.md)
 - [What happened when three different problems used one engine](../benchmarks/intervals/SUMMARY.md) · [Methods and results](../benchmarks/intervals/README.md)
+- [Spending less time checking Markdown links](../benchmarks/paths/SUMMARY.md) · [Methods and results](../benchmarks/paths/README.md)
 - [How far does the 223× result travel?](../labs/arithmetic/TRANSFER_SUMMARY.md)
 - [Exact minimum and maximum filters for image windows](../labs/image_windows/TRANSFER_SUMMARY.md)
 - [When a timetable change can skip route searches](../labs/replay/TRANSFER_SUMMARY.md)
