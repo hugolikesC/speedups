@@ -6,6 +6,7 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## Installable package
 
+- [One calculation, several ways to run it](../benchmarks/accelerator/streams/SUMMARY.md)
 - [When a saved decision is worth loading](../benchmarks/accelerator/profiles/SUMMARY.md)
 - [What local calibration costs across 99 workflows](../benchmarks/accelerator/selection/SUMMARY.md)
 - [Why shifted windows made ordered edits faster and where specialists still won](../benchmarks/accelerator/edits/SUMMARY.md)
