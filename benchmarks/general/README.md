@@ -17,13 +17,13 @@ python3 -I -B -S -bb trial.py --check CE
 | ID | Focus | Idea | Program | Report |
 |---|---|---|---|---|
 | A | Input dependencies | [Use the last answer to check only the writes](ideas/A/idea.md) | [Program](programs/A/README.md) | — |
-| B | Shared work | [One computation for several ordered requests](ideas/B/idea.md) | — | — |
+| B | Shared work | [One computation for several ordered requests](ideas/B/idea.md) | [Program](programs/B/README.md) | — |
 | C | Repeated actions | [Jump through a recurring schedule while totals keep changing](ideas/C/idea.md) | [Program](programs/C/README.md) | — |
 | D | Queued requests | [Sharing work across a short queue of changing ranges](ideas/D/idea.md) | — | — |
-| E | Demand-driven evaluation | [Run only the work that can affect the requested result](ideas/E/idea.md) | — | — |
+| E | Demand-driven evaluation | [Run only the work that can affect the requested result](ideas/E/idea.md) | [Program](programs/E/README.md) | — |
 | F | Index admission | [Build an index only where two searches overlap](ideas/F/idea.md) | [Program](programs/F/README.md) | — |
 | G | Bounded caches | [Use the last results as an index for overlapping ranges](ideas/G/idea.md) | — | — |
-| H | Memory layout | [Compact packed rows in one call](ideas/H/idea.md) | — | — |
+| H | Memory layout | [Compact packed rows in one call](ideas/H/idea.md) | [Program](programs/H/README.md) | — |
 | I | Ordering | [Try the check that failed near the last edit](ideas/I/idea.md) | — | — |
 | J | Certificates | [Check the last answer at the edited records](ideas/J/idea.md) | — | — |
 | K | Immutable snapshots | [Reuse one batch of immutable work](ideas/K/idea.md) | [Program](programs/K/README.md) | — |
@@ -32,11 +32,11 @@ python3 -I -B -S -bb trial.py --check CE
 
 | ID | Focus | Idea | Program | Report |
 |---|---|---|---|---|
-| L | Input dependencies | [Wake a pipeline only when an observed decision can change](ideas/L/idea.md) | — | — |
+| L | Input dependencies | [Wake a pipeline only when an observed decision can change](ideas/L/idea.md) | [Program](programs/L/README.md) | — |
 | M | Shared work | [Reuse whole sections of a changing pipeline](ideas/M/idea.md) | [Program](programs/M/README.md) | — |
 | N | Repeated actions | [Jumping across changing states in integer pipelines](ideas/N/idea.md) | — | — |
 | O | Queued requests | [Sharing change schedules across queued requests](ideas/O/idea.md) | — | — |
-| P | Demand-driven evaluation | [Proving a report survives a changed input](ideas/P/idea.md) | — | — |
+| P | Demand-driven evaluation | [Proving a report survives a changed input](ideas/P/idea.md) | [Program](programs/P/README.md) | — |
 | Q | Index admission | [When to build a reverse index](ideas/Q/idea.md) | — | — |
 | R | Bounded caches | [Reuse work before preparing the input](ideas/R/idea.md) | — | — |
 | S | Memory layout | [Convert a shared source once, then rebuild only the pages that change](ideas/S/idea.md) | — | — |
