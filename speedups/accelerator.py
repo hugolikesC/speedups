@@ -167,7 +167,7 @@ class Program:
         if self._output is not None:
             raise ValueError("emit is terminal")
         if self._k is not None:
-            raise ValueError("only emit may follow top")
+            raise ValueError("only emit or table may follow top")
         return Program(self._engine, (self._first, self._key), self._fields, steps, k)
 
     def then(self, post, *, key=None):
@@ -181,6 +181,16 @@ class Program:
         if k < 1:
             raise ValueError("k must be positive")
         return self._derive(self._steps, k)
+
+    def table(self, size):
+        """Precompute the pipeline on range(size) and gather by integer key."""
+        from ._table import Domain
+        return Domain(self, size)
+
+    def bytes(self):
+        """Translate each byte to a byte or delete it if the result is None."""
+        from ._table import Domain
+        return Domain(self, 256, binary=True)
 
     def emit(self, names, *, style="rows"):
         """Return a program that atomically produces complete JSON bytes."""

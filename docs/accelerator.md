@@ -30,6 +30,7 @@ Run `python3 -B -m examples.accelerator` in a source checkout to see [a branch c
 | Computations over editable fields | `engine.watch(fn, initial)` | Answers whose actual reads are unchanged |
 | A later pure transformation | `program.then(fn)` | Equal intermediate inputs from different items |
 | Two stages using plain integers | `engine.integers(score, post, initial, k)` | [Specialized Python or native execution](integers.md) |
+| A dense integer range or all 256 byte codes | `program.table(size)` or `program.bytes()` | [A complete lookup or translation table](tables.md) |
 | A complete JSON response | `program.emit(names)` | [Final encoded output and row fragments](accelerated-output.md) |
 | The best positions | `program.top(k)` | [An ordered set of candidates](ranking.md) during local edits |
 | Direct score updates | `engine.rank(initial, k)` | Stored scores and leading IDs without callbacks |
