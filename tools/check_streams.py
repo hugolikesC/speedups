@@ -52,8 +52,24 @@ def stream(initial, frames):
     return tuple((items, dict(changes)) for changes, items in frames)
 
 
-def check_plan(program, job, size, expected, tag, counts, *, encoded=False):
-    plan = program.streams(integers=True, size=size)
+def previous(app, family, initial, labels=None):
+    """Existing Python control, adapted to the public stream job input."""
+    def compute(job):
+        if family == "PLAIN":
+            frames = tuple(((), items) for items in job)
+        else:
+            frames = tuple((tuple((changes or {}).items()), items) for items, changes in job)
+        values = s.c.direct(app, family, (initial, frames))
+        if labels is None:
+            return values
+        return tuple(json.dumps(dict(zip(labels, row, strict=True)), ensure_ascii=False,
+                                separators=(",", ":")).encode("utf-8")
+                     for row in values)
+    return compute
+
+
+def check_plan(program, job, size, expected, tag, counts, *, baseline, encoded=False):
+    plan = program.streams(integers=True, size=size, baseline=baseline)
     methods = ("reference", "configured", "integers") + (("table",) if size else ())
     require(plan.methods == methods, f"{tag} methods")
     initial = program.fields
@@ -85,7 +101,7 @@ def check_plan(program, job, size, expected, tag, counts, *, encoded=False):
     counts["plans"] += 1
 
 
-def run(engine, codes):
+def run(engine, codes, custom):
     sizes = declarations()
     locked = s.locked(PANEL)
     counts = Counter()
@@ -100,7 +116,8 @@ def run(engine, codes):
             initial, frames = payload
             program = source(engine, app, initial, k)
             job = stream(initial, frames)
-            check_plan(program, job, sizes[code], expected, tag, counts)
+            check_plan(program, job, sizes[code], expected, tag, counts,
+                       baseline=previous(app, family, initial) if custom else None)
             evidence.update(s.wire([tag, sizes[code], facts]))
             counts["frames"] += len(frames)
             counts["positions"] += facts["inputs"]
@@ -113,7 +130,8 @@ def run(engine, codes):
                                   for row in expected)
                 rendered = program.emit(labels, style="object")
                 check_plan(rendered, job, sizes[code], reference, tag + "-json",
-                           counts, encoded=True)
+                           counts, encoded=True,
+                           baseline=previous(app, family, initial, labels) if custom else None)
                 for reply in reference:
                     evidence.update(sha256(reply).digest())
                 counts["json"] += 1
@@ -134,6 +152,8 @@ def main():
     parser.add_argument("--native", action="store_true",
                         help="build and load trusted local C sources in a temporary directory")
     parser.add_argument("--wheel", type=Path, help="use a trusted local wheel for the package")
+    parser.add_argument("--baseline", action="store_true",
+                        help="use the earlier direct Python loop as the planner reference")
     parser.add_argument("--only", nargs="+", choices=o.CODES, metavar="CODE")
     args = parser.parse_args()
     if not sys.dont_write_bytecode or not __debug__:
@@ -151,7 +171,7 @@ def main():
             require(engine.integers(abs, abs).backend == "native", "integer extension inactive")
         else:
             engine = Accelerator()
-        evidence = run(engine, tuple(args.only) if args.only else o.CODES)
+        evidence = run(engine, tuple(args.only) if args.only else o.CODES, args.baseline)
     print(json.dumps(evidence, sort_keys=True))
 
 

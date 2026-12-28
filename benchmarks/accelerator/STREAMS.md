@@ -31,7 +31,11 @@ Use Python 3.10 or later from the root of a trusted checkout. The package under 
 python3 -I -B -S tools/check_streams.py --only A B C
 python3 -I -B -S tools/check_streams.py
 python3 -I -B -S tools/check_streams.py --native
+python3 -I -B -S tools/check_streams.py --baseline
+python3 -I -B -S tools/check_streams.py --baseline --native
 ~~~
+
+With `--baseline`, each plan uses the [earlier direct control](controls.py) as a caller-supplied reference. The control evaluates each position and selects ranks with a heap. The independent oracle continues to use a full sort. The same 1,418 comparisons must succeed in each run. The option can change which implementation wins calibration without changing the expected answers.
 
 To check a trusted local wheel in the same source checkout, pass `--wheel path/to/file.whl`. Add `--native` to build and load the seven bundled CPython extensions in a fresh temporary directory. See the [build requirements](../../docs/command-line.md). The script imports this package from the selected source or wheel and rejects a different origin.
 
