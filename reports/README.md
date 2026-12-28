@@ -6,6 +6,10 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## Installable package
 
+- [Why shifted windows made ordered edits faster and where specialists still won](../benchmarks/accelerator/edits/SUMMARY.md)
+- [How 99 alternatives led to a test of delaying index construction](../benchmarks/accelerator/kernels/SUMMARY.md)
+- [When compiling every input helped byte blocks and hurt sparse lookups](../benchmarks/accelerator/domains/SUMMARY.md)
+- [When a checked integer pipeline beat direct calculation in 87 applications](../benchmarks/accelerator/integers/SUMMARY.md)
 - [What a shared accelerator saved across 99 applications](../benchmarks/accelerator/SUMMARY.md) compares one composed program with four methods, including a specialist for each use case.
 - [Choosing when to reuse work](adaptive.md) tests one selector across unrelated workloads.
 - [Choosing when to share work on unfamiliar batches](../benchmarks/universal/SUMMARY.md) tests nine policies, including 18 selection batches and nine final batches.
