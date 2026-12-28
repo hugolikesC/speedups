@@ -10,7 +10,11 @@ import protocol as p
 from protocol import need
 
 sys.path.insert(0, str(p.HERE.parent))
-import oracle as o
+try:
+    import oracle as o
+finally:
+    # Keep this study's tables module ahead of the earlier one.
+    sys.path.pop(0)
 
 
 def compile_source(path, expected):
