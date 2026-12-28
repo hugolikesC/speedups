@@ -32,7 +32,10 @@ typedef struct {
     int busy, has_frame, replayed, adaptive, bypassed;
 } Program;
 
+typedef struct First First;
+
 typedef struct {
+    First *job;                   /* non-NULL only for a single first() call */
     PyObject *source, *downstream; /* pending admissions, including within-frame hits */
     Size evaluations, posts;
     int direct;
@@ -49,6 +52,7 @@ typedef struct {
     PyObject *first;              /* first read index, borrowed from program->names */
     PyObject *deps;               /* owned dict only when multiple fields were read */
     int failed, direct;
+    uint64_t bits;               /* field observations for a first() job */
 } View;
 
 typedef struct {
@@ -61,7 +65,7 @@ typedef struct {
     PyObject *program_type, *reader_type;
 } ModuleState;
 
-enum { SHORT = 32 };
+enum { SHORT = 32, FIRST_READ = 2 };
 
 static int integer(PyObject *value, const char *what)
 {
@@ -213,7 +217,9 @@ static PyObject *read_field(PyObject *self, PyObject *const *args,
     Size index = PyLong_AsSsize_t(id);
     if (index < 0) goto failed;
     PyObject *value = p->values[index];
-    if (!v->direct) {
+    if (v->direct == FIRST_READ) {
+        v->bits |= UINT64_C(1) << (index & 63);
+    } else if (!v->direct) {
         if (!v->first) v->first = id;
         else if (v->first != id) {
             if (!v->deps) {
@@ -232,9 +238,10 @@ failed:
     return NULL;
 }
 
-static PyObject *watched_score(Program *p, PyObject *key, View *view)
+static PyObject *watched_score(Program *p, PyObject *key, View *view, Reader **spare)
 {
-    Reader *reader = PyObject_New(Reader, (PyTypeObject *)p->reader_type);
+    Reader *reader = spare && *spare ? *spare :
+                     PyObject_New(Reader, (PyTypeObject *)p->reader_type);
     if (!reader) return NULL;
     view->program = p;
     view->thread = PyThreadState_Get();
@@ -243,7 +250,13 @@ static PyObject *watched_score(Program *p, PyObject *key, View *view)
     PyObject *args[] = {key, (PyObject *)reader};
     PyObject *raw = PyObject_Vectorcall(p->score, args, 2, NULL);
     reader->view = NULL;
-    Py_DECREF(reader);
+    /* A non-escaping shell can be reused inside a first() job. If any
+       reference escaped, discard our own and leave it revoked forever. */
+    if (spare && Py_REFCNT(reader) == 1) *spare = reader;
+    else {
+        if (spare) *spare = NULL;
+        Py_DECREF(reader);
+    }
     if (raw && view->failed) {
         Py_DECREF(raw);
         PyErr_SetString(PyExc_RuntimeError, "score suppressed an invalid read");
@@ -415,8 +428,98 @@ static PyObject *post_value(Program *p, Frame *frame, PyObject *score)
     return result;
 }
 
+/* A first() job publishes no stream state. Two bounded direct-mapped caches
+   can admit on the spot. A hash collision evicts, never certifies equality.
+   A mask aliases fields modulo 64 only to invalidate conservatively. */
+enum { FIRST_MAX = 2048 };
+
+typedef struct {
+    PyObject *key, *value;       /* item -> final, valid at epoch with these reads */
+    uint64_t reads;
+    Size epoch;
+    PyObject *raw, *final;       /* raw -> final, independent of all fields */
+} FirstSlot;
+
+struct First {
+    FirstSlot *slots;
+    Size capacity, epoch;
+    uint64_t changed, recent, ever, reads;
+    Reader *spare;
+};
+
+static FirstSlot *first_slot(First *job, PyObject *key)
+{
+    Py_hash_t hash = PyObject_Hash(key);
+    if (hash == -1) return NULL;
+    Py_uhash_t h = (Py_uhash_t)hash;
+    return job->slots + ((h ^ (h >> 11) ^ (h >> 23)) & (job->capacity - 1));
+}
+
+static PyObject *first_value(Program *p, First *job, PyObject *key)
+{
+    FirstSlot *slot = NULL;
+    if (job->slots) {
+        slot = first_slot(job, key);
+        if (!slot) return NULL;
+        if (slot->key) {
+            /* Frames with no effective change do not advance the epoch.
+               Across several changes the cumulative mask over-invalidates. */
+            Size age = job->epoch - slot->epoch;
+            uint64_t dirty = age <= 1 ? job->recent : job->ever;
+            if (!age || !(slot->reads & dirty)) {
+                int hit = PyObject_RichCompareBool(key, slot->key, Py_EQ);
+                if (hit < 0) return NULL;
+                if (hit) {
+                    slot->epoch = job->epoch;
+                    job->reads |= slot->reads;
+                    return Py_NewRef(slot->value);
+                }
+            }
+        }
+    }
+    View view = {.direct = FIRST_READ};
+    PyObject *raw = p->names ? watched_score(p, key, &view, &job->spare)
+                             : PyObject_CallOneArg(p->score, key);
+    if (!raw) return NULL;
+    PyObject *result = NULL;
+    if (integer(raw, "score result") < 0) goto done;
+    FirstSlot *post = NULL;
+    if (job->slots) {
+        post = first_slot(job, raw);
+        if (!post) goto done;
+        if (post->raw) {
+            int hit = PyObject_RichCompareBool(raw, post->raw, Py_EQ);
+            if (hit < 0) goto done;
+            if (hit) result = Py_NewRef(post->final);
+        }
+    }
+    if (!result) {
+        result = PyObject_CallOneArg(p->post, raw);
+        if (!result) goto done;
+        if (integer(result, "post result") < 0) {
+            Py_CLEAR(result);
+            goto done;
+        }
+        if (post) {
+            Py_XSETREF(post->raw, Py_NewRef(raw));
+            Py_XSETREF(post->final, Py_NewRef(result));
+        }
+    }
+    job->reads |= view.bits;
+    if (slot) {
+        Py_XSETREF(slot->key, Py_NewRef(key));
+        Py_XSETREF(slot->value, Py_NewRef(result));
+        slot->epoch = job->epoch;
+        slot->reads = view.bits;
+    }
+done:
+    Py_DECREF(raw);
+    return result;
+}
+
 static PyObject *evaluate(Program *p, Frame *frame, PyObject *key)
 {
+    if (frame->job) return first_value(p, frame->job, key);
     if (frame->source) {
         PyObject *entry = PyDict_GetItemWithError(frame->source, key);
         if (entry) return Py_NewRef(PyLong_CheckExact(entry) ? entry : PyTuple_GET_ITEM(entry, 0));
@@ -435,7 +538,7 @@ static PyObject *evaluate(Program *p, Frame *frame, PyObject *key)
     View view = {0};
     view.direct = frame->direct;
     ++frame->evaluations;
-    PyObject *raw = p->names ? watched_score(p, key, &view) : PyObject_CallOneArg(p->score, key);
+    PyObject *raw = p->names ? watched_score(p, key, &view, NULL) : PyObject_CallOneArg(p->score, key);
     PyObject *result = NULL;
     if (raw && integer(raw, "score result") == 0) {
         result = post_value(p, frame, raw);
@@ -836,7 +939,197 @@ static PyObject *make(PyObject *module, PyObject *args)
     return (PyObject *)p;
 }
 
+/* Both initial and frame edits are exact tuples of name/value pairs. The
+   immutable payload pins the borrowed values. No callback can reach the
+   private array or the name-to-index dict through its reader. */
+static int first_pair(PyObject *pair)
+{
+    if (PyTuple_CheckExact(pair) && PyTuple_GET_SIZE(pair) == 2) return 0;
+    PyErr_SetString(PyExc_TypeError, "expected a plain pair");
+    return -1;
+}
+
+static int first_fields(Program *p, PyObject *pairs, Size *seen,
+                        Size frame, First *job)
+{
+    uint64_t touched = 0;
+    for (Size i = 0; i < PyTuple_GET_SIZE(pairs); ++i) {
+        PyObject *pair = PyTuple_GET_ITEM(pairs, i);
+        if (first_pair(pair) < 0) return -1;
+        PyObject *name = PyTuple_GET_ITEM(pair, 0);
+        PyObject *value = PyTuple_GET_ITEM(pair, 1);
+        if (integer(value, "field value") < 0) return -1;
+        if (!frame) {
+            if (field_name(name) < 0) return -1;
+            PyObject *id = PyLong_FromSsize_t(i);
+            if (!id) return -1;
+            int rc = PyDict_SetItem(p->names, name, id);
+            Py_DECREF(id);
+            if (rc < 0) return -1;
+            if (PyDict_Size(p->names) != i + 1) goto duplicate;
+            p->values[i] = value;
+        } else {
+            PyObject *id = field_index(p, name);
+            if (!id) return -1;
+            Size index = PyLong_AsSsize_t(id);
+            if (index < 0) return -1;
+            uint64_t bit = UINT64_C(1) << (index & 63);
+            if (seen) {
+                if (seen[index] == frame) goto duplicate;
+                seen[index] = frame;
+            } else {
+                if (touched & bit) goto duplicate;
+                touched |= bit;
+            }
+            int same = PyObject_RichCompareBool(value, p->values[index], Py_EQ);
+            if (same < 0) return -1;
+            if (!same) {
+                p->values[index] = value;
+                job->changed |= bit;
+            }
+        }
+    }
+    return 0;
+duplicate:
+    PyErr_SetString(PyExc_ValueError, "duplicate field name");
+    return -1;
+}
+
+static PyObject *first(PyObject *module, PyObject *const *args, Size argc)
+{
+    if (argc != 4 || !PyCallable_Check(args[0]) || !PyCallable_Check(args[1])) {
+        PyErr_SetString(PyExc_TypeError, "expected first(score, post, k, payload)");
+        return NULL;
+    }
+    if (integer(args[2], "k") < 0 || first_pair(args[3]) < 0) return NULL;
+    Size k = PyLong_AsSsize_t(args[2]);
+    if (k < 0) {
+        if (!PyErr_Occurred()) PyErr_SetString(PyExc_ValueError, "negative k");
+        return NULL;
+    }
+    PyObject *initial = PyTuple_GET_ITEM(args[3], 0);
+    PyObject *frames = PyTuple_GET_ITEM(args[3], 1);
+    if (!PyTuple_CheckExact(initial) || !PyTuple_CheckExact(frames)) {
+        PyErr_SetString(PyExc_TypeError, "expected plain tuples of fields and frames");
+        return NULL;
+    }
+    ModuleState *state = PyModule_GetState(module);
+    if (!state || !state->reader_type) {
+        PyErr_SetString(PyExc_RuntimeError, "extension type state is unavailable");
+        return NULL;
+    }
+    if (Py_EnterRecursiveCall(" while running a first integer job")) return NULL;
+    /* Stack-local view of the common scorer and ranking machinery.
+       Never exposed as a Python object. No persistent Program is created. */
+    Program p = {0};
+    p.score = args[0];
+    p.post = args[1];
+    p.reader_type = Py_NewRef(state->reader_type);
+    p.k = k;
+    p.fields = PyTuple_GET_SIZE(initial);
+    First job = {0};
+    Frame frame = {.job = &job};
+    Size *seen = NULL;
+    Size count = PyTuple_GET_SIZE(frames), used = 0, positions = 0;
+    PyObject **answers = NULL, *last = NULL, *out = NULL;
+    if (p.fields) {
+        p.names = PyDict_New();
+        if (!p.names) goto done;
+        if ((size_t)p.fields > (size_t)PY_SSIZE_T_MAX / sizeof(*p.values)) goto memory;
+        p.values = PyMem_Malloc((size_t)p.fields * sizeof(*p.values));
+        if (!p.values) goto memory;
+        if (p.fields > 64) {
+            if ((size_t)p.fields > (size_t)PY_SSIZE_T_MAX / sizeof(*seen)) goto memory;
+            seen = PyMem_Calloc((size_t)p.fields, sizeof(*seen));
+            if (!seen) goto memory;
+        }
+        if (first_fields(&p, initial, seen, 0, &job) < 0) goto done;
+    }
+    for (Size i = 0; i < count; ++i) {
+        PyObject *pair = PyTuple_GET_ITEM(frames, i);
+        if (first_pair(pair) < 0) goto done;
+        PyObject *items = PyTuple_GET_ITEM(pair, 1);
+        if (!PyTuple_CheckExact(items) || !PyTuple_CheckExact(PyTuple_GET_ITEM(pair, 0))) {
+            PyErr_SetString(PyExc_TypeError, "expected plain tuples of changes and items");
+            goto done;
+        }
+        Size n = PyTuple_GET_SIZE(items);
+        if (n < k) {
+            PyErr_SetString(PyExc_ValueError, "k exceeds this frame's length");
+            goto done;
+        }
+        if (positions < FIRST_MAX)
+            positions += n < FIRST_MAX - positions ? n : FIRST_MAX - positions;
+    }
+    if (count) {
+        if ((size_t)count > (size_t)PY_SSIZE_T_MAX / sizeof(*answers)) goto memory;
+        answers = PyMem_Malloc((size_t)count * sizeof(*answers));
+        if (!answers) goto memory;
+    }
+    if (positions >= 8) {
+        Size capacity = 8;
+        while (capacity < positions) capacity *= 2;
+        job.slots = PyMem_Calloc((size_t)capacity, sizeof(*job.slots));
+        if (!job.slots) goto memory;
+        job.capacity = capacity;
+    }
+    for (; used < count; ++used) {
+        if ((used & 255) == 255 && PyErr_CheckSignals() < 0) goto done;
+        PyObject *pair = PyTuple_GET_ITEM(frames, used);
+        PyObject *items = PyTuple_GET_ITEM(pair, 1);
+        Size n = PyTuple_GET_SIZE(items);
+        job.changed = 0;
+        if (first_fields(&p, PyTuple_GET_ITEM(pair, 0), seen, used + 1, &job) < 0)
+            goto done;
+        if (job.changed) {
+            ++job.epoch;
+            job.recent = job.changed;  /* retain through subsequent no-op frames */
+            job.ever |= job.changed;
+        }
+        for (Size i = 0; i < n; ++i)
+            if (integer(PyTuple_GET_ITEM(items, i), "item") < 0) goto done;
+        if (last && !(job.reads & job.changed) && n == PyTuple_GET_SIZE(last)) {
+            int same = PyObject_RichCompareBool(last, items, Py_EQ);
+            if (same < 0) goto done;
+            if (same) {
+                answers[used] = Py_NewRef(answers[used-1]);
+                continue;
+            }
+        }
+        last = items;
+        job.reads = 0;
+        answers[used] = k ? ranked(&p, &frame, items, n) : mapped(&p, &frame, items, n);
+        if (!answers[used]) goto done;
+    }
+    out = PyTuple_New(count);
+    if (!out) goto done;
+    for (Size i = 0; i < count; ++i) PyTuple_SET_ITEM(out, i, answers[i]);
+    used = 0;
+    goto done;
+memory:
+    PyErr_NoMemory();
+done:
+    while (used) Py_DECREF(answers[--used]);
+    PyMem_Free(answers);
+    for (Size i = 0; i < job.capacity; ++i) {
+        FirstSlot *s = &job.slots[i];
+        Py_XDECREF(s->key);
+        Py_XDECREF(s->value);
+        Py_XDECREF(s->raw);
+        Py_XDECREF(s->final);
+    }
+    PyMem_Free(job.slots);
+    Py_XDECREF(job.spare);
+    PyMem_Free(seen);
+    PyMem_Free(p.values);
+    Py_XDECREF(p.names);
+    Py_DECREF(p.reader_type);
+    Py_LeaveRecursiveCall();
+    return out;
+}
+
 static PyMethodDef module_methods[] = {
+    {"first", (PyCFunction)(void (*)(void))first, METH_FASTCALL, "Evaluate a complete integer job."},
     {"make", make, METH_VARARGS, "Create a checked integer program."},
     {NULL, NULL, 0, NULL}
 };

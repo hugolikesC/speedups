@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from itertools import repeat
 from struct import pack
+from sys import maxsize
 from typing import NamedTuple
 
 __all__ = ("Accelerator", "BatchStats", "Program")
@@ -538,6 +539,32 @@ class Accelerator:
         from ._tune import Tuned
         return Tuned.restore(reference, alternatives, data, revision=revision,
                              group=group, verify=self.verify)
+
+    def first_integers(self, score, post, payload, *, k=None):
+        """Compute one (initial pairs, frames) integer job without calibration.
+
+        Each frame contains (absolute replacements, items). Empty initial
+        fields mean score(item), otherwise use score(item, read).
+        """
+        if k is not None:
+            if type(k) is not int:
+                raise TypeError("k must be a plain integer")
+            if not 1 <= k <= maxsize:
+                raise ValueError("expected a positive k that fits a frame")
+        factory = self._native.program if self._native else None
+        first = getattr(factory, "first", None)
+        if first is None or self.strategy == "direct" or self.capacity < 2048:
+            from ._integers import first_job
+            return first_job(self, score, post, payload, k)
+        try:
+            result = first(score, post, 0 if k is None else k, payload)
+        except StopIteration as exc:
+            raise RuntimeError("callback raised StopIteration") from exc
+        if self.verify:
+            from ._integers import first_job
+            if result != first_job(Accelerator(strategy="direct"), score, post, payload, k):
+                raise AssertionError("first integer job differs from direct evaluation")
+        return result
 
     def integers(self, score, post, initial=None, k=None):
         """Specialize two pure integer stages and optional stable ranking."""

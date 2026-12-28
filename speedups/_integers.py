@@ -245,6 +245,36 @@ class _Portable:
             raise
 
 
+def _pairs(pairs):
+    if type(pairs) is not tuple:
+        raise TypeError("expected plain tuple of field assignments")
+    result = {}
+    for pair in pairs:
+        if type(pair) is not tuple or len(pair) != 2:
+            raise TypeError("expected a plain field pair")
+        name, value = pair
+        if _field(name) in result:
+            raise ValueError("duplicate field name")
+        result[name] = _integer(value)
+    return result
+
+
+def first_job(engine, score, post, payload, k):
+    """Use a fresh regular integer stream without retaining it after the call."""
+    if type(payload) is not tuple or len(payload) != 2 or type(payload[1]) is not tuple:
+        raise TypeError("expected a pair of initial assignments and frames")
+    initial, frames = payload
+    state = _pairs(initial)
+    apply = engine.integers(score, post, state or None, k).apply
+    results = []
+    for row in frames:
+        if type(row) is not tuple or len(row) != 2:
+            raise TypeError("expected a pair of assignments and items")
+        changes, items = row
+        results.append(apply(items, _pairs(changes)))
+    return tuple(results)
+
+
 class IntegerProgram:
     """An integer-only stream of score, post and optional ordered top-k."""
 

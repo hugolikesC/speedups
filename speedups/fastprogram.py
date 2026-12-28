@@ -71,6 +71,11 @@ def load(path: str | Path):
         """
         return _Program(core.make(score, post, initial, k, capacity, adaptive))
 
+    # Previously built libraries still support the ordinary program factory.
+    # The complete-job method is optional and has a portable fallback.
+    first = getattr(core, "first", None)
+    if callable(first):
+        make.first = first
     return make
 
 
