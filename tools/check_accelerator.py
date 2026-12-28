@@ -29,6 +29,7 @@ STUDIES = {
     "profiles": ("driver", PAIR, "file"),
     "streams": ("driver", PAIR, "file"),
     "baseline": ("driver", PAIR, "file"),
+    "startup": ("driver", PAIR, "file"),
 }
 HISTORY = {
     "deferred": ("driver", PAIR, "check"),

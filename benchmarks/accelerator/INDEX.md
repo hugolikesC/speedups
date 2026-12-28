@@ -4,7 +4,7 @@ Start with [the package guide](../../docs/accelerator.md) and [the installed dem
 
 ## Pick the closest comparison
 
-All fourteen studies below used synthetic inputs on one shared arm64 Mac with ordinary CPython 3.13.18 and 3.15.3. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
+All fifteen studies below used synthetic inputs on one shared arm64 Mac with ordinary CPython 3.13.18 and 3.15.3. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
 
 | Question | What happened | Where to look |
 | --- | --- | --- |
@@ -22,6 +22,7 @@ All fourteen studies below used synthetic inputs on one shared arm64 Mac with or
 | Can a saved choice skip training? | Loading the bytes in memory took 6.1–8.5 µs across six task and runtime pairs. The sensor mix recovered setup in four cycles with training examples supplied. The header and pricing mixes never recovered it. | [Saved choices](profiles/RESULTS.md) · [Method](profiles/README.md) |
 | How does the automatic stream planner compare? | On five portable tasks, it cut summed steady time by 42–44% against the default configured route. Handwritten Python won 18 of 20 individual jobs on both builds and every first cycle. | [Built-in plans](streams/RESULTS.md) · [Method](streams/README.md) |
 | What changes when you offer your own function to the planner? | On fresh jobs the existing function won every first cycle. After setup, the new plan saved 7.82–8.61% in total on 20 portable jobs and 13.40–17.60% on the 12 eligible jobs with the integer extension enabled. A minority of portable jobs won. | [Paired runs](baseline/RESULTS.md) · [Projected payback](baseline/POOLED.md) · [Method](baseline/README.md) |
+| Can one batch repay startup? | On 65,536 repeated product labels the direct source runs took 87.21 and 81.57 ms from process launch. The no-training path took 60.05 and 57.59 ms. Its median beat direct on four of 13 cases per build with package sources. | [New interpreter](startup/RESULTS.md) · [Method](startup/PLAN.md) |
 
 The [review of 99 specialists](transfer/README.md) describes which ideas require extra facts about the problem. For example, a complete lookup table requires a guarantee that the function works for every key it will precompute. The review is a classification of code, separate from the timed experiments.
 
