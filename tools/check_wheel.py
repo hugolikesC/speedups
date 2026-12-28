@@ -139,6 +139,17 @@ def smoke(wheel, version, native):
     import speedups as s
     from speedups.batched import map_batches
     from speedups.validated import map_edits
+    from speedups.ranking import TopK
+    from speedups.revisions import SnapshotReducer
+    from speedups.pathindex import PathIndex
+
+    ranking = TopK((4, 5, 5, 0), 2)
+    old = ranking.apply(())
+    require(ranking.apply(((0, 6),)) == (0, 1) and old == (1, 2), "top k updates")
+    revisions = SnapshotReducer(lambda b: b.count(b"a"), lambda x, y: x + y)
+    require(revisions.apply(b"aaa") == 3 and revisions.apply(b"aaabaaa") == 6, "snapshots")
+    parent = Path(wheel).resolve().parent
+    require(PathIndex(parent).contains(parent, Path(wheel).name), "indexed wheel path")
 
     require(all(hasattr(s, name) for name in s.__all__), "missing public export")
     g = s.Graph()

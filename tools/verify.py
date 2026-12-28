@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 from functools import partial
+from importlib.util import module_from_spec, spec_from_file_location
 import json
 import os
 from pathlib import Path
@@ -34,6 +35,10 @@ def documents():
         link = os.path.relpath(p, reports).replace(os.sep, "/")
         if f"]({link})" not in index:
             raise ValueError(f"Missing index entry for {link}")
+    spec = spec_from_file_location("pathindex", ROOT / "speedups/pathindex.py")
+    module = module_from_spec(spec)
+    spec.loader.exec_module(module)
+    targets = module.PathIndex(ROOT)
     links = 0
     for folder in ("reports", "docs", "labs", "benchmarks", "examples", "tools", "speedups", ""):
         source = ROOT / folder
@@ -45,8 +50,7 @@ def documents():
             for link in re.findall(r"(?<!!)\]\(([^#()\s]*)(?:#[^)]*)?\)", text):
                 if not link or ":" in link:
                     continue
-                target = (page.parent / unquote(link)).resolve()
-                if not target.is_relative_to(ROOT) or not target.exists():
+                if not targets.contains(page.parent, unquote(link)):
                     raise ValueError(f"Broken link from {page.relative_to(ROOT)} to {link}")
                 links += 1
     print(f"Checked {len(summaries)} short reports and {links} local links", flush=True)
@@ -159,6 +163,8 @@ def main():
         parser.error("Python 3.10 or newer required")
     documents()
     run("-m", "unittest", "discover", "-s", "tests")
+    if os.name == "posix":
+        run("-m", "unittest", "tools.streamlines.test_streamlines")
     run("benchmarks/flight-transfer/check.py")
     run("benchmarks/interval-transfer/check.py")
     run("benchmarks/queries/check.py", "--quick")
