@@ -142,12 +142,17 @@ def smoke(wheel, version, native):
     from speedups.ranking import TopK
     from speedups.revisions import SnapshotReducer
     from speedups.pathindex import PathIndex
+    from speedups.words import WordRanking
 
     ranking = TopK((4, 5, 5, 0), 2)
     old = ranking.apply(())
     require(ranking.apply(((0, 6),)) == (0, 1) and old == (1, 2), "top k updates")
     revisions = SnapshotReducer(lambda b: b.count(b"a"), lambda x, y: x + y)
     require(revisions.apply(b"aaa") == 3 and revisions.apply(b"aaabaaa") == 6, "snapshots")
+    words = WordRanking.from_first(b"from with and with", 2)
+    require(words.vocabulary == (b"and", b"from", b"with")
+            and words.apply(b"from with and with") == (2, 0)
+            and words.apply(b"from from and") == (1, 0), "word ranking")
     parent = Path(wheel).resolve().parent
     require(PathIndex(parent).contains(parent, Path(wheel).name), "indexed wheel path")
 
