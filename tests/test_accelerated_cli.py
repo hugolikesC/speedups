@@ -12,8 +12,12 @@ from speedups.accelerator import Accelerator
 
 class CommandTests(unittest.TestCase):
     def call(self, *args):
-        return subprocess.check_output([sys.executable, "-B", "-S", "-m", "speedups", *args],
-                                       text=True, cwd=Path(__file__).resolve().parents[1])
+        root = Path(__file__).resolve().parents[1]
+        # A release verification directory may hold only the tests. In that
+        # case resolve the wheel in the interpreter's isolated environment.
+        mode = "-S" if (root / "speedups" / "__main__.py").is_file() else "-I"
+        return subprocess.check_output([sys.executable, "-B", mode, "-m", "speedups", *args],
+                                       text=True, cwd=root)
 
     def check_demo(self, result, expected):
         self.assertEqual(result["integer_backend"], expected)

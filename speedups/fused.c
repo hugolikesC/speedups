@@ -696,6 +696,34 @@ static PyObject *clear(PyObject *self, PyObject *unused)
     Py_RETURN_NONE;
 }
 
+/* Copy only on explicit inspection. Never reveal staged field changes. */
+static PyObject *snapshot(PyObject *self, PyObject *unused)
+{
+    (void)unused;
+    Program *p = (Program *)self;
+    if (p->busy || !p->score) {
+        PyErr_SetString(PyExc_RuntimeError, "program is already in use");
+        return NULL;
+    }
+    if (!p->names) Py_RETURN_NONE;
+    p->busy = 1;
+    PyObject *out = PyDict_New();
+    if (out) {
+        Size pos = 0;
+        PyObject *name, *id;
+        while (PyDict_Next(p->names, &pos, &name, &id)) {
+            /* init_fields assigns immutable indices in [0, p->fields). */
+            Size i = PyLong_AsSsize_t(id);
+            if (i < 0 || PyDict_SetItem(out, name, p->values[i]) < 0) {
+                Py_CLEAR(out);
+                break;
+            }
+        }
+    }
+    p->busy = 0;
+    return out;
+}
+
 static PyObject *stats(PyObject *self, PyObject *unused)
 {
     (void)unused;
@@ -750,6 +778,7 @@ static void program_dealloc(PyObject *self)
 static PyMethodDef program_methods[] = {
     {"apply", (PyCFunction)(void (*)(void))apply, METH_FASTCALL, "Evaluate a complete frame."},
     {"clear", clear, METH_NOARGS, "Forget derived results, preserving field values."},
+    {"fields", snapshot, METH_NOARGS, "Copy current fields outside an active call."},
     {"stats", stats, METH_NOARGS, "Last successful input, score and post counts and mode."},
     {NULL, NULL, 0, NULL}
 };

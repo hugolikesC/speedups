@@ -2,6 +2,8 @@
 
 A calculation that takes integer IDs, reads integer fields, transforms integer scores and optionally returns the best positions can use a tighter contract than the general [program](accelerator.md). All values stay as arbitrary precision Python integers. One factory works with portable Python or an explicitly loaded [CPython extension](fastprogram.md).
 
+To specialize an existing two-stage plan, use `program.as_integers()`. For [JSON output](integer-output.md), attach `emit` to the resulting stream. Read `fields` between calls for a copy of the last committed field values.
+
 ~~~python
 from speedups.accelerator import Accelerator
 

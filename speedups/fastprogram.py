@@ -33,6 +33,14 @@ class _Program:
             raise RuntimeError("a program callback raised StopIteration") from exc
 
     @property
+    def fields(self) -> dict[str, int] | None:
+        """Return the current field snapshot without exposing live state."""
+        getter = getattr(self._engine, "fields", None)
+        if getter is None:
+            raise RuntimeError("rebuild the native integer program to inspect its fields")
+        return getter()
+
+    @property
     def stats(self) -> ProgramStats:
         return ProgramStats(*self._engine.stats())
 

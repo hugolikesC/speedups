@@ -248,13 +248,15 @@ class _Portable:
 class IntegerProgram:
     """An integer-only stream of score, post and optional ordered top-k."""
 
-    def __init__(self, score, post, initial, k, engine):
+    def __init__(self, score, post, initial, k, engine, *, output=None):
         if not callable(score) or not callable(post):
             raise TypeError("score and post must be callable")
         if k is not None and not 1 <= _integer(k) <= maxsize:
             raise ValueError("expected a positive k that fits a frame")
         self._score, self._post, self._k = score, post, k
         self._initial = _initial(initial)
+        self._engine, self._output = engine, output
+        self._guard = engine.verify or output is not None
         self._capacity = 0 if engine.strategy == "direct" else engine.capacity
         self._adaptive = engine.strategy == "auto"
         self._verify = engine.verify
@@ -272,48 +274,100 @@ class IntegerProgram:
         return "native" if self._factory else "python"
 
     @property
+    def fields(self):
+        """A private copy of committed fields or None for a plain map."""
+        if self._busy:
+            raise RuntimeError("program is already in use")
+        if self._guard:
+            fields = self._shadow
+        elif self._factory:
+            return self._program.fields  # The native getter already made a copy.
+        else:
+            fields = self._program.fields
+        return None if fields is None else fields.copy()
+
+    @property
     def stats(self):
-        if self._verify:
+        if self._guard:
             return self._checked
         return self._program.stats
+
+    def emit(self, names, *, style="rows"):
+        """Derive a separate terminal producing one complete JSON byte string."""
+        if self._busy:
+            raise RuntimeError("program is already in use")
+        if self._output is not None:
+            raise ValueError("emit is terminal")
+        from ._output import Output
+        output = Output(self._engine, names, style)
+        if self._k is not None and len(names) != self._k:
+            raise ValueError("expected one name per top position")
+        return IntegerProgram(self._score, self._post, self.fields, self._k,
+                              self._engine, output=output)
 
     def reset(self):
         """Drop all reuse and restore initial fields."""
         if self._busy:
             raise RuntimeError("program is already in use")
+        shadow = self._initial
+        if self._output is not None and not self._verify and shadow is not None:
+            # This writer can update its private fixed-key snapshot in place
+            # after encoding. Keep reset's initial dictionary independent.
+            shadow = shadow.copy()
         self._program = self._make(self._initial)
-        self._shadow = self._initial
+        if self._output is not None:
+            self._output.clear()
+        self._shadow = shadow
         self._checked = IntegerStats()
 
     def clear(self):
         """Drop derived work while keeping field values."""
         if self._busy:
             raise RuntimeError("program is already in use")
-        self._program.clear()
+        if self._program is not None:
+            self._program.clear()
+        if self._output is not None:
+            self._output.clear()
         self._checked = IntegerStats()
 
     def apply(self, items, changes=None):
-        """Return scores or stable top positions after absolute replacements."""
+        """Return scores, ranked positions or the complete encoded reply."""
         if self._busy:
             raise RuntimeError("program is already in use")
         if changes is None:
             changes = {}
         self._busy = True
         try:
-            if not self._verify:
+            if not self._guard:
                 return self._program.apply(items, changes)
-            prior = self._shadow
-            updates = _validate(items, changes, prior, self._k)
-            fields = prior | updates if updates else prior
-            expected = _direct(self._score, self._post, items, fields, self._k)
+
+            # The inner program can succeed before verification or encoding
+            # fails. Only the outer snapshot is committed during this window.
+            prior = fields = self._shadow
+            if self._verify:
+                updates = _validate(items, changes, prior, self._k)
+                fields = prior | updates if updates else prior
+                expected = _direct(self._score, self._post, items, fields, self._k)
+            if self._program is None:
+                self._program = self._make(prior)
             try:
                 reply = self._program.apply(items, changes)
-                if (type(reply) is not tuple or any(type(x) is not int for x in reply)
-                        or reply != expected):
-                    raise AssertionError("integer program disagrees with direct evaluation")
+                if self._verify:
+                    if (type(reply) is not tuple or any(type(x) is not int for x in reply)
+                            or reply != expected):
+                        raise AssertionError("integer program disagrees with direct evaluation")
                 counters = IntegerStats(*self._program.stats)
+                if self._output is not None:
+                    reply = self._output.encode(reply)
+                    if not self._verify and changes:
+                        # The backend validated each existing key and integer.
+                        fields.update(changes)
             except BaseException:
-                self._program = self._make(prior)
+                # Rebuild lazily. Construction here could mask the original
+                # error or leave the newly computed fields visible on retry.
+                self._program = None
+                if self._output is not None:
+                    self._output.clear()
                 raise
             self._shadow, self._checked = fields, counters
             return reply

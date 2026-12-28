@@ -8,7 +8,7 @@ Use Python 3.10 or newer in an environment where the current package is installe
 python3 -m speedups demo
 ~~~
 
-The scanner reads four order positions. A [byte transformation](tables.md) removes separators and folds product letters to uppercase. The [watched calculation](accelerator.md) then looks up stock, converts units to boxes, keeps the best two positions and [encodes a response](accelerated-output.md). A separate [integer program](integers.md) checks each ranking. The program stops if the answers differ from the expected positions.
+The scanner reads four order positions. A [byte transformation](tables.md) removes separators and folds product letters to uppercase. The [watched calculation](accelerator.md) then looks up stock, converts units to boxes, keeps the best two positions and [encodes a response](accelerated-output.md). The demo derives an [integer program](integer-output.md) from the same calculation. It checks that both programs emit identical bytes and that each ranking contains the expected positions.
 
 | Event | Winning positions | First-stage calls in the watched calculation |
 | --- | --- | ---: |

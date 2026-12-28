@@ -163,6 +163,10 @@ def smoke(wheel, version, native):
     selected = engine.tune(lambda job: job.replace(b"\x00", b""), {"clean": clean},
                            (b"", b"a\x00b", b"c" * 2048))
     require(selected(b"d\x00e") == b"de" and clean(b"q\x00") == b"q", "tuning and bytes")
+    restored = engine.restore(lambda job: job.replace(b"\x00", b""), {"clean": clean},
+                              selected.profile("wheel-1"), revision="wheel-1")
+    require(restored.decisions == selected.decisions and restored.timings == ()
+            and restored(b"\x00q") == b"q", "restored choice")
     fold = engine.edits(abs, lambda a, b: a + b, 0)
     require(fold.apply((2, -3, 6)) == 11 and fold.edit(1, 2, (5,)) == 13, "ordered splices")
     scores = engine.integers(abs, lambda x: x // 10)
@@ -249,6 +253,11 @@ def smoke(wheel, version, native):
         seats = engine.integers(lambda x, r: r("factor") * x, abs, {"factor": -2}, 2)
         require(seats.backend == "native" and seats((3, -1, 2)) == (0, 2) and
                 seats((3, -1, 2), {"factor": 0}) == (0, 1), "native integer pipeline")
+        ticket = seats.emit(("first", "next"), style="object")
+        require(ticket.fields == {"factor": 0}
+                and ticket((3, -1, 2), {"factor": 4}) == b'{"first":0,"next":2}'
+                and seats.fields == {"factor": 0}, "derived native integer output")
+        require(demo(engine)["integer_backend"] == "native", "combined native pipeline")
         display = engine.watch(lambda x, r: r(x), {"A": 7, "B": 9}).emit(("a", "b"), style="object")
         require(display(("A", "B")) == b'{"a":7,"b":9}', "composed object writer")
         op = engine.map(abs).top(1)

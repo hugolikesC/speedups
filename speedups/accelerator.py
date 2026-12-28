@@ -167,7 +167,7 @@ class Program:
         if self._output is not None:
             raise ValueError("emit is terminal")
         if self._k is not None:
-            raise ValueError("only emit or table may follow top")
+            raise ValueError("only emit, table or as_integers may follow top")
         return Program(self._engine, (self._first, self._key), self._fields, steps, k)
 
     def then(self, post, *, key=None):
@@ -181,6 +181,16 @@ class Program:
         if k < 1:
             raise ValueError("k must be positive")
         return self._derive(self._steps, k)
+
+    def as_integers(self):
+        """Start a separate two-stage integer stream at the current fields."""
+        if self._busy:
+            raise RuntimeError("program is already in use")
+        if self._output is not None:
+            raise ValueError("emit is terminal")
+        if len(self._steps) != 1 or self._key is not None or self._steps[0][1] is not None:
+            raise ValueError("expected exactly one then and no key projections")
+        return self._engine.integers(self._first, self._steps[0][0], self._fields, self._k)
 
     def table(self, size):
         """Precompute the pipeline on range(size) and gather by integer key."""

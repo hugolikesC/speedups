@@ -34,6 +34,7 @@ Run [the command-line demo](command-line.md) with `python3 -m speedups demo` aft
 | Computations over editable fields | `engine.watch(fn, initial)` | Answers whose actual reads are unchanged |
 | A later pure transformation | `program.then(fn)` | Equal intermediate inputs from different items |
 | Two stages using plain integers | `engine.integers(score, post, initial, k)` | [Specialized Python or native execution](integers.md) |
+| An existing two-stage integer plan | `program.as_integers().emit(names)` | [Specialized calculation and a complete encoded reply](integer-output.md) |
 | A dense integer range or all 256 byte codes | `program.table(size)` or `program.bytes()` | [A complete lookup or translation table](tables.md) |
 | A complete JSON response | `program.emit(names)` | [Final encoded output and row fragments](accelerated-output.md) |
 | The best positions | `program.top(k)` | [An ordered set of candidates](ranking.md) during local edits |

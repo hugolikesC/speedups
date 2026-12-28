@@ -2,6 +2,8 @@
 
 A display expects a JSON object containing the positions of two products. A stock update and the response must agree. Appending `emit` to a program encodes its complete result before committing field changes.
 
+The same terminal works on [specialized integer programs](integer-output.md), including a native calculation paired with a portable writer or a portable calculation paired with a native writer.
+
 ~~~python
 from speedups.accelerator import Accelerator
 

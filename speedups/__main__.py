@@ -23,12 +23,13 @@ def demo(engine):
 
     ranking = engine.watch(available, stock).then(boxes).top(2)
     display = ranking.emit(("first", "second"), style="object")
-    integer = engine.integers(available, boxes, stock, k=2)
+    integer = ranking.as_integers().emit(("first", "second"), style="object")
     frames = []
     for change, expected in (({}, (0, 3)), ({"C": 16}, (2, 0)), ({}, (2, 0))):
-        reply = loads(display(items, change))
+        encoded = display(items, change)
+        reply = loads(encoded)
         positions = (reply["first"], reply["second"])
-        if positions != expected or integer(items, change) != expected:
+        if positions != expected or integer(items, change) != encoded:
             raise AssertionError("the stock rankings disagree")
         frames.append({"changes": change, "positions": positions,
                        "evaluations": display.stats.evaluations,
