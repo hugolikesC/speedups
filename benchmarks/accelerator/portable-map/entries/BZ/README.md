@@ -1,0 +1,11 @@
+# Index a batch only where values recur
+
+Short inputs go straight through a map. For longer inputs, a complete pass checks exact types before any key comparison or hashing. Only a batch consisting entirely of plain integers, plain strings or plain bytes is eligible for reuse. All other batches call the function once per position in order. Every callback map checks its output length because a callback raising StopIteration can otherwise silently terminate iteration.
+
+For an eligible batch, the selector samples a short prefix and spaced positions in each block. It looks for repeats within the sample, matches to cached keys and overlap with the preceding unindexed block. Blocks grow from 256 to 1024 positions while the decision stays the same and shrink when it changes. A run of new keys can therefore give way to reuse, or the reverse. If no block warrants indexing, one direct map handles the job.
+
+Direct work stays pending until a later block needs the results. When adjacent samples overlap, the implementation can index the previous block using its actual outputs. It never needs to rerun those positions. A run of cache hits can be copied straight to the output. At a miss, only the remaining suffix is considered for grouping. If at least a quarter of its calls can be avoided, a dictionary supplies missing keys in first occurrence order. Otherwise the suffix goes through the direct path. Samples guide these decisions. Only exact equality authorizes a shared result. Distinct keys can have identical hashes, and both False and None are valid cached results.
+
+The job keeps at most 2048 cached keys. If inserting misses would exceed that limit, only entries used in the current block survive before insertion. Pending direct runs are drained in bounded slices. Apart from output storage, memory is bounded by the table, small samples and temporary blocks. All state expires on return.
+
+Cheap functions on mostly distinct inputs may lose to direct mapping because of type checks and sampling. Spaced samples can miss periodic reuse or overstate a repetitive prefix. Heavy hash collisions can make grouping expensive. A working set that fits a single larger dictionary may favor straightforward deduplication.

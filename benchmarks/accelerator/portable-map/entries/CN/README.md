@@ -1,0 +1,9 @@
+# Ordered lookup for a first batch
+
+Small requests go straight to Python's map. For 16 or more positions, reuse requires a complete check that every input has the same exact built-in type, either integer, text or bytes. The check compares type objects by identity. Other inputs take the direct path in order, without comparing or hashing their values. If map stops early because the callback raises StopIteration, the length mismatch raises RuntimeError. Explicit calls translate that exception too.
+
+After the type check, a constant batch needs one result. Otherwise a dictionary collects distinct keys in first-occurrence order. A block of new, unique inputs uses direct mapping. For repeated keys, each missing answer is computed once in dictionary order. The built-in itemgetter takes the whole block as its list of keys and gathers the answers from the dictionary in the requested order. Single-key blocks use tuple repetition. Membership checks allow any immutable answer, including False and None.
+
+A batch of up to 4096 items fits in one dictionary. Longer jobs use blocks of 2048. A block covered by the retained table can be gathered immediately. If a key is missing, the failed gather has made no callback calls. A new table takes matching values from the previous one and fills the gaps. After a direct block, its ordered answers are indexed only if the next block overlaps it. At most two tables of 2048 keys coexist on this path. The growing output list and final tuple require linear storage.
+
+This design can save expensive calls when repeats start late or recur across a block boundary. A key that drops out of the retained table can require another call later. Type checks, collecting keys and partial gathers can cost more than direct mapping for cheap callbacks or rapidly changing keys. Hash collisions can increase dictionary costs without changing the returned values.

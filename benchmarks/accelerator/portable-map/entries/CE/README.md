@@ -1,0 +1,9 @@
+# Detect repetition where it starts
+
+A batch may begin with fresh keys, use a small vocabulary in the middle and finish with fresh keys again. This mapper makes a separate decision for each block of up to 512 positions. It samples the beginning, middle and end using at most 64 keys. If fewer than one eighth of the sampled positions repeat, that block goes straight through map. Otherwise it uses a bounded, job-local cache, created on first demand. A stretch of new keys can therefore bypass the cache without displacing its contents.
+
+Two exact checks can avoid lookups. A block equal to its predecessor reuses the preceding output slice. When the sample repeats the first key, the next occurrence suggests a period. Equality of the full overlapping slices proves that every later position matches the position one period earlier. The mapper evaluates the first period and repeats its results, including any partial tail. An accidental match in the sample alone never authorizes a copied answer.
+
+Batches below 96 positions go directly through map. Before any key comparison or hashing on a longer batch, a full type check must establish one exact built-in type among str, int and bytes. All other batches call the function once per position in order. Reuse requires a pure function with interchangeable results for equal inputs. Cache misses run in encounter order. Each map operation checks its output length immediately so a callback raising StopIteration becomes a RuntimeError before another block runs.
+
+The cache holds up to 3072 keys. Two adjacent blocks hold at most 1024 further keys. Samples and periodic slices refer only to keys in those blocks. Output storage grows with the batch. The type scan and sampling add work on mostly new inputs, rare repeats may evade the sample, and clustered duplicates can trigger caching for a largely fresh block. Cheap callbacks may cost less than the bookkeeping.
