@@ -12,6 +12,10 @@ This [paired follow-up](PLAN.md) compares three ways of serving the same complet
 
 Start with **H/B for the first four jobs including setup**. Above one favors B. O/B compares the planners, and H/O checks the default against handwritten Python. OB and BO identify the order in which the two plans were trained. Each order reuses the same jobs and has separate calibration, warmups and held calls. A plan choosing its reference can still lose to H through the cost of dispatch.
 
+## Results
+
+Calling the handwritten function directly won every first cycle including setup. Across both training orders and both interpreters, giving the planner that function reduced total time after setup by 7.82–8.61% on the portable mix and 13.40–17.60% on the smaller native mix, relative to the same function called directly. Only 3 to 6 of the 20 portable jobs individually won. The [paired results](RESULTS.md) show every job and setup cost. The [secondary projection](POOLED.md) adds up the time to recover those costs for a fixed mix, including a separate calculation that charges for compilation and loading.
+
 ## Inspect and reproduce
 
 Run from `benchmarks/accelerator/baseline`. Keep the sibling [streams](../streams/) folder in place. Its original examples, protocol and runner supply checked helpers. The paired study has its own lock, fresh seeds, records and report. The following commands need only Python 3.10 or later and the local files.
@@ -20,6 +24,7 @@ Run from `benchmarks/accelerator/baseline`. Keep the sibling [streams](../stream
 python3 -I -B -S -bb check.py
 python3 -I -B -S driver.py --verify py313.json py315.json
 python3 -I -B -S tables.py py313.json py315.json
+python3 -I -B -S pooled.py
 ```
 
 The checks exercise both fit orders, synthetic costs, loss reporting and deliberate record corruption. Verification recomputes source and input identities, oracle answers, selection rules, profiles, dispatch and balanced schedules. It checks consistency of recorded durations. A recording alone cannot establish that physical timings are accurate.

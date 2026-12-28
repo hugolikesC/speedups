@@ -28,6 +28,7 @@ STUDIES = {
     "locality": ("locality", PAIR, "stdout"),
     "profiles": ("driver", PAIR, "file"),
     "streams": ("driver", PAIR, "file"),
+    "baseline": ("driver", PAIR, "file"),
 }
 HISTORY = {
     "deferred": ("driver", PAIR, "check"),
@@ -67,6 +68,8 @@ def check(name, runner, files, mode):
             compare(folder, target.read_bytes())
     else:
         raise ValueError(mode)
+    if name == "baseline":
+        compare(folder, execute(folder, "pooled.py"), "POOLED.md")
     if name == "declared":
         execute(folder, "tables.py", "--coverage", "--check", "COVERAGE.md")
     if name == "kernels":
