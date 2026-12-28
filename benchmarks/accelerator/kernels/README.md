@@ -8,6 +8,10 @@ Use the standard library from this directory. The smoke test supports Python 3.1
 python3 -I -B -S check.py
 ```
 
+## Results
+
+The [screen](DEVELOPMENT.md) selected six entries from 99. On the [fresh comparison](RESULTS.md), the initial leader BD fell behind the faster control. AX, which [delays building an index](entries/AX/README.md), had the highest lower geometric mean across the two Python versions. It won 40 and lost 40 of the paired comparisons. Its worst median was 2.61 times the faster control's time. The narrow mean advantage on one build does not establish a general improvement.
+
 ## Check existing evidence
 
 With all seven JSON files and the same source tree, verify the source manifest, canonical JSON digests, panel input and complete oracle output digests, schedules, recorded durations, batch joins and exact choice. The verifier regenerates the inputs and oracle, without executing any submitted kernel. A local digest can detect changes relative to a trusted lock. It cannot prove how a duration was obtained.
