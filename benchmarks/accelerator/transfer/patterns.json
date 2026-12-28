@@ -1,0 +1,893 @@
+{
+  "A": {
+    "primary": "table",
+    "secondary": "factor",
+    "evidence": "_compile translates 128 fitting costs once for each of 22 distinct shell costs and assembles a 16384-byte table. special uses itemgetter to retrieve final slot counts without calling score per cabinet.",
+    "reusable": "A table compiler takes two cost arrays indexed by the high and low fields of a packed key and a projection on sums. Its batch lookup returns projected totals in input order, including repeats.",
+    "condition": "The two fields must contribute independent additive costs, and the fitting costs and projected totals must fit in bytes for this representation. If shelf time depends on shell width, direct evaluation is needed instead.",
+    "access": "formula",
+    "test": "Codes 1920, 2048 and 2049 give 2, 3 and 3 slots. Code 2049 combines 41 shell ticks and 5 shelf ticks. Rounding the two parts separately would give 4."
+  },
+  "B": {
+    "primary": "incremental",
+    "secondary": "batching",
+    "evidence": "special processes sorted starts, skips overlapping ranges using covered and stops a local update when exact seconds match. A pace change forces a full group pass. itemgetter gathers minutes in request order.",
+    "reusable": "A segmented scan takes initial states, a transition, a display function, batched edits and requested positions. It resumes at each affected position and returns updated display values in request order, including duplicates.",
+    "condition": "The transition must expose all state needed by the next step. Equal states allow stopping only while later inputs and parameters agree. A pace change requires rescanning the group even if the start time is unchanged.",
+    "access": "formula",
+    "test": "With p0 at 130 and t2 missing, changing t1 from 245 to 255 leaves its displayed minute at 4. The t2 estimate moves from 505 to 515 seconds, so its display must change from 8 to 9."
+  },
+  "C": {
+    "primary": "grouping",
+    "secondary": "ranking",
+    "evidence": "_prepare keeps at most eight keys per family and remainder of (gap + 5) modulo six. On a stable board, _leaders shifts these groups together and caches the best eight per allowance remainder, avoiding a full family rescore.",
+    "reusable": "Given ordered integer gaps, group IDs, a positive bin width and updates to group offsets, return the top k positions by gap plus offset rounded up to bins and floored at zero, with earlier positions first on ties.",
+    "condition": "Each group must share one additive offset before fixed-width ceiling division and a zero floor. A cap on the final score could tie a discarded earlier position with a retained one, so that case needs a fresh ranking.",
+    "access": "formula",
+    "test": "For one family with seven gaps of 12 followed by 5 and 6, six-unit cases and allowances of 0, 1 and 2 must give zero-based positions 7, 8 and 7 respectively in eighth place."
+  },
+  "D": {
+    "primary": "cache",
+    "secondary": "factor",
+    "evidence": "In special, quotes holds final minutes by trip code, so unchanged boards skip all trip calculations. For unseen trips, _prefixes splits the duration into two endpoint terms per trail and pace.",
+    "reusable": "A range cache takes fixed leg and stop durations per group and ordered endpoint pairs. It returns minutes rounded up to five-minute slots using prefix differences and saves each answer for repeated pairs.",
+    "condition": "The caller must expose additive durations and specify that only intermediate stops count. If a break depends on time ridden since the previous stop, the runtime must simulate the trip.",
+    "access": "formula",
+    "test": "On trail 0 at pace 0, codes 1, 2, 1 must yield 15, 30, 15 minutes. Counting the destination break or rounding each leg separately changes the first answer to 20."
+  },
+  "E": {
+    "primary": "grouping",
+    "secondary": "factor",
+    "evidence": "special combines the grid limit from _first_group with lane limits from _ceilings. The intervals table lets different masses in the same range share a final group without repeating the search.",
+    "reusable": "Given a class key, a number and an evaluator supplying a final value, its valid interval and its field dependencies, a lookup returns the saved value for any covered number in that class while the fields remain unchanged.",
+    "condition": "The caller must guarantee a constant final result throughout the interval and identify every field that can move its endpoints or change the result. Equal samples can hide an exception between them, so an uncertified range requires direct evaluation.",
+    "access": "declared",
+    "test": "On an active lane with room for eight cartons, 451 g and 600 g both give six at a 3600 g limit. After a drop to 3599 g, the same requests in order must give six and four."
+  },
+  "F": {
+    "primary": "ranking",
+    "secondary": "representation",
+    "evidence": "_pick scans stable grade buckets from high to low, tests the blocked mask before the featured mask and stops at eight featured positions. It keeps at most eight ordinary positions in reserve.",
+    "reusable": "A selector takes ordered items, a fixed grade per item, a changing classifier for featured, ordinary or rejected, and k. It returns the first k positions by tier, then descending grade within each accepted tier, breaking ties by earlier position.",
+    "condition": "The caller must supply the grade and guarantee that every featured item outranks every ordinary one, grades set the order within each tier and all rejects tie last. A smaller bonus that lets tiers overlap requires a general ranking.",
+    "access": "formula",
+    "test": "With min_stars set to 1, position 0 is both blocked and featured, positions 1 through 8 are ordinary five-star photos and position 9 is featured with one star. The eight winners must be 9, 1, 2, 3, 4, 5, 6, 7."
+  },
+  "G": {
+    "primary": "cache",
+    "secondary": "factor",
+    "evidence": "In special, place caches each full placement decision. On a miss, measure can reuse the complete line count from _lines when only the photo height or page depth changes.",
+    "reusable": "A two-level map takes items, a declared measurement key, a pure measurement and a finishing function. It returns decisions in input order, sharing measurements by key and decisions by full item.",
+    "condition": "Equal keys must guarantee equal complete measurements. When wrapping stops early because the caption exceeds the available space, only the decision for that full item is safe to cache.",
+    "access": "declared",
+    "test": "Three 15-column words in 16 columns need three lines. With a 120-point photo and page depths of 138, 186 and 138 points, the decisions must be -1, 2 and -1."
+  },
+  "H": {
+    "primary": "factor",
+    "secondary": "table",
+    "evidence": "special computes one rates triple per dirty park. If the triple matches profiles, every duration stays valid. Otherwise three rows from _curves replace 300 entries without scoring individual facilities.",
+    "reusable": "A grouped map takes ordered requests, a split into group and bounded variant, a group summary over fields and a projection from summary and variant. It returns one value per position, reusing rows for unchanged summaries.",
+    "condition": "The caller must supply a decomposition in which every field effect reaches the projection through the group summary. A separate facility closure flag omitted from the summary requires individual evaluation.",
+    "access": "formula",
+    "test": "For open park 2 with no visitors and late off, (2107, 2108, 2107) gives (1, 1, 1) at 79 campers and (1, 2, 1) at 80. With no further edits, (2108, 2107, 2108) must give (2, 1, 2)."
+  },
+  "I": {
+    "primary": "table",
+    "secondary": "ranking",
+    "evidence": "For each dirty bay, special fills four entries of table with three post calls. On a ranking refresh, layout.translate(table) maps all positions to badges without scoring repeated rows again.",
+    "reusable": "Given a layout of item codes, current final scores by code and k, translate the layout to score bytes and return the top k positions by decreasing score then increasing position. Reuse if every changed code stays strictly behind the old last winner.",
+    "condition": "Check codes and scores fit bytes each frame, otherwise use general ranking. On a fixed layout a changed code is harmless if the higher of its old and new scores falls below the cutoff or ties it only after the last winner. Rebuild on reorder.",
+    "access": "opaque",
+    "test": "Eight open rows at 88 occupy positions 1 through 8. Separate open rows at 0 and 9 read 87. Raising position 9 to 88 leaves winners 1 through 8. Raising position 0 to 88 then gives 0 through 7."
+  },
+  "J": {
+    "primary": "cache",
+    "secondary": "pruning",
+    "evidence": "special caches _withdraw by packed size across frames. On a miss, _withdraw checks at most one tall row count per residue class and can stop when the yield bound rules out saving a pack.",
+    "reusable": "A memoized search takes an item, candidate scores, an upper bound on all remaining scores and a monotone conversion. It returns the converted maximum once the best feasible score and the bound convert identically.",
+    "condition": "The bound must cover every unseen choice and the conversion must be monotone between the incumbent and the bound. Here post(0) returns -1, so impossible layouts need separate handling. Without a bound, the search continues.",
+    "access": "declared",
+    "test": "For 13 by 64 mm, yields 54 and 55 both give 15 sheets. For 58 by 98 mm, both endpoints give 65 sheets but the middle gives 60. A repeat in the next frame must also give 60."
+  },
+  "K": {
+    "primary": "table",
+    "secondary": "dependency",
+    "evidence": "In special, routes marks one pool for a stock change or four for a desk change. Each marked pool replaces eight entries, and keys.translate(table) supplies all ordered results without scoring each request.",
+    "reusable": "Given groups of byte keys, a map from fields to affected groups and a key evaluator, refresh those groups after edits and translate the request bytes into an ordered tuple of results, preserving duplicates.",
+    "condition": "Every group key must be legal to evaluate, keys and results must fit one byte, and declared dependencies must cover all branches. A result of 256 or an unknown dependency requires fallback to ordinary evaluation.",
+    "access": "declared",
+    "test": "With desk_0 open now, free_0 and back_0 both 1 and wait_0 at 16, requests (1,0,1) give (3,1,3). Closing gives (0,0,0). Changing wait_0 to 15 while closed and reopening gives (2,1,2)."
+  },
+  "L": {
+    "primary": "ranking",
+    "secondary": "table",
+    "evidence": "Once the heap holds eight entries, packed_minimum rejects tickets below the next grade before consulting the per-class tables in prefixes. The budget test alone excluded 5681 of 9960 routine positions.",
+    "reusable": "A top-k selector takes ordered items, k, an exact final score function and a cheap upper bound on each final score. It returns winning positions by decreasing score, with earlier positions first on ties.",
+    "condition": "The bound must hold in the current state. Once the heap is full, a later item whose bound equals the lowest winning score cannot win a tie. If travel bonuses can raise grades above the budget bound, exact scoring is needed.",
+    "access": "declared",
+    "test": "For nine stationary tickets with zero dock wait, the first eight at budget 10 beat the ninth at 14 on position. Raising the ninth budget to 15 must return position 8 followed by positions 0 through 6."
+  },
+  "M": {
+    "primary": "grouping",
+    "secondary": "cache",
+    "evidence": "special shifts each ticket right by four bits to group quotes by copies and section count. An exact match with previous_keys reuses the answer row. On a cache miss, _reams combines two ceilings into one.",
+    "reusable": "A batch map takes an ordered tuple, a pure key function and an evaluator. It returns one result per position, sharing equal keys and reusing a whole reply when the ordered keys match.",
+    "condition": "The caller must guarantee equal final values for equal keys. If the paper allowance depends on the exact number of printed pages, the four-bit shift can hide a difference and full tickets are needed.",
+    "access": "declared",
+    "test": "At 456 copies, change only the second of eight 16-page tickets to 17 pages. All three probes in _overlap still agree, but only the second quote must rise from one ream to two."
+  },
+  "N": {
+    "primary": "grouping",
+    "secondary": "incremental",
+    "evidence": "special compares _project results to skip edits within a carton count. It runs _plan at most once per dirty product per frame for all eight stops and gathers repeat lookups from issued.",
+    "reusable": "A grouped allocation operator takes edits to whole-unit demands, group stock and tie order. It fills larger demands first and returns allocated amounts in lookup order, including duplicates.",
+    "condition": "Priority and output must depend on rounded demands, with earlier stops in the tie order served first. If raw covered units are observable, a change from seven to eight units can matter even though both need two cartons.",
+    "access": "formula",
+    "test": "The route starts at stop 7 with one carton and only stop 0 needing six units. Raising stop 7 from zero to one unit creates a tie. Lookups 0, 7, 0 change from 1, 0, 1 to 0, 1, 0."
+  },
+  "O": {
+    "primary": "factor",
+    "secondary": "ranking",
+    "evidence": "special separates base eligibility from color grades. For a fixed shade and ordered list, _Palette.pick grades each base only on its first eligible visit and records the bases examined through the eighth winner.",
+    "reusable": "A grouped top-k index takes an ordered row tuple, a scoring context, group IDs and current eligibility bits. It returns k positions by descending grade with earlier ties first, filling gaps with the earliest excluded positions.",
+    "condition": "The caller must declare that each group changes eligibility as a unit, eligible grades stay fixed within a context and exclusions share a strictly lower grade. If price changes relative merit, the index must rebuild the order.",
+    "access": "declared",
+    "test": "Start with eight exact matches at positions 1 through 8. Enable a previously unseen base at position 0 differing only by three blue units. The rounded grades tie, so positions 0 through 7 must win."
+  },
+  "P": {
+    "primary": "cache",
+    "secondary": "algebra",
+    "evidence": "special uses cache(_slot) to reuse final minutes for equal reports even after a reorder. On misses _slot computes the display block from seat counts without calculating the intermediate seconds from score.",
+    "reusable": "A batch map takes two pure stages and a tuple of keys, caches their composition by key and returns final values in order with duplicates. It can bypass the cache temporarily after a high fraction of misses.",
+    "condition": "Equal keys must imply equal final values across frames. If a rate changes outside the key, invalidate affected entries or recompute. The separate arithmetic shortcut requires the rate and rounding formulas.",
+    "access": "opaque",
+    "test": "With two blocks at 20 seats then 10, let A and B have 39 and 40 ahead. Let C match B with later service stopped. Boards (A, B, A) and (B, A, C) should yield (10, 15, 10) and (15, 10, -1)."
+  },
+  "Q": {
+    "primary": "cache",
+    "secondary": "dependency",
+    "evidence": "_Travel.__missing__ stores one distance under both leg directions. On sparse travel edits, _Travel.change uses incident to evict both keys for affected legs. Changes to picks leave distances cached.",
+    "reusable": "A route reducer takes ordered stops, a symmetric leg function, endpoint field groups, edits and destination charges. It shares valid legs across routes and returns each route's current total before rounding.",
+    "condition": "The caller must expose the sum of separate leg and visit costs. Leg costs must be symmetric and depend only on endpoint fields. One-way travel needs directed keys, and a shared congestion field requires wider invalidation.",
+    "access": "formula",
+    "test": "With pace 10, zero delays and zero handling, routes 0x00101010 and 0x10101000 each take 1 slot. Setting pick_1 to 100 gives 4 and 3. Then setting front_0 to -1 gives 7 and 6."
+  },
+  "R": {
+    "primary": "table",
+    "secondary": "ranking",
+    "evidence": "special composes routes and tiers by byte translation to avoid pricing each piece. _first_positions searches the resulting priority bands from 16 down to 0 and stops after eight positions.",
+    "reusable": "A stable selector takes item IDs, current fields and k. It maps each distinct ID's final score to an ordered byte code, translates the queue and returns the first k positions by descending code, with earlier positions winning ties.",
+    "condition": "The runtime can check that every current ID is in 0 through 255. At most 256 distinct final scores then need codes, with equal scores sharing one code. A negative or larger ID triggers a stable position sort.",
+    "access": "opaque",
+    "test": "For lots (0, 1, 0, 1, 0, 1, 0, 1, 0) both in grade 1, positions 0 through 7 win. Changing grade_0 to 0 must give (1, 3, 5, 7, 0, 2, 4, 6)."
+  },
+  "S": {
+    "primary": "cache",
+    "secondary": "representation",
+    "evidence": "After a sample suggests overlap, special seeds _Awards from the previous items and replies. An exact item hit skips both the packed tile masks in _margin and the final post conversion.",
+    "reusable": "An online map takes score, post and successive item tuples. It can seed an exact cache of final values from the last input and reply, returning one result per position in the current order.",
+    "condition": "Equal item keys must give equal final values within the stream. Sampling justifies trying the cache only. If a changing field affects an award, its readers need invalidation or a fresh calculation.",
+    "access": "opaque",
+    "test": "The batches (0, 1, 1, 0) and (0, 16777216, 1, 0) must return (0, 2, 2, 0) and (0, -2, 2, 0). Matching endpoints can trigger caching but cannot justify replaying the entire reply."
+  },
+  "T": {
+    "primary": "dependency",
+    "secondary": "cache",
+    "evidence": "In special, routes directs each changed train to one cache row or column. A repeated ordered request skips _assemble when no change in journal since view.through intersects view.support.",
+    "reusable": "An ordered batch cache takes item tuples and field replacements. It returns the saved tuple, including duplicates, when no field used by that batch has changed since its last validation.",
+    "condition": "The saved read set must include dependencies of cache hits. If an intervening edit touched a recorded field or its history has expired, the runtime must revalidate the items before reuse.",
+    "access": "opaque",
+    "test": "With arr0=100, dep0=122, src0=7 and dst0=8, requests (0,) then (0,0) yield (3,) then (3,3). Changing dep0 to 121 during request (33,) must make the next unchanged request (0,0) yield (2,2)."
+  },
+  "U": {
+    "primary": "cache",
+    "secondary": "ranking",
+    "evidence": "special keeps up to three answers in recent. Once _scan finds eight grade-5 positions, a matching prefix can skip the whole scan if no club in its mask has changed rounded form.",
+    "reusable": "Given ordered keys, a watched scoring function, a final grade ceiling and k, a cached ranking returns the top k positions and can reuse the prefix through the kth maximum across suffix edits.",
+    "condition": "The ceiling must hold for every item and earlier positions must win ties. Reuse requires identical prefix keys and unchanged reads, including losers. With only seven maxima, an appended eighth can win, so the whole sequence must match.",
+    "access": "declared",
+    "test": "With zero games and forecasts 5000, 5500 and 6000 for clubs 0, 1 and 2, item 2 followed by eight copies of item 1 gives positions 1 through 8. Changing r2 to 5500 must shift the winners to 0 through 7."
+  },
+  "V": {
+    "primary": "table",
+    "secondary": "algebra",
+    "evidence": "_prices builds exact and rounded costs for each offer. For needs above limit, special subtracts whole large packs in one step and adds their cost to an exact table entry before calling post, skipping the search in _minimum.",
+    "reusable": "Given an exact prefix table, a period, a cost increment and a finalizer, a lookup returns the finalized value at any nonnegative index by reducing it to the prefix and adding the accumulated increment once.",
+    "condition": "Beyond the prefix, each value must equal the value one period earlier plus the same increment. Here cheaper large packs guarantee this by exchange. A limit on the number of large packs would require a different calculation.",
+    "access": "formula",
+    "test": "With no stock, 1000 grams of flour for one serving scaled to five needs five large packs. The budget is 1225 cents. Using the rounded residual for one pack before adding the other four gives 1250."
+  },
+  "W": {
+    "primary": "incremental",
+    "secondary": "dependency",
+    "evidence": "special marks a tile in every cached view only when its visible height changes. For sparse edits, _View.draw uses incident to recompute just the faces touching marked tiles.",
+    "reusable": "An incremental edge evaluator takes vertex updates, a view key, ordered endpoint pairs and a pure function of two vertex values. It returns the requested edge values in order, including duplicates.",
+    "condition": "Each view must identify fixed endpoints, and the two current endpoint values must determine the result. A grid reshape can change neighbors without changing any height, so it requires rebuilding the view.",
+    "access": "formula",
+    "test": "In a 2 by 2 grid, tile 0 has height 12 and its east and south neighbors both have height 4. Item 0 returns 2 at turns 0 and 1. Raising the east neighbor to 8 leaves turn 1 at 2 but returning to turn 0 gives 1."
+  },
+  "X": {
+    "primary": "incremental",
+    "secondary": "ranking",
+    "evidence": "On equal-length boards, special skips unchanged bookings outside dirty rooms. It skips _page if each changed band ranks below the previous last winner both before and after the edit, including position ties.",
+    "reusable": "Given successive item tuples, field edits, score, post and k, maintain the top k positions by descending transformed score then ascending index. Reuse unchanged scores using recorded field reads and check changed ranks against the old cutoff.",
+    "condition": "For pure deterministic callbacks with all field access through read, equal items and equal values for every prior read suffice. Recompute on any changed read, since a new room limit can expose a previously skipped equipment check. Rerank on resize.",
+    "access": "opaque",
+    "test": "With 11 bookings above band 2, let position 12 hold the last slot at band 2. Raising position 13 from 1 to 2 leaves the page intact. Raising position 0 from 1 to 2 must then displace position 12."
+  },
+  "Y": {
+    "primary": "cache",
+    "secondary": "factor",
+    "evidence": "special keeps one _Reservations dictionary across queue visits. A hit skips calculation and rounding. On a miss, from_plan shares setup across quantities using the 11 recipe bits.",
+    "reusable": "Given pure score and post functions and successive item tuples, a stream cache returns final values in order, reusing exact matches across nonadjacent batches. A prefix of real replies can guide whether to cache the rest.",
+    "condition": "Equal full tickets must give identical minutes for the life of the cache. A rate change requires invalidation. When cold, at least 14 misses in the first 16 trigger bypass of the ticket cache for the suffix, which can still contain repeats.",
+    "access": "opaque",
+    "test": "Frames (357, 357), (358,) and (358, 357) must return (5, 5), (10,) and (10, 5). The two tickets share a recipe but straddle the five-minute boundary."
+  },
+  "Z": {
+    "primary": "grouping",
+    "secondary": "table",
+    "evidence": "special checks dirty once per file and recomputes a badge only for a dirty visible file. On a rebuild, codes.translate(badges) expands the result to every matching row in order.",
+    "reusable": "A grouped map takes ordered byte IDs and a pure byte-valued callback. It evaluates each distinct ID once and translates the ID sequence through a 256-entry table to return a tuple preserving order and duplicates.",
+    "condition": "Both IDs and final results must be plain integers from 0 through 255 for direct byte translation. An ID or result of 256 requires a wider lookup or ordinary mapping.",
+    "access": "declared",
+    "test": "For rows 1, 0, 1 with file 0 current, a missing index for file 1 and size 4096 give badges 1, 0, 1. Changing only its size to 4097 must produce 2, 0, 2 and leave the first reply intact."
+  },
+  "AA": {
+    "primary": "table",
+    "secondary": "factor",
+    "evidence": "special uses _subsets to build two 64-entry tables, rebuilding only the half whose contributions changed. Two lookups and one addition replace the per-mask loop in score, even for a new mask.",
+    "reusable": "Given signed weights, a partition of bit positions into small blocks and an ordered tuple of selection masks, return exact sums in request order using one subset lookup per block.",
+    "condition": "The caller must supply a weight per bit whose contribution is independent of the other selected bits. A bonus for selecting two bits together breaks this rule and requires ordinary evaluation.",
+    "access": "formula",
+    "test": "With bit 0 worth 9 Wh and bit 6 worth -5 Wh, masks (65,1,65,64,0,0,0,0,0) rank positions (1,0,2,3,4,5,6,7). Rounding each half separately would incorrectly tie mask 65 with mask 1."
+  },
+  "AB": {
+    "primary": "cache",
+    "secondary": "algebra",
+    "evidence": "special caches extend by complete cell and keeps that cache if at least one fifth of the first two frames' lookups hit. On misses, extend shifts a rounded profile allowance by whole quarters before clamping.",
+    "reusable": "Given a positive block size, a duration function of a profile and ordered pairs of profiles and signed block shifts, cache the rounded-up block count per profile and return each shifted count clamped at zero in order.",
+    "condition": "The caller must expose a duration determined by the profile alone and an additive offset in whole blocks. An opening shortened by one minute requires rounding the combined minutes instead.",
+    "access": "formula",
+    "test": "For a table read with one working quarter and openings of 1, 3, 0 and 1 quarters, the ordered results must be 1, 0, 2 and 1. A final answer cached by profile alone fails here."
+  },
+  "AC": {
+    "primary": "dependency",
+    "secondary": "grouping",
+    "evidence": "In special, bindings maps each field to a mask of affected families. Combining masks in dirty visits each affected family once per frame and skips the rest. Each visit needs at most two badges for eight sizes.",
+    "reusable": "A grouped lookup takes a field-to-group index, a class selector, an evaluator, edits and requested keys. It refreshes affected groups once per batch using one representative per class and returns values in request order with repeats.",
+    "condition": "The index must cover every field that can change a group's classes or outputs. Members of each current class must have equal final values. Size-specific sewing delays would require finer classes or individual evaluation.",
+    "access": "declared",
+    "test": "With orders open, packing 30, work_0 60, line_0 0 and fabric_0 390, changing stock_0 from 1 to 2 leaves both sizes on day 1. Raising fabric_0 to 391 must then give sizes 0 and 1 days 2 and 1 respectively."
+  },
+  "AD": {
+    "primary": "ranking",
+    "secondary": "table",
+    "evidence": "For an unchanged slot sequence, special skips translation through the bands table and skips _select when every changed band stays strictly below cutoff.",
+    "reusable": "A top k operator takes an ordered key sequence and updates to final scores by key. It returns the k winning position indices by decreasing score then increasing position, retaining duplicate keys as separate candidates.",
+    "condition": "Reuse requires identical ordered keys and evidence that both the old and new scores of every changed key fall strictly below the previous kth score. A new tie at the cutoff or a moved slot triggers fresh selection.",
+    "access": "opaque",
+    "test": "With full service and no holds, place a queue of 30 before eight queues of 31. Raising the first queue to 31 ties all nine in band four. Winning positions shift from 1 through 8 to 0 through 7."
+  },
+  "AE": {
+    "primary": "cache",
+    "secondary": "algebra",
+    "evidence": "In special, two consecutive equal frames set parked and saved. A later match returns saved without any sample calls. On new samples, _swatch combines two rounding steps into one division.",
+    "reusable": "A pure sequence map takes an ordered tuple and returns the tuple of mapped values. It keeps the last input and result plus the most recent consecutive repeat and its result across intervening requests.",
+    "condition": "With fixed pure callbacks and no changing fields, exact tuple equality suffices. If a previously read field changes, a matching tuple alone cannot justify reuse and the affected results need recomputation.",
+    "access": "opaque",
+    "test": "With all four bytes at 255, paint gives 0 and erase gives -15. Two frames of (paint, erase), then (erase, paint), then the original must give (0, -15), (0, -15), (-15, 0), (0, -15)."
+  },
+  "AF": {
+    "primary": "representation",
+    "secondary": "incremental",
+    "evidence": "install updates one channel bit in now, soon and present per changed listing. Each request then needs at most five mask intersections to choose a badge without computing the exact minimum wait.",
+    "reusable": "A grouped minimum index accepts per-member start times by period, replacements, ordered wait thresholds and queries giving a start period and member mask. It returns the earliest occupied wait category or an absence code per query.",
+    "condition": "The caller must supply the member encoding and a rule that classifies the minimum by ordered thresholds, with absence last. An exact start time or the winning member requires a finer search.",
+    "access": "formula",
+    "test": "Request 3200 selects channel 7 from quarter 12. With q15c7 at 0 and all other starts absent, setting q12c7 successively to 4, 5 and -1 must give badges 1, 2 and 4. Removing q15c7 then gives 5."
+  },
+  "AG": {
+    "primary": "table",
+    "secondary": "algebra",
+    "evidence": "For each depot and plan, special copies a 288-byte slice of ramp into bands only when its offset changes. The queue then uses one lookup per position instead of scoring each pickup separately.",
+    "reusable": "A lookup takes a finish time per profile, grid width w, rounding bias b, cap c and ordered pairs of profile and slot. It returns floor((finish + b) / w) minus the slot, clipped to 0 through c, in request order.",
+    "condition": "The finish must be independent of the slot, and one slot must shift the unclipped band by exactly one. Three-minute pickup slots with five-minute rounding require a different calculation.",
+    "access": "formula",
+    "test": "At finish minute 70, slots 0, 14, 15 and 16 give bands 14, 2, 1 and 0. At minute 71 they give 14, 3, 2 and 1. Clipping before subtracting the slot fails this check."
+  },
+  "AH": {
+    "primary": "cache",
+    "secondary": "grouping",
+    "evidence": "At most 21 of 192 positions change per ordinary refresh. _Offers caches final replies by packed item, and project shares replies across items with equal stay length and eligible free slots relative to arrival.",
+    "reusable": "A batch map takes ordered items, a pure pipeline and a caller-supplied key function. It checks exact items first, then shares final results by projected key, preserving order and duplicates.",
+    "condition": "Equal projected keys must guarantee equal final replies. Relative free slots and stay length suffice for waiting time and platform. An absolute start time requires retaining the time origin or falling back to exact items.",
+    "access": "declared",
+    "test": "With only platform 2 eligible and only slot 2 free in a window covering slots 2 and 3, stays of one and two slots must return 2 and 0. Shifting the window and free slot together must preserve both replies."
+  },
+  "AI": {
+    "primary": "incremental",
+    "secondary": "table",
+    "evidence": "For each changed club, special rewrites five entries in board only when the effective record differs from last at that offset. bytes(items).translate(board) then gathers all positions without calling score.",
+    "reusable": "Given ordered integer requests and a watched score and post function, refresh only missing or invalid requested entries in a byte table and translate the requests into a tuple of final values in order.",
+    "condition": "Actual field reads identify stale entries when fields change. Translation is valid if all requested keys and their refreshed results are plain integers from 0 to 255. A result of 256 requires ordinary gathering.",
+    "access": "opaque",
+    "test": "With no completed games, a home club in slot 0 goes from 0-0 to 1-0. Requests (5, 10, 5) must change from (0, 255, 0) to (100, 255, 100). The away result 255 is valid."
+  },
+  "AJ": {
+    "primary": "ranking",
+    "secondary": "cache",
+    "evidence": "For each shortage mask, special caches only the first eight passing positions in the current order. It visits thresholds from four down to zero and stops once winners contains eight positions.",
+    "reusable": "Given ordered sets of required parts, a bounded integer capacity per part and k, return the first k positions by descending minimum capacity, breaking ties by position. Reuse qualifying prefixes for identical shortage sets and order.",
+    "condition": "A score reaches a threshold exactly when every required part meets it independently. If excess stock of one part can offset a shortage of another, the mask test fails and scores need direct evaluation.",
+    "access": "formula",
+    "test": "Eight identical rice bowls precede one bulgur bowl worth three portions. All toppings supply four. Raising rice from 224 to 225 grams moves the bulgur bowl from first to ninth, leaving positions 0 through 7."
+  },
+  "AK": {
+    "primary": "cache",
+    "secondary": "table",
+    "evidence": "The cache on shade skips all slope arithmetic for repeated tile words in the pinned and overlapping views. On a new lit tile, shades reuses the stored result for NW minus SE and the absolute difference between NE and SW.",
+    "reusable": "A memoized map takes a pure function, a caller-supplied partition into numbered slots and batches of items. It checks exact items first, shares one result per slot on misses and returns one result per position in order.",
+    "condition": "Items in a slot must have the same final result for the entire session. With unequal horizontal light components, swapping NE and SW can change a shade, so that partition must fall back to full tile keys.",
+    "access": "declared",
+    "test": "For corners in NW, NE, SE, SW order, a batch of (8,8,0,0), (8,0,0,8), (0,8,8,0) and (8,8,0,0) must yield (13,13,4,13). Only the second diagonal can lose its sign."
+  },
+  "AL": {
+    "primary": "table",
+    "secondary": "factor",
+    "evidence": "_four tabulates 16 availability masks per four-room group. special combines the two groups into 256-byte pages so even a new request needs one byte lookup instead of a room search.",
+    "reusable": "An ordered first-fit operation takes a size bound, an availability mask and each option's output prefix indexed by size. It returns a table of the first eligible output for every size, with a default for uncovered sizes.",
+    "condition": "Each option must accept exactly sizes 1 through its limit, and earlier eligible options must take priority. A room requiring a minimum group size leaves a gap and needs a separate eligibility check.",
+    "access": "formula",
+    "test": "With only rooms 1 and 5 open and limits 6 and 12, sizes 6, 7 and 13 give 10, 50 and 0. Closing room 1 changes only the first answer to 51."
+  },
+  "AM": {
+    "primary": "table",
+    "secondary": "ranking",
+    "evidence": "_write_press fills 32 entries for a changed press from 16 minute estimates by sharing the swapped case. special uses codes.translate(book) to score the queue and skips ranking when the view through the old cutoff is unchanged.",
+    "reusable": "A lookup table takes groups of byte codes, their field dependencies, a pure minute function and k. After each field update and queue replacement it returns the k earliest positions, breaking ties by lower position.",
+    "condition": "Each group must declare every field that can affect any member, including conditional reads. If a ticket can switch to an undeclared backup press, its group needs fresh evaluation before reuse.",
+    "access": "declared",
+    "test": "With A_ready and A_stock zero, the queue holds code 1 then eight copies of code 0. Raising A_single from 40 to 50 creates a nine-way tie at one minute. Winners shift from positions 1 through 8 to 0 through 7."
+  },
+  "AN": {
+    "primary": "cache",
+    "secondary": "algebra",
+    "evidence": "special wraps _blocks in cache, so repeated descriptors skip both layout and rounding on hits. On a miss, _blocks combines the two stages into one formula selected by the file size.",
+    "reusable": "An ordered batch map takes score, post and request frames, caches post(score(item)) by exact item and returns one result per occurrence. Two consecutive frames with at least 75 percent misses trigger four frames of direct evaluation.",
+    "condition": "For fixed pure stages with no external fields, the item determines the answer. Miss counts are observable online. If a mutable field selects the block size, a change requires invalidation or a fresh calculation.",
+    "access": "opaque",
+    "test": "With zero symbols and 494 line breaks, file sizes 65535, 65536 and 65535 must give 1, 2 and 1 blocks in order. A cache key that drops the size would conflate the first two requests."
+  },
+  "AO": {
+    "primary": "incremental",
+    "secondary": "algebra",
+    "evidence": "_boundaries converts the signed scales into ten raw reading thresholds. On a repeated page, special compares cuts in sorted readings and adjusts only crossed positions unless crossings outnumber readings.",
+    "reusable": "An ordered step map takes a sequence of integers, a base value and successive sorted threshold lists. It returns each input's base plus the count of thresholds at or below it, preserving order and counting repeated thresholds separately.",
+    "condition": "The caller must supply the exact first integer for every upward unit step under each setting, including the extra one when leaving an export shade. A score that falls as the reading rises needs direct evaluation.",
+    "access": "formula",
+    "test": "With import reference 1 and export reference 0, shifting readings (-1, -1, 0, 1) from shift 0 to 1 must change (-5, -5, 0, 5) to (0, 0, 5, 5). This checks coincident thresholds and duplicate positions."
+  },
+  "AP": {
+    "primary": "ranking",
+    "secondary": "dependency",
+    "evidence": "special stops scanning when top contains eight band 3 positions. Before the scan, _invalidate clears cached bands for every offer that could read a changed field.",
+    "reusable": "Given ordered items, a final score function, k and a declared upper bound, return the top k positions by descending score and ascending position. Stop at the kth occurrence of the bound.",
+    "condition": "The bound must cover every final score in the frame and ties must favor earlier positions. If 2 is only the highest band seen so far, a later 3 can still win and the scan must continue.",
+    "access": "declared",
+    "test": "Nine copies of one band 3 offer must return positions 0 through 7. With eight band 2 offers followed by one band 3 offer, the order must be 8 then 0 through 6."
+  },
+  "AQ": {
+    "primary": "table",
+    "secondary": "algebra",
+    "evidence": "special builds 100 entries in bands, combining both upward roundings into one division by 500000. Each item then needs only its remainder modulo 100 and a table lookup.",
+    "reusable": "A batch map takes a pure function, an integer key projection and a key range. It fills one table slot on the first request for each key and returns the results in input order, including duplicates.",
+    "condition": "Equal keys must guarantee equal final values throughout the job. If colour affects packed weight, the last two digits can no longer guarantee this and the map can fall back to full item codes.",
+    "access": "declared",
+    "test": "Codes 10505, 10506, 10705 and 10505 must return 3, 4, 3 and 3. This covers exactly 150 grams, the next size, a colour change and a repeat."
+  },
+  "AR": {
+    "primary": "table",
+    "secondary": "incremental",
+    "evidence": "special refreshes affected entries in routes and bands, then uses routes.translate(bands) to compose the two tables. packed.translate(lookup) returns a band for each tray position without calling score per copy.",
+    "reusable": "Given a finite code set, a route function, a shared result function per route, field edits and a sequence of codes, maintain both tables and return an ordered tuple of results including duplicates.",
+    "condition": "The caller must expose a route that fully determines the displayed result for fixed fields. The runtime can track reads in both stages. If two titles on one line have different handling times, include duration in the key or evaluate each copy directly.",
+    "access": "formula",
+    "test": "Hold title 0, change shelf_0 to 2 while held, then release it. With zero trips, one worker per branch, ahead_8 = 0 and ahead_9 = 1, tray (1, 0, 1) must yield (2, 1, 2) after release."
+  },
+  "AS": {
+    "primary": "factor",
+    "secondary": "ranking",
+    "evidence": "_update refreshes only changed rows or columns of the 128 gains. _select multiplies a shared gain by each job's pixel count and skips post when a later job cannot beat the eighth band.",
+    "reusable": "A factored scorer takes two vectors of settings, a pure function of one entry from each and jobs with two indices and a multiplier. It returns raw scores in job order, reusing each pair's coefficient until an operand changes.",
+    "condition": "The caller must expose both operands and guarantee that the remaining job data enter only through multiplication. If coverage changes the brush gain itself, a layer and brush pair no longer suffices and full scoring is needed.",
+    "access": "formula",
+    "test": "With full opacity and flow, move eight 256-pixel jobs from group 0 to equally opaque group 1. An independent ninth job ties and loses. Set only group 1 to zero. Position 8 must now rank first."
+  },
+  "AT": {
+    "primary": "table",
+    "secondary": "factor",
+    "evidence": "special decodes each date once, shares one _layout table per weekday and indexes it by clock divided by 500 with floor rounding. This skips conversion to civil seconds for every listing.",
+    "reusable": "Given a pure pipeline and a bounded pair of class and bucket indices per item, a lazy table evaluates the pipeline once per occupied pair and returns final values in input order.",
+    "condition": "The caller must guarantee equal final results within each pair. Weekday and five-minute bucket suffice for weekly slots. A request for exact elapsed seconds must use the original calculation.",
+    "access": "declared",
+    "test": "The stamps 20240101050000, 20240108050459, 20240101050500 and 20240101045959 must yield 0, 0, 1 and 2015 in order, exercising reuse across weeks and a backward jump."
+  },
+  "AU": {
+    "primary": "incremental",
+    "secondary": "table",
+    "evidence": "special revisits a depot only when a pool minimum changes. It calls _schedule to replace 288 entries in quotes only if the package's rounded profile also changes.",
+    "reusable": "A grouped minimum index takes named field groups, initial values and batches of replacements. After each batch it emits just the group IDs whose minima changed and their new values.",
+    "condition": "The caller must declare groups whose consumers depend only on the minimum. Bays with the same service duration qualify. If a faster bay can open later and still finish first, its opening needs a separate group.",
+    "access": "declared",
+    "test": "With three express openings at 540, 540 and 570, raising the first to 600 emits nothing. Raising the second to 610 in the next batch must emit 570 for that pool."
+  },
+  "AV": {
+    "primary": "factor",
+    "secondary": "ranking",
+    "evidence": "_starts computes at most 16 bench and fixture start times per frame. _shortlist shares each start across its tickets, adding duration and subtracting departure without repeating setup or kit checks.",
+    "reusable": "Given group start times, fixed ticket offsets and a nondecreasing band function, return the ordered top k positions. Recheck prior winners and the largest losing offset per group on each side of the last winner.",
+    "condition": "Each ticket must keep its position and group, with raw score equal to the group start plus a fixed offset. A reordered queue needs fresh selection because the positions that win ties may change.",
+    "access": "formula",
+    "test": "With seven higher scores and position 8 last in band 2, raising position 3 from 10 to 11 minutes late must replace 8. The same change at position 9 alone must leave 8 in place."
+  },
+  "AW": {
+    "primary": "cache",
+    "secondary": "algebra",
+    "evidence": "special wraps _seconds in cache keyed by the packed reading. Hits skip both stages even after reordering. On misses _seconds combines score and post into one division for positive distances.",
+    "reusable": "A per-job map takes pure score and post functions and each new tuple of readings. It returns final values in current order with duplicates, caching by reading and spacing out cache probes after low hit rates.",
+    "condition": "The packed reading alone determines the result. An external start offset would require invalidation on change. After the first sheet, a hit rate below half triggers one direct sheet. Further low hit rates double that interval up to eight sheets.",
+    "access": "opaque",
+    "test": "At 601 milliseconds, sheets with distances (2, 3, 0) then (3, 2, 2, 0) must return (301, 200, 0) then (200, 301, 301, 0). This checks half-up rounding, key completeness, order and duplicates."
+  },
+  "AX": {
+    "primary": "factor",
+    "secondary": "dependency",
+    "evidence": "The targets table in special holds one target per route and product, so new counters skip demand calculation. A change in exposure clears a route row and a change in bases or factors clears a product column.",
+    "reusable": "Given a key projection, a pure calculation on that key and editable fields, and a final function of the item and intermediate value, return ordered results by sharing each intermediate until its field dependencies change.",
+    "condition": "The formula must expose an intermediate that depends only on the projected key and current fields. If a store's sales counter also sets its target, sharing by route and product is unsafe and requires a finer key or direct evaluation.",
+    "access": "formula",
+    "test": "For one product and route, plan 13, supply 24 and sales 23 then 24 yield 1 and 2 cases. Change rate from 0 to 144 while fixed, then set plan to 0 with reserve 0, minutes 120 and traffic 100. Both readings now yield 1."
+  },
+  "AY": {
+    "primary": "factor",
+    "secondary": "table",
+    "evidence": "On each nonempty change batch, special calls _approach once per hub. When the rounded minute changes, it copies 16 consecutive entries from curve to cover all local legs without repeating the route calculation per card.",
+    "reusable": "A grouped lookup takes ordered group and offset pairs, a subtotal function over current fields and a projection row per subtotal key. It computes each group subtotal once and returns one projected value per position, including duplicates.",
+    "condition": "Equal subtotal keys must preserve the projection for every allowed offset. Ceiling minutes work for whole-minute legs. The subtotals 1201 and 1260 seconds both round up to 21 minutes, yet adding 241 seconds gives different slots. Exact seconds avoid this collision.",
+    "access": "formula",
+    "test": "Position 0 has an approach of 1501 seconds and positions 1 through 6 share one of 1500 seconds. All legs are zero. Reducing the first approach by one second must shift the six winners from positions 1 through 6 to 0 through 5."
+  },
+  "AZ": {
+    "primary": "cache",
+    "secondary": "representation",
+    "evidence": "special wraps _route in cache, so a repeated word skips packed bin selection and command conversion. After at least two computed frames and 256 mapped positions it drops the cache if fewer than one in six lookups hit.",
+    "reusable": "An adaptive map takes score, post and a tuple of integer keys per frame. It caches the final value by full key across frames and returns one value per position in input order, preserving duplicates.",
+    "condition": "Equal keys must imply equal final values throughout the job. If a key omits changing bin clearances, reuse requires validating those reads. A low observed hit fraction can justify switching to direct evaluation.",
+    "access": "opaque",
+    "test": "At height 8 with all other bins closed, words A and B give bin 1 clearances of 8 and 7 respectively. Frames A B A and B A A must return 9 0 9 and 0 9 9."
+  },
+  "BA": {
+    "primary": "cache",
+    "secondary": "factor",
+    "evidence": "special indexes sheets by the ordered items tuple. A hit in rendered returns the full reply. On a mask change, the same sheet can reuse its hour column without decoding timestamps again.",
+    "reusable": "A batch cache takes ordered items and current fields. It keeps several replies per item tuple, each with the field values read to produce it, and returns a matching reply or evaluates the batch on a miss.",
+    "condition": "For pure callbacks, an identical item tuple and equal values for all recorded reads suffice. A changed view rules out the old entry even if the previous workspace's masks are unchanged.",
+    "access": "opaque",
+    "test": "With initial settings, a tile tagged 64 with capture minute 1 and import minute 61 gives keys 168, 1, 168 for views 0, 1, 0. Changing proof_hide to 64 in view 0 must then give 0."
+  },
+  "BB": {
+    "primary": "factor",
+    "secondary": "ranking",
+    "evidence": "special computes rounded line requirements per figure at zero free space. For a repeated layout, _refresh skips the merge if each changed figure's best placement ranks below the old eighth position both before and after the edit.",
+    "reusable": "A grouped ranking index takes a group and fixed offset per position, a score per group and k. After group score replacements it returns the k positions with largest score plus offset, breaking ties by earlier position.",
+    "condition": "Each final score must equal a changing group value plus a fixed offset. Subtracting whole free lines commutes with rounding up to 12-point lines. If clipping at zero can create new ties, the affected positions need fresh scores.",
+    "access": "formula",
+    "test": "With hidden captions and zero free lines, positions 1 through 8 have 24-point figures. Positions 0 and 9 share a figure raised from 12 to 13 points. The winners must change from 1 through 8 to 0 through 7."
+  },
+  "BC": {
+    "primary": "table",
+    "secondary": "factor",
+    "evidence": "special builds desk and vacated with 256 entries each and rounds with 16 rows of 17 costs. Each record uses lookups for three duties, adds patrol minutes and divides once with the rounding offset already in desk.",
+    "reusable": "A map takes integer records, bounded key extractors, a pure cost function for each key and a final transform. It tabulates each component separately and returns the transformed sum for each record in input order.",
+    "condition": "The caller must supply additive terms and keys that determine each term exactly. Rounding occupancy up to a multiple of 16 preserves washhouse costs. Patrol needs the exact count, so it must bypass that rounding.",
+    "access": "formula",
+    "test": "With three departures, two washhouses and no loops, 15 arrivals and occupancies 29 and 30 require one and two blocks respectively. With 14 arrivals, occupancies 32 and 33 also require one and two blocks."
+  },
+  "BD": {
+    "primary": "factor",
+    "secondary": "incremental",
+    "evidence": "On each revised forecast, special computes 32 slot contributions once for all overlapping visits. It clears cache rows from up to seven starts before the first changed contribution through the last, then uses prefix differences on misses.",
+    "reusable": "A window sum operator accepts field updates, a pure per-slot function, a maximum length, a final transform and ordered start-length pairs. It returns the transformed sum for each pair in order, retaining duplicates.",
+    "condition": "Each visit must sum exact slot values independent of the visit boundaries. The length bound limits which starts need invalidation. A rate that depends on time since arrival requires a separate calculation.",
+    "access": "formula",
+    "test": "At 100 percent chance, only slots 6 and 7 have nonzero local depths of 3 and 2 respectively. Items (7, 6, 7) give (1, 0, 1). Setting slot 7 to zero must give (0, 0, 0)."
+  },
+  "BE": {
+    "primary": "cache",
+    "secondary": "dependency",
+    "evidence": "A hit in projections skips both _required and post. After a batch, special clears a die and logo group's entries only if _layouts reports a change in row count or usable width.",
+    "reusable": "A grouped memoized map accepts items, updated fields, an item classifier, a settings key per group and a scoring callback. It returns final scores in input order, retaining entries for groups whose keys are unchanged.",
+    "condition": "For a fixed item, equal group settings keys must guarantee equal final scores. If a die margin can change independently of usable width and row count, the key must include it or the group must be recomputed.",
+    "access": "declared",
+    "test": "After 11 fitting labels, positions 11 and 12 have five blocks of width 100 on two rows, plain then marked. Raising strip and logo from 310 and 40 to 330 and 60 changes bands from 1 and 3 to 0 and 3. Position 10 replaces 11."
+  },
+  "BF": {
+    "primary": "table",
+    "secondary": "factor",
+    "evidence": "special builds grades by expanding eight blocks per device. Only blocks 1 and 5 can change the grade. The resulting 32768 bytes let itemgetter answer a whole frame without calling score or post.",
+    "reusable": "A table builder takes packed field widths, an initial grade and a grade transition for each field value. Its lookup returns final grades for a batch of codes in input order, preserving duplicates.",
+    "condition": "The supplied transitions must preserve equality of grades after every possible next field. If later devices can cancel a loan, two and three prior loans may lead to different grades, requiring exact counts instead.",
+    "access": "formula",
+    "test": "Codes (5, 45, 365, 13, 41, 0, 32813, 45) should yield (2, 1, 1, 0, 0, 3, 1, 1). This covers loan saturation, missing devices before and after a loan, ignored high bits and duplicates."
+  },
+  "BG": {
+    "primary": "table",
+    "secondary": "dependency",
+    "evidence": "expand fills all 24 destinations for a departure in one walk. The paths mask lets special retain that row across edits to unvisited exits, so later requests can skip the walk.",
+    "reusable": "Given editable successor and cost per node, a cost transform and ordered source and destination pairs, a library could cache one row per source and return transformed first arrival costs in request order, with -1 for unreachable nodes.",
+    "condition": "Each node must have a fixed successor and cost for the batch, independent of the destination and arrival history. Routes that choose a different exit for each destination require separate walks.",
+    "access": "formula",
+    "test": "With exit_0 set to 8 and exit_2 held at 0, trips from 0 to destinations 2 and 4 repeated four times give four pairs of 1 and -1. Changing exit_2 to 7 must give eight ones."
+  },
+  "BH": {
+    "primary": "incremental",
+    "secondary": "table",
+    "evidence": "In special, plans with unchanged active signatures recompute grades only for titles in dirty. The _positions function expands the saved grid into nomination order with one byte translation.",
+    "reusable": "Given item coordinates, field assignments to rows or columns, edits and ordered requests, refresh affected cells and return the top k request positions by decreasing grade, breaking ties by earlier position.",
+    "condition": "Every field a cell can read must belong to its declared row or column. A shared stock pool that affects all titles would require invalidating the whole grid.",
+    "access": "declared",
+    "test": "A paused plan lists title 0 seven times then title 1 twice. While paused, raise title 1's shortfall to 51 copies. With title 0 at zero, reactivation must put positions 7 and 8 first in that order."
+  },
+  "BI": {
+    "primary": "cache",
+    "secondary": "table",
+    "evidence": "memo caches allocate by the entire packed line. A repeated unchanged line skips all route checks and cases_for_pair lookups. The table still serves misses and frames that bypass memo.",
+    "reusable": "A batch mapper takes a pure function and successive input tuples and returns ordered result tuples. It caches by full input and doubles the bypass interval up to eight frames after repeated probes below one hit per eight lookups.",
+    "condition": "Equal keys must determine the full result throughout the cache lifetime. Hit counts guide bypass only. If reservations change outside the packed line, use a fresh evaluation or include their version in the key.",
+    "access": "opaque",
+    "test": "After two all-miss frames, repeat a line during the pause and at the next probe. A shortage of 12 with only the depot enabled and 12 free units yields 2 both times and 0 when that route closes."
+  },
+  "BJ": {
+    "primary": "cache",
+    "secondary": "dependency",
+    "evidence": "For a fixed sample, _Badges.revise removes cached product badges only for tags whose visibility changed. Surviving products skip the colour calculation even when their positions change.",
+    "reusable": "A grouped memoized map takes ordered items, an item-to-class function, one eligibility bit per class and a context key. It returns one cached or recomputed value per position, including duplicates.",
+    "condition": "For each item, the context key and its class bit must capture all effects of mutable settings. If price also affects the badge within the budget, a visibility bit alone cannot justify reuse.",
+    "access": "declared",
+    "test": "With a black sample and budget 500, a visible line priced at 500 has black, white and black badges 5, 1, 5. At 501 all three become 0. Restoring 500 with a white sample must give 1, 5, 1."
+  },
+  "BK": {
+    "primary": "table",
+    "secondary": "dependency",
+    "evidence": "After initialization, owners marks rides affected by changed fields. Each _fill refreshes 13 entries once per marked ride, so layout.translate(bands) gathers wait tiers without scoring each proposed visit.",
+    "reusable": "A table takes byte item IDs, a fixed ordered set of score tiers and field dependencies per block. After each edit batch it refreshes affected blocks and returns the tier at every requested position, including duplicates.",
+    "condition": "The declared fields for each block must cover every possible branch. A fixed list containing only the rate for a closed ride will miss line edits after reopening. Without full coverage, refresh all blocks or score directly.",
+    "access": "declared",
+    "test": "Rides 0 and 1 have rate and joins 10, empty lines, no holds and no wave. Ten copies of item 1 followed by 14 and 0 yield positions 0 through 9. Setting wave_0 to 5 and extra_0 to 50 yields 11 then 0 through 8."
+  },
+  "BL": {
+    "primary": "table",
+    "secondary": "factor",
+    "evidence": "_layout rounds 60 horizontal and 20 lift costs per equipment type, then fills each lift-dominated prefix and copies the remaining bay costs. On a panel miss, special gathers bytes by bin number without calling score.",
+    "reusable": "Given sorted axis costs, a nondecreasing transform per class and face and aisle counts, build a dense table of transformed pairwise maxima. Gathering by address returns a tuple in request order with duplicates.",
+    "condition": "The formula must depend only on the maximum of two independent axis costs within each class. A nondecreasing transform lets rounding precede the maximum. Sequential motion that adds the costs needs a different rule.",
+    "access": "formula",
+    "test": "The mixed panel (0, 19199, 19200, 19220, 19221, 19222, 28799, 19220) must yield (3, 14, 4, 6, 6, 7, 22, 6), covering the equipment boundary, opposite faces, a rounding step and a duplicate."
+  },
+  "BM": {
+    "primary": "incremental",
+    "secondary": "table",
+    "evidence": "special looks up four badges in bands using free stock capped at 24. Only a changed badge tuple puts a glaze in dirty, so _display skips all 64 entries for each unchanged glaze.",
+    "reusable": "Given field edits, per-part summary functions and a builder for each block of summaries, refresh only blocks with changed summaries and return requested entries in order, preserving duplicates.",
+    "condition": "The caller must declare all inputs to each summary and guarantee that each block depends only on its listed summaries. A display that also shows exact stock needs a richer summary or fresh evaluation.",
+    "access": "declared",
+    "test": "With no reservations, ash cup stock drops from 25 to 24 to 23. A frame requesting IDs 0, 1, 2, 3 twice returns eight threes at 25 and 24. At 23 only the two badges for ID 3 fall to two."
+  },
+  "BN": {
+    "primary": "ranking",
+    "secondary": "incremental",
+    "evidence": "_leaders emits a score only when it exceeds the ceiling for every smaller cargo size. It stops at eight winners. On an exact prefix extension, special adds only the new positions to piles.",
+    "reusable": "A grouped top-k operation takes ordered items, a stable group key, current score bounds per group and an exact scorer. It returns the k best positions by descending score and then ascending position.",
+    "condition": "Each upper bound must cover every final score in its group under the current fields. A raised award can invalidate an old ceiling. Without a valid bound the group needs exact scoring.",
+    "access": "declared",
+    "test": "A seven-tile turn with a three-coin bonus precedes eight unbonused eight-tile turns. All score six. The top eight must be positions 0 through 7 even if the larger group is processed first."
+  },
+  "BO": {
+    "primary": "incremental",
+    "secondary": "table",
+    "evidence": "special reuses answer slices for equal, nonoverlapping 32-item blocks at both ends. Only the middle goes to _project, which combines the 256-entry gate and bands tables.",
+    "reusable": "An ordered map takes a pure item function and successive tuples. It retains the last input and output, maps only the middle between verified equal ends and returns the complete new output tuple.",
+    "condition": "Equal items must yield equal results regardless of position. Exact block equality suffices for this fixed map. A changed watched field affecting a retained item requires rechecking that item even if its input block matches.",
+    "access": "opaque",
+    "test": "Start with 32 copies of 9 followed by 32 copies of 0x4F0C. Inserting 0x4F8C between the blocks must yield 32 ones, one zero and 32 fours. Deletion must restore the original result."
+  },
+  "BP": {
+    "primary": "table",
+    "secondary": "algebra",
+    "evidence": "_fit_count derives one caption length cutoff per affected section. special updates only the bytes between the old and new cutoffs in pages, so each request can skip wrapping and page rounding.",
+    "reusable": "Given bounded integer ranges, two labels per range and a monotone evaluator, locate each cutoff by binary search after edits and return labels by table lookup in request order.",
+    "condition": "The caller must guarantee at most one switch from the first label to the second within each range after every edit. If longer captions can trigger smaller type and fit again, evaluate each request directly.",
+    "access": "declared",
+    "test": "With the photo ending at point 648 on page 1 and captions enabled, lengths 0 and 1 give pages 1 and 2. Hiding captions must change the result to 1 and 1."
+  },
+  "BQ": {
+    "primary": "ranking",
+    "secondary": "incremental",
+    "evidence": "_RepeatBoard stores only the eight earliest positions per margin prefix. On a repeated board, rank uses bisect_left at six cutoffs per changed area, skipping individual ticket scores.",
+    "reusable": "A ranking index takes ordered pairs of group and fixed margin, strict lateness thresholds and k. Given updated group waits, it returns the first k positions by decreasing number of thresholds exceeded, breaking ties by earlier position.",
+    "condition": "Lateness must equal a shared group wait minus a fixed item margin. The index requires stable positions and common thresholds. Reordering requires a rebuild, and item-specific changes to the wait require fresh scoring.",
+    "access": "formula",
+    "test": "One area has eight tickets with margin 0 followed by one with margin -1. At wait 15 the winners are position 8 then 0 through 6. At wait 16 all nine tie and positions 0 through 7 win."
+  },
+  "BR": {
+    "primary": "table",
+    "secondary": "algebra",
+    "evidence": "special inverts both rounding steps to fill scale in 24 ranges over a preset 65,536-byte table. itemgetter then retrieves heights in request order without calling score or post per reading.",
+    "reusable": "Given a bounded integer domain, a maximum display level and an exact inverse for each level threshold, build a lookup table returning the tuple of levels for each request sequence, including duplicates.",
+    "condition": "Each level must be reached at a known first input and remain reached for all larger inputs in the domain. A scale that wraps to zero at high readings requires direct evaluation or a different table builder.",
+    "access": "formula",
+    "test": "The readings 263, 264, 819, 820, 13041, 13042, 65535, 264 must yield 0, 1, 1, 2, 23, 24, 24, 1 in order. A single rounding step misses the rise at 264."
+  },
+  "BS": {
+    "primary": "table",
+    "secondary": "algebra",
+    "evidence": "_FontBlocks fills 1024 final size choices per usable width using at most eight integer divisions. The resulting lookup lets itemgetter skip both score and post even for unseen captions.",
+    "reusable": "Given an integer budget, a finite set of positive integer sizes and a maximum length, return a table for lengths from one through the maximum. Each entry gives the largest size whose product with the length fits the budget, or zero.",
+    "condition": "A size must fit exactly when its product with length is at most the budget. Integer division then gives the last fitting length. Size-dependent spacing can invalidate that boundary and require a separate fit calculation.",
+    "access": "formula",
+    "test": "At width 300, plain advances 600 and 601 and an icon caption of advance 600 give 16, 0, 16 with the icon on another line. Reserving 60 dots inline gives 16, 0, 0."
+  },
+  "BT": {
+    "primary": "table",
+    "secondary": "pruning",
+    "evidence": "After setup, _refresh rebuilds eight table entries per zone with a grade change. If ceiling is true, special translates only the prefix through the sixth winner and skips the suffix when those grades match proof.",
+    "reusable": "Given an ordered stream of grades, an upper bound and k, return the top k positions with earlier ties first. Stop at the kth grade equal to the bound. Otherwise rank the full stream.",
+    "condition": "The bound must hold for every grade and ties must favor earlier positions. If the sixth winner scores five blocks, a later six can displace it even when five is the highest grade seen so far.",
+    "access": "declared",
+    "test": "With open_0 at 95 and camera_0 at 94, seven copies of profile 1 select positions 0 through 5. Replacing only the last copy with profile 0 must return 6, 0, 1, 2, 3, 4."
+  },
+  "BU": {
+    "primary": "cache",
+    "secondary": "factor",
+    "evidence": "special shares one _Trips instance across frames. Exact hits skip both stages. On a miss, __missing__ reuses route geometry by station pair and section time prefixes by capped speed.",
+    "reusable": "Given fixed score and post functions and successive frames of integer requests, cache post(score(item)) by the full item for one call and return each frame's answers in request order, including duplicates.",
+    "condition": "Equal items must give the same observable result throughout the call, with no required side effects. A changing track limit outside the request would require invalidation or direct evaluation.",
+    "access": "opaque",
+    "test": "For a trip from 1 to 7 at 200 mm/s, three successive frames with closed section codes 0, 1, 0 must return 3, 9, 3 slots. Omitting the closure from the key would return 3 throughout."
+  },
+  "BV": {
+    "primary": "dependency",
+    "secondary": "pruning",
+    "evidence": "On a repeated list with edits, special indexes positions by series in groups. Run edits visit only the named series. Even a shared edit skips a series scan when _profile returns the same page capacity and sheets within bounds.",
+    "reusable": "A grouped update operator takes ordered items, a field-to-group map, a shared parameter per group and a value with a valid parameter interval per item. It returns all values in order, reusing groups within the intersection of their intervals.",
+    "condition": "The caller must identify every affected group and guarantee each interval preserves its value for the current layout. A press capacity change can alter form counts even at unchanged sheets per form, so the old intervals must be discarded.",
+    "access": "declared",
+    "test": "With 8 pages per sheet, zero setup and spoilage, and crossover 1000, runs of 249, 250 and 251 for books of 8, 16 and 16 pages give pack counts (1,1,1), (1,1,1) and (1,2,2)."
+  },
+  "BW": {
+    "primary": "dependency",
+    "secondary": "ranking",
+    "evidence": "In special, readers maps changed fields to lines and dirty combines overlapping edits. A lone stock edit refreshes one of 48 lines. For a fixed manifest, cutoff and last can also rule out a call to _winners.",
+    "reusable": "A stable top-k filter takes the previous last winner's score and position plus each changed key's old score, new score and earliest position. It reports whether the ordered winner positions are safe to reuse.",
+    "condition": "Positions must be unchanged and all changed final scores accounted for. Each present changed key must have its better score below the old cutoff or tie it strictly after the last winner. A demoted winner or reordered manifest requires reranking.",
+    "access": "opaque",
+    "test": "With bands (4,4,4,4,1,2,1,2), positions 4 and 6 share a code. Raising it to 2 changes the last two winners from (5,7) to (4,5). Lowering it back must restore (5,7)."
+  },
+  "BX": {
+    "primary": "table",
+    "secondary": "cache",
+    "evidence": "badge adds three capped values from tables built by _penalty and indexes badges, skipping squares and integer square roots even on a cache miss. cached also reuses the complete result for repeated colors.",
+    "reusable": "Given bounded channel extractors, a penalty function per channel, a cutoff and a final transform, tabulate each capped penalty and the transform of their sum. Return one final value per input in order, including duplicates.",
+    "condition": "The score must be a sum of independent nonnegative integer penalties and the transform must be constant at and above the cutoff. A negative correction could undo clipping, so that case needs the original calculation.",
+    "access": "formula",
+    "test": "RGB (163,147,154) scores 9999 and gives 1. RGB (164,140,144) scores 10000 and gives 0. RGB (255,0,0) clips all three terms and must return 0 at table index 30000."
+  },
+  "BY": {
+    "primary": "dependency",
+    "secondary": "table",
+    "evidence": "special combines the masks in owners for changed fields into dirty. It calls _forecast once per affected ride for all eight arrival times and gathers requested cards from board in order.",
+    "reusable": "A table accepts a field-to-row map, a row evaluator, replacements and requested cell IDs. It refreshes each affected row once and returns selected values in request order, including duplicates.",
+    "condition": "The map must cover every possible dependency, including reads skipped during closure. If a selector can redirect reads outside the map, the runtime can track actual reads on each evaluation instead.",
+    "access": "declared",
+    "test": "Ride 0 has queue 11, capacity 10, arrivals 7 and load 100. Cards 1 and 0 repeated four times give (5, 10) per pair. Closure gives (-1, -1). Raising load to 200 while closed and reopening at capacity 10 gives (10, 10)."
+  },
+  "BZ": {
+    "primary": "pruning",
+    "secondary": "factor",
+    "evidence": "special combines separate zone and lane maxima into latest. Once eight positions fill the heap, it skips any item at or above deadline_key before decoding its zone or lane.",
+    "reusable": "A stable top k selector takes ordered items, an exact score and a cheap upper bound on each final score. It returns the same ranked positions as full scoring, skipping later items whose bounds cannot beat the kth score.",
+    "condition": "The bound must cover the final score under current settings. A longer zone wait can invalidate a cached finish bound, requiring a fresh bound or exact scoring. Equality is safe to skip because earlier positions win ties.",
+    "access": "declared",
+    "test": "With the conveyor disabled and all lines at the maximum cart finish, eight lines at -30 seconds keep positions 0 through 7 against a ninth at -30. At -29 the ninth must lead, followed by 0 through 6."
+  },
+  "CA": {
+    "primary": "cache",
+    "secondary": "factor",
+    "evidence": "In special, lookup caches classify by full item, skipping all label work for the three unchanged lots after each ordinary edit. On a miss, geometry(item >> 8) can still reuse the shape while factors supplies the new shrinkage multiplier.",
+    "reusable": "A factored map takes pairs of keys, a pure function for each component and a pure combiner. It caches component values and complete pair results, returning one combined value per input position in order.",
+    "condition": "The caller must supply a split where each component depends only on its own key. If the multiplier also varies with rim width, caching it by shrinkage alone is unsafe. Whole-item caching still works for a pure calculation.",
+    "access": "formula",
+    "test": "For three cylinders with diameter and depth both 100 mm, shrinkage codes 0, 100, 0 must yield labels 600, 500, 600. Changing just the first code to 100 must give 500, 500, 600."
+  },
+  "CB": {
+    "primary": "incremental",
+    "secondary": "dependency",
+    "evidence": "For sparse edits, special marks a seat for a banner change only if its tile matches the old or new color. It resumes at the earliest mark and stops when raw totals agree strictly past the last mark.",
+    "reusable": "An editable prefix scan takes grouped rows, an initial state, a transition, a projection, edits and requested positions. It returns projected prefix states in request order, preserving duplicates.",
+    "condition": "The caller must supply a deterministic transition with complete state. An unchanged suffix can be reused once that state agrees. If only displayed points agree, replay from a complete checkpoint because token remainders or previous tiles can differ.",
+    "access": "formula",
+    "test": "With banners 3, 3 and tiles 1, 1, changing the first tile to 2 leaves the first token total at one but removes the next repeat bonus. The displayed scores change from (0, 1) to (0, 0)."
+  },
+  "CC": {
+    "primary": "incremental",
+    "secondary": "dependency",
+    "evidence": "_Manifest.refresh compares rounded times with that manifest's own previous snapshot. Its links map changed fields to positions, so a sparse edit can leave most stored tiers untouched.",
+    "reusable": "A bounded stable top-k cache accepts an ordered request tuple and field replacements. On a revisit it checks the fields each item read on that tuple's last visit, updates affected scores and returns winning positions in order.",
+    "condition": "Pure callbacks and exact snapshots of observed fields suffice. A reordered tuple needs a fresh ranking unless its own entry survives. Comparing rounded times instead of raw fields would require a separate proof.",
+    "access": "opaque",
+    "test": "Nine options tie in a positive band. Positions 0 through 7 use platform 0 and position 8 uses platform 1. Another manifest closes platform 0. Returning with no edits must yield positions 8, 0, 1, 2, 3, 4, 5, 6."
+  },
+  "CD": {
+    "primary": "table",
+    "secondary": "factor",
+    "evidence": "special builds totals once for 243 histories and uses 91 calls to post to construct lookup. Each packed pair then indexes one byte without recomputing either team's form.",
+    "reusable": "Given a finite code range, a pair packing stride, a component function and a projection, build a table that returns the projected difference of the two component values for each packed pair in input order.",
+    "condition": "The caller must supply the exact decomposition into a shared component function followed by subtraction and projection. A bonus for identical raw histories can distinguish equal margins and requires a fallback to scoring the whole pair.",
+    "access": "formula",
+    "test": "With stride 256, pairs (242, 0), (0, 242), (121, 2), (242, 0) must yield 10, 0, 5, 10. The third pair contains different histories worth 15 points each."
+  },
+  "CE": {
+    "primary": "factor",
+    "secondary": "table",
+    "evidence": "special separates 32 recipe capacities from full menu codes. It uses _pair to build 64 lower and 1024 upper entries including order size in the latter, then takes the smaller of two lookups per card.",
+    "reusable": "Given finite choice groups, per-choice yield functions, field edits, a nondecreasing conversion and requests with limits, return each converted minimum in order using two tables of partial minima.",
+    "condition": "The caller must supply independent yields whose minimum with the request limit determines the score. The conversion must preserve minima. If two selected layers draw on the same stock, joint demand needs a separate calculation.",
+    "access": "formula",
+    "test": "Two different two-tray requests share an oat base with five ready portions, 25 g oats and 4 g butter. With all other layers ample, both return one tray. Reducing butter to 3 g must drop both to zero."
+  },
+  "CF": {
+    "primary": "table",
+    "secondary": "factor",
+    "evidence": "_lookup translates 16 linked brightnesses for at most three offsets and repeats the resulting blocks in wall mask order. special translates the whole view with that 256-byte table, skipping per-tile scoring.",
+    "reusable": "Given a byte sequence, current fields and a grade function defined on all 256 codes, build a translation table and return one grade byte per position in input order. Refresh the table on field changes.",
+    "condition": "Every code must be safe to evaluate under current fields, even if absent from the view, and grades must fit in a byte. A sparse palette with undefined codes needs evaluation only on requested codes.",
+    "access": "declared",
+    "test": "With camera 3, ink 97 and offsets top 0, west -16 and north -32, codes 0, 128, 16 and 144 must yield grades 9, 10, 11 and 11. Rotating to camera 0 changes only the second grade to 9."
+  },
+  "CG": {
+    "primary": "table",
+    "secondary": "grouping",
+    "evidence": "special groups requests by the upper 32 bits. On a layout's second use, _compile copies at most four slices into a zeroed 256-byte table. Even a new party size can then skip room selection and wait-list arithmetic.",
+    "reusable": "A table builder takes capacities in preference order and per-option results indexed by spare capacity. It returns the result for the smallest sufficient option for each size from 1 to 255, breaking ties by order. Zero and unmet sizes get a default.",
+    "condition": "The supplied rule must select by least sufficient capacity with stable ties, and the winning option and spare capacity must determine the result. A preference that changes with demand can split a winning interval and requires direct evaluation.",
+    "access": "formula",
+    "test": "For capacities 16, 16, 32, 64, sizes 16, 17, 12, 13, 0, 65 must yield 1, 11, 5, 1, 0, 0. The second size triggers compilation and the later sizes revisit the tie and the four-seat boundary."
+  },
+  "CH": {
+    "primary": "table",
+    "secondary": "algebra",
+    "evidence": "_strip fills 500 quantities in runs by inverting the larger of two press capacities at each deadline. After repairs, special gathers quotes from values by ticket code without scoring each order.",
+    "reusable": "Given a quantity limit and eligible capacity lines with positive integer slopes and nonnegative debts, return the first positive deadline whose maximum capacity covers each quantity from one to the limit, or zero for no lines.",
+    "condition": "A caller must supply exact capacities of the form slope times deadline minus debt, with only the earliest deadline observable. Requests for exact finish seconds need the original calculation.",
+    "access": "formula",
+    "test": "With stock loaded, one press at 30 sheets per minute ready now and another at 60 ready after 180 seconds, quantities 150, 151, 420 and 421 should yield 1, 2, 2 and 3. Making both ready now should give 1, 1, 2 and 2."
+  },
+  "CI": {
+    "primary": "incremental",
+    "secondary": "ranking",
+    "evidence": "On a returning candidate tuple, special compares the saved and current heads for each group, updates bands only for affected members and skips _winners if all changed bands stay behind the old eighth place.",
+    "reusable": "Given a saved ordered top k and old and new final scores for changed positions, a library can retain the full order if every changed position ranks below the old kth entry both times. Otherwise it recomputes the top k.",
+    "condition": "The ordered candidates must match and every final score change since that list's last use must be known. Keep even losing scores current for later promotions. A fresh search during a rescan needs a new ranking.",
+    "access": "opaque",
+    "test": "Use item 16 followed by eight copies of item 1 with all revisions equal and available. Moving focus from root 1 to 0 lifts position 0 from band 19 to 20. The winners must change from positions 1 through 8 to 0 through 7."
+  },
+  "CJ": {
+    "primary": "table",
+    "secondary": "algebra",
+    "evidence": "In special, two lookups in prefix replace the rate-band scan in score. The 64 entries in rounding supply a bias and divisor that preserve both rounding steps in one integer division.",
+    "reusable": "Given a periodic integer rate vector, a maximum duration and a unit scale, compile a weighted interval mean that takes start, duration and quantity and returns the scaled integer after both half-up roundings.",
+    "condition": "The formula must distribute quantity uniformly over a fixed repeating schedule with half-up rounding at each stage. A holiday rate override breaks weekly repetition and requires date-specific pricing.",
+    "access": "formula",
+    "test": "Starting at slot 511, 33 Wh over two slots yields 4999.5 microcredits, then 5000, then 1 cent. Starting at slot 671, 125 Wh over two slots crosses the week boundary and yields 2 cents."
+  },
+  "CK": {
+    "primary": "table",
+    "secondary": "algebra",
+    "evidence": "special caps the number of usable quarter-hours at 12. A change in fitted selects one row from profiles for all 12 durations, and codes.translate(table) returns the answers in request order.",
+    "reusable": "Given a capacity in minutes per group, a block size and bounded requests, a library could tabulate each group's missing block counts and return them in order, including duplicates.",
+    "condition": "Each result must equal the excess of requested blocks over one shared whole-block capacity, clipped at zero. Duration-dependent setup can break this rule and require individual evaluation.",
+    "access": "formula",
+    "test": "With 89 usable minutes, requests for 6, 5 and 6 quarter-hours yield 1, 0 and 1. At 90 minutes all three yield zero."
+  },
+  "CL": {
+    "primary": "table",
+    "secondary": "ranking",
+    "evidence": "special updates visible by swatch and translates all tile IDs to tiers in one pass. If masking tiers below the previous eighth-place tier leaves the same ordered contenders, it skips _leaders.",
+    "reusable": "A stable top-k operation takes successive ordered final score vectors and fixed k. It returns the winning positions in descending score order, earlier positions first on ties, reusing the last tuple when all score changes stay below the old cutoff.",
+    "condition": "Equal lengths and exact scores suffice. At every position with a changed score, both scores must be strictly below the previous kth score for reuse. A new tie at the cutoff or a length change triggers fresh ranking.",
+    "access": "opaque",
+    "test": "With seven tier 9 tiles at positions 1 through 7 and tier 5 at position 8, raising position 0 from tier 3 to 4 keeps position 8 eighth. Raising it to 5 makes position 0 the eighth winner."
+  },
+  "CM": {
+    "primary": "table",
+    "secondary": "factor",
+    "evidence": "special builds lookup from a shared strip of 67 travel and handling subtotals crossed with shelf levels. Each frame uses itemgetter on 16384 final bytes, skipping score and post calls per ticket.",
+    "reusable": "Given a finite integer interval and pure score and post functions, tabulate their composition once and return a tuple of final values for each batch of keys in request order, including duplicates.",
+    "condition": "The caller must guarantee that both stages are defined and stable over the declared domain, including unseen keys. If unused codes can raise errors, evaluate only requested keys.",
+    "access": "declared",
+    "test": "Tickets 35, 19, 43, 35, 8195 and 16383 must yield 2, 1, 2, 2, 6 and 7 in order. This covers rounding, opposite shelf sides, a duplicate, reversed aisle distance and the last index."
+  },
+  "CN": {
+    "primary": "factor",
+    "secondary": "grouping",
+    "evidence": "_Preview.render calls _transform once per layer and preset pair, sharing field reads across pressures and skipping the entire group when its effective transform is unchanged.",
+    "reusable": "A grouped map accepts ordered samples, a split into context and argument, a context parameter function and an evaluator. It prepares parameters once per context and returns final values in input order with duplicates.",
+    "condition": "The caller must supply a decomposition in which the parameters and argument determine the final value. If pressure selects an extra field absent from the parameters, the runtime must evaluate that sample directly.",
+    "access": "formula",
+    "test": "For linear pressures 21, 63, 21 with floor 0, opacity 128 and other gains 255, setting a disabled mask to zero preserves (43, 128, 43). Enabling it must yield (0, 0, 0)."
+  },
+  "CO": {
+    "primary": "table",
+    "secondary": "dependency",
+    "evidence": "In special, requests.translate(cache) reads final bands from 256 bytes. A single live_0 change invalidates just keys 0 and 1, so all other cached keys skip _band.",
+    "reusable": "A table takes byte keys, a band function, field edits and declared affected key ranges. It refreshes missing entries on demand and returns one band per request position, preserving duplicates.",
+    "condition": "Bands must fit in 0 through 254 because 255 marks missing entries. Each field range must cover every possible dependent key. An unknown dependency requires clearing the table on edits.",
+    "access": "declared",
+    "test": "Two copies of key 0 precede seven of key 255 in band 1. With key 0 listed, base_0 at 2000 and share_0 at 100, changing live_0 from -1 to 0 must yield positions 2,3,4,5,6,7,8,0."
+  },
+  "CP": {
+    "primary": "table",
+    "secondary": "algebra",
+    "evidence": "special builds bias from 256 calls to _duration per job. Each item then uses its low byte to select an offset and one floor division by 3840 to combine minute extraction and slot rounding.",
+    "reusable": "A slot mapper takes packed integers, a positive radix, a delay function on remainders and a positive slot width. It tabulates offsets and returns the ceiling of (floor quotient plus delay) divided by width in input order.",
+    "condition": "The score must add a delay determined solely by the remainder to the floor quotient. If the arrival minute also changes the charging delay, the same low byte can require different offsets and the original calculation is needed.",
+    "access": "formula",
+    "test": "Order 255 takes 74 minutes. At return minutes -89 and -88 the exact slot IDs are -1 and 0. Truncating the packed division toward zero would miss the first slot."
+  },
+  "CQ": {
+    "primary": "table",
+    "secondary": "algebra",
+    "evidence": "In special, the crew and rounded start offset select a 32-entry slice of _ramp for each changed row. Applying translation to all ticket bytes skips per-proposal labor and slot rounding.",
+    "reusable": "Given a byte-valued map on a declared byte domain, field dependencies for each block of keys and field edits, a table refreshes affected blocks and returns the mapped tuple in request order, including duplicates.",
+    "condition": "All keys and results must fit in bytes, and each block needs a complete dependency set. If a station can switch to relief and its block omits relief_free, a relief edit requires fresh evaluation for that station.",
+    "access": "declared",
+    "test": "With frame_crew 1 and frame_kit 0, tickets (0, 1, 0) give (1, 2, 1) at frame_free 10 and (2, 2, 2) at 11. Only the first ticket code crosses a slot boundary."
+  },
+  "CR": {
+    "primary": "factor",
+    "secondary": "cache",
+    "evidence": "special fills grid with shifted slices of one arrival profile instead of summing eight waves per request. The winners cache skips sorting when the ordered tuple of rounded scores repeats.",
+    "reusable": "A shifted profile takes event times and amounts, shared weights by age, group delays, a final transform and requested group-time pairs. It returns the transformed weighted sums in request order.",
+    "condition": "Each group must use the same arrival formula after subtracting its delay. A checkpoint with a different arrival spread needs a separate profile.",
+    "access": "formula",
+    "test": "Two waves of three entries start at minute zero with all other waves empty. Moving one gate's delay from zero to two should move its first rounded count of one to minute two and leave other gates unchanged."
+  },
+  "CS": {
+    "primary": "table",
+    "secondary": "algebra",
+    "evidence": "In special, first and span determine five constant byte runs per profile. The resulting 32768 entries let itemgetter gather final counts without calling score or post for each reading.",
+    "reusable": "A lookup builder takes a bounded integer domain and exact output thresholds and values for each profile. It expands the intervals once and returns final values for each batch in request order, including duplicates.",
+    "condition": "The formula must establish every interval of constant output, including the first integer on each side of a rounding boundary. If a tray's tare changes, its old thresholds require rebuilding or direct evaluation.",
+    "access": "formula",
+    "test": "For the 55 gram profile, readings 4205, 4206, 4535, 4536 and 4205 must give 4, 3, 3, 2 and 4. This checks odd unit rounding, the profile offset and duplicate positions."
+  },
+  "CT": {
+    "primary": "cache",
+    "secondary": "dependency",
+    "evidence": "special serves repeated route keys directly from cache. For changes confined to open queues, users maps each changed stop to the cached keys and base times needed to refresh their displays without rescanning routes.",
+    "reusable": "A cache takes ordered keys, a selector returning a base and optional field per key, field updates, an availability predicate and a finalizer. It applies the finalizer to the base plus the selected value or zero, returning results in order with duplicates.",
+    "condition": "The base must stay fixed and the selection must depend on waits only through availability. A closure or reopening requires reselection. Choosing the shortest queue would invalidate this shortcut even when all stops remain open.",
+    "access": "formula",
+    "test": "Two copies of a trip from 22 over four 60-second legs at 100 percent with minimum 180, pause 120 and wait_1 zero must both display 10, then 15, then 10 minutes as wait_0 changes from 240 to 241 to -1."
+  },
+  "CU": {
+    "primary": "ranking",
+    "secondary": "representation",
+    "evidence": "Once winners holds eight entries, special sets minimum from the lowest winning band. Later items below minimum skip both bin lookups. The guards mask tests three packed limits after one subtraction.",
+    "reusable": "A stable top-k operation takes items in position order, a final scorer and an upper bound per item. It returns ranked positions, skipping scoring when a full heap's cutoff meets or exceeds the bound.",
+    "condition": "The bound must cover the final score under every allowed field change. If a new bonus can raise the score above the rounded parcel volume, the runtime must use a revised bound or score the item.",
+    "access": "declared",
+    "test": "With nine fitting parcels of 8000 cubic centimetres each, positions 0 through 7 win. Increasing only the last volume to 8001 makes position 8 first, followed by 0 through 6."
+  }
+}
