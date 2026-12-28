@@ -33,6 +33,8 @@ later = jobs.restore(saved, revision="warehouse-v1", group=band)
 assert later(report) == expected
 ~~~
 
+Run `python3 -m speedups plan` for a complete [command-line example](command-line.md) with separate training and test reports. The [99-application check](../benchmarks/accelerator/STREAMS.md) verifies whole jobs and restored plans against an independent evaluator.
+
 ## Jobs and methods
 
 Start from a [map or watch program](accelerator.md), including any `then` stages, optional `top(k)` and optional [JSON output](accelerated-output.md). Call `program.streams(*, integers=False, size=None)` after committing any common updates. It captures the current fields and calculation. Later calls on the source, including resets, do not affect the plan.

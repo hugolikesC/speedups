@@ -23,6 +23,8 @@ All twelve studies below used synthetic inputs on one shared arm64 Mac with ordi
 
 The [review of 99 specialists](transfer/README.md) describes which ideas require extra facts about the problem. For example, a complete lookup table requires a guarantee that the function works for every key it will precompute. The review is a classification of code, separate from the timed experiments.
 
+The [99-application stream check](STREAMS.md) compares the built-in planner against independent answers for 198 jobs plus 66 UTF-8 JSON outputs. It covers the current package or a supplied wheel. It makes no performance claim.
+
 ## Read the numbers
 
 A time ratio above one means the candidate finished sooner. For example, 2× means half as much elapsed time. Totals above divide sums of paired job medians. A geometric mean gives each job equal weight. A count of wins answers a different question again. A single slow job can dominate the total even if most jobs win.
