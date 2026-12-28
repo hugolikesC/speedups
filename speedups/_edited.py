@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 from collections import OrderedDict
+from functools import reduce
+from itertools import chain
+from operator import add, indexOf, is_
 from typing import NamedTuple
 
 from .accelerator import _stamp
@@ -11,7 +14,7 @@ __all__ = ("Edited", "EditStats")
 _BLOCK = 32
 _MIN = _BLOCK // 2
 _PENDING = object()
-_EMPTY = ((), (), ())
+_EMPTY = ((), ())
 
 
 class EditStats(NamedTuple):
@@ -30,18 +33,131 @@ class EditStats(NamedTuple):
     strategy: str = "empty"
 
 
+def _check(value):
+    """Validate without building a nested key or invoking unknown methods."""
+    kind = type(value)
+    if kind is int or kind is str or kind is bytes or value is None:
+        return
+    if kind is tuple:
+        for item in value:
+            if type(item) is not int:
+                _check(item)
+    elif kind is not float and kind is not bool and kind is not complex:
+        raise TypeError("expected plain immutable values")
+
+
+def _same(a, b):
+    # At least one operand is already valid. Equal implies both are valid.
+    if a is b:
+        return True
+    kind = type(a)
+    if kind is not type(b):
+        return False
+    if kind is tuple:
+        if len(a) != len(b):
+            return False
+        for x, y in zip(a, b):
+            if x is not y and not _same(x, y):
+                return False
+        return True
+    if kind is float or kind is complex:
+        return _stamp(a) == _stamp(b)
+    return a == b
+
+
+def _edge_match(a, b, limit, back=False):
+    # Let CPython's iterator loop compare reused objects before testing values.
+    pairs = map(is_, reversed(a), reversed(b)) if back else map(is_, a, b)
+    try:
+        i = indexOf(pairs, False)
+    except ValueError:
+        return limit
+    while i < limit:
+        k = -1 - i if back else i
+        if not _same(a[k], b[k]):
+            break
+        i += 1
+    return min(i, limit)
+
+
+class _Plain:
+    """Python implementations of the optional extension's checked operations."""
+
+    check = staticmethod(_check)
+    same = staticmethod(_same)
+
+    @staticmethod
+    def edges(a, b):
+        limit = min(len(a), len(b))
+        head = _edge_match(a, b, limit)
+        tail = _edge_match(a, b, limit - head, True) if head < limit else 0
+        return head, tail
+
+    @staticmethod
+    def retain(a, b, values, missing):
+        if all(map(is_, a, b)):
+            return True
+        if values is None:
+            return True if _same(a, b) else None
+        result = []
+        changed = kept = False
+        for x, y, value in zip(a, b, values):
+            if x is y or (x == y if type(x) is int and type(y) is int else _same(x, y)):
+                result.append(value)
+                kept = True
+            else:
+                result.append(missing)
+                changed = True
+        if not changed:
+            return True
+        return tuple(result) if kept else None
+
+    @staticmethod
+    def cached(items, pending, committed):
+        # These are the only keys where a raw value is its own exact stamp.
+        for item in items:
+            if type(item) is not int and type(item) is not str and item is not None:
+                return None
+        try:
+            return tuple(map((pending or committed).__getitem__, items))
+        except KeyError:
+            return None
+
+    @staticmethod
+    def project(fn, items):
+        # A plain map(fn, items) would swallow a callback's StopIteration.
+        result = []
+        for item in items:
+            value = fn(item)
+            if type(value) is not int:
+                _check(value)
+            result.append(value)
+        return tuple(result)
+
+    @staticmethod
+    def fold(merge, values):
+        it = iter(values)
+        result = next(it)
+        for value in it:
+            result = merge(result, value)
+            if type(result) is not int:
+                _check(result)
+        return result
+
+
 class _Block:
-    __slots__ = ("items", "keys", "values", "size", "answer", "prior")
+    __slots__ = ("items", "values", "size", "answer", "prior")
     height = 1
 
-    def __init__(self, items, keys, values, prior=None):
-        self.items, self.keys, self.values = items, keys, values
+    def __init__(self, items, values=None, prior=None):
+        self.items, self.values = items, values
         self.size = len(items)
         self.answer = _PENDING
         self.prior = prior
 
     def part(self, a, b):
-        return self.items[a:b], self.keys[a:b], self.values[a:b]
+        return (self.items[a:b],
+                (_PENDING,) * (b - a) if self.values is None else self.values[a:b])
 
 
 class _Pair:
@@ -55,14 +171,13 @@ class _Pair:
         self.prior = prior
 
 
-def _build(items, keys, values, a, b):
+def _build(items, values, a, b):
     if a == b:
         return None
     if b - a <= _BLOCK:
-        entries = (_PENDING,) * (b - a) if values is None else values[a:b]
-        return _Block(items[a:b], keys[a:b], entries)
+        return _Block(items[a:b], None if values is None else values[a:b])
     mid = (a + b) // 2
-    return _Pair(_build(items, keys, values, a, mid), _build(items, keys, values, mid, b))
+    return _Pair(_build(items, values, a, mid), _build(items, values, mid, b))
 
 
 def _balance(a, b):
@@ -125,131 +240,182 @@ def _cut(node, a, b):
     return pre, x, y, post
 
 
-def _overwrite(node, at, items, keys, off, size):
-    """Keep the topology and old summaries when lengths agree."""
+def _overwrite(node, at, items, off, size, ops):
+    """Patch an equal-length range and keep the order and shape of the tree."""
     prior = node.prior if node.answer is _PENDING else node
     if node.height == 1:
-        end = at + size
-        new = keys[off:off + size]
-        prev = node.keys[at:end]
-        if new == prev:
-            return node
-        values = tuple(v if x == y else _PENDING
-                       for x, y, v in zip(prev, new, node.values[at:end]))
-        return _Block(node.items[:at] + items[off:off + size] + node.items[end:],
-                      node.keys[:at] + new + node.keys[end:],
-                      node.values[:at] + values + node.values[end:], prior)
+        new = items[off:off + size]
+        if size != node.size:
+            new = node.items[:at] + new + node.items[at + size:]
+        base = prior if prior is not None else node
+        values = ops.retain(base.items, new, base.values, _PENDING)
+        if values is True:
+            return base
+        return _Block(new, values, prior)
     left, right = node.left, node.right
     first = max(0, min(size, left.size - at))
     if first:
-        left = _overwrite(left, at, items, keys, off, first)
+        left = _overwrite(left, at, items, off, first, ops)
     if size > first:
-        right = _overwrite(right, max(0, at - left.size), items, keys, off + first, size - first)
+        right = _overwrite(right, max(0, at - left.size), items, off + first, size - first, ops)
     if left is node.left and right is node.right:
         return node
     return _Pair(left, right, prior)
 
 
-def _change(node, a, b, items, keys):
+def _change(node, a, b, items, ops):
     if b - a == len(items):
-        return _overwrite(node, a, items, keys, 0, len(items)) if items else node
+        return _overwrite(node, a, items, 0, len(items), ops) if items else node
     if node is None or (a == 0 and b == node.size):
-        return _build(items, keys, None, 0, len(items))
+        return _build(items, None, 0, len(items))
     if node.size < _MIN:
         left, right = None, None
         x, y = node.part(0, a), node.part(b, node.size)
     else:
         left, x, y, right = _cut(node, a, b)
-    middle = (x[0] + items + y[0], x[1] + keys + y[1], x[2] + (_PENDING,) * len(items) + y[2])
-    # Keep every block at least half full except a sole small root.
-    if 0 < len(middle[0]) < _MIN:
-        if left:
-            left, edge = _edge(left, True)
-            middle = tuple(u + v for u, v in zip(edge, middle))
-        elif right:
-            right, edge = _edge(right, False)
-            middle = tuple(u + v for u, v in zip(middle, edge))
-    mid = _build(*middle, 0, len(middle[0]))
+    if len(items) >= 2 * _BLOCK:
+        # Only the two boundaries mix old values with pending ones. Leave the
+        # wide interior entirely fresh for bulk construction and projection.
+        i, j = 0, len(items)
+        if x[0]:
+            i = max(0, _MIN - len(x[0]))
+            left = _join(left, _Block(x[0] + items[:i], x[1] + (_PENDING,) * i))
+        if y[0]:
+            m = max(0, _MIN - len(y[0]))
+            j -= m
+            right = _join(_Block(items[j:] + y[0], (_PENDING,) * m + y[1]), right)
+        mid = _build(items, None, i, j)
+    else:
+        middle = x[0] + items + y[0], x[1] + (_PENDING,) * len(items) + y[1]
+        if 0 < len(middle[0]) < _MIN:
+            if left:
+                left, edge = _edge(left, True)
+                middle = tuple(u + v for u, v in zip(edge, middle))
+            elif right:
+                right, edge = _edge(right, False)
+                middle = tuple(u + v for u, v in zip(middle, edge))
+        mid = _build(*middle, 0, len(middle[0]))
     return _join(_join(left, mid), right)
 
 
-def _blocks(root, back=False):
+def _blocks(root):
     stack = [root] if root else []
     while stack:
         node = stack.pop()
         if node.height == 1:
             yield node
-        elif back:
-            stack.extend((node.left, node.right))
         else:
             stack.extend((node.right, node.left))
 
 
-def _common(root, keys, limit, back=False):
-    """Maximal matching edge with no overlap between the two ends."""
-    seen = 0
-    for block in _blocks(root, back):
-        n = min(block.size, limit - seen)
-        if not n:
+def _sparse(old, new, lo, hi):
+    """Split a few distant replacements without visiting every item in Python."""
+    flags = map(is_, old[lo:hi], new[lo:hi])
+    first = last = None
+    result = []
+    pos = lo
+    for _ in range(33):
+        try:
+            pos += indexOf(flags, False)
+        except ValueError:
+            if result:
+                result.append((first, last + 1, new[first:last + 1]))
+                return result
+            return None
+        if first is None:
+            first = pos
+        elif pos - last > _BLOCK:
+            result.append((first, last + 1, new[first:last + 1]))
+            first = pos
+        last = pos
+        pos += 1
+    return None
+
+
+def _shift(old, new, lo, end, stop, ops):
+    """Look for a long shared prefix-to-suffix or suffix-to-prefix window."""
+    # Short probes only propose alignments. Require exact equality of the
+    # entire retained region. Limit both probe count and failed full checks.
+    limit = min(end, stop) - lo
+    same = ops.same
+    attempts = 4
+    for trim in range(1, min(256, limit // 4) + 1):
+        n = limit - trim
+        a, b, mid = end - n, stop - n, n // 2
+        if (same(old[a], new[lo]) and same(old[end - 1], new[lo + n - 1])
+                and same(old[a + mid], new[lo + mid])
+                and same(old[a:a + 16], new[lo:lo + 16])):
+            if same(old[a:end], new[lo:lo + n]):
+                return ((lo, a, ()), (lo + n, lo + n, new[lo + n:stop]))
+            attempts -= 1
+        if (attempts and same(old[lo], new[b]) and same(old[lo + n - 1], new[stop - 1])
+                and same(old[lo + mid], new[b + mid])
+                and same(old[lo:lo + 16], new[b:b + 16])):
+            if same(old[lo:lo + n], new[b:stop]):
+                return ((lo + n, end, ()), (lo, lo, new[lo:b]))
+            attempts -= 1
+        if attempts <= 0:
             break
-        if back:
-            old = block.keys[-n:]
-            new = keys[len(keys) - seen - n:len(keys) - seen]
-        else:
-            old = block.keys[:n]
-            new = keys[seen:seen + n]
-        if old == new:
-            seen += n
-            continue
-        for i in (reversed(range(n)) if back else range(n)):
-            if old[i] != new[i]:
-                return seen
-            seen += 1
-    return seen
+    return None
 
 
-def _snapshot(root, items, keys):
-    n = len(items)
-    if not root:
-        return _build(items, keys, None, 0, n), n
-    limit = min(root.size, n)
-    a = _common(root, keys, limit)
-    tail = _common(root, keys, limit - a, True)
-    return _change(root, a, root.size - tail, items[a:n - tail], keys[a:n - tail]), n - a - tail
+def _discover(old, new, ops):
+    if old is new:
+        return ()
+    lo, tail = ops.edges(old, new)
+    end, stop = len(old) - tail, len(new) - tail
+    if lo == end == stop:
+        return ()
+    if min(end, stop) - lo >= 4 * _BLOCK:
+        if end == stop:
+            edits = _sparse(old, new, lo, stop)
+            if edits:
+                return edits
+        edits = _shift(old, new, lo, end, stop, ops)
+        if edits:
+            return edits
+    return ((lo, end, new[lo:stop]),)
 
 
-def _same(a, b):
-    return a is b or _stamp(a) == _stamp(b)
+def _flatten(root):
+    return tuple(chain.from_iterable(block.items for block in _blocks(root)))
 
 
 def _fold(project, merge, identity, items):
-    """Reference fold. A callback's StopIteration must propagate to the caller."""
+    """Independent left fold with a check after every callback."""
     if not items:
         return identity
     it = iter(items)
     result = project(next(it))
-    _stamp(result)
+    _check(result)
     for item in it:
         value = project(item)
-        _stamp(value)
+        _check(value)
         result = merge(result, value)
-        _stamp(result)
+        _check(result)
     return result
 
 
 class _Work:
     """One transaction. Only newly allocated nodes can have pending answers."""
-    __slots__ = ("source", "capacity", "pending", "probe", "calls", "hits", "merges")
+    __slots__ = ("source", "capacity", "pending", "probe", "calls", "hits", "merges",
+                 "ops", "closed")
 
     def __init__(self, source, touched):
         self.source = source
+        self.ops = source._ops
         self.capacity = source._capacity
         self.pending = OrderedDict()
         self.probe = source._strategy == "auto" and touched > self.capacity
         self.calls = self.hits = self.merges = 0
+        fn = source._merge
+        # These exact built-ins are closed over the allowed plain values
+        # whenever they succeed. Never special-case wrappers or overloads.
+        self.closed = fn is add or fn is min or fn is max
 
-    def project(self, item, key):
+    def _one(self, item):
         if self.capacity:
+            key = item if type(item) is int or type(item) is str or item is None else _stamp(item)
             value = self.pending.get(key, _PENDING)
             if value is _PENDING:
                 value = self.source._cache.get(key, _PENDING)
@@ -258,10 +424,9 @@ class _Work:
                 return value
         self.calls += 1
         value = self.source._project(item)
-        _stamp(value)
+        self.ops.check(value)
         if self.capacity:
             if self.probe and self.calls == 32 and not self.hits:
-                # A long run of distinct misses need not evict useful rows.
                 self.capacity = 0
                 self.pending.clear()
             else:
@@ -270,11 +435,31 @@ class _Work:
                 self.pending[key] = value
         return value
 
-    def merge(self, a, b):
-        self.merges += 1
-        result = self.source._merge(a, b)
-        _stamp(result)
-        return result
+    def _fill(self, items, values):
+        if values is None:
+            if not self.capacity:
+                self.calls += len(items)
+                return self.ops.project(self.source._project, items)
+            if (self.ops is not _Plain and (self.hits or not self.probe)
+                    and len(self.pending) + len(items) <= self.capacity):
+                # The block fits even if every item misses. No eviction or
+                # adaptive decision can be due before the block finishes.
+                ready, misses = self.ops.memo(self.source._project, items, self.pending,
+                                              self.source._cache, _stamp)
+                self.calls += misses
+                self.hits += len(items) - misses
+                return ready
+            if self.hits:
+                ready = self.ops.cached(items, self.pending, self.source._cache)
+                if ready is not None:
+                    self.hits += len(items)
+                    return ready
+            return tuple([self._one(item) for item in items])
+        out = list(values)
+        for i, value in enumerate(out):
+            if value is _PENDING:
+                out[i] = self._one(items[i])
+        return tuple(out)
 
     def finish(self, node):
         if node is None:
@@ -283,42 +468,43 @@ class _Work:
             return node.answer
         prior = node.prior
         if node.height == 1:
-            values = list(node.values)
-            for i, value in enumerate(values):
-                if value is _PENDING:
-                    if prior and node.keys[i] == prior.keys[i]:
-                        values[i] = prior.values[i]
-                    else:
-                        values[i] = self.project(node.items[i], node.keys[i])
-            node.values = tuple(values)
-            if prior and all(_same(x, y) for x, y in zip(values, prior.values)):
+            values = node.values = self._fill(node.items, node.values)
+            if prior and self.ops.same(values, prior.values):
                 result = prior.answer
             else:
-                result = values[0]
-                for value in values[1:]:
-                    result = self.merge(result, value)
+                self.merges += len(values) - 1
+                merge = self.source._merge
+                result = reduce(merge, values) if self.closed else self.ops.fold(merge, values)
         else:
             a, b = self.finish(node.left), self.finish(node.right)
             if prior and a is prior.left.answer and b is prior.right.answer:
                 result = prior.answer
             else:
-                result = self.merge(a, b)
-        if prior and _same(result, prior.answer):
+                self.merges += 1
+                result = self.source._merge(a, b)
+                if not self.closed:
+                    self.ops.check(result)
+        if prior and result is not prior.answer and self.ops.same(result, prior.answer):
             result = prior.answer
         node.answer, node.prior = result, None
         return result
+
+    def publish(self):
+        cache = self.source._cache
+        if self.pending:
+            if not cache or len(self.pending) == self.capacity:
+                self.source._cache = cache = self.pending
+            else:
+                for _ in range(len(cache) + len(self.pending) - self.capacity):
+                    cache.popitem(last=False)
+                cache.update(self.pending)
+        return len(cache)
 
 
 class _Version(NamedTuple):
     root: _Block | _Pair | None
     items: tuple | None
     answer: object
-
-
-def _keys(items):
-    if type(items) is not tuple:
-        raise TypeError("items must be a plain tuple")
-    return tuple(map(_stamp, items))
 
 
 class Edited:
@@ -331,12 +517,14 @@ class Edited:
     """
 
     __slots__ = ("_project", "_merge", "_identity", "_strategy", "_verify",
-                 "_cache", "_capacity", "_current", "_busy", "__weakref__")
+                 "_cache", "_capacity", "_ops", "_current", "_busy", "__weakref__")
 
-    def __init__(self, project, merge, identity, *, strategy="auto", verify=False, capacity=4096):
+    def __init__(self, project, merge, identity, *, strategy="auto", verify=False, capacity=4096,
+                 native=None):
         if not callable(project) or not callable(merge):
             raise TypeError("project and merge must be callable")
-        _stamp(identity)
+        self._ops = _Plain if native is None else native
+        self._ops.check(identity)
         if type(strategy) is not str or type(verify) is not bool or type(capacity) is not int:
             raise TypeError("expected a str strategy, bool verify and int capacity")
         if strategy not in ("auto", "direct", "reuse") or capacity < 0:
@@ -346,6 +534,11 @@ class Edited:
         self._current = None, EditStats()
         self._cache = OrderedDict()
         self._busy = False
+
+    @property
+    def backend(self):
+        """Which implementation checks and reduces the individual blocks."""
+        return "python" if self._ops is _Plain else "native"
 
     @property
     def stats(self) -> EditStats:
@@ -394,14 +587,13 @@ class Edited:
         old, stats = self._current
         direct = self._strategy == "direct"
         root = old.root if old else None
+        ops = self._ops
         touched = 0
         if items is None:
             if old is None:
                 raise RuntimeError("apply an initial sequence before editing")
             if direct or self._verify:
                 items = old.items
-                if items is None:
-                    items = tuple(x for block in _blocks(root) for x in block.items)
             n = stats.length
             for edit in edits:
                 if type(edit) is not tuple:
@@ -413,19 +605,28 @@ class Edited:
                     raise TypeError("offsets must be plain integers")
                 if not 0 <= a <= b <= n:
                     raise ValueError("invalid item interval")
-                keys = _keys(data)
+                if type(data) is not tuple:
+                    raise TypeError("replacement must be a plain tuple")
+                ops.check(data)
                 if items is not None:
                     items = items[:a] + data + items[b:]
                 if not direct:
-                    root = _change(root, a, b, data, keys)
+                    root = _change(root, a, b, data, ops)
                 n += len(data) - (b - a)
                 touched += len(data)
         else:
             n = len(items)
-            if direct or not old or items is not old.items:
-                keys = _keys(items)
+            if direct or not old:
+                ops.check(items)
                 if not direct:
-                    root, touched = _snapshot(root, items, keys)
+                    root = _build(items, None, 0, n)
+                    touched = n
+            else:
+                prior = old.items if old.items is not None else _flatten(root)
+                for a, b, data in _discover(prior, items, ops):
+                    ops.check(data)
+                    root = _change(root, a, b, data, ops)
+                    touched += len(data)
 
         work = _Work(self, touched)
         if direct:
@@ -441,25 +642,21 @@ class Edited:
             route = "build" if work.calls + work.hits == n else "patch"
 
         if self._verify:
-            if not direct and (tuple(k for block in _blocks(root) for k in block.keys)
-                               != _keys(items)):
+            if not direct and _stamp(_flatten(root)) != _stamp(items):
                 raise AssertionError("incorrect sequence after edits")
             check = _fold(self._project, self._merge, self._identity, items)
-            if not (_same(check, answer) and _same(self._merge(self._identity, check), check)
-                    and _same(self._merge(check, self._identity), check)):
+            expected = _stamp(check)
+            if not (expected == _stamp(answer) == _stamp(self._merge(self._identity, check))
+                    == _stamp(self._merge(check, self._identity))):
                 raise AssertionError("check associativity, identity and purity")
 
         # Publish only after every validation, projection, merge and check.
-        cache = self._cache
-        for key, value in work.pending.items():
-            if len(cache) >= self._capacity:
-                cache.popitem(last=False)
-            cache[key] = value
+        entries = work.publish()
         report = EditStats(
             stats.calls + 1, stats.edits + len(edits), stats.direct_items + n,
             stats.projected + work.calls, stats.hits + work.hits,
             stats.reused + n - work.calls - work.hits, stats.merges + work.merges,
-            stats.verified_items + (n if self._verify else 0), len(cache), n, route,
+            stats.verified_items + (n if self._verify else 0), entries, n, route,
         )
         self._current = _Version(root, items, answer), report
         return answer

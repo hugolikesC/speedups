@@ -14,11 +14,12 @@ class NativePaths(NamedTuple):
     query_path: Path
     row_path: Path
     object_path: Path
+    edit_path: Path
 
 
 def build_all(directory):
-    """Compile six components into separate folders without replacing any files."""
-    from . import fastdiff, fasttop, fastprogram, fastqueries, fastrows, fastobjects
+    """Compile seven components into separate folders without replacing any files."""
+    from . import fastdiff, fasttop, fastprogram, fastqueries, fastrows, fastobjects, fastedits
 
     root = Path(directory).resolve()
     root.mkdir(parents=True, exist_ok=True)
@@ -26,7 +27,8 @@ def build_all(directory):
         raise ValueError("choose an empty output directory")
     return NativePaths(fastdiff.build(root / "diff"), fasttop.build(root / "top"),
                        fastprogram.build(root / "program"), fastqueries.build(root / "queries"),
-                       fastrows.build(root / "rows"), fastobjects.build(root / "objects"))
+                       fastrows.build(root / "rows"), fastobjects.build(root / "objects"),
+                       fastedits.build(root / "edits"))
 
 
 class Bindings(NamedTuple):
@@ -37,11 +39,12 @@ class Bindings(NamedTuple):
     queries: object = None
     rows: object = None
     objects: object = None
+    edits: object = None
 
 
-def load(diff_path, top_path, program_path, query_path, row_path, object_path):
+def load(diff_path, top_path, program_path, query_path, row_path, object_path, edit_path):
     """Resolve only explicitly supplied paths. No import path searches for binaries."""
-    bounds = top = words = program = queries = rows = objects = None
+    bounds = top = words = program = queries = rows = objects = edits = None
     if diff_path is not None:
         from .fastdiff import load as load_diff
         bounds = load_diff(diff_path).bounds
@@ -64,4 +67,7 @@ def load(diff_path, top_path, program_path, query_path, row_path, object_path):
     if object_path is not None:
         from .fastobjects import load as load_objects
         objects = load_objects(object_path)
-    return Bindings(bounds, top, words, program, queries, rows, objects)
+    if edit_path is not None:
+        from .fastedits import load as load_edits
+        edits = load_edits(edit_path)
+    return Bindings(bounds, top, words, program, queries, rows, objects, edits)

@@ -65,7 +65,7 @@ def verify_archive(wheel, root):
 
     src = root / "speedups"
     paths = [*src.rglob("*.py"), src / "pair.c"]
-    for source in ("rows.c", "queries.c", "objects.c", "top.c", "diff.c", "fused.c"):
+    for source in ("rows.c", "queries.c", "objects.c", "top.c", "diff.c", "fused.c", "editops.c"):
         if (src / source).is_file():
             paths.append(src / source)
     wanted = {p.relative_to(root).as_posix(): p for p in paths}
@@ -122,7 +122,7 @@ def smoke(wheel, version, native):
         bundled = resources.files("speedups")
         source = bundled.joinpath("pair.c").read_bytes()
         require(source == archive.read("speedups/pair.c"), "wrong pair.c resource")
-        for name in ("top.c", "diff.c", "fused.c"):
+        for name in ("top.c", "diff.c", "fused.c", "editops.c"):
             require(bundled.joinpath(name).read_bytes() == archive.read("speedups/" + name),
                     f"wrong {name} resource")
         fast = "speedups/fastrows.py" in archive.namelist()
@@ -243,6 +243,9 @@ def smoke(wheel, version, native):
         stream = fastwords.load(diff_path, top_path).from_first(b"one two one", 2)
         require(stream.apply(b"two two one") == (1, 0), "native word ranking")
         engine = Accelerator.from_native(*paths, verify=True, strategy="reuse")
+        total = engine.edits(abs, lambda a, b: a + b, 0)
+        require(total.backend == "native" and total.apply((2, -4)) == 6
+                and total.edit(1, 2, (-7,)) == 9, "native ordered reductions")
         seats = engine.integers(lambda x, r: r("factor") * x, abs, {"factor": -2}, 2)
         require(seats.backend == "native" and seats((3, -1, 2)) == (0, 2) and
                 seats((3, -1, 2), {"factor": 0}) == (0, 1), "native integer pipeline")

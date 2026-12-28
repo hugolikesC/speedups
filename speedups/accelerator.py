@@ -511,7 +511,7 @@ class Accelerator:
     def verify(self):
         return self._verify
 
-    def tune(self, reference, alternatives, samples, *, group=None, rounds=4,
+    def tune(self, reference, alternatives, samples, *, group=None, rounds=None,
              min_gain=10, max_loss=20):
         """Time equivalent whole jobs and keep the reference when gains are weak."""
         from ._tune import Tuned
@@ -545,12 +545,12 @@ class Accelerator:
 
     @classmethod
     def from_native(cls, diff_path=None, top_path=None, program_path=None,
-                    query_path=None, row_path=None, object_path=None, **settings):
+                    query_path=None, row_path=None, object_path=None, edit_path=None, **settings):
         """Load trusted files for the current interpreter, keeping portable fallbacks."""
         from ._extensions import load
         instance = cls(**settings)
         instance._native = load(diff_path, top_path, program_path, query_path,
-                                row_path, object_path)
+                                row_path, object_path, edit_path)
         return instance
 
     def bounds(self, old, new, *window):
@@ -604,8 +604,9 @@ class Accelerator:
     def edits(self, project, merge, identity):
         """Maintain an ordered reduction across snapshots and explicit splices."""
         from ._edited import Edited
+        native = self._native.edits if self._native else None
         return Edited(project, merge, identity, strategy=self.strategy,
-                      capacity=self.capacity, verify=self.verify)
+                      capacity=self.capacity, verify=self.verify, native=native)
 
     def documents(self, scan, merge):
         """Reduce edited byte snapshots with an associative summary function."""

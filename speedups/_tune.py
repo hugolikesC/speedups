@@ -63,9 +63,20 @@ def _benchmark(sample, index, methods, rounds, clock):
             active.append(name)
         del result
     n = len(active)
+    if rounds is None:
+        # A complete Williams design balances positions and neighboring
+        # methods. An odd width also needs the reversed square.
+        cycle = n if n % 2 == 0 else 2 * n
+        rounds = ((4 + cycle - 1) // cycle) * cycle
+    first = [0]
+    for i in range(1, n):
+        first.append((i + 1) // 2 if i % 2 else -(i // 2))
     for order in range(rounds):
         offset = (index + order) % n
-        for name in active[offset:] + active[:offset]:
+        reverse = n % 2 and (order // n) % 2
+        slots = reversed(first) if reverse else first
+        for pos in slots:
+            name = active[(pos + offset) % n]
             function = methods[name]
             start = clock()
             result = function(sample)
@@ -80,7 +91,7 @@ def _benchmark(sample, index, methods, rounds, clock):
 
 
 class Tuned:
-    """A fixed dispatch rule, costs and decisions. No example inputs are saved."""
+    """Fixed dispatch rules, group labels, timing samples and selected functions."""
 
     __slots__ = ("_group", "_chosen", "_reference", "_verify", "_timings",
                  "_decisions", "_elapsed")
@@ -95,10 +106,11 @@ class Tuned:
             raise TypeError("alternatives must be a plain dictionary")
         if not alternatives:
             raise ValueError("supply at least one alternative")
-        for number in (rounds, min_gain, max_loss):
-            if type(number) is not int:
-                raise TypeError("rounds and percentages must be plain integers")
-        if rounds < 1 or not 0 <= min_gain <= 100 or max_loss < 0:
+        if rounds is not None and type(rounds) is not int:
+            raise TypeError("rounds must be a plain integer or None")
+        if type(min_gain) is not int or type(max_loss) is not int:
+            raise TypeError("percentages must be plain integers")
+        if (rounds is not None and rounds < 1) or not 0 <= min_gain <= 100 or max_loss < 0:
             raise ValueError("invalid rounds or percentage guard")
         methods = {"reference": reference}
         for name, function in alternatives.items():
@@ -114,9 +126,10 @@ class Tuned:
             label = None if group is None else group(sample)
             key = _stamp(label)
             row = _benchmark(sample, index, methods, rounds, clock)
-            grouped.setdefault(key, (label, []))[1].append(row)
+            canonical, members = grouped.setdefault(key, (label, []))
+            members.append(row)
             for name, ns in row.items():
-                timings.append(Timing(index, label, name, tuple(ns)))
+                timings.append(Timing(index, canonical, name, tuple(ns)))
         if not grouped:
             raise ValueError("at least one calibration sample is required")
         self._chosen = {}

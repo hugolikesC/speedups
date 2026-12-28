@@ -132,3 +132,25 @@ changes with the extra cache disabled. Including the first answer, it uses
 require 6,619,136 projections and 6,619,035 merges. These are callback
 counts. Elapsed performance also depends on the cost of the callbacks,
 validation, allocation, comparisons and tree maintenance.
+
+## Shifted windows and native execution
+
+A full snapshot first compares matching ends. For larger changed regions the engine can recognize a few disjoint replacements or a long window shifted to one side. A short sample proposes a possible alignment. The engine checks the full retained range for exact equality before using it. A bad guess can add work. After explicit edits the next full snapshot may require reconstructing the previous sequence to compare it.
+
+The Python implementation is the default. Optional C loops handle exact validation, comparisons, table lookups and block reductions. Callback functions still run as Python code. Build the complete set with `Accelerator.build_all` or build just the reduction helper as follows. Keep each build local to the interpreter and load only binaries you trust.
+
+~~~python
+from operator import add
+from tempfile import TemporaryDirectory
+from speedups.accelerator import Accelerator
+from speedups.fastedits import build
+
+with TemporaryDirectory() as tmp:
+    engine = Accelerator.from_native(edit_path=build(tmp), verify=True)
+    total = engine.edits(abs, add, 0)
+    assert total.backend == "native"
+    assert total.apply((-3, 1, 2)) == 6
+    assert total.edit(1, 2, (-4,)) == 9
+~~~
+
+The [paired study](../benchmarks/accelerator/edits/next/RESULTS.md) found that both implementations improved on the earlier checked version in all 14 full streams with each interface on each tested interpreter. On complete snapshots the native helper took 132 ms against 1,725 ms for the earlier code on CPython 3.13, summing the 14 medians. The faster of two simpler controls took 143 ms in total, and won five of the comparisons. With explicit edits the native helper lost ten of fourteen to the faster of a block editor and a specialist. The study measured already loaded code on one arm64 Mac. Compilation and loading are extra costs.

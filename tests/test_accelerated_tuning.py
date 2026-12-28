@@ -134,6 +134,40 @@ class TuningTests(unittest.TestCase):
         self.assertIsNone(ref())
         self.assertEqual(op(Sample()), 1)
 
+    def test_default_balances_positions_and_neighbors(self):
+        from itertools import accumulate, permutations
+
+        # A systematic first-position penalty must not favor a method.
+        clock = iter(accumulate([0] + [0, 100, 0, 10, 0, 10] * 6 + [0]))
+        picked = Tuned(abs, {"a": abs, "b": abs}, [7], group=None, rounds=None,
+                       min_gain=10, max_loss=20, verify=True, clock=lambda: next(clock))
+        self.assertEqual(picked.name_for(7), "reference")
+        self.assertTrue(all(sorted(r.ns) == [10] * 4 + [100] * 2 for r in picked.timings))
+        for width in range(2, 10):
+            calls = []
+
+            def record(i):
+                def compute(value):
+                    calls.append(i)
+                    return value
+                return compute
+
+            methods = {str(i): record(i) for i in range(1, width)}
+            Accelerator().tune(record(0), methods, (0,))
+            del calls[:width]  # warm-up
+            rows = [calls[i:i + width] for i in range(0, len(calls), width)]
+            for column in zip(*rows):
+                self.assertEqual(set(Counter(column).values()), {len(rows) // width})
+            edges = Counter(pair for row in rows for pair in zip(row, row[1:]))
+            self.assertEqual(set(edges), set(permutations(range(width), 2)))
+            self.assertEqual(set(edges.values()), {len(rows) // width})
+
+    def test_equal_group_labels_share_one_representative(self):
+        samples = tuple(bytes(bytearray(256)) for _ in range(16))
+        chosen = Accelerator().tune(len, {"alt": len}, samples, group=lambda x: x)
+        self.assertEqual(len(chosen.decisions), 1)
+        self.assertTrue(all(r.group is samples[0] for r in chosen.timings))
+
     def test_composed_stream(self):
         engine = Accelerator(verify=True)
         increment = lambda x: (x + 1) % 256
