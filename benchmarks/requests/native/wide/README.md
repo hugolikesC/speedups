@@ -1,6 +1,8 @@
-# Wider queries — source snapshot
+# Wider queries with changing dependencies
 
-The [development comparison](CHOICE.md) selected D for the next round. See the [original design](PLAN.md), [driver](wide.py), [source fingerprints](sources.json) and [updated protocol](RESUMPTION.md). The original wide applications were exposed when the project paused, before selection. Their results are diagnostics on known data. The new generators remain separate.
+The [development comparison](CHOICE.md) selected D for the next round. See the [original design](PLAN.md), [driver](wide.py), [source fingerprints](sources.json) and [updated protocol](RESUMPTION.md). The original wide applications were exposed when the project paused, before selection. Their results are diagnostics on known data. Three [additional applications](sealed/README.md) with two seeds each stayed separate through selection.
+
+The [results](RESULTS.md) show that D failed to improve overall time on the six new streams. B finished ahead of the released engine in all six on both versions, an exploratory finding. D reduced [resident memory](resident/RESULTS.md) when the working set was sparse. See the [short report](SUMMARY.md) for how to interpret these differences.
 
 The [completed trial](../RESULTS.md) covers different, already known inputs. The [released engine](../../../../docs/fastqueries.md) continues to use the original [Masked implementation](../masked/README.md). The candidates here remain experimental.
 

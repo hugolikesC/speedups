@@ -89,6 +89,7 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 - [Can a checked writer beat a specialist?](../benchmarks/pipeline/accelerated/SUMMARY.md)
 - [Two changes that made the checked writer faster](../benchmarks/pipeline/accelerated/next/SUMMARY.md)
 - [When checking the work costs more than doing it](../benchmarks/requests/native/SUMMARY.md)
+- [A smaller cache and a faster cache won different tests](../benchmarks/requests/native/wide/SUMMARY.md)
 
 ## Additional workload tests
 
