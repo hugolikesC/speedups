@@ -8,23 +8,39 @@ from __future__ import annotations
 
 from itertools import repeat
 from struct import pack
-from sys import maxsize
-from typing import NamedTuple
+from sys import maxsize, modules as _modules
 
 __all__ = ("Accelerator", "BatchStats", "Program")
 
 
-class BatchStats(NamedTuple):
-    """Work in the last successful batch. Excludes independent verification."""
+def __dir__():
+    return sorted(globals().keys() | set(__all__) | {"NamedTuple"})
 
-    inputs: int = 0
-    evaluations: int = 0
-    downstream: int = 0
-    strategy: str = "empty"
-    changed: int = 0
-    invalidated: int = 0
-    entries: int = 0
-    dependencies: int = 0
+
+def __getattr__(name):
+    if name not in ("BatchStats", "NamedTuple"):
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    from typing import NamedTuple
+    if name == "NamedTuple":
+        return NamedTuple
+
+    class BatchStats(NamedTuple):
+        """Work in the last successful batch. Excludes independent verification."""
+
+        inputs: int = 0
+        evaluations: int = 0
+        downstream: int = 0
+        strategy: str = "empty"
+        changed: int = 0
+        invalidated: int = 0
+        entries: int = 0
+        dependencies: int = 0
+
+        # Keep the original import path for repr and pickle.
+        __qualname__ = "BatchStats"
+
+    # Concurrent first readers must agree on the same exported type.
+    return globals().setdefault(name, BatchStats)
 
 
 def _stamp(obj):
@@ -150,11 +166,14 @@ class Program:
         self._k = k
         self._output = output
         self._busy = False
-        self._stats = BatchStats()
+        self._stats = ()
         self._discard()
 
     @property
-    def stats(self) -> BatchStats:
+    def stats(self) -> _modules[__name__].BatchStats:
+        # Only callers asking for diagnostics need typing and the record class.
+        if type(self._stats) is tuple:
+            self._stats = _modules[__name__].BatchStats(*self._stats)
         return self._stats
 
     @property
@@ -239,7 +258,7 @@ class Program:
         if self._busy:
             raise RuntimeError("program is already in use")
         self._discard()
-        self._stats = BatchStats()
+        self._stats = ()
 
     def reset(self):
         """Clear and restore this program's original fields."""
@@ -474,8 +493,8 @@ class Program:
                     raise AssertionError("answer differs from independent direct evaluation")
             if self._output is not None:
                 reply = self._output.encode(reply)
-            stats = BatchStats(len(items), self._evaluations, self._calls, route,
-                               len(changed), self._invalid, len(self._cache), self._edges)
+            stats = (len(items), self._evaluations, self._calls, route,
+                     len(changed), self._invalid, len(self._cache), self._edges)
             self._fields, self._stats = fields, stats
             return reply
         except StopIteration as error:

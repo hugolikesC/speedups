@@ -1,16 +1,38 @@
 """Checked, two-stage integer programs with bounded storage and optional native execution."""
 from __future__ import annotations
 
-from functools import lru_cache
-from sys import maxsize
-from typing import NamedTuple
+from sys import maxsize, modules as _modules
+
+# Preserve the module's previous star import while deferring diagnostic types.
+__all__ = ("annotations", "lru_cache", "maxsize", "NamedTuple", "IntegerStats",
+           "first_job", "IntegerProgram")
 
 
-class IntegerStats(NamedTuple):
-    inputs: int = 0
-    evaluations: int = 0
-    downstream: int = 0
-    strategy: str = "empty"
+def __dir__():
+    return sorted(globals().keys() | set(__all__) | {"NamedTuple"})
+
+
+def __getattr__(name):
+    if name == "lru_cache":
+        from functools import lru_cache
+        return globals().setdefault(name, lru_cache)
+    if name not in ("IntegerStats", "NamedTuple"):
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    from typing import NamedTuple
+    if name == "NamedTuple":
+        return NamedTuple
+
+    class IntegerStats(NamedTuple):
+        inputs: int = 0
+        evaluations: int = 0
+        downstream: int = 0
+        strategy: str = "empty"
+
+        # Keep the original import path for repr and pickle.
+        __qualname__ = "IntegerStats"
+
+    # Concurrent first readers must agree on the same exported type.
+    return globals().setdefault(name, IntegerStats)
 
 
 def _integer(value):
@@ -155,11 +177,12 @@ class _Portable:
         self.clear()
 
     def clear(self):
-        self.stats = IntegerStats()
+        self.stats = (0, 0, 0, "empty")
         self.previous = self.reply = self.index = self.cache = None
         self.bypassed = 0
         if not self.cap:
             return
+        from functools import lru_cache
         # Closures capture callbacks, never this stream, to permit prompt release.
         score, post = self.score, self.post
 
@@ -179,10 +202,10 @@ class _Portable:
     def _skip(self, items):
         if not self.cap:
             return True
-        last = self.stats
+        inputs, evaluations, downstream, _ = self.stats
         if (not self.adaptive or self.bypassed >= 3 or len(items) < 64 or
-                last.inputs < 32 or last.evaluations * 4 < last.inputs * 3 or
-                last.downstream * 3 < last.inputs):
+                inputs < 32 or evaluations * 4 < inputs * 3 or
+                downstream * 3 < inputs):
             return False
         probe = set(items[::len(items) // 16][:16])
         if len(probe) < 15:
@@ -195,7 +218,7 @@ class _Portable:
         edited = _validate(items, changes, self.fields, self.k, self.previous)
         n = len(items)
         if not edited and self.previous == items:
-            self.stats = IntegerStats(n, 0, 0, "replay")
+            self.stats = (n, 0, 0, "replay")
             self.bypassed = 0
             return self.reply
 
@@ -210,7 +233,7 @@ class _Portable:
             if self._skip(items):
                 reply = _direct(self.score, self.post, items, self.fields, self.k)
                 self.bypassed += 1
-                self.stats = IntegerStats(n, n, n, "direct")
+                self.stats = (n, n, n, "direct")
                 self.previous = self.reply = None
                 return reply
             before = self.transform.cache_info().misses
@@ -226,7 +249,7 @@ class _Portable:
                 raise RuntimeError("callback raised StopIteration")
             reply = _order(values, self.k)
             posts = self.transform.cache_info().misses - before
-            self.stats = IntegerStats(n, calls, posts, "reuse")
+            self.stats = (n, calls, posts, "reuse")
             self.bypassed = 0
             # In plain mode the last n calls leave all frame keys in the LRU.
             # For watched batches a generation flush may have dropped some.
@@ -319,7 +342,12 @@ class IntegerProgram:
     @property
     def stats(self):
         if self._guard:
+            if type(self._checked) is tuple:
+                self._checked = _modules[__name__].IntegerStats(*self._checked)
             return self._checked
+        # A native program already exposes its own record type.
+        if not self._factory and type(self._program.stats) is tuple:
+            self._program.stats = _modules[__name__].IntegerStats(*self._program.stats)
         return self._program.stats
 
     def emit(self, names, *, style="rows"):
@@ -348,7 +376,7 @@ class IntegerProgram:
         if self._output is not None:
             self._output.clear()
         self._shadow = shadow
-        self._checked = IntegerStats()
+        self._checked = ()
 
     def clear(self):
         """Drop derived work while keeping field values."""
@@ -358,7 +386,7 @@ class IntegerProgram:
             self._program.clear()
         if self._output is not None:
             self._output.clear()
-        self._checked = IntegerStats()
+        self._checked = ()
 
     def apply(self, items, changes=None):
         """Return scores, ranked positions or the complete encoded reply."""
@@ -386,7 +414,7 @@ class IntegerProgram:
                     if (type(reply) is not tuple or any(type(x) is not int for x in reply)
                             or reply != expected):
                         raise AssertionError("integer program disagrees with direct evaluation")
-                counters = IntegerStats(*self._program.stats)
+                counters = tuple(self._program.stats)
                 if self._output is not None:
                     reply = self._output.encode(reply)
                     if not self._verify and changes:
