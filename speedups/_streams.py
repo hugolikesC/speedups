@@ -2,16 +2,16 @@
 from functools import partial
 from sys import maxsize
 
-from .accelerator import Program, _direct, _fresh, _update
+from .accelerator import Program, _direct, _fresh, _function, _update
 
 
 class Streams:
     """A reusable specification. Each invocation owns all mutable execution state."""
 
     __slots__ = ("_engine", "_first", "_steps", "_k", "_initial", "_emit",
-                 "_integers", "_size", "_methods")
+                 "_integers", "_size", "_methods", "_baseline")
 
-    def __init__(self, program, integers, size):
+    def __init__(self, program, integers, size, baseline=None):
         if program._busy:
             raise RuntimeError("program is already in use")
         if type(integers) is not bool:
@@ -22,6 +22,7 @@ class Streams:
             if not 1 <= size <= maxsize:
                 raise ValueError("size must be positive and fit a tuple")
 
+        self._baseline = None if baseline is None else _function(baseline)
         self._engine = program._engine
         self._first = program._first, program._key
         self._steps, self._k = program._steps, program._k
@@ -49,7 +50,7 @@ class Streams:
         return self._methods
 
     def reference(self, job):
-        """Evaluate every requested position and transform afresh."""
+        """Call the supplied baseline or recompute every requested position."""
         return self._run("reference", job)
 
     def __call__(self, job):
@@ -67,6 +68,10 @@ class Streams:
     def _run(self, name, job):
         if type(job) is not tuple:
             raise TypeError("a job must be a plain tuple of frames")
+        if name == "reference" and self._baseline is not None:
+            # Keep the caller's original cost on this route. A supplied
+            # baseline owns input validation and the complete job semantics.
+            return self._baseline(job)
         if not job:
             return ()
         fields = self._initial

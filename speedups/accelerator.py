@@ -197,10 +197,10 @@ class Program:
         from ._table import Domain
         return Domain(self, size)
 
-    def streams(self, *, integers=False, size=None):
+    def streams(self, *, integers=False, size=None, baseline=None):
         """Capture this calculation for fresh, independent jobs of complete frames."""
         from ._streams import Streams
-        return Streams(self, integers, size)
+        return Streams(self, integers, size, baseline)
 
     def bytes(self):
         """Translate each byte to a byte or delete it if the result is None."""

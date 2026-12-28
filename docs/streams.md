@@ -37,15 +37,39 @@ Run `python3 -m speedups plan` for a complete [command-line example](command-lin
 
 ## Jobs and methods
 
-Start from a [map or watch program](accelerator.md), including any `then` stages, optional `top(k)` and optional [JSON output](accelerated-output.md). Call `program.streams(*, integers=False, size=None)` after committing any common updates. It captures the current fields and calculation. Later calls on the source, including resets, do not affect the plan.
+Start from a [map or watch program](accelerator.md), including any `then` stages, optional `top(k)` and optional [JSON output](accelerated-output.md). Call `program.streams(*, integers=False, size=None, baseline=None)` after committing any common updates. It captures the current fields and calculation. Later calls on the source, including resets, do not affect the plan.
 
 A job is a plain tuple of frames. A map frame is the plain tuple of items itself, so `((3, 1), (2,))` gives two batches. A watch frame is a plain `(items, changes)` pair. Use a plain dictionary of absolute changes or `None`. Each change takes effect before its batch. The reply is a tuple containing each frame's full result in order. An empty job returns `()`. Ranking returns positions, with smaller positions winning ties.
 
-* `jobs.reference(job)` computes every requested position and every transform directly, with a fresh ranking. No key projection is needed.
+* By default, `jobs.reference(job)` computes every requested position and every transform directly, with a fresh ranking. No key projection is needed.
 * `jobs(job)` runs the configured program from scratch, with the original strategy, capacity, verification and optional native engines.
 * `jobs.methods` lists `"reference"` and `"configured"` followed by any enabled `"integers"` and `"table"` methods. `jobs.run(name, job)` selects one explicitly. Declaring a method makes it available for tuning. It does not change which method `jobs(job)` runs.
 
-Each call starts with empty computation caches. A JSON program uses a fresh writer per job on **every** route, including Reference. The usual writer can reuse row fragments within that job. A failure propagates and no partial answer or state carries into another call. Jobs retain their full output until return. For a single continuing stream, keep using `program.apply`.
+Each built-in method starts with empty computation caches. A JSON program uses a fresh writer per job on each built-in route, including the default reference. The usual writer can reuse row fragments within that job. A failure propagates and no partial answer or state carries into another call. Jobs retain their full output until return. For a single continuing stream, keep using `program.apply`.
+
+## Compare against a function you already use
+
+The default reference pays for general input handling. An existing loop may be cheaper. Pass `baseline=` so that the original code sets the threshold for accepting each alternative and remains the fallback for unfamiliar groups.
+
+~~~python
+from speedups.accelerator import Accelerator
+
+def old_reports(job):
+    return tuple(tuple(abs(n) * 2 for n in row) for row in job)
+
+program = Accelerator().map(abs).then(lambda n: n * 2)
+jobs = program.streams(integers=True, baseline=old_reports)
+samples = (((-1, 3, 5),), ((4, -2, 4) * 200,) * 5)
+plan = jobs.tune(samples, group=len)
+unseen = ((9, -3), (4, 0))
+assert plan.name_for(unseen) == "reference"
+assert plan(unseen) == old_reports(unseen)
+assert jobs.reference(unseen) == ((18, 6), (8, 0))
+~~~
+
+The custom reference takes a complete job and replaces the built-in direct route. Its name stays `reference`. It must return the same immutable answers, including empty jobs, starting fields, stable ranking, and exact JSON bytes where applicable. It owns its validation, computation and output. The library requires a plain tuple for the outer job and calls your function directly. All calls must satisfy the contracts of the enabled alternatives. Use only pure deterministic functions with no external side effects. An exception propagates. A disagreement during tuning stops calibration.
+
+Recreate the same baseline before restoring a profile. Use a new revision when changing the baseline, starting fields, grouping or any implementation. Saved names cannot detect a different function. A selector always adds dispatch work. If it repeatedly picks the existing function, calling that function directly can save time.
 
 ## Declare only guarantees you have
 
@@ -54,7 +78,7 @@ All methods require pure deterministic callbacks, stable inputs and immutable re
 * `integers=True` requires exactly one `then`, no projections, plain integer items and results at both stages, and a fixed set of nonempty plain string names with plain integer values. A failed field read must propagate. See [integer pipelines](integers.md).
 * `size=N` enables a [table](tables.md) for plain integer IDs in `range(N)`. Use a trusted positive size that fits memory. Every code must be valid in every reachable state, including unused codes and states reached by an empty batch. Building a table takes space proportional to N and can invoke the whole pipeline across the domain. Emission encodes the selected results after gathering or ranking.
 
-Both options can be enabled together. Declared input restrictions apply to **all** methods. Range and integer checks can add a pass over requested IDs or changed fields, even on Reference. A direct run cannot certify unused codes or every callback guarantee. The library does not infer either contract from samples. An error in a declared alternative stops calibration.
+Both options can be enabled together. Declared input restrictions apply to **all** methods. Range and integer checks can add a pass over requested IDs or changed fields, even on the default reference. A direct run cannot certify unused codes or every callback guarantee. The library does not infer either contract from samples. An error in a declared alternative stops calibration.
 
 ## Calibration and reuse
 

@@ -46,6 +46,52 @@ def score(item, read):
 
 
 class Contract:
+    def test_custom_baseline_is_a_real_candidate_and_restored_fallback(self):
+        calls = []
+
+        def previous(job):
+            calls.append(job)
+            return tuple(tuple(i * 2 for i in row) for row in job)
+
+        source = self.engine().map(abs).then(lambda i: i * 2)
+        jobs = source.streams(integers=True, size=4, baseline=previous)
+        sample = ((2, 3, 0),)
+        plain = source.streams().reference(sample)
+        self.assertEqual(jobs.reference(sample), plain)
+        self.assertEqual(jobs.run("reference", sample), plain)
+        self.assertEqual(jobs.reference(()), ())
+        self.assertEqual(jobs(sample), plain)
+        self.assertEqual(calls, [sample, sample, ()])
+        for name in jobs.methods:
+            with scripted(name):
+                plan = jobs.tune([sample], group=len)
+            self.assertEqual(plan.name_for(sample), name)
+            calls.clear()
+            restored = jobs.restore(plan.profile("double-v1"), revision="double-v1", group=len)
+            self.assertFalse(calls)
+            self.assertEqual(restored(sample), plain)
+            self.assertEqual(len(calls), int(name == "reference"))
+            self.assertEqual(restored(((), sample[0])), ((), plain[0]))
+            self.assertEqual(calls[-1], ((), sample[0]))
+
+    def test_custom_baseline_checks(self):
+        source = self.engine(verify=True).map(abs)
+        with self.assertRaises(TypeError):
+            source.streams(baseline=42)
+        with scripted("reference"), self.assertRaises(AssertionError):
+            source.streams(baseline=lambda job: ((True,),)).tune([((1,),)])
+        jobs = source.streams(baseline=lambda job: job)
+        with scripted("configured"):
+            selected = jobs.tune([((1,),)])
+        with self.assertRaises(AssertionError):
+            selected(((-1,),))
+        with self.assertRaises(TypeError):
+            jobs.reference([()])
+        def failed(job):
+            raise LookupError("original failure")
+        with self.assertRaisesRegex(LookupError, "original failure"):
+            source.streams(baseline=failed).reference(())
+
     def test_map_domain_repeats_and_more_ranks_than_ids(self):
         names = tuple("pos" + str(i) for i in range(8))
         for size in (3, 256):
