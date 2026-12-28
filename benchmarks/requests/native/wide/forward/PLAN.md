@@ -1,0 +1,7 @@
+# Fresh check for smaller read sets
+
+The [previous comparison](../RESULTS.md) picked D on known data and found an exploratory speed advantage for B on six additional streams. The [sparse exact engine](../hybrid/README.md) combines two other ideas. All the engines are now fixed. To check whether either result generalizes, use four new applications with seeds 641093 and 573499. The application author received only the input contract and validation rules. Freeze the method identities and the four source hashes before reading or importing those generators.
+
+Compare B with the released Masked engine on the eight streams as the primary test. Compare Hybrid with both Masked and E as secondary comparisons. Include A, D, NativeDirect and the hand-written specialist as controls. Require the exact ordered replies, types and callback sequences of E and Hybrid, and measure work separately. Use fresh engines with extensions already loaded and complete runs through release, keeping answers live. Apply the [balanced schedule](../../../../sequence_trials.py) with one warm-up and eight scored passes. Show paired wins, losses, minima, maxima and the ratio of sums of per-stream medians separately for GIL CPython 3.13 and 3.15 on the same arm64 Mac with PYTHONHASHSEED=280173.
+
+These are four synthetic designs from one contributor. A fresh test of the comparison does not establish a universally faster method.
