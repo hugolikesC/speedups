@@ -27,6 +27,7 @@ STUDIES = {
     "selection": ("driver", PAIR, "file"),
     "locality": ("locality", PAIR, "stdout"),
     "profiles": ("driver", PAIR, "file"),
+    "streams": ("driver", PAIR, "file"),
 }
 HISTORY = {
     "deferred": ("driver", PAIR, "check"),

@@ -4,7 +4,7 @@ Start with [the package guide](../../docs/accelerator.md) and [the installed dem
 
 ## Pick the closest comparison
 
-All twelve studies below used synthetic inputs on one shared arm64 Mac with ordinary CPython 3.13.18 and 3.15.3. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
+All thirteen studies below used synthetic inputs on one shared arm64 Mac with ordinary CPython 3.13.18 and 3.15.3. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
 
 | Question | What happened | Where to look |
 | --- | --- | --- |
@@ -20,6 +20,7 @@ All twelve studies below used synthetic inputs on one shared arm64 Mac with ordi
 | Can the library choose between complete implementations? | A single learned choice per recipe cut total time by 6.8% and 5.3% after training. Estimated payback took 258 and 331 four-job cycles per recipe with this mix. | [Whole-job selection](selection/RESULTS.md) · [Short report](selection/SUMMARY.md) |
 | Does application knowledge help? | With custom groups, total time after training fell by 16.4% and 15.2%. Charging for training, the reference won every first cycle. This experiment used a different pair of jobs per recipe. | [Per-application grouping](locality/RESULTS.md) · [Inputs](locality/README.md) |
 | Can a saved choice skip training? | Loading the bytes in memory took 6.1–8.5 µs across six task and runtime pairs. The sensor mix recovered setup in four cycles with training examples supplied. The header and pricing mixes never recovered it. | [Saved choices](profiles/RESULTS.md) · [Method](profiles/README.md) |
+| How does the automatic stream planner compare? | On five portable tasks, it cut summed steady time by 42–44% against the default configured route. Handwritten Python won 18 of 20 individual jobs on both builds and every first cycle. | [Built-in plans](streams/RESULTS.md) · [Method](streams/README.md) |
 
 The [review of 99 specialists](transfer/README.md) describes which ideas require extra facts about the problem. For example, a complete lookup table requires a guarantee that the function works for every key it will precompute. The review is a classification of code, separate from the timed experiments.
 
