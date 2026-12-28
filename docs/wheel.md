@@ -19,7 +19,7 @@ and the static project fields in `pyproject.toml`.
   SHA-256 and byte length of every file except RECORD itself, whose own
   digest and size must be empty.
 * Compare the archive payload byte for byte with the package's Python
-  files and bundled `pair.c`, `rows.c`, `queries.c`, `objects.c`, `top.c`, `diff.c` and `fused.c` where present.
+  files and bundled `pair.c`, `rows.c`, `queries.c`, `objects.c`, `top.c`, `diff.c`, `fused.c` and `editops.c` where present.
 * Start a fresh isolated interpreter in temporary storage. Import every
   package module directly from the copied wheel and check its ZIP origin.
   Exercise examples including both graph interfaces, JSON writers, range
@@ -35,10 +35,12 @@ python3 -I -B -S tools/check_wheel.py --native "$wheel"
 ```
 
 This checks the bundled byte counter on buffers, prefixes and a file.
-It then builds and loads the six CPython extensions together with
+It then builds and loads the seven CPython extensions together with
 `Accelerator.build_all`. The checks include switching an active query
 dependency, encoding JSON with both writers, detecting an edit, updating a
-word ranking and processing integer callbacks with a live top-k reply.
+word ranking, processing ordered edits, and running an integer ranking
+through the complete JSON writer. The portable checks also exercise
+tuning, restoring saved choices, and a declared byte transformation.
 The prebuilt loader is also checked on rows and queries. These tests
 exercise the current machine only. Archive consistency alone cannot establish who
 built a wheel or whether its code is safe to execute.

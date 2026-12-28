@@ -26,6 +26,7 @@ STUDIES = {
                            "confirm313.json", "confirm315.json"), "check"),
     "selection": ("driver", PAIR, "file"),
     "locality": ("locality", PAIR, "stdout"),
+    "profiles": ("driver", PAIR, "file"),
 }
 HISTORY = {
     "deferred": ("driver", PAIR, "check"),
