@@ -71,7 +71,7 @@ The custom reference takes a complete job and replaces the built-in direct route
 
 Recreate the same baseline before restoring a profile. Use a new revision when changing the baseline, starting fields, grouping or any implementation. Saved names cannot detect a different function. A selector always adds dispatch work. If it repeatedly picks the existing function, calling that function directly can save time.
 
-The [paired trial](../benchmarks/accelerator/baseline/README.md) compares both planners with the same function called directly. On those small jobs the direct function won every first cycle. Check the [projected repeat counts](../benchmarks/accelerator/baseline/POOLED.md) before paying to train a plan.
+The [paired trial](../benchmarks/accelerator/baseline/README.md) compares both planners with the same function called directly. On those small jobs the direct function won every first cycle. Check the [projected repeat counts](../benchmarks/accelerator/baseline/POOLED.md) before paying to train a plan. The [runnable label example](../examples/payback.md) also charges for validation and returns the original function if the gain would fall short.
 
 ## Declare only guarantees you have
 
