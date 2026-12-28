@@ -2,7 +2,7 @@
 
 This small study compares calling a reference, keeping a tuned plan alive, restoring its choices into a fresh plan and training again for each job. It uses three portable tasks including a strong built-in string operation, a grouped byte transformation and a watched price calculation.
 
-The [paired results](RESULTS.md) show why the original function belongs in this comparison. Loading a saved choice took a median 6–9 microseconds from memory across the six task and runtime pairs. Including the first fit and save, the sensor mix needed four cycles of four jobs to repay setup with ready training examples. Header conversion and mixed pricing never recovered setup at the measured rates. Pricing had been trained only on repeat requests. Its choice became costly when turnover increased.
+The [short report](SUMMARY.md) follows each example from training through reuse. The [paired results](RESULTS.md) show why the original function belongs in this comparison. Loading a saved choice took a median 6–9 microseconds from memory across the six task and runtime pairs. Including the first fit and save, the sensor mix needed four cycles of four jobs to repay setup with ready training examples. Header conversion and mixed pricing never recovered setup at the measured rates. Pricing had been trained only on repeat requests. Its choice became costly when turnover increased.
 
 The [plan](PLAN.md) defines all costs and inputs. A saved choice can help when the original plan is unavailable. The measurement starts inside a running interpreter with the profile already in memory. It says nothing about interpreter startup or disk latency.
 
