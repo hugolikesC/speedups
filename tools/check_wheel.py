@@ -147,7 +147,20 @@ def smoke(wheel, version, native):
     from speedups.pathindex import PathIndex
     from speedups.guarded import compile_guarded
     from speedups.words import WordRanking
+    from speedups.accelerator import Accelerator
 
+    engine = Accelerator(verify=True)
+    leaders = engine.watch(lambda key, read: read(key),
+                           {"oak": 91, "pine": 60, "maple": 72}).then(lambda x: x // 10).top(2)
+    orders = ("oak", "pine", "maple") * 2
+    require(leaders(orders) == (0, 3) and leaders(orders, {"maple": 132}) == (2, 5)
+            and leaders.stats.evaluations == 1, "accelerated ranking")
+    hits = engine.search(r"\bfox(\d)").apply(("fox2", "fox2"))
+    require(hits[0] == hits[1] and hits[0][0].values == ("fox2", "2"), "accelerated search")
+    scan = engine.scan((bytes(256),), (tuple(int(i == 10) for i in range(256)),))
+    require(scan.apply(b"a\nb\n") == (0, 2) and scan.edit(0, 2, b"") == (0, 1), "scan")
+    documents = engine.documents(len, lambda a, b: a + b).then(lambda n: n // 3)
+    require(documents.apply(b"abcdef") == 2, "document reduction")
     ranking = TopK((4, 5, 5, 0), 2)
     old = ranking.apply(())
     require(ranking.apply(((0, 6),)) == (0, 1) and old == (1, 2), "top k updates")
@@ -216,6 +229,10 @@ def smoke(wheel, version, native):
                 "native top-k")
         stream = fastwords.load(diff_path, top_path).from_first(b"one two one", 2)
         require(stream.apply(b"two two one") == (1, 0), "native word ranking")
+        engine = Accelerator.from_native(diff_path, top_path, verify=True, strategy="reuse")
+        op = engine.map(abs).top(1)
+        require(op((-7, 0, 2)) == (0,) and engine.bounds("aaa", "aa") == (2, 3, 2, 2),
+                "explicit native accelerator")
         print("Native edit bounds, ordered top-k and word ranking passed.")
         if fast:
             from speedups import fastrows

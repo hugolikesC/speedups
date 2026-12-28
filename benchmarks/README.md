@@ -4,6 +4,10 @@ Run these from a source checkout. The tables below link to raw measurements. Sev
 
 For a saved check under `batched-cache` or `changes` that pins the original package, insert `tools/historical.py` between the Python flags and script path. The [replay guide](archive/README.md) explains the source check and the temporary copy. The full verifier handles it automatically.
 
+## Complete accelerator
+
+The [accelerator benchmark](accelerator/README.md) compares the same composed program with direct evaluation, per-frame grouping, cross-frame caching and an application-specific method. All 99 applications have an ordinary and an adverse stream. The [frozen plan](accelerator/PLAN.md) specifies admission, exact comparisons, what the timers include and how a win is counted.
+
 ## Editing experiments
 
 The [splice trial](splices/PLAN.md) tests complete summaries after variable-length byte edits. The [finite-state trial](automata/PLAN.md) asks how much of this work a scanner can do automatically.

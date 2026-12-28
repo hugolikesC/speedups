@@ -168,6 +168,8 @@ def main():
     run("-m", "unittest", "discover", "-s", "tests")
     if os.name == "posix":
         run("-m", "unittest", "tools.streamlines.test_streamlines")
+    run("-I", "-S", "-bb", "benchmarks/accelerator/check.py")
+    run("-m", "examples.accelerator")
     run("benchmarks/flight-transfer/check.py")
     run("benchmarks/interval-transfer/check.py")
     run("benchmarks/queries/check.py", "--quick")
