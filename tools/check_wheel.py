@@ -65,7 +65,7 @@ def verify_archive(wheel, root):
 
     src = root / "speedups"
     paths = [*src.rglob("*.py"), src / "pair.c"]
-    for source in ("rows.c", "queries.c", "objects.c"):
+    for source in ("rows.c", "queries.c", "objects.c", "top.c", "diff.c"):
         if (src / source).is_file():
             paths.append(src / source)
     wanted = {p.relative_to(root).as_posix(): p for p in paths}
@@ -122,6 +122,9 @@ def smoke(wheel, version, native):
         bundled = resources.files("speedups")
         source = bundled.joinpath("pair.c").read_bytes()
         require(source == archive.read("speedups/pair.c"), "wrong pair.c resource")
+        for name in ("top.c", "diff.c"):
+            require(bundled.joinpath(name).read_bytes() == archive.read("speedups/" + name),
+                    f"wrong {name} resource")
         fast = "speedups/fastrows.py" in archive.namelist()
         queries = "speedups/fastqueries.py" in archive.namelist()
         objects = "speedups/fastobjects.py" in archive.namelist()
@@ -202,6 +205,18 @@ def smoke(wheel, version, native):
     pairs(s.BytePair)
     if native == "native":
         pairs(s.BytePair, build_pair(source))
+        from speedups import fastwords, fasttop, fastdiff
+
+        diff_path, top_path = fastwords.build("words-build")
+        bounds = fastdiff.load(diff_path).bounds
+        require(bounds("aβ中z", "aβλz") == (2, 3, 2, 3), "native edit bounds")
+        ranker = fasttop.load(top_path)((4, -2, 4), 2)
+        old = ranker.apply(())
+        require(ranker.apply(((1, 1 << 100),)) == (1, 0) and old == (0, 2),
+                "native top-k")
+        stream = fastwords.load(diff_path, top_path).from_first(b"one two one", 2)
+        require(stream.apply(b"two two one") == (1, 0), "native word ranking")
+        print("Native edit bounds, ordered top-k and word ranking passed.")
         if fast:
             from speedups import fastrows
 
