@@ -26,7 +26,7 @@ python3 -I -B -S -bb trial.py --check CE
 | D | Queued requests | [Sharing work across a short queue of changing ranges](ideas/D/idea.md) | [Program](programs/D/README.md) | [Report](ideas/D/SUMMARY.md) |
 | E | Demand-driven evaluation | [Run only the work that can affect the requested result](ideas/E/idea.md) | [Program](programs/E/README.md) | [Report](ideas/E/SUMMARY.md) |
 | F | Index admission | [Build an index only where two searches overlap](ideas/F/idea.md) | [Program](programs/F/README.md) | [Report](ideas/F/SUMMARY.md) |
-| G | Bounded caches | [Use the last results as an index for overlapping ranges](ideas/G/idea.md) | [Program](programs/G/README.md) | — |
+| G | Bounded caches | [Use the last results as an index for overlapping ranges](ideas/G/idea.md) | [Program](programs/G/README.md) | [Report](ideas/G/SUMMARY.md) |
 | H | Memory layout | [Compact packed rows in one call](ideas/H/idea.md) | [Program](programs/H/README.md) | [Report](ideas/H/SUMMARY.md) |
 | I | Ordering | [Try the check that failed near the last edit](ideas/I/idea.md) | [Program](programs/I/README.md) | [Report](ideas/I/SUMMARY.md) |
 | J | Certificates | [Check the last answer at the edited records](ideas/J/idea.md) | [Program](programs/J/README.md) | [Report](ideas/J/SUMMARY.md) |

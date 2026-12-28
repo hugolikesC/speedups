@@ -165,6 +165,7 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 - [Sharing range scans across a short queue of edits](../benchmarks/general/ideas/D/SUMMARY.md)
 - [Skipping overwritten work with backward liveness analysis](../benchmarks/general/ideas/E/SUMMARY.md)
 - [Index an ordered search on the second visit to each row](../benchmarks/general/ideas/F/SUMMARY.md)
+- [A two-interval cache for overlapping range requests](../benchmarks/general/ideas/G/SUMMARY.md)
 - [Filtering packed columns with a shared list of row ranges](../benchmarks/general/ideas/H/SUMMARY.md)
 - [Rechecking a failure that moves with an edit](../benchmarks/general/ideas/I/SUMMARY.md)
 - [How local checks show a report is still correct](../benchmarks/general/ideas/J/SUMMARY.md)
