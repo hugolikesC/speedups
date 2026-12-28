@@ -88,12 +88,14 @@ def references(params):
 def metadata(params, answers):
     name, count, length = params
     return dict(case=name, fields=count, chars=length, output_bytes=len(answers[0]),
+                edit_bytes=len(answers[1]), tiny_bytes=len(answers[2]),
                 answers_sha256=[digest(a) for a in answers])
 
 
 def sizes(data):
-    return (sum(map(sys.getsizeof, data)), sum(sys.getsizeof(v) for v in data.values()
-                                               if type(v) is str))
+    keys = sum(map(sys.getsizeof, data))
+    values = sum(sys.getsizeof(v) for v in data.values() if type(v) is str)
+    return keys, values
 
 
 def check(actual, expected):
@@ -152,11 +154,13 @@ def keep_trace(make, params, answers):
         tracemalloc.stop()
     new_keys, new_values = sizes(data)
     return dict(live=dict(zip(STAGES, live)), peaks=dict(zip(PEAKS, peaks)),
+                key_before=keys, value_before=values, key_after=new_keys, value_after=new_values,
                 key_growth=new_keys - keys, value_growth=new_values - values)
 
 
 def drop_trace(make, params, expected):
     live = array("q", [0]) * len(DROP)
+    peak = array("q", [0])
     memory = tracemalloc.get_traced_memory
     gc.collect()
     tracemalloc.start(1)
@@ -167,7 +171,7 @@ def drop_trace(make, params, expected):
         data = record(*params)
         live[2] = memory()[0]
         answer = writer.encode(data)
-        live[3], peak = memory()
+        live[3], peak[0] = memory()
         check(answer, expected)
         del answer, data
         live[4] = memory()[0]
@@ -177,7 +181,7 @@ def drop_trace(make, params, expected):
         live[6] = memory()[0]
     finally:
         tracemalloc.stop()
-    return dict(drop_live=dict(zip(DROP, live)), drop_peak=peak)
+    return dict(drop_live=dict(zip(DROP, live)), drop_peak=peak[0])
 
 
 def load(name, path):
@@ -231,3 +235,174 @@ def measure(quick):
             result["methods"][method] = stats
     result["sha256"] = checksum(result)
     return result
+
+
+def natural(value):
+    return type(value) is int and value >= 0
+
+
+def dimensions(obj, names, label):
+    require(type(obj) is dict and set(obj) == set(names), f"invalid fields in {label}")
+
+
+def validate_case(row, reference, label):
+    dimensions(row, (*reference, "live", "peaks", "key_before", "key_after", "key_growth",
+                     "value_before", "value_after", "value_growth",
+                     "drop_live", "drop_peak"), label)
+    for key, value in reference.items():
+        require(type(row[key]) is type(value) and row[key] == value, f"{label} {key}")
+    for key, names in (("live", STAGES), ("peaks", PEAKS), ("drop_live", DROP)):
+        dimensions(row[key], names, f"{label} {key}")
+        require(all(map(natural, row[key].values())), f"{label} {key} bytes")
+    for kind in ("key", "value"):
+        before, after, growth = (row[f"{kind}_{k}"] for k in ("before", "after", "growth"))
+        require(all(map(natural, (before, after, growth))) and after - before == growth,
+                f"{label} {kind} sizes")
+    for step in PEAKS:
+        require(row["peaks"][step] >= row["live"][step + "_reply"], f"{label} {step} peak")
+    require(natural(row["drop_peak"]) and
+            row["drop_peak"] >= max(row["drop_live"][k] for k in DROP[:4]),
+            f"{label} second trace peak")
+
+
+def validate(data):
+    dimensions(data, ("schema", "mode", "python", "system", "machine", "pointer_bytes",
+                      "sources", "methods", "sha256"), "record")
+    require(data["schema"] == SCHEMA and data["mode"] in ("quick", "full"), "record format")
+    unsigned = {k: v for k, v in data.items() if k != "sha256"}
+    require(data["sha256"] == checksum(unsigned), "record checksum mismatch")
+    require(data["sources"] == sources(), "checkout does not match recorded sources")
+    require(all(type(data[k]) is str and data[k] and data[k].isprintable()
+                for k in ("python", "system", "machine")), "platform description")
+    require(type(data["pointer_bytes"]) is int and data["pointer_bytes"] in (4, 8), "pointer width")
+    dimensions(data["methods"], METHODS, "method inventory")
+    specs = [metadata(p, references(p)) for p in design(data["mode"] == "quick")]
+    seen, initial = set(), {}
+    for method in METHODS:
+        result = data["methods"][method]
+        dimensions(result, ("binary_sha256", "cases"), method)
+        token = result["binary_sha256"]
+        require(type(token) is str and len(token) == 64 and token not in seen and
+                all(c in "0123456789abcdef" for c in token), f"{method} binary fingerprint")
+        seen.add(token)
+        rows = result["cases"]
+        require(type(rows) is list and len(rows) == len(specs), f"{method} case count")
+        for row, spec in zip(rows, specs):
+            validate_case(row, spec, f"{method} {spec['case']}")
+            sizes_before = row["key_before"], row["value_before"]
+            require(initial.setdefault(spec["case"], sizes_before) == sizes_before,
+                    f"{method} {spec['case']} different input sizes")
+    return data
+
+
+def line(*items):
+    return "| " + " | ".join(map(str, items)) + " |"
+
+
+def report(data):
+    """Render an already verified record in a fixed method and case order."""
+    groups = list(zip(*(data["methods"][m]["cases"] for m in METHODS)))
+    lines = ["# Compact UTF-8 object allocations", "",
+             f"{data['mode'].capitalize()} matrix on CPython {data['python']}, "
+             f"{data['system']} {data['machine']}, {8 * data['pointer_bytes']}-bit pointers.",
+             "", f"Record SHA-256 is `{data['sha256']}`.", ""]
+    if data["mode"] == "quick":
+        lines += ["Smoke run with reduced field counts and string lengths.", ""]
+    lines += ["All memory figures are bytes. Each record has the listed text fields and "
+              "one integer revision. The Characters column counts code points per text value. "
+              "JSON is the length of the first compact UTF-8 reply.", "",
+              "## Peak on the first encode", "",
+              line("Case", "Fields", "Characters", "JSON", *METHODS),
+              line("---", *(["---:"] * (3 + len(METHODS))))]
+    for rows in groups:
+        row = rows[0]
+        lines.append(line(row["case"], row["fields"], f"{row['chars']:,}",
+                          f"{row['output_bytes']:,}", *(f"{r['peaks']['first']:,}" for r in rows)))
+
+    def table(title, text, cell):
+        lines.extend(["", f"## {title}", "", text, "", line("Case", *METHODS),
+                      line("---", *(["---:"] * len(METHODS)))])
+        for rows in groups:
+            lines.append(line(rows[0]["case"], *(cell(r) for r in rows)))
+
+    table("Peak above the first reply checkpoint",
+          "First peak minus live bytes at return. Temporary allocations can contribute "
+          "here. A zero does not rule out scratch storage retained by the writer.",
+          lambda r: f"{r['peaks']['first'] - r['live']['first_reply']:,}")
+    table("Repeat and edit peaks",
+          "Each cell gives the absolute traced peak on an unchanged repeat / after "
+          "changing only the revision. Each call starts a new peak interval.",
+          lambda r: f"{r['peaks']['repeat']:,} / {r['peaks']['edit']:,}")
+    table("Live differences against the cleared writer",
+          "Each cell shows bytes after dropping the first reply / after dropping the "
+          "one-field reply, each less the cleared checkpoint. The original input stays "
+          "alive. Caches and overhead can contribute alongside reusable scratch.",
+          lambda r: f"{r['live']['first_live'] - r['live']['cleared']:,} / "
+                    f"{r['live']['tiny_live'] - r['live']['cleared']:,}")
+    table("Shallow growth of the original strings",
+          "Each cell gives key / value growth after releasing the writer. CPython can "
+          "keep a UTF-8 view on caller-owned strings. Do not add these counts to the traces.",
+          lambda r: f"{r['key_growth']:,} / {r['value_growth']:,}")
+    table("Caller drops both input and reply",
+          "This separate trace includes input construction. The writer is still live "
+          "at the checkpoint and has received no clear call.",
+          lambda r: f"{r['drop_live']['caller_gone']:,}")
+    lines += ["", "## Cleanup", "",
+              "Largest live counts at each checkpoint. Maxima may come from different cases. "
+              "Trace 1 keeps the input and clears the writer first. Trace 2 drops the caller's "
+              "references and releases the writer directly.", "",
+              line("Method", "1 cleared", "1 released", "2 released", "2 after collection"),
+              line("---", "---:", "---:", "---:", "---:")]
+    for method in METHODS:
+        rows = data["methods"][method]["cases"]
+        marks = (("live", "cleared"), ("live", "released"),
+                 ("drop_live", "writer_gone"), ("drop_live", "after_gc"))
+        lines.append(line(method, *(f"{max(r[k][s] for r in rows):,}" for k, s in marks)))
+    lines += ["", "CPython tracing can miss stack buffers, untraced native allocations "
+              "and allocator slack. Small residual counts can be bookkeeping. "
+              "These readings cannot establish RSS, exact scratch capacities, leaks or speed."]
+    return "\n".join(lines) + "\n"
+
+
+def unique(items):
+    mapping = dict(items)
+    require(len(items) == len(mapping), "duplicate keys in JSON record")
+    return mapping
+
+
+def read(path):
+    return validate(json.loads(path.read_bytes(), object_pairs_hook=unique))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    modes = parser.add_mutually_exclusive_group(required=True)
+    modes.add_argument("--measure", type=Path, metavar="NEWFILE", help="build and trace all methods")
+    modes.add_argument("--verify", type=Path, metavar="FILE", help="verify a saved record offline")
+    modes.add_argument("--report", type=Path, metavar="FILE", help="verify and print Markdown")
+    modes.add_argument("--worker", type=Path, help=argparse.SUPPRESS)
+    parser.add_argument("--quick", action="store_true", help="collect or require a smoke record")
+    args = parser.parse_args()
+    try:
+        if args.worker:
+            sys.stdout.buffer.write(packed(worker(args.worker, args.quick)) + b"\n")
+            return
+        if args.measure:
+            require(not args.measure.exists(), "choose a fresh output path")
+            data = validate(measure(args.quick))
+            with args.measure.open("xb") as stream:
+                stream.write(packed(data) + b"\n")
+        else:
+            data = read(args.verify or args.report)
+            require(not args.quick or data["mode"] == "quick", "expected a smoke record")
+        if args.report:
+            sys.stdout.write(report(data))
+        else:
+            print(f"Verified {data['mode']} record {data['sha256']}")
+    except (OSError, TypeError, ValueError, RuntimeError, ImportError,
+            subprocess.CalledProcessError) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()
