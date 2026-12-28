@@ -185,6 +185,7 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 - [Memoizing a calculation by the fields it actually reads](../benchmarks/general/ideas/X/SUMMARY.md)
 - [Skipping scans of active keys with two progress thresholds](../benchmarks/general/ideas/Y/SUMMARY.md)
 - [Sharing event log scans across historical reads](../benchmarks/general/ideas/Z/SUMMARY.md)
+- [Recounting the edited words instead of the whole document](../benchmarks/general/wordcounts/SUMMARY.md)
 - [When a fast JSON writer really helps](../benchmarks/objects/next/SUMMARY.md)
 - [Can a checked writer beat a specialist?](../benchmarks/pipeline/accelerated/SUMMARY.md)
 - [Two changes that made the checked writer faster](../benchmarks/pipeline/accelerated/next/SUMMARY.md)
