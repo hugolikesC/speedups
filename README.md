@@ -18,7 +18,7 @@ assert leaders.apply(("red", "blue", "red")) == (1, 0)
 assert leaders.apply(("red", "blue", "red"), {"red": 30}) == (0, 2)
 ```
 
-Verification repeats the calculation independently. Turn it off for performance measurements. This is an opt-in Python library. Whether it saves time depends on how much work repeats, the cost of the callbacks and the overhead of maintaining indexes.
+The [99-application results](benchmarks/accelerator/RESULTS.md) show repeatable ordinary-case gains over direct calculation in 52 applications. The fastest alternative for each workload remained ahead overall. Verification repeats the calculation independently. Turn it off for performance measurements. This is an opt-in Python library. Whether it saves time depends on how much work repeats, the cost of the callbacks and the overhead of maintaining indexes.
 
 ## Try the package
 

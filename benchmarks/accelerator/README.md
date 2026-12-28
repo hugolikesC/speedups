@@ -4,6 +4,12 @@ A dashboard updates a few data fields. Its next request contains a mix of new an
 
 The [plan](PLAN.md) locks the panel, methods, exact comparison rules and timing boundary. See [controls.py](controls.py) for the runnable controls, [oracle.py](oracle.py) for the independent reference, and [study.py](study.py) for the timed call. The driver imports a [frozen copy of the portable entry point](frozen/speedups/accelerator.py) and its two dependencies, copied byte-for-byte before admission. Only map, watch, then and top are exercised here. Other adapters require the full package. Application inputs and workload code are trusted local test material. No network, native build or third-party packages are needed.
 
+## Published measurements
+
+[Full results](RESULTS.md) · [CPython 3.13 timings](py313.json) · [CPython 3.15 timings](py315.json) · [Eligibility](eligibility.json) · [Source lock](sources.json)
+
+All 99 applications completed. The program reduced callback counts substantially on ordinary streams. It won consistently against direct recomputation in 52 applications and met the stricter 2× and adverse criteria in 15. Against the fastest alternative it achieved no repeated wins. The distinction matters when comparing an existing application with a general library. Measurements used CPython 3.13.18 and 3.15.3 with the GIL on macOS arm64. The nine groups of eleven were interleaved between versions, with the starting build alternating. Project timing jobs ran one at a time on a shared machine. Host activity can affect close comparisons.
+
 ## One interface across three families
 
 Each submitted `CODE/workload.py` provides `label()`, `cases(seed)`, `score`, `post(value)` and `special(payload)`. RANK also provides `k()`. Labels contain 1–60 ASCII letters, digits, spaces or hyphens. The cases function returns a plain dictionary with two keys in order, `ordinary` then `adverse`. Each maps to a payload `(initial, frames)`. Use deterministic local randomness for positive seeds below 2³¹.
