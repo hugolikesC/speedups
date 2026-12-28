@@ -30,6 +30,10 @@ STUDIES = {
     "streams": ("driver", PAIR, "file"),
     "baseline": ("driver", PAIR, "file"),
     "startup": ("driver", PAIR, "file"),
+    "first": ("driver", ("dev313.json", "dev315.json",
+                         "confirm313.json", "confirm315.json"), "check"),
+    "imports": ("probe", PAIR, "tables"),
+    "first-native": ("driver", PAIR, "file"),
 }
 HISTORY = {
     "deferred": ("driver", PAIR, "check"),
@@ -59,6 +63,8 @@ def check(name, runner, files, mode):
     execute(folder, runner + ".py", "--verify", *files)
     if mode == "check":
         execute(folder, "tables.py", "--check", "RESULTS.md")
+    elif mode == "tables":
+        compare(folder, execute(folder, runner + ".py", "--tables", *files))
     elif mode == "stdout":
         script = "report.py" if name == "locality" else "tables.py"
         compare(folder, execute(folder, script, *PAIR))
@@ -73,7 +79,7 @@ def check(name, runner, files, mode):
         compare(folder, execute(folder, "pooled.py"), "POOLED.md")
     if name == "declared":
         execute(folder, "tables.py", "--coverage", "--check", "COVERAGE.md")
-    if name == "kernels":
+    if name in ("kernels", "first"):
         execute(folder, "tables.py", "--development", "--check", "DEVELOPMENT.md")
 
 

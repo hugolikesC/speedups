@@ -1,0 +1,9 @@
+# Packing labels for alternating aisles
+
+A packing crew collects cartons by hall and aisle. They walk aisle A toward higher bay numbers, B toward lower numbers, C toward higher numbers and so on. Within a bay they collect by shelf tier, then carton number. The transformation makes a label that sorts in this order with an ordinary byte comparison. It returns one label per scan in the original order.
+
+A scan such as `s-b-037-d/9876543210` has single ASCII letters for hall, aisle and tier, a three-digit bay from 001 through 998, and a ten-digit carton number. Letter case can vary. The result is `SB962D/9876543210`. Letters become uppercase, shelf separators disappear and a descending aisle uses 999 minus the bay. The carton number retains all ten digits. These are trusted fixed-width scans. The generator uses consecutive carton numbers modulo ten billion, so a batch of at most 8192 cannot repeat a number.
+
+The single-scan function parses the fields. The batch version builds two translation tables inside the call when there are enough distinct scans. ASCII A and a both have odd byte values, and parity alternates along the alphabet. On forward aisles a single translation can normalize the entire scan. On reverse aisles it translates only the shelf portion, replacing each digit d with 9 minus d. This gives exactly the three-digit complement because no borrowing is required. The numeric carton suffix stays outside the translation.
+
+Batches of up to three scans use ordinary parsing. For larger batches a single repeated scan needs only one conversion. Otherwise a dictionary preserves first occurrence order and allows one translation per distinct input. If repeats occurred, an exact lookup restores their positions. On short or mostly distinct batches the dictionary, byte slicing and table construction can cost more than ordinary parsing. The shortcut depends on the fixed field positions and on the bay containing the only digits in the shelf portion.
