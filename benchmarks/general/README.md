@@ -21,7 +21,7 @@ python3 -I -B -S -bb trial.py --check CE
 | ID | Focus | Idea | Program | Report |
 |---|---|---|---|---|
 | A | Input dependencies | [Use the last answer to check only the writes](ideas/A/idea.md) | [Program](programs/A/README.md) | [Report](ideas/A/SUMMARY.md) |
-| B | Shared work | [One computation for several ordered requests](ideas/B/idea.md) | [Program](programs/B/README.md) | — |
+| B | Shared work | [One computation for several ordered requests](ideas/B/idea.md) | [Program](programs/B/README.md) | [Report](ideas/B/SUMMARY.md) |
 | C | Repeated actions | [Jump through a recurring schedule while totals keep changing](ideas/C/idea.md) | [Program](programs/C/README.md) | [Report](ideas/C/SUMMARY.md) |
 | D | Queued requests | [Sharing work across a short queue of changing ranges](ideas/D/idea.md) | [Program](programs/D/README.md) | [Report](ideas/D/SUMMARY.md) |
 | E | Demand-driven evaluation | [Run only the work that can affect the requested result](ideas/E/idea.md) | [Program](programs/E/README.md) | [Report](ideas/E/SUMMARY.md) |
@@ -29,7 +29,7 @@ python3 -I -B -S -bb trial.py --check CE
 | G | Bounded caches | [Use the last results as an index for overlapping ranges](ideas/G/idea.md) | [Program](programs/G/README.md) | — |
 | H | Memory layout | [Compact packed rows in one call](ideas/H/idea.md) | [Program](programs/H/README.md) | [Report](ideas/H/SUMMARY.md) |
 | I | Ordering | [Try the check that failed near the last edit](ideas/I/idea.md) | [Program](programs/I/README.md) | [Report](ideas/I/SUMMARY.md) |
-| J | Certificates | [Check the last answer at the edited records](ideas/J/idea.md) | [Program](programs/J/README.md) | — |
+| J | Certificates | [Check the last answer at the edited records](ideas/J/idea.md) | [Program](programs/J/README.md) | [Report](ideas/J/SUMMARY.md) |
 | K | Immutable snapshots | [Reuse one batch of immutable work](ideas/K/idea.md) | [Program](programs/K/README.md) | [Report](ideas/K/SUMMARY.md) |
 
 ## Rare edits
@@ -38,11 +38,11 @@ python3 -I -B -S -bb trial.py --check CE
 |---|---|---|---|---|
 | L | Input dependencies | [Wake a pipeline only when an observed decision can change](ideas/L/idea.md) | [Program](programs/L/README.md) | [Report](ideas/L/SUMMARY.md) |
 | M | Shared work | [Reuse whole sections of a changing pipeline](ideas/M/idea.md) | [Program](programs/M/README.md) | [Report](ideas/M/SUMMARY.md) |
-| N | Repeated actions | [Jumping across changing states in integer pipelines](ideas/N/idea.md) | [Program](programs/N/README.md) | — |
-| O | Queued requests | [Sharing change schedules across queued requests](ideas/O/idea.md) | [Program](programs/O/README.md) | — |
+| N | Repeated actions | [Jumping across changing states in integer pipelines](ideas/N/idea.md) | [Program](programs/N/README.md) | [Report](ideas/N/SUMMARY.md) |
+| O | Queued requests | [Sharing change schedules across queued requests](ideas/O/idea.md) | [Program](programs/O/README.md) | [Report](ideas/O/SUMMARY.md) |
 | P | Demand-driven evaluation | [Proving a report survives a changed input](ideas/P/idea.md) | [Program](programs/P/README.md) | [Report](ideas/P/SUMMARY.md) |
 | Q | Index admission | [When to build a reverse index](ideas/Q/idea.md) | [Program](programs/Q/README.md) | [Report](ideas/Q/SUMMARY.md) |
-| R | Bounded caches | [Reuse work before preparing the input](ideas/R/idea.md) | [Program](programs/R/README.md) | — |
+| R | Bounded caches | [Reuse work before preparing the input](ideas/R/idea.md) | [Program](programs/R/README.md) | [Report](ideas/R/SUMMARY.md) |
 | S | Memory layout | [Convert a shared source once, then rebuild only the pages that change](ideas/S/idea.md) | [Program](programs/S/README.md) | [Report](ideas/S/SUMMARY.md) |
 | T | Ordering | [Group rows by the check that previously rejected them](ideas/T/idea.md) | [Program](programs/T/README.md) | [Report](ideas/T/SUMMARY.md) |
 | U | Certificates | [One interval can clear a whole source fan-out](ideas/U/idea.md) | [Program](programs/U/README.md) | [Report](ideas/U/SUMMARY.md) |
