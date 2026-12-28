@@ -6,16 +6,35 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 
 ## One accelerator
 
-[Quick start](docs/command-line.md) · [Operations](docs/accelerator.md) · [Stream planner](docs/streams.md) · [Measured gains and losses](benchmarks/accelerator/INDEX.md) · [Download the offline explorer](https://github.com/hugolikesC/speedups/releases/download/v0.19.0/speedups-results.html)
+[Quick start](docs/command-line.md) · [Operations](docs/accelerator.md) · [Stream planner](docs/streams.md) · [Measured gains and losses](benchmarks/accelerator/INDEX.md) · [Download the offline explorer](https://github.com/hugolikesC/speedups/releases/download/v0.20.0/speedups-results.html)
 
 Install the wheel in a virtual environment with Python 3.10 or later. It has no required dependencies. The commands use local data.
 
 ~~~sh
-python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.19.0/speedups_lab-0.19.0-py3-none-any.whl
+python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.20.0/speedups_lab-0.20.0-py3-none-any.whl
+python3 -m speedups first
 python3 -m speedups demo
 python3 -m speedups plan
 python3 -m speedups compare
 ~~~
+
+### Get the first result without tuning
+
+Use [`map_once`](docs/first.md) to process one tuple with a pure function and immutable answers. It can skip equal work inside the first call. For a sequence of changes use [`first_integers`](docs/first-integers.md) or [`jobs.first(job)`](docs/streams.md) to avoid generating examples and timing multiple strategies. [Prebuilt Apple Silicon wheels](docs/first-install.md) add `map_bundled` and `Accelerator.from_bundled()` for CPython 3.10–3.15. Choose that installation if you want native execution without running a local compiler.
+
+~~~python
+from speedups.first import map_once
+
+def normalize(label):
+    return " ".join(label.casefold().split())
+
+labels = ("Blue  XL", "Red", "BLUE xl") * 4096
+assert map_once(normalize, labels) == ("blue xl", "red", "blue xl") * 4096
+~~~
+
+On one arm64 Mac, [65,536 repeated labels](benchmarks/accelerator/startup/RESULTS.md) took 60.05 and 57.59 ms from interpreter launch with the portable method, compared with 87.21 and 81.57 ms directly on Python 3.13 and 3.15. In [4,752 batches on 99 more tasks](benchmarks/accelerator/first-maps/RESULTS.md) the same algorithm cut total time by about 27% after import. It lost most individual comparisons, including many short jobs, and a dictionary of distinct keys was faster in total. Keep your current implementation as a control.
+
+### Handle changes and recurring reports
 
 A shop ranks order positions by how many boxes are in stock. A change to product 0 moves both orders for that product up the ranking. Ties favor the earlier position. The same calculation can handle live changes or select a way to run complete reports.
 
@@ -35,6 +54,7 @@ jobs = program.streams(integers=True, size=3)
 training = ((((0, 1, 0), None),), (((2, 1, 1), {"2": 45}),) * 6)
 chosen = jobs.tune(training)
 new_report = (((2, 0, 1), None), ((2, 0, 1), {"2": 36}))
+assert jobs.first(new_report) == jobs.reference(new_report)
 assert chosen(new_report) == jobs.reference(new_report)
 assert chosen(new_report)[-1] == b'{"first":0,"second":2}'
 ~~~
