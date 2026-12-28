@@ -6,6 +6,12 @@ Run from this directory using a trusted local repository containing commit `940c
 
 The [initial survey](SURVEY.md) checked visible seeds. On two fresh seeds, the [coverage report](COVERAGE.md) found no violation in 33 submitted ranges, including on more than 2.7 million frame and key combinations absent from requests. Sixty-six applications declined to make this promise. The companion [byte and table comparison](../domains/RESULTS.md) checks different synthetic jobs.
 
+## What happened on complete streams
+
+[Results](RESULTS.md) · [CPython 3.13 times](py313.json) · [CPython 3.15 times](py315.json)
+
+The tables returned the right answers. They lost every timing comparison against the native integer program and every comparison against the specialists in this panel. They beat direct calculation on 34 and 35 of the 66 ordinary streams on the two builds. Large losses on sparse domains outweighed those gains. The [integer API](../../../docs/integers.md) can retain only the requested keys and is a better starting point here. Byte translation has a different output representation and separate evidence.
+
 ## Check admission without a compiler
 
 ```sh
