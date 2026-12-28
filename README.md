@@ -19,6 +19,11 @@ The examples are in the source checkout. For an installed wheel see [nested quer
 
 [The short answer](reports/universal.md) explains why no method can beat every correct program on every input. The [broader trial](benchmarks/universal/README.md) tests how often one automatic policy helps on unfamiliar workloads.
 
+## Recent experiments
+
+- On 2,904 flat dictionaries, the [experimental UTF-8 writer](benchmarks/objects/next/SUMMARY.md) took less time than orjson in 18 fresh processes. The median speed ratio was 1.466× for encoding and 1.113× with a shared decoding step. The test covers a restricted scalar schema.
+- On [wide queries](benchmarks/requests/native/wide/SUMMARY.md), sparse storage reduced memory when few questions were reached. Its small speed advantage in development disappeared on the next six streams. [Process memory](benchmarks/requests/native/wide/resident/RESULTS.md) and [allocation tracing](benchmarks/requests/native/wide/memory/RESULTS.md) show different parts of the cost.
+
 ## Speed up short programs
 
 The package [loads each tool on first use](docs/imports.md). A fresh Python process exporting four dashboards took about 45 ms with this change, down from about 90 ms with eager imports on CPython 3.13 and 3.15. The [six-way comparison](benchmarks/pipeline/accelerated/startup/PACKAGE.md) includes reading the prepared input and writing 233,585 bytes. The faster direct script still beat the checked Python path on a single pass in both versions. [Additional tests](benchmarks/imports/RESULTS.md) compare eight tasks, including a program that loads every export.

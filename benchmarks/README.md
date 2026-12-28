@@ -4,14 +4,16 @@ Run these from a source checkout. The tables below link to raw measurements. Sev
 
 For a saved check under `batched-cache` or `changes` that pins the original package, insert `tools/historical.py` between the Python flags and script path. The [replay guide](archive/README.md) explains the source check and the temporary copy. The full verifier handles it automatically.
 
-## Unfinished experiments
+## Editing experiments
 
-The [wider query engines](requests/native/wide/README.md), [UTF-8 record writers](objects/next/README.md) and [byte splice design](splices/README.md) are archived separately. These follow-ups stopped before timing and have no new measured speedups. The tables below refer to completed experiments.
+The [splice trial](splices/PLAN.md) tests complete summaries after variable-length byte edits. The [finite-state trial](automata/PLAN.md) asks how much of this work a scanner can do automatically.
 
 ## Completed comparisons
 
 | Workload | Command | Recorded data |
 |---|---|---|
+| Wider conditional queries | `python3 -B benchmarks/requests/native/wide/tables.py` | [Timing and calls](requests/native/wide/RESULTS.md) · [Resident memory](requests/native/wide/resident/RESULTS.md) |
+| Handle long strings and escapes | `python3 -B benchmarks/objects/next/tables.py` | [Complete comparison](objects/next/RESULTS.md) · [18-process repeat](objects/next/repeat/RESULTS.md) |
 | Encode changing dictionaries as UTF-8 | `python3 -B benchmarks/objects/tables.py` | [New applications and project exports](objects/README.md) |
 | Compare fresh and warm dictionary inputs | `python3 -B benchmarks/objects/repeat/tables.py` | [16 processes](objects/repeat/RESULTS.md) |
 | Load a checked extension on process startup | `python3 -B benchmarks/requests/native/startup/load/tables.py` | [Stable file and new copies](requests/native/startup/load/RESULTS.md) |

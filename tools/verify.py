@@ -291,6 +291,15 @@ def main():
         run("-bb", objects + "/" + part + "/check.py")
     generated_report(objects, "tables.py", "RESULTS.md")
     generated_report(objects + "/repeat", "tables.py", "RESULTS.md")
+    strings = objects + "/next"
+    wide = engines + "/wide"
+    for folder in (wide, strings, strings + "/repeat"):
+        generated_report(folder, "tables.py", "RESULTS.md")
+    for area in ("documents", "sealed", "scale"):
+        run("-I", "-S", "-bb", f"{strings}/{area}/check.py")
+    for folder in (wide + "/memory", wide + "/resident", strings + "/space"):
+        for v in ("313", "315"):
+            generated_report(folder, "driver.py", f"PY{v}.md", "--report", f"{folder}/py{v}.json")
     run("-I", "-S", "-bb", engines + "/review/check.py")
     run(records + "/verification/check.py")
     run("-bb", records + "/edits/trial.py", "--audit")
@@ -330,6 +339,11 @@ def main():
         run(fast + "/native/check.py")
         run("-I", "-S", "-bb", objects + "/trial.py", "--audit")
         run("-I", "-S", "-bb", objects + "/edges/package.py")
+        run("-I", "-S", "-bb", strings + "/writers.py")
+        run("-I", "-S", "-bb", wide + "/native.py")
+        run("-I", "-S", "-bb", wide + "/confirm.py", "--replay",
+            *(f"{wide}/{stage}-{v}.json" for stage in ("development", "test", "project", "sealed")
+              for v in ("313", "315")))
         run("-I", "-S", "-bb", engines + "/review/check.py", "--native")
         run("-I", "-S", "-bb", engines + "/trial.py", "--audit")
         run("-I", "-S", "-bb", engines + "/trial.py", "--replay",
