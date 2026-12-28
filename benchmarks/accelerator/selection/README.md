@@ -2,7 +2,7 @@
 
 This follow-up compares two fixed implementations and two learned choices on 99 published [recipes](../recipes/README.md). A job contains the complete frame sequence. The ungrouped selector learns one choice per recipe. A second selector also inspects the first and last frames. Its feature calculation is inside the call timer. Both policies train independently before either sees the new test jobs.
 
-The [paired results](RESULTS.md) contain all 99 recipes on both builds. The ungrouped choice cut aggregate time after training by 6.8% on Python 3.13 and 5.3% on 3.15. Including training, even 100 four-job cycles still cost more than running the reference. Estimated pooled break-even came at 258 and 331 cycles. Those counts depend on the mix. More than half the individual recipes had no estimated payback.
+The [short report](SUMMARY.md) explains how to estimate payback. The [paired results](RESULTS.md) contain all 99 recipes on both builds. The ungrouped choice cut aggregate time after training by 6.8% on Python 3.13 and 5.3% on 3.15. Including training, even 100 four-job cycles still cost more than running the reference. Estimated pooled break-even came at 258 and 331 cycles. Those counts depend on the mix. More than half the individual recipes had no estimated payback.
 
 Start with the [plan](PLAN.md). The main result compares the total cost of fitting and then serving the first four jobs with the cost of simply running the reference. The steady ratios omit training. A break-even value of 10 means 10 repeats of the same four-job mix, or 40 jobs per recipe. Never means no positive measured saving in that mix.
 
