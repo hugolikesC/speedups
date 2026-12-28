@@ -1,6 +1,6 @@
 # First job from the installed native wheel
 
-The [study plan](PLAN.md) defines the primary comparison and all controls. The [registration](sources.json) binds each worker and analysis script, the complete Python and C package, both release wheels, their extensions, all generated jobs and expected replies, and the execution order.
+See [the results](RESULTS.md) for both timing boundaries, all measured sizes and the separate cost of a local build. The [study plan](PLAN.md) defines the primary comparison and all controls. The [registration](sources.json) binds each worker and analysis script, the complete Python and C package, both release wheels, their extensions, all generated jobs and expected replies, and the execution order.
 
 The application finishes with its full return value in memory. A one-byte signal tells the parent to stop its launch clock. Each worker waits for acknowledgment before it validates the result and emits diagnostics. Neither clock includes transfer of the result to a different process. Applications that send large responses over a network have additional costs.
 

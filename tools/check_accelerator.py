@@ -36,6 +36,8 @@ STUDIES = {
     "first-native": ("driver", PAIR, "file"),
     "first-maps": ("driver", PAIR, "file"),
     "on-demand": ("driver", PAIR, "file"),
+    "installed": ("driver", PAIR, "file"),
+    "first-bundled": ("driver", PAIR, "file"),
 }
 HISTORY = {
     "deferred": ("driver", PAIR, "check"),

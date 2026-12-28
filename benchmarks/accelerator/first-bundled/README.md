@@ -1,6 +1,6 @@
 # The first public map call with a bundled wheel
 
-The [plan](PLAN.md) asks how much work remains **after importing the library and native extension**. Each of the 99 applications gets 60 fresh batches. The paid operation includes looking up the API and callback, any choice to reuse duplicate answers, and returning every result in order.
+Read the [full results](RESULTS.md) alongside the separate [fresh interpreter results](../installed/RESULTS.md). The [plan](PLAN.md) asks how much work remains **after importing the library and native extension**. Each of the 99 applications gets 60 fresh batches. The paid operation includes looking up the API and callback, any choice to reuse duplicate answers, and returning every result in order.
 
 Read the sum against Direct first. Above one favors `map_bundled`. Inspect the tiny, unique and changing cases, then compare with `map_once`, a dictionary and the author's specialist. Best is the fastest alternative on each job in hindsight. The loss table gives the opposite ratio to show slowdown factors. This study excludes process and extension startup. It offers no guarantee on a different job, interpreter or machine.
 

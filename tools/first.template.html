@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Speedups • How soon can the first call pay off?</title>
+<style>
+:root {color-scheme:light dark; --paper:#f6f7f4;--panel:#fff;--ink:#172c33;--soft:#50656c;--line:#d9e1df;--blue:#275aaa;--teal:#00735c;--red:#ab4338;--dim:#667680;--pale:#e4f4ed;--track:#eef2f0}
+@media(prefers-color-scheme:dark){:root{--paper:#121c1b;--panel:#192724;--ink:#e6f3ee;--soft:#aac0b7;--line:#354742;--blue:#91b6ff;--teal:#77daba;--red:#ff9b8b;--dim:#99aca7;--pale:#163d32;--track:#2b3b36}}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:28px clamp(14px,4vw,54px) 50px;max-width:1190px;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:15px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header strong{font-size:18px;letter-spacing:-.025em}
+.logo{display:inline-block;width:27px;height:16px;margin-right:11px;transform:skewX(-18deg);background:linear-gradient(90deg,var(--teal) 0 18%,transparent 18% 33%,var(--teal) 33% 52%,transparent 52% 67%,var(--teal) 67%)}
+.small,small,.note,footer{font-size:14px;color:var(--soft)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,4.1vw,44px);line-height:1.15;letter-spacing:-.047em;margin:26px 0 8px;font-weight:660}
+h2{font-size:21px;font-weight:650;letter-spacing:-.02em}
+a{color:var(--blue);text-underline-offset:3px}
+.controls{display:grid;grid-template-columns:1.24fr 1fr .82fr 1.18fr;gap:12px;margin:22px 0 17px}
+label{font-size:13px;color:var(--soft);font-weight:550}
+select,button{font:inherit;color:var(--ink);cursor:pointer}
+select{display:block;font-size:16px;background:var(--panel);border:1px solid var(--line);border-radius:7px;width:100%;height:44px;padding:0 8px;margin-top:5px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:clamp(14px,3vw,28px)}
+.top{display:grid;grid-template-columns:minmax(230px,.82fr) minmax(320px,1.18fr);gap:24px;align-items:center}
+.eyebrow{text-transform:uppercase;letter-spacing:.09em;font-size:12px;font-weight:650;color:var(--soft)}
+#headline{font-size:clamp(31px,3.75vw,43px);line-height:1.2;font-weight:650;letter-spacing:-.042em;margin:6px 0 7px}
+.gain{color:var(--teal)}.loss{color:var(--red)}
+#result{font-size:16px}#noise{margin-top:8px;max-width:48ch}
+.bar{display:grid;grid-template-columns:85px 1fr 102px;gap:12px;align-items:center;min-height:40px;font-size:14px}
+.track{height:18px;background:var(--track);border-radius:3px;overflow:hidden}
+.fill{height:100%;min-width:1px;border-radius:3px;background:var(--dim)}
+#portable{background:var(--blue)} #native{background:var(--teal)}
+.bar b{text-align:right;font-weight:600}
+hr{border:none;border-top:1px solid var(--line);margin:22px 0 17px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:15px;margin-top:12px;line-height:1.35}
+td,th{border-top:1px solid var(--line);padding:8px 11px}
+th{border-top:0;font-size:13px;color:var(--soft);font-weight:600}
+td:first-child,th:first-child{text-align:left}
+tr.chosen{background:var(--pale);font-weight:600}
+td button{padding:6px 8px;margin:-4px 0 -4px -8px;background:none;border:0;text-decoration:underline;text-underline-offset:3px;color:var(--blue);min-width:48px;text-align:left}
+button[aria-pressed=true]{color:var(--teal);text-decoration:none}
+tr.chosen td:first-child{box-shadow:inset 3px 0 var(--teal)}
+tbody tr:hover{background:var(--track)}
+tbody tr.chosen:hover{background:var(--pale)}
+#workload{margin-top:8px}
+.build{margin:23px 0 14px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+#build{font-size:25px;letter-spacing:-.035em;font-weight:650}
+details{padding:14px 0;border-block:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600}details p{font-size:15px;max-width:88ch;margin-top:9px}
+footer{margin-top:17px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 22px}
+@media(max-width:790px){.controls{grid-template-columns:1fr 1fr}.top{grid-template-columns:auto;gap:10px}.build{grid-template-columns:1fr;gap:4px}td,th{padding:7px 6px}#noise{max-width:none}.extra{display:none}}
+@media(max-width:570px){body{padding-top:15px}.controls{gap:8px}.panel{padding:14px 9px}th,td{font-size:13px;padding:7px 3px}.medium{display:none}td button{min-height:44px;margin:-6px 0 -6px -2px;padding-inline:2px}.bar{grid-template-columns:68px 1fr 87px;gap:6px;font-size:13px}.bar b{font-size:12px}.top{padding-inline:4px}h2{font-size:19px}select{font-size:15px;padding-inline:4px}}
+@media(max-width:390px){.controls{grid-template-columns:1fr}th,td{font-size:12px}select{height:42px}.tiny{display:none}}
+</style>
+</head>
+<body>
+<header><strong><span class="logo" aria-hidden="true"></span>Speedups &nbsp; <small>0.20.0</small></strong><span class="small">First use &nbsp; / &nbsp; Apple Silicon &nbsp; / &nbsp; 1,680 fresh processes</span></header>
+<main>
+<h1>How soon does the first call pay off?</h1>
+<p>Compare the complete first answer with direct Python. Every observation starts a new interpreter.</p>
+<div class="controls">
+<label>Application<select id="task"><option value="labels">Clean product labels</option><option value="shipping">Calculate shipping</option></select></label>
+<label>Input mix<select id="mix"><option value="repeat">Repeated values</option><option value="unique">Unique values</option></select></label>
+<label>CPython<select id="version"></select></label>
+<label>Time measured<select id="clock"><option value="process">Launch to reply</option><option value="total">Import to reply</option></select></label>
+</div>
+<section class="panel" aria-labelledby="focus">
+<div class="top">
+<div aria-live="polite">
+<div class="eyebrow" id="focus">Bundled vs direct</div>
+<h2 id="headline"></h2>
+<p id="result"></p><p class="note" id="noise"></p>
+</div>
+<div>
+<div class="bar"><span>Direct</span><div class="track"><div class="fill" id="direct"></div></div><b id="directVal"></b></div>
+<div class="bar"><span>Portable</span><div class="track"><div class="fill" id="portable"></div></div><b id="portableVal"></b></div>
+<div class="bar"><span>Bundled</span><div class="track"><div class="fill" id="native"></div></div><b id="nativeVal"></b></div>
+<p class="note" id="scale"></p>
+</div>
+</div>
+<hr>
+<h2>First replies by batch size</h2>
+<p class="note">Select a size to see its medians above. A ratio over 1 means bundled code finished sooner.</p>
+<table aria-label="Median times by size in milliseconds">
+<thead><tr><th scope="col">Items</th><th scope="col">Direct</th><th scope="col" class="medium">Portable</th><th scope="col">Bundled</th><th scope="col">Ratio</th><th scope="col" class="extra">Paired wins</th><th scope="col" class="extra">Control gap</th></tr></thead>
+<tbody id="jobs"></tbody>
+</table>
+<p class="note" id="workload"></p>
+</section>
+<section class="build" aria-labelledby="localtitle">
+<div><h2 id="localtitle">Skipping a local build</h2><p id="buildExp"></p><p class="note">Separate comparison with four pairs, 16,384 repeated shipping items and the clock selected above.</p></div>
+<strong id="build"></strong>
+</section>
+<details><summary>What each comparison includes</summary>
+<p>Direct runs the original application. A second process runs the same control to expose timing variation. The control gap is the median absolute difference within each pair. Portable uses standard Python. Bundled uses the wheel’s C extension with no local compilation. Each main row summarizes eight matched groups with two seeds and four orders. Values are rounded only for display.</p>
+<p>Launch to reply includes Python startup, reading the input and a signal from the worker. Import to reply starts after common input preparation, just before importing the requested package or beginning direct work. Both end with every answer available in memory. Each result was checked afterward. The separate build test compares compiling and loading the installed C source with using the packaged extension.</p>
+<p>The wheels were installed and Python bytecode prepared before timing. Filesystem caches can be warm. These are synthetic inputs on one shared arm64 Mac. The measured sizes do not establish a threshold for a different program or machine.</p></details>
+<noscript><p>Open the linked table for all measurements when JavaScript is disabled.</p></noscript>
+</main>
+<footer><span>Offline report · Median elapsed times in milliseconds</span><span><a href="https://github.com/hugolikesC/speedups/blob/main/benchmarks/accelerator/installed/PLAN.md">Method</a> &nbsp; <a href="https://github.com/hugolikesC/speedups/blob/main/benchmarks/accelerator/installed/RESULTS.md">Full results</a> &nbsp; <a href="https://github.com/hugolikesC/speedups/releases/tag/v0.20.0">Release</a></span></footer>
+<script type="application/json" id="observations">@@MEASUREMENTS@@</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const data = JSON.parse(byId("observations").textContent);
+const version = byId("version");
+for (const name of Object.keys(data)) version.add(new Option(name, name));
+const count = n => n.toLocaleString("en-US");
+const ms = t => (t/2000000).toFixed(t < 200000 ? 5 : t < 2000000 ? 4 : 2);
+const show = (id, value) => { byId(id).textContent = value; };
+const tint = (el, value) => {
+  el.classList.toggle("gain", value>0);
+  el.classList.toggle("loss", value<0);
+};
+let size=65536;
+function redraw() {
+  const task=byId("task").value, traffic=byId("mix").value, clock=byId("clock").value;
+  const file=data[version.value];
+  const cases=file.runs.filter(r => r.task===task && r.mix===traffic).sort((a,b)=>a.n-b.n);
+  if (!cases.some(r=>r.n===size)) size=cases[cases.length-1].n;
+  const picked=cases.find(r=>r.n===size)[clock];
+  const {d,c,p,n,gap,outcomes}=picked;
+  const delta=d-n;
+  show("focus",count(size)+" items · Bundled vs direct");
+  show("headline",delta ? (Math.abs(delta)/d*100).toFixed(1)+(delta>0?"% less time":"% more time") : "Equal time");
+  tint(byId("headline"),delta);
+  show("result","Bundled won "+outcomes[0]+" of 8 paired runs, with "+outcomes[1]+" ties. Direct took "+(d/n).toFixed(2)+"× the bundled time by median.");
+  show("noise","Control repeat "+ms(c)+" ms. Typical gap "+ms(gap)+" ms."+(Math.abs(delta)<=gap?" The observed difference is within that gap.":""));
+  for (const [id,value] of [["direct",d],["portable",p],["native",n]]) {
+    byId(id).style.width=(100*value/Math.max(d,p,n))+"%";
+    show(id+"Val",ms(value)+" ms");
+  }
+  show("scale",clock==="process"?"Includes launch, input preparation and library loading.":"Starts after preparing inputs. Includes library loading.");
+  const tbody=byId("jobs");
+  tbody.replaceChildren();
+  for (const r of cases) {
+    const v=r[clock], active=r.n===size, tr=tbody.insertRow();
+    tr.classList.toggle("chosen",active);
+    const button=document.createElement("button");
+    button.type="button";
+    button.textContent=count(r.n);
+    button.setAttribute("aria-pressed",String(active));
+    button.setAttribute("aria-label","Inspect "+count(r.n)+" items");
+    button.addEventListener("click",()=>{ size=r.n; redraw(); tbody.querySelector("[aria-pressed=true]").focus({preventScroll:true}); });
+    tr.insertCell().append(button);
+    const cell=(value,cls="")=>{const td=tr.insertCell();td.className=cls;td.textContent=value;return td};
+    cell(ms(v.d));cell(ms(v.p),"medium");cell(ms(v.n));
+    tint(cell((v.d/v.n).toFixed(3)+"×"),v.d-v.n);
+    cell(v.outcomes[0]+" / 8","extra");cell(ms(v.gap),"extra");
+  }
+  show("workload",task==="shipping" ? "Eight frames. Repeated inputs change one zone on alternating frames. Unique inputs update all zones after frame one, so the two mixes also have different rates of change." : "Each product label undergoes Unicode normalization, case folding and whitespace cleanup. The repeated set uses at most 128 distinct labels.");
+  const [local,bundled]=file.build[clock];
+  show("buildExp","Building and loading locally took "+ms(local)+" ms through the reply. The installed wheel took "+ms(bundled)+" ms.");
+  show("build",(local/bundled).toFixed(2)+"×");
+  tint(byId("build"),local-bundled);
+}
+for (const el of document.querySelectorAll("select")) el.addEventListener("change",redraw);
+redraw();
+</script>
+</body>
+</html>

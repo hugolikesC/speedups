@@ -1,10 +1,10 @@
 # What the combined accelerator speeds up
 
-Start with [the package guide](../../docs/accelerator.md) and [the installed demo](../../docs/command-line.md). For a new program, keep the current implementation as a control. Test your common inputs and at least one where almost everything changes.
+Start with [the package guide](../../docs/accelerator.md) and [the installed demo](../../docs/command-line.md). For a new program, [compare first answers in fresh processes](../../examples/first/README.md) and keep the current implementation as a control. Test your common inputs and at least one where almost everything changes.
 
 ## Pick the closest comparison
 
-All twenty studies below used synthetic inputs on one shared arm64 Mac with ordinary CPython 3.13.18 and 3.15.3. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
+All twenty-two studies below used synthetic inputs on one shared arm64 Mac with ordinary CPython 3.13.18 and 3.15.3. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
 
 | Question | What happened | Where to look |
 | --- | --- | --- |
@@ -28,6 +28,8 @@ All twenty studies below used synthetic inputs on one shared arm64 Mac with ordi
 | Does the new integer method help on one frame? | With a loaded extension, it beat Direct on 164 of 198 ordinary frames per build at about 1.36× in total. No individual frame paid for loading the separately built extension. | [First observation](first-native/RESULTS.md) · [Costs](first-native/README.md) |
 | Can one map call save time across 99 new tasks? | It used 35.07% fewer conversions and cut total time by about 27% against Direct on each build. It lost most jobs and trailed a simple dictionary overall. | [First batches](first-maps/RESULTS.md) · [Call counts](first-maps/CALLS.md) |
 | What if an existing function already handles a whole report? | Across 20 portable jobs, skipping training cut total time by 4.16% and 5.86% against the existing function. Two jobs drove the gains. Training anew took 203× and 194× as long as the no-training path. | [First report](on-demand/RESULTS.md) · [Method](on-demand/README.md) |
+| Does an installed wheel beat direct Python from launch? | For 65,536 repeated labels the wheel finished in 49.65 and 46.05 ms against 75.32 and 76.02 ms direct. It lost on 262,144 unique shipping inputs. A separate prebuilt vs local compilation comparison came to 9.13× and 9.25×. | [New processes](installed/RESULTS.md) · [Study](installed/README.md) |
+| Can the bundled map find repeats late? | On 5,940 first batches per interpreter after imports, its ratio against Direct was 1.82× and 1.81× overall, including 1.83× and 1.81× when repeats started halfway through. Handwritten specialists still won in total. | [Native map](first-bundled/RESULTS.md) · [Method](first-bundled/README.md) |
 
 The [review of 99 specialists](transfer/README.md) describes which ideas require extra facts about the problem. For example, a complete lookup table requires a guarantee that the function works for every key it will precompute. The review is a classification of code, separate from the timed experiments.
 
@@ -42,6 +44,8 @@ A time ratio above one means the candidate finished sooner. For example, 2× mea
 The fastest control for each job is chosen after seeing measurements. It shows what a good alternative might achieve when the right method is known. The live selector must start from examples and pay for deciding. Count sample preparation, tuning, native compilation, loading and profile I/O where they matter to the caller. The native timing tables exclude compilation and loading unless stated otherwise.
 
 ## Explore different workloads
+
+The [first-use explorer](../../tools/explore_first.py) shows launch and import medians, control noise and all tested sizes from the installed-wheel study. Open [the offline copy](https://github.com/hugolikesC/speedups/releases/download/v0.20.0/first-run.html) in a browser or regenerate it from this checkout with `python3 -I -B -S tools/explore_first.py --out first-run.html`. Replace `--out` with `--check` to verify a saved copy.
 
 The [report generator](../../tools/explore_accelerator.py) produces one self-contained HTML file from the integer and selection studies. These two panels use different sets of 99 applications. A matching letter only indicates the order of entry.
 
