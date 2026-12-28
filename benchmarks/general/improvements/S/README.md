@@ -1,0 +1,48 @@
+# Shrinking fixed mixtures to the sources and rows that can change
+
+Suppose a window must contain eight qualifying events. Seven events always qualify and one more depends on a switch. Store seven as the fixed contribution and one as the coefficient of the switch. A window with eight fixed events can be settled immediately. So can one with just six fixed events and one switchable event. Neither needs a changing coefficient.
+
+The same calculation applies to a production planner checking whether a work order has enough hours on eligible machines. A machine supplies a fixed nonnegative number of hours to each order. Eligibility changes in batches. Guaranteed hours and possible hours bound every future decision. A machine that appears in several orders must have the same eligibility in each. Scheduling conflicts that redistribute hours would require a different model.
+
+## Contract and prior methods
+
+`improved(payload)` accepts a kind, fixed byte rows, source records and ordered batches of replacements. These four items form one tuple. It returns an immutable tuple containing the initial reply and every committed reply. Within a batch the last assignment to a source wins. A batch longer than the source catalog necessarily contains repeats, so the implementation collapses it with a dictionary. Independent sources may be applied in any order before publication.
+
+The method builds on the carry-free integer columns of **Updating many mixtures with one integer** and the separate color totals and capped frequencies of **Reusing the weights across channels**. These are established uses of positional arithmetic and incremental linear updates. The main additional step is to use the supplied history to restrict the index and prove that some answers are constant. It requires access to the complete job. All preparation and output creation occur inside the call.
+
+For row j and source i let the nonnegative coefficient be a[j,i]. Packing a column in base B gives the sum of a[j,i] times B raised to j. Adding that integer times the change in source value updates all rows by distributivity. Negative changes are valid because the new mathematical totals fit their lanes. Individual bits in a signed difference need no independent interpretation. A fixed source contributes to the initial sum only.
+
+## Event windows
+
+Each byte is an event category. An event qualifies at severity three or higher unless muted. Each reply has one byte per window, set to one when its qualifying count reaches eight and zero otherwise. There are three ways to build the result.
+
+**Project onto written categories.** Scanning the batches gives the set of M categories that might change. Translate each event into fixed inactive, fixed active or variable. With F fixed active events and V variable events, every count is between F and F + V inclusive. If F reaches eight, replace this row by a fixed eight. If F + V falls below eight, replace it by zero. Keep an empty placeholder for each decided row to preserve its position. When every row is decided, one byte string serves the entire history.
+
+For unresolved rows, start with F and retain only the M columns, capping each frequency at eight. If a selected frequency reaches eight, it already proves the answer. Otherwise all selected frequencies are unchanged. Removing a category removes its own capped contribution, so the proof also holds after deletions. The running sum fits in one byte when 8(M + 1) is at most 255. Otherwise use two bytes and add 248 to every lane. The high byte is nonzero exactly when the original sum reaches eight. Even at 256 categories the biased upper bound is 2,304.
+
+For E event bytes, N windows, W writes and U unresolved event bytes, discovery reads W keys, translates E bytes and counts labels over at most 2E bytes. Building the columns then issues MN counts over MU event bytes, including calls on empty placeholders. The index has M columns of N one- or two-byte lanes. Replaying the writes still costs up to W wide additions or subtractions. Each changed reply requires N output bytes unless reused.
+
+**Fold short windows by position.** For sufficiently dense short logs, transpose a padded rectangle so consecutive blocks describe successive event positions across all windows. A category selector translates it to zeros and ones. Split the integer into a low half of whole blocks and a high half, giving the low half the extra block when the height is odd. Add the halves. Corresponding window positions stay aligned. Each lane now counts a disjoint set of original positions, so no partial count exceeds the maximum length of 255. Repeat until one block remains. Subtracting the first K − 1 columns from the true lengths gives the final category. Padding uses byte 255 only when fewer than 256 categories exist.
+
+This path requires at least K batches for K categories, writes to at least half the catalog, an average length of at least K and a padded rectangle no larger than twice the event volume. Finding the written categories costs one pass over W keys. With maximum length L, the transpose and padding each produce NL bytes. Selectors translate (K − 1)NL bytes. Each column uses at most ceil(log2 L) folds with geometrically decreasing widths. The approach trades extra byte traffic for fewer individual histogram operations.
+
+**Scan directly.** A short history with broad edits can make any index wasteful. Following the rival's concatenated translation method, join the windows once and translate this byte string on each changed classification table. Two parallel sequences of boundaries let the built-in count method consume the original spans without copying their contents. A second map applies the threshold directly to the counts. The implementation also takes this path when projection would have at least as many written categories as batches. These dispatch rules are cost heuristics. They do not affect the result.
+
+## Dense quantities
+
+For RGB lighting, each pixel has one byte of weight per lamp, with total weight at most 256. Each channel sum is at most 65,280. Use adjacent 16-bit lanes for red and green and a separate 16-bit stream for blue. A red and green source value is red plus green times 65,536. Its signed change has magnitude below 2 raised to 24. The upper bytes of the sums give the three output planes in order. An unchanged group reuses its previous plane or planes.
+
+For assemblies, round each part's nonnegative net mass up per unit before applying its quantity byte. If 255 times the sum of per-source maximum masses across the history fits in 65,535, two bytes per assembly suffice. Stop checking as soon as this certificate fails. Four bytes always suffice under the input limits of 256 sources and 65,535 net grams per record. The largest possible sum is 4,278,124,800. The output is a tuple of integer grams.
+
+When dense jobs have fewer batches than sources, a pass over the writes identifies the columns worth retaining. Fixed zero sources need no expansion. Fixed nonzero sources still need initial arithmetic. Joining the input rows still copies the entire matrix. Assemblies and indexed logs also retain the last two distinct packed totals and their published replies. An exact reversal saves conversion and output allocation. It still pays for the arithmetic and potentially a full integer comparison.
+
+## Evidence and tradeoffs
+
+Run `check.py` with Python 3.10 or later and the two inspected modules `trial.py` and `competitor.py` as positional arguments, in that order. A scalar oracle checks complete nested types and values for direct, strong, optimized, competitor and improved. The tests include both visible seeds, every enabled subset for several small catalogs, all 256 IDs, duplicate writes, reversals, zero sources, empty rows, maximum values and width transitions. Separate digit checks catch histogram errors hidden by thresholding.
+
+- In the six-window sparse example, four of 256 categories change over 80 batches. The bounds pass translates 884 bytes. Three unresolved windows contain 356 bytes, so the four column scans count over 1,424 bytes. The rival's complete translation handles 884 bytes on each of 81 snapshots, or 71,604 translated bytes plus counting. In the two-window constant example one pass over 916 event bytes proves all 81 replies identical.
+- For the eight-category example on both seeds the fold builds two 5,376-byte layouts, translates 37,632 bytes and performs 42 half reductions. The original packed method makes 1,024 category counts. The rival gathers and sums 3,321 or 3,376 event contributions. These operations have different costs. For the 96-category short history, direct scanning remains the chosen method.
+- With 144 pixels, 12 lamps and 48 writes, the two color groups use 120 products including setup. The three-channel rival uses 180 and the original packed method uses 60 with wider multipliers. The two groups cost 10,368 bytes of coefficient capacity against the rival's 3,456. Both use 864 bytes of accumulator capacity. The extra index can outweigh any arithmetic saving.
+- In the alternating 128-assembly test, 65 snapshots share two output tuples. The ordinary 160-assembly jobs have 26 different answers each and still use four-byte lanes. They offer no such gain and pay extra checks.
+
+The bounds can be loose when switches move together. In the correlated example, 32 categories alternate in complementary sets over one 512-event window. Every answer is one. The bounds still admit zero and the indexed path processes 2,080 changes. Translating the single window can be cheaper. These work counts establish specific reductions and costs, without establishing a runtime advantage across applications.
