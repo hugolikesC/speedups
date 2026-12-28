@@ -159,8 +159,11 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 - [Reordering filters with at most one extra check per row](../benchmarks/general/ideas/CS/SUMMARY.md)
 - [Reusing a cached answer across integer threshold changes](../benchmarks/general/ideas/CT/SUMMARY.md)
 - [Reusing ordered results by tracing which tasks read each input](../benchmarks/general/ideas/CU/SUMMARY.md)
+- [Filtering packed columns with a shared list of row ranges](../benchmarks/general/ideas/H/SUMMARY.md)
 - [Skipping pipeline stages with integer validity intervals](../benchmarks/general/ideas/L/SUMMARY.md)
 - [Sharing results across regions of a dataflow graph](../benchmarks/general/ideas/M/SUMMARY.md)
+- [Reusing report rows across changes to one integer](../benchmarks/general/ideas/P/SUMMARY.md)
+- [Rebuilding only the output pages affected by a catalog edit](../benchmarks/general/ideas/S/SUMMARY.md)
 - [Reusing failed checks when filters change](../benchmarks/general/ideas/T/SUMMARY.md)
 - [Using shared intervals to skip unchanged pipeline decisions](../benchmarks/general/ideas/U/SUMMARY.md)
 - [Stop pipeline recomputation when a layer returns the same values](../benchmarks/general/ideas/V/SUMMARY.md)
@@ -173,6 +176,7 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 - [Two changes that made the checked writer faster](../benchmarks/pipeline/accelerated/next/SUMMARY.md)
 - [When checking the work costs more than doing it](../benchmarks/requests/native/SUMMARY.md)
 - [A smaller cache and a faster cache won different tests](../benchmarks/requests/native/wide/SUMMARY.md)
+- [How stable is the gain from reusing edited text?](../benchmarks/splices/repeat/SUMMARY.md)
 
 ## Additional workload tests
 
@@ -194,6 +198,8 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 - [Keeping a live ranking exact after batches of changes](../benchmarks/sets/SUMMARY.md) · [Methods and results](../benchmarks/sets/README.md)
 - [Reusing cycles across repeated actions](../benchmarks/runs/SUMMARY.md) · [Methods and results](../benchmarks/runs/README.md)
 - [Finding the first minimum without scanning every interval](../benchmarks/lookups/SUMMARY.md) · [Methods and results](../benchmarks/lookups/README.md)
+- [How a simple row cache beat an incremental tree](../benchmarks/shared/SUMMARY.md) · [Methods and results](../benchmarks/shared/README.md)
+- [What happened when three different problems used one engine](../benchmarks/intervals/SUMMARY.md) · [Methods and results](../benchmarks/intervals/README.md)
 - [How far does the 223× result travel?](../labs/arithmetic/TRANSFER_SUMMARY.md)
 - [Exact minimum and maximum filters for image windows](../labs/image_windows/TRANSFER_SUMMARY.md)
 - [When a timetable change can skip route searches](../labs/replay/TRANSFER_SUMMARY.md)

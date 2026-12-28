@@ -22,10 +22,10 @@ python3 -I -B -S -bb trial.py --check CE
 | D | Queued requests | [Sharing work across a short queue of changing ranges](ideas/D/idea.md) | [Program](programs/D/README.md) | — |
 | E | Demand-driven evaluation | [Run only the work that can affect the requested result](ideas/E/idea.md) | [Program](programs/E/README.md) | — |
 | F | Index admission | [Build an index only where two searches overlap](ideas/F/idea.md) | [Program](programs/F/README.md) | — |
-| G | Bounded caches | [Use the last results as an index for overlapping ranges](ideas/G/idea.md) | — | — |
-| H | Memory layout | [Compact packed rows in one call](ideas/H/idea.md) | [Program](programs/H/README.md) | — |
+| G | Bounded caches | [Use the last results as an index for overlapping ranges](ideas/G/idea.md) | [Program](programs/G/README.md) | — |
+| H | Memory layout | [Compact packed rows in one call](ideas/H/idea.md) | [Program](programs/H/README.md) | [Report](ideas/H/SUMMARY.md) |
 | I | Ordering | [Try the check that failed near the last edit](ideas/I/idea.md) | [Program](programs/I/README.md) | — |
-| J | Certificates | [Check the last answer at the edited records](ideas/J/idea.md) | — | — |
+| J | Certificates | [Check the last answer at the edited records](ideas/J/idea.md) | [Program](programs/J/README.md) | — |
 | K | Immutable snapshots | [Reuse one batch of immutable work](ideas/K/idea.md) | [Program](programs/K/README.md) | — |
 
 ## Rare edits
@@ -36,10 +36,10 @@ python3 -I -B -S -bb trial.py --check CE
 | M | Shared work | [Reuse whole sections of a changing pipeline](ideas/M/idea.md) | [Program](programs/M/README.md) | [Report](ideas/M/SUMMARY.md) |
 | N | Repeated actions | [Jumping across changing states in integer pipelines](ideas/N/idea.md) | [Program](programs/N/README.md) | — |
 | O | Queued requests | [Sharing change schedules across queued requests](ideas/O/idea.md) | [Program](programs/O/README.md) | — |
-| P | Demand-driven evaluation | [Proving a report survives a changed input](ideas/P/idea.md) | [Program](programs/P/README.md) | — |
-| Q | Index admission | [When to build a reverse index](ideas/Q/idea.md) | — | — |
+| P | Demand-driven evaluation | [Proving a report survives a changed input](ideas/P/idea.md) | [Program](programs/P/README.md) | [Report](ideas/P/SUMMARY.md) |
+| Q | Index admission | [When to build a reverse index](ideas/Q/idea.md) | [Program](programs/Q/README.md) | — |
 | R | Bounded caches | [Reuse work before preparing the input](ideas/R/idea.md) | [Program](programs/R/README.md) | — |
-| S | Memory layout | [Convert a shared source once, then rebuild only the pages that change](ideas/S/idea.md) | [Program](programs/S/README.md) | — |
+| S | Memory layout | [Convert a shared source once, then rebuild only the pages that change](ideas/S/idea.md) | [Program](programs/S/README.md) | [Report](ideas/S/SUMMARY.md) |
 | T | Ordering | [Group rows by the check that previously rejected them](ideas/T/idea.md) | [Program](programs/T/README.md) | [Report](ideas/T/SUMMARY.md) |
 | U | Certificates | [One interval can clear a whole source fan-out](ideas/U/idea.md) | [Program](programs/U/README.md) | [Report](ideas/U/SUMMARY.md) |
 | V | Immutable snapshots | [Share pipeline results and index only the layers an edit reaches](ideas/V/idea.md) | [Program](programs/V/README.md) | [Report](ideas/V/SUMMARY.md) |
