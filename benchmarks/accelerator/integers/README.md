@@ -4,6 +4,14 @@ This study reruns the [published applications](../README.md) with new seeds and 
 
 Run from `benchmarks/accelerator/integers` in an intact checkout. Use the standard library and trusted local files. Verification and reporting work without a compiler. Execution and the synthetic check use regular GIL CPython on macOS or Linux with a C11 compiler and matching Python development headers. They build local code in a temporary directory, load the resulting extension and remove it on exit. No package installation or downloads are needed.
 
+## Published measurements
+
+[Full results](RESULTS.md) · [CPython 3.13 timings](py313.json) · [CPython 3.15 timings](py315.json) · [Source lock](sources.json)
+
+The native method beat direct calculation on both ordinary seeds and both interpreters in 87 of 99 applications. It beat the fastest of the three general controls in 70 and the best comparison including specialized code in five. Large losses against strong alternatives remain. The ordinary direct-to-native ratio of total median times was 2.27× and 2.25×. With adverse inputs the same ratios fell to 0.88× on both builds. The [guide](../../../docs/integers.md) explains the callback contract.
+
+The 18 timed groups alternated between interpreters. Other project timing jobs used the same exclusive lock. All results are from one shared macOS arm64 machine. Other activity and startup effects can matter. Both full records were replayed and both versions regenerated the same tables. A replay checks answers and counters, leaving the original time observations unchanged.
+
 ## Read the results
 
 With the published records in place, check their structure and regenerate the Markdown table.

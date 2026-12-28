@@ -1,5 +1,11 @@
 # Reproduce the Accelerator recipes
 
+[Full results](RESULTS.md) · [CPython 3.13 timings](py313.json) · [CPython 3.15 timings](py315.json) · [Source lock](sources.json)
+
+Of 99 complete examples, 36 beat their plain Python solutions on both builds under local changes. Only two did so on both builds with high turnover. A workflow that combines two engines still has to pay for both, including any conversion between their representations. The measurements use the frozen release, so newer features require a fresh comparison.
+
+Each version ran in nine groups on a shared macOS arm64 host. Timed project jobs held an exclusive lock and the starting interpreter alternated. Timing noise remains possible. Each recording passed an untimed answer replay and both builds produced the same report.
+
 Each slot contains one deliberately designed combination of operations. Its author supplies a Python reference, an integration using the public engine and a pair of input generators. The [protocol](PLAN.md) explains the comparisons, timing boundary and exclusions. Auto uses the default engine. Policy asks that same integration for the direct strategy. Python is the separate ordinary program.
 
 These commands use the standard library and the included v0.17.0 sources under `frozen/speedups/`. Run them in this directory. No installation, compiler or extension is required. Review trusted Python sources before executing examples. The digest checks compare files with the manifest and do not make arbitrary Python safe to execute.
