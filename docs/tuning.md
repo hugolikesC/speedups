@@ -46,3 +46,40 @@ Within each group, take the median for each sample and sum these medians for eac
 * Require deterministic functions and stable inputs. Results and group labels use the [value model](accelerator.md). A call can happen many times. Avoid side effects such as sending requests or writing files.
 
 Divide calibration time by the time saved per future job to estimate how many similar jobs would repay it. Use separately held examples and count dispatch time. There is no break-even point if the selected method costs as much or more. Calibration runs only when requested and has no background activity.
+
+## Save a choice for a future run
+
+Use the live plan while your process stays up. To reuse a choice later, save `plan.profile(revision)` once and call `engine.restore` with the same grouping function and compatible implementations. Each saved decision binds a group label to a method name. Loading a profile performs no trial calls.
+
+~~~python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from speedups.accelerator import Accelerator
+
+def original(block):
+    return bytes((n + 1) % 256 for n in block)
+
+def translated(block):
+    return Accelerator().map(lambda n: (n + 1) % 256).bytes()(block)
+
+def size_band(block):
+    return len(block) >= 1024
+
+alternatives = {"translation": translated}
+engine = Accelerator()
+revision = "sensor-offset-v1"
+plan = engine.tune(original, alternatives, (b"abc", b"xyz" * 4096), group=size_band)
+with TemporaryDirectory() as temp:
+    saved = Path(temp) / "choices.json"
+    saved.write_bytes(plan.profile(revision))
+    later = Accelerator(verify=True).restore(
+        original, alternatives, saved.read_bytes(), group=size_band, revision=revision)
+    assert later.decisions == plan.decisions
+    assert later(b"\xff\0") == b"\0\x01"
+~~~
+
+The data consists of JSON bytes. Preserve the exact bytes. The record carries a format identifier, the revision, whether a grouping function is required, and the group labels with selected method names. Group labels follow the same typed representation rules as tuning, including the difference between a boolean and an integer or positive and negative zero. Use small, non-sensitive labels. Any data that you put in a group label will be saved. The profile omits the functions, raw timing samples and example inputs unless you use an input as a label.
+
+Use nonempty plain Unicode strings for the revision and method names. Change the revision and recalibrate after changing the implementations or grouping rule. Recheck on a different machine, interpreter or input mix. A different revision, missing chosen name, incompatible grouping mode or malformed profile raises an error. The revision is a caller-supplied label. The library cannot tell whether two functions with the same name are equivalent. Use only trusted local profiles and supply functions you trust.
+
+Restored plans expose `timings == ()` and `elapsed_ns == 0` since no calibration ran. Reading, validating and binding the profile still take time. Measure those separately. The loading engine controls live verification and unfamiliar groups use the reference. Compare the [cost of the original training](../benchmarks/accelerator/locality/RESULTS.md) against the savings over all future uses when choosing whether to tune.

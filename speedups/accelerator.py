@@ -518,6 +518,12 @@ class Accelerator:
         return Tuned(reference, alternatives, samples, group=group, rounds=rounds,
                      min_gain=min_gain, max_loss=max_loss, verify=self.verify)
 
+    def restore(self, reference, alternatives, data, *, revision, group=None):
+        """Reuse a previously tuned job profile without recalibration."""
+        from ._tune import Tuned
+        return Tuned.restore(reference, alternatives, data, revision=revision,
+                             group=group, verify=self.verify)
+
     def integers(self, score, post, initial=None, k=None):
         """Specialize two pure integer stages and optional stable ranking."""
         from ._integers import IntegerProgram

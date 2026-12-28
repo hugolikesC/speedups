@@ -90,6 +90,21 @@ def _benchmark(sample, index, methods, rounds, clock):
     return row
 
 
+def _methods(reference, alternatives):
+    if type(alternatives) is not dict:
+        raise TypeError("alternatives must be a plain dictionary")
+    if not alternatives:
+        raise ValueError("supply at least one alternative")
+    methods = {"reference": _function(reference)}
+    for name, function in alternatives.items():
+        if type(name) is not str:
+            raise TypeError("method names must be plain strings")
+        if not name or name == "reference":
+            raise ValueError("method names must be nonempty and cannot be 'reference'")
+        methods[name] = _function(function)
+    return methods
+
+
 class Tuned:
     """Fixed dispatch rules, group labels, timing samples and selected functions."""
 
@@ -100,25 +115,15 @@ class Tuned:
                  max_loss, verify, clock=perf_counter_ns):
         start = clock()
         self._group = None if group is None else _function(group)
-        self._reference = _function(reference)
+        methods = _methods(reference, alternatives)
+        self._reference = reference
         self._verify = verify
-        if type(alternatives) is not dict:
-            raise TypeError("alternatives must be a plain dictionary")
-        if not alternatives:
-            raise ValueError("supply at least one alternative")
         if rounds is not None and type(rounds) is not int:
             raise TypeError("rounds must be a plain integer or None")
         if type(min_gain) is not int or type(max_loss) is not int:
             raise TypeError("percentages must be plain integers")
         if (rounds is not None and rounds < 1) or not 0 <= min_gain <= 100 or max_loss < 0:
             raise ValueError("invalid rounds or percentage guard")
-        methods = {"reference": reference}
-        for name, function in alternatives.items():
-            if type(name) is not str:
-                raise TypeError("method names must be plain strings")
-            if not name or name == "reference":
-                raise ValueError("method names must be nonempty and cannot be 'reference'")
-            methods[name] = _function(function)
 
         grouped = {}
         timings = []
@@ -141,6 +146,26 @@ class Tuned:
         self._decisions = tuple(decisions)
         self._timings = tuple(timings)
         self._elapsed = clock() - start
+
+    @classmethod
+    def restore(cls, reference, alternatives, data, *, revision, group, verify):
+        """Bind previously measured choices to the supplied functions."""
+        from ._profile import load
+        group = None if group is None else _function(group)
+        methods = _methods(reference, alternatives)
+        decisions = load(data, revision, group is not None, methods)
+        instance = cls.__new__(cls)
+        instance._group, instance._reference, instance._verify = group, reference, verify
+        instance._chosen = {_stamp(key): (name, methods[name]) for key, name in decisions}
+        instance._decisions = tuple(Decision(*pair) for pair in decisions)
+        instance._timings = ()
+        instance._elapsed = 0
+        return instance
+
+    def profile(self, revision):
+        """Return reusable JSON bytes with group labels and chosen method names."""
+        from ._profile import dump
+        return dump(self._decisions, revision, self._group is not None)
 
     @property
     def elapsed_ns(self):
