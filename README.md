@@ -6,34 +6,44 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 
 ## One accelerator
 
-[Installable wheel](https://github.com/hugolikesC/speedups/releases/latest) · [Quick start](docs/command-line.md) · [All operations](docs/accelerator.md) · [Measured gains and losses](benchmarks/accelerator/INDEX.md)
+[Quick start](docs/command-line.md) · [Operations](docs/accelerator.md) · [Stream planner](docs/streams.md) · [Measured gains and losses](benchmarks/accelerator/INDEX.md) · [Download the offline explorer](https://github.com/hugolikesC/speedups/releases/download/v0.19.0/speedups-results.html)
 
-Install the portable wheel with Python 3.10 or later in a virtual environment. It has no required dependencies. The demo and the comparison run on local inputs.
+Install the wheel in a virtual environment with Python 3.10 or later. It has no required dependencies. The commands use local data.
 
 ~~~sh
-python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.18.0/speedups_lab-0.18.0-py3-none-any.whl
+python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.19.0/speedups_lab-0.19.0-py3-none-any.whl
 python3 -m speedups demo
+python3 -m speedups plan
 python3 -m speedups compare
 ~~~
 
-A shop receives several orders for the same product. When a stock count changes, this program updates the affected calculation, ranks the order positions and returns a complete JSON reply. Equal scores favor earlier positions.
+A shop ranks order positions by how many boxes are in stock. A change to product 0 moves both orders for that product up the ranking. Ties favor the earlier position. The same calculation can handle live changes or select a way to run complete reports.
 
 ~~~python
 from speedups.accelerator import Accelerator
 
-engine = Accelerator(verify=True)
-orders = (1, 2, 1)
-ranked = (engine.watch(lambda item, read: read(str(item)), {"1": 18, "2": 27})
-                .then(lambda units: units // 3)
-                .top(2))
-display = ranked.as_integers().emit(("first", "second"), style="object")
-assert display(orders) == b'{"first":1,"second":0}'
-assert display(orders, {"1": 30}) == b'{"first":0,"second":2}'
+stock = {"0": 18, "1": 27, "2": 12}
+program = (Accelerator().watch(lambda item, read: read(str(item)), stock)
+           .then(lambda units: units // 3)
+           .top(2)
+           .emit(("first", "second"), style="object"))
+assert program((0, 1, 0)) == b'{"first":1,"second":0}'
+assert program((0, 1, 0), {"0": 30}) == b'{"first":0,"second":2}'
+
+program.reset()
+jobs = program.streams(integers=True, size=3)
+training = ((((0, 1, 0), None),), (((2, 1, 1), {"2": 45}),) * 6)
+chosen = jobs.tune(training)
+new_report = (((2, 0, 1), None), ((2, 0, 1), {"2": 36}))
+assert chosen(new_report) == jobs.reference(new_report)
+assert chosen(new_report)[-1] == b'{"first":0,"second":2}'
 ~~~
 
-[Verification](docs/accelerator.md) reruns the direct calculation to catch mismatches. Turn it off after checking your inputs when measuring speed. Use [plain Python programs](docs/accelerator.md), [specialized integers and JSON](docs/integer-output.md), [byte translation and tables](docs/tables.md), [ordered edits](docs/accelerated-edits.md), [document summaries](docs/accelerated-documents.md) or [state machines](docs/scan.md) from one engine. The [selection API](docs/tuning.md) measures alternatives against your original function and can save decisions for future runs.
+The planner checks complete answers on training examples before selecting a method. Here `integers=True` promises plain integers in both stages. With `size=3`, every ID from 0 through 2 must be valid at every step. Omit any promise that does not hold. For an existing application, pass `baseline=your_function` to `streams` to include your own pure implementation as the reference. [Save the choice](docs/streams.md) for independent jobs with the same starting state and rules.
 
-The optional native integer engine beat direct calculation in **87 of 99 applications** on both ordinary seeds and both Python builds. On adverse inputs its total time was 13–14% higher. Only five applications consistently beat the best available control on ordinary inputs, including the application-specific solution. The [integer trial](benchmarks/accelerator/integers/RESULTS.md) measured a pinned implementation before later additions. The [evidence guide](benchmarks/accelerator/INDEX.md) explains the baselines, training costs and how to check the results.
+The [paired trial](benchmarks/accelerator/baseline/README.md) compared a tuned plan with calling that same function directly. Direct calls won every first cycle including setup. After setup the plan saved 7.82–8.61% of total time on 20 portable jobs and 13.40–17.60% on a 12-job subset with native integer code enabled. Most individual portable jobs still lost. These were synthetic tests on one Mac. Check [setup costs and projected payback](benchmarks/accelerator/baseline/POOLED.md) before tuning.
+
+The same engine supports [integer pipelines and JSON](docs/integer-output.md), [byte translation and tables](docs/tables.md), [ordered edits](docs/accelerated-edits.md), [document summaries](docs/accelerated-documents.md) and [state machines](docs/scan.md). For other complete functions, the [selection API](docs/tuning.md) lets you supply and compare your own alternatives.
 
 ## Try the package
 
