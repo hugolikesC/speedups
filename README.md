@@ -21,6 +21,8 @@ The examples are in the source checkout. For an installed wheel see [nested quer
 
 ## Recent experiments
 
+- When edit offsets are available, [updating a whole-document summary](benchmarks/splices/SUMMARY.md) beat a full scan in 21 of 22 new streams on each Python version. The geometric mean speed ratio was 7.33× against rescanning and 1.58× to 1.75× against a simple block cache. Application specialists were faster.
+
 - On 2,904 flat dictionaries, the [experimental UTF-8 writer](benchmarks/objects/next/SUMMARY.md) took less time than orjson in 18 fresh processes. The median speed ratio was 1.466× for encoding and 1.113× with a shared decoding step. The test covers a restricted scalar schema.
 - On [wide queries](benchmarks/requests/native/wide/SUMMARY.md), sparse storage reduced memory when few questions were reached. Its small speed advantage in development disappeared on the next six streams. [Process memory](benchmarks/requests/native/wide/resident/RESULTS.md) and [allocation tracing](benchmarks/requests/native/wide/memory/RESULTS.md) show different parts of the cost.
 

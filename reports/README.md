@@ -105,6 +105,7 @@ The [paired comparison](../benchmarks/README.md) measures newer implementations 
 - [Can yesterday's answer survive an edit?](../benchmarks/requests/SUMMARY.md) · [Methods and results](../benchmarks/requests/README.md)
 - [A faster program before the first call](../benchmarks/imports/SUMMARY.md) · [Methods and results](../benchmarks/imports/README.md)
 - [What happens when the input is already a dictionary?](../benchmarks/objects/SUMMARY.md) · [Methods and results](../benchmarks/objects/README.md)
+- [Updating a complete answer after a small edit](../benchmarks/splices/SUMMARY.md) · [Methods and results](../benchmarks/splices/README.md)
 - [How far does the 223× result travel?](../labs/arithmetic/TRANSFER_SUMMARY.md)
 - [Exact minimum and maximum filters for image windows](../labs/image_windows/TRANSFER_SUMMARY.md)
 - [When a timetable change can skip route searches](../labs/replay/TRANSFER_SUMMARY.md)

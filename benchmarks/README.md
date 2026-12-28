@@ -12,6 +12,7 @@ The [splice trial](splices/PLAN.md) tests complete summaries after variable-leng
 
 | Workload | Command | Recorded data |
 |---|---|---|
+| Variable-length edits | `python3 -B benchmarks/splices/tables.py` | [Complete comparison](splices/RESULTS.md) · [File histories](splices/project/README.md) |
 | Wider conditional queries | `python3 -B benchmarks/requests/native/wide/tables.py` | [Timing and calls](requests/native/wide/RESULTS.md) · [Resident memory](requests/native/wide/resident/RESULTS.md) |
 | Handle long strings and escapes | `python3 -B benchmarks/objects/next/tables.py` | [Complete comparison](objects/next/RESULTS.md) · [18-process repeat](objects/next/repeat/RESULTS.md) |
 | Encode changing dictionaries as UTF-8 | `python3 -B benchmarks/objects/tables.py` | [New applications and project exports](objects/README.md) |

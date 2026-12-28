@@ -1,5 +1,9 @@
 # Updating a byte sequence after a splice
 
+[Short report](SUMMARY.md) · [Measurements and losses](RESULTS.md) · [Project history](project/README.md)
+
+The [development choice](choice.json) fixed [H](H/README.md) before the new streams were opened. It beat complete rescans in 21 of 22 comparisons on each interpreter. The geometric mean speed ratio was 7.33× on both. Against a simple blocked editor the ratios were 1.58× and 1.75×. Application-specific implementations beat H on every synthetic test. Timing varied substantially on the shared machine. The exact callback counts agreed between interpreters.
+
 Five editors and three controls use one [measurement plan](PLAN.md). The [driver](trial.py) records the [source fingerprints](sources.json) and checks every reply. The earlier [ordered aggregates experiment](../../labs/aggregates/README.md) covered point replacements at fixed length. This proposal allows insertion and deletion, so later bytes can change position.
 
 A caller supplies an initial byte string and two deterministic functions. The first returns a small immutable summary of any byte string. The second combines the summaries of adjacent pieces, in their original order. They must obey
@@ -12,7 +16,7 @@ The summary of an empty byte string is an identity on both sides. Combining summ
 
 The proposed interface is `make(initial, scan, merge)`. Calling `value()` gives the whole summary. Calling `replace(start, stop, data)` returns the complete updated summary, equivalent to rescanning `doc[:start] + data + doc[stop:]`. Indices refer to the current byte string. The engine receives one edit at a time and earlier answers must stay valid.
 
-The [draft audit](audit.py) exposes `verify(cases, special)` for an application generator and its own implementation of the proposed interface. It checks types, exact answers against rescans, arbitrary splits, interleaved edits and the stability of earlier replies. It assumes CPython reference counting for one lifetime check. Synthetic applications are opened only after development selection. The [independent audit](G/README.md) tests general editors even when summaries are opaque.
+The [application audit](audit.py) exposes `verify(cases, special)` for an application generator and its own implementation of the proposed interface. It checks types, exact answers against rescans, arbitrary splits, interleaved edits and the stability of earlier replies. It assumes CPython reference counting for one lifetime check. The [selection commit](https://github.com/hugolikesC/speedups/commit/31d5adf1d03ebf6011483aabf4d9329f94c0f01d) precedes the test data. The [independent audit](G/README.md) tests general editors even when summaries are opaque.
 
 ## General editors
 
@@ -21,6 +25,12 @@ The [draft audit](audit.py) exposes `verify(cases, special)` for an application 
 * [D](D/README.md) centers a window between two stacks of trees.
 * [E](E/README.md) reduces summaries within an eight-way tree.
 * [H](H/README.md) keeps a local edit window and delays work on inserted pieces.
+
+## Application streams
+
+[Line endings](I/README.md), [streaks](J/README.md), [delimiter balance](K/README.md), [image repairs](L/README.md), [word counts](M/README.md), [inventory](N/README.md), [markers](O/README.md), [text layout](P/README.md), [ticks](Q/README.md), [backup exports](R/README.md) and [stocktake fields](S/README.md) have their own specialists and standalone checks.
+
+Regenerate all tables with `python3 -B tables.py`. Use `python3 -I -B -S -bb trial.py --replay test-313.json test-315.json project-313.json project-315.json` to repeat the algorithms and compare the complete answers and work counts.
 
 ## Reproduce the decision
 
