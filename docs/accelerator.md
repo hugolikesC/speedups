@@ -31,6 +31,7 @@ Run `python3 -B -m examples.accelerator` in a source checkout to see [a branch c
 | A later pure transformation | `program.then(fn)` | Equal intermediate inputs from different items |
 | The best positions | `program.top(k)` | [An ordered set of candidates](ranking.md) during local edits |
 | Direct score updates | `engine.rank(initial, k)` | Stored scores and leading IDs without callbacks |
+| Ordered records with explicit edits | `engine.edits(project, merge, identity)` | [Unchanged projections and ordered aggregates](accelerated-edits.md) |
 | Complete byte documents | `engine.documents(scan, merge)` | [Summary fragments and later transformations](accelerated-documents.md) |
 | A weighted state machine | `engine.scan(table, weights)` | [Unaffected regions of a byte scan](scan.md) |
 | Text or bytes and a trusted pattern | `engine.search(pattern)` | [Compiled expressions and immutable matches](accelerated-search.md) |
@@ -84,7 +85,7 @@ Use `strategy="direct"` to disable batch reuse or `"reuse"` to bypass the batch 
 
 `program.stats` describes the last successful batch. It gives input count, actual first-stage calls, aggregate downstream calls, route, changed fields, invalidated entries, resident source entries and read edges. Verification calls are excluded. Work counts and wall-clock speed are separate measurements.
 
-Search, document summaries and state machines also accept the shared mode and verification settings as described in their individual guides. Search uses capacity for retained documents. The scanner manages its own tree and the summary adapter retains the prior document. The explicitly chosen data structures for graphs, queries, ranking, bounds and words follow their own contracts. They do not receive the batch heuristics or verification setting.
+Search, document summaries and state machines also accept the shared mode and verification settings as described in their individual guides. Search uses capacity for retained documents. The ordered edit engine uses capacity for repeated projection keys and keeps the current sequence independently. The scanner manages its own tree and the summary adapter retains the prior document. The explicitly chosen data structures for graphs, queries, ranking, bounds and words follow their own contracts. They do not receive the batch heuristics or verification setting.
 
 ## Optional native code
 

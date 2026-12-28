@@ -554,6 +554,12 @@ class Accelerator:
         mode = "indexed" if self.strategy == "reuse" else self.strategy
         return Scan(table, weights, start=start, strategy=mode, verify=self.verify)
 
+    def edits(self, project, merge, identity):
+        """Maintain an ordered reduction across snapshots and explicit splices."""
+        from ._edited import Edited
+        return Edited(project, merge, identity, strategy=self.strategy,
+                      capacity=self.capacity, verify=self.verify)
+
     def documents(self, scan, merge):
         """Reduce edited byte snapshots with an associative summary function."""
         from ._documents import Documents
