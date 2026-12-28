@@ -28,6 +28,19 @@ class CommandTests(unittest.TestCase):
     def test_demo(self):
         self.check_demo(json.loads(self.call("demo")), "python")
 
+    def test_first(self):
+        row = json.loads(self.call("first"))
+        self.assertEqual(row["positions"], [1, 5, 9])
+        self.assertEqual(row["labels"], ["café"] * 3)
+        self.assertEqual(row["training_jobs"], 0)
+        self.assertTrue(row["checked"])
+        self.assertEqual(row["items"], 16384)
+        self.assertEqual(row["backend"], "python")
+        self.assertEqual(row["total_ns"],
+                         row["setup_ns"] + row["map_ns"] + row["lookup_and_rank_ns"])
+        for name in ("setup_ns", "map_ns", "lookup_and_rank_ns"):
+            self.assertGreaterEqual(row[name], 0)
+
     def check_plan(self, result):
         self.assertEqual(result["methods"], ["reference", "configured", "integers", "table"])
         self.assertGreater(result["profile_bytes"], 0)

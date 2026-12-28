@@ -38,6 +38,47 @@ def demo(engine):
             "frames": frames}
 
 
+def first(*, bundled=False):
+    """Normalize product labels, then rank order positions without trial jobs."""
+    from time import perf_counter_ns
+    from unicodedata import normalize
+
+    raw = ("Blue  XL", "Cafe\u0301", "BLUE xl", "RED") * 4096
+    units = {"blue xl": 13, "café": 27, "red": 8}
+
+    def clean(label):
+        return " ".join(normalize("NFKC", label).casefold().split())
+
+    def boxes(count):
+        return count // 4
+
+    begin = perf_counter_ns()
+    from .first import map_bundled, map_once
+    transform = map_bundled if bundled else map_once
+    engine = Accelerator.from_bundled() if bundled else Accelerator()
+    ready = perf_counter_ns()
+    labels = transform(clean, raw)
+    mapped = perf_counter_ns()
+    counts = tuple(map(units.__getitem__, labels))
+    job = ((), (((), counts),))
+    ranking, = engine.first_integers(boxes, int, job, k=3)
+    end = perf_counter_ns()
+
+    # Validate after the complete reply. Keep input generation, checks and
+    # process launch separate from the work the caller actually requested.
+    expected = tuple(map(clean, raw))
+    ordered = sorted(range(len(raw)), key=lambda i: units[expected[i]] // 4, reverse=True)
+    if labels != expected or ranking != tuple(ordered[:3]):
+        raise AssertionError("the first answer differs from the direct calculation")
+    return {
+        "backend": "bundled" if bundled else "python",
+        "items": len(raw), "training_jobs": 0, "positions": ranking,
+        "labels": [labels[i] for i in ranking], "checked": True,
+        "setup_ns": ready - begin, "map_ns": mapped - ready,
+        "lookup_and_rank_ns": end - mapped, "total_ns": end - begin,
+    }
+
+
 def compare():
     """Calibrate on four jobs, then time the selected path on two other sizes."""
     from statistics import median
@@ -120,7 +161,6 @@ def plan(engine):
 def main(argv=None):
     import argparse
     import json
-    from tempfile import TemporaryDirectory
 
     parser = argparse.ArgumentParser(
         prog="python -m speedups", description="Try the accelerator on local sample data.")
@@ -130,6 +170,9 @@ def main(argv=None):
     for command in (example, planner):
         command.add_argument("--native", action="store_true",
                              help="compile trusted bundled sources into a temporary folder")
+    single = modes.add_parser("first", help="check one batch without training")
+    single.add_argument("--bundled", action="store_true",
+                        help="use the prebuilt native wheel, without compiling")
     local = modes.add_parser("compare", help="compare a local loop and a tuned translator")
     local.add_argument("--json", action="store_true", help="print machine-readable results")
     build = modes.add_parser("build", help="compile optional extensions and print their paths as JSON")
@@ -138,10 +181,16 @@ def main(argv=None):
     if args.command == "build":
         paths = Accelerator.build_all(args.directory)
         data = {name: str(value) for name, value in paths._asdict().items()}
+    elif args.command == "first":
+        try:
+            data = first(bundled=args.bundled)
+        except ImportError as error:
+            parser.error(str(error))
     elif args.command in ("demo", "plan"):
         verify = args.command == "demo"
         run = demo if verify else plan
         if args.native:
+            from tempfile import TemporaryDirectory
             with TemporaryDirectory() as directory:
                 paths = Accelerator.build_all(directory)
                 data = run(Accelerator.from_native(*paths, verify=verify))

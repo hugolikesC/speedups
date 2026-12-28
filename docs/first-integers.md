@@ -2,6 +2,8 @@
 
 When you already have a sequence of integer batches, use `Accelerator.first_integers(score, post, payload, *, k=None)`. This method chooses no profile, runs no sample jobs and retains no state after the call. Use a [continuing integer program](integers.md) when later updates need access to earlier work.
 
+The ordinary constructor works without any native extension. With a matching platform wheel, `Accelerator.from_bundled()` explicitly loads its integer engine without searching for a compiler or reading a profile. Missing binaries raise `ImportError`. The wheel also supports continuing integer programs. All its other accelerator backends remain portable. Local builds with `Accelerator.from_native(program_path=...)` are independent of this option.
+
 ~~~python
 from speedups.accelerator import Accelerator
 

@@ -1128,7 +1128,165 @@ done:
     return out;
 }
 
+/* Stateless unary map. A direct call observes each item in order. Only a
+   homogeneous tuple of exact primitive keys can skip duplicate evaluations.
+   The inputs pin keys. The output scratch owns every successful result, so
+   a memo slot borrows both references and has no cleanup obligations. */
+typedef struct {
+    PyObject *key, *answer;
+} MapSlot;
+
+enum { MAP_BLOCK = 1024, MAP_LIMIT = 4096, MAP_PROBES = 8 };
+
+static int map_keys(PyObject *items, Size n)
+{
+    if (n < 16) return 0;
+    PyTypeObject *kind = Py_TYPE(PyTuple_GET_ITEM(items, 0));
+    if (kind != &PyLong_Type && kind != &PyUnicode_Type && kind != &PyBytes_Type)
+        return 0;
+    for (Size i = 1; i < n; ++i)
+        if (Py_TYPE(PyTuple_GET_ITEM(items, i)) != kind) return 0;
+    return 1;
+}
+
+/* Sample only keys. A distribution change can be noticed even after an
+   all-distinct prefix. Missed repetitions cost calls, never correctness. */
+static int map_repeats(PyObject *items, Size base, Size width)
+{
+    if (width < 16) return 0;
+    unsigned short seen[128] = {0};  /* one plus relative offset in this block */
+    Size count = width >= 512 ? 64 : width >= 128 ? 32 : width >= 48 ? 16 : 8;
+    for (Size i = 0; i < count; ++i) {
+        Size offset = i < 4 ? i : i * width / count;
+        PyObject *key = PyTuple_GET_ITEM(items, base + offset);
+        Py_hash_t hash = PyObject_Hash(key);
+        if (hash == -1) return -1;
+        Py_uhash_t h = (Py_uhash_t)hash;
+        Size start = (Size)((h ^ (h >> 7) ^ (h >> 17)) & 127);
+        for (Size j = 0; j < 4; ++j) {
+            unsigned short *slot = &seen[(start+j) & 127];
+            if (!*slot) {
+                *slot = (unsigned short)(offset+1);
+                break;
+            }
+            PyObject *prior = PyTuple_GET_ITEM(items, base + *slot - 1);
+            if (prior == key) return 1;
+            int same = PyObject_RichCompareBool(prior, key, Py_EQ);
+            if (same) return same;  /* -1 on error */
+        }
+    }
+    return 0;
+}
+
+/* Probe at most eight slots even for adversarial integer hash collisions.
+   Each matching key must compare equal before its answer can be reused. */
+static MapSlot *map_lookup(MapSlot *slots, Size mask, PyObject *key, PyObject **hit)
+{
+    Py_hash_t hash = PyObject_Hash(key);
+    if (hash == -1) return NULL;
+    Py_uhash_t h = (Py_uhash_t)hash;
+    Size start = (Size)((h ^ (h >> 12) ^ (h >> 23)) & (Py_uhash_t)mask);
+    for (Size j = 0; j < MAP_PROBES; ++j) {
+        MapSlot *slot = &slots[(start+j) & mask];
+        if (!slot->key) return slot;
+        int same = slot->key == key ? 1 : PyObject_RichCompareBool(slot->key, key, Py_EQ);
+        if (same < 0) return NULL;
+        if (same) {
+            *hit = slot->answer;
+            return slot;
+        }
+    }
+    return &slots[start];
+}
+
+static PyObject *map_once(PyObject *module, PyObject *const *args, Size argc)
+{
+    (void)module;
+    if (argc != 2 || !PyTuple_CheckExact(args[1]) || !PyCallable_Check(args[0])) {
+        PyErr_SetString(PyExc_TypeError, "expected map_once(function, items) with a plain tuple");
+        return NULL;
+    }
+    PyObject *function = args[0], *items = args[1];
+    Size n = PyTuple_GET_SIZE(items);
+    if (!n) return PyTuple_New(0);
+    if (Py_EnterRecursiveCall(" while evaluating map_once")) return NULL;
+    PyObject *local[SHORT], **values = local, *out = NULL;
+    MapSlot *slots = NULL;
+    Size used = 0, mask = 0;
+    if (n > SHORT) {
+        if ((size_t)n > (size_t)PY_SSIZE_T_MAX / sizeof(*values)) goto memory;
+        values = PyMem_Malloc((size_t)n * sizeof(*values));
+        if (!values) goto memory;
+    }
+    int eligible = map_keys(items, n);
+    int keep = 0;
+    while (used < n) {
+        if (used && PyErr_CheckSignals() < 0) goto done;
+        Size width = n - used < MAP_BLOCK ? n - used : MAP_BLOCK;
+        Size end = used + width;
+        int cache = keep;
+        if (eligible && !keep) cache = map_repeats(items, used, width);
+        if (cache < 0) goto done;
+        if (!cache) {
+            for (; used < end; ++used) {
+                values[used] = PyObject_CallOneArg(function, PyTuple_GET_ITEM(items, used));
+                if (!values[used]) goto failed;
+            }
+            continue;
+        }
+        if (!slots) {
+            Size capacity = 32;
+            while (capacity < n && capacity < MAP_LIMIT) capacity *= 2;
+            slots = PyMem_Calloc((size_t)capacity, sizeof(*slots));
+            if (!slots) goto memory;
+            mask = capacity - 1;
+        }
+        Size hits = 0;
+        for (; used < end; ++used) {
+            PyObject *key = PyTuple_GET_ITEM(items, used);
+            if (used && PyTuple_GET_ITEM(items, used-1) == key) {
+                values[used] = Py_NewRef(values[used-1]);
+                ++hits;
+                continue;
+            }
+            PyObject *hit = NULL;
+            MapSlot *slot = map_lookup(slots, mask, key, &hit);
+            if (!slot) goto done;
+            if (hit) {
+                values[used] = Py_NewRef(hit);
+                ++hits;
+            } else {
+                PyObject *answer = PyObject_CallOneArg(function, key);
+                if (!answer) goto failed;
+                values[used] = answer;
+                *slot = (MapSlot){key, answer};
+            }
+        }
+        keep = hits * 4 >= width;
+    }
+
+    /* No Python callback can see a partially initialized output tuple. */
+    out = PyTuple_New(n);
+    if (!out) goto done;
+    for (Size i = 0; i < n; ++i) PyTuple_SET_ITEM(out, i, values[i]);
+    used = 0;
+    goto done;
+failed:
+    if (PyErr_ExceptionMatches(PyExc_StopIteration))
+        PyErr_SetString(PyExc_RuntimeError, "callback raised StopIteration");
+    goto done;
+memory:
+    PyErr_NoMemory();
+done:
+    PyMem_Free(slots);
+    while (used) Py_DECREF(values[--used]);
+    if (values != local) PyMem_Free(values);
+    Py_LeaveRecursiveCall();
+    return out;
+}
+
 static PyMethodDef module_methods[] = {
+    {"map_once", (PyCFunction)(void (*)(void))map_once, METH_FASTCALL, "Map a pure unary function over one tuple."},
     {"first", (PyCFunction)(void (*)(void))first, METH_FASTCALL, "Evaluate a complete integer job."},
     {"make", make, METH_VARARGS, "Create a checked integer program."},
     {NULL, NULL, 0, NULL}

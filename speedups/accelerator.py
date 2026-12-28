@@ -611,6 +611,14 @@ class Accelerator:
         return build_all(directory)
 
     @classmethod
+    def from_bundled(cls, **settings):
+        """Use the matching wheel's integer extension without building anything."""
+        instance = cls(**settings)
+        from .first import _Bundled
+        instance._native = _Bundled()
+        return instance
+
+    @classmethod
     def from_native(cls, diff_path=None, top_path=None, program_path=None,
                     query_path=None, row_path=None, object_path=None, edit_path=None, **settings):
         """Load trusted files for the current interpreter, keeping portable fallbacks."""

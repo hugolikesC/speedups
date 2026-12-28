@@ -56,7 +56,10 @@ def build(directory: str | Path) -> Path:
 
 def load(path: str | Path):
     """Load an explicitly trusted binary and return make(score, post, initial, k, capacity)."""
-    core = _native_build.load(path, "_fused")
+    return _factory(_native_build.load(path, "_fused"))
+
+
+def _factory(core):
     if not callable(getattr(core, "make", None)):
         raise ImportError("missing integer program factory")
 

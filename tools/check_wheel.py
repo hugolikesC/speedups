@@ -155,7 +155,21 @@ def smoke(wheel, version, native):
     orders = ("oak", "pine", "maple") * 2
     require(leaders(orders) == (0, 3) and leaders(orders, {"maple": 132}) == (2, 5)
             and leaders.stats.evaluations == 1, "accelerated ranking")
-    from speedups.__main__ import demo, plan
+    from speedups.__main__ import demo, first, plan
+    from speedups.first import map_once
+    values = (-3, 5, -7) * 100
+    require(map_once(abs, values) == tuple(map(abs, values)), "first map")
+    require(first()["positions"] == (1, 5, 9), "first report")
+    job = ((), (((), values),))
+    require(engine.first_integers(abs, int, job, k=2) == ((2, 5),), "first integers")
+    stream = engine.map(abs).streams(baseline=lambda job: tuple(tuple(map(abs, xs)) for xs in job))
+    require(stream.first((values,)) == (tuple(map(abs, values)),), "first stream")
+    try:
+        Accelerator.from_bundled()
+    except ImportError as error:
+        require("native speedups-lab wheel" in str(error), "missing native wheel guidance")
+    else:
+        raise AssertionError("unexpected extension in portable wheel")
     require(plan(engine)["reports"][-1]["last"] == {"first": 15, "second": 47},
             "automatic stream plan")
     require(demo(engine)["frames"][-1]["evaluations"] == 0, "package demo")

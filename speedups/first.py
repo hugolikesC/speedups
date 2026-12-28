@@ -1,6 +1,45 @@
 """Accelerate one batch of pure calculations without training or external state."""
 
-__all__ = ("map_once",)
+__all__ = ("map_once", "map_bundled")
+
+
+def _unavailable(error):
+    # A dependency inside a broken extension must keep its own diagnosis.
+    if error.name != __package__ + "._fused":
+        raise error
+    raise ImportError("install the matching native speedups-lab wheel or use "
+                      "map_once and Accelerator() for portable execution") from error
+
+
+def map_bundled(function, items):
+    """Run the wheel's optional native implementation of the map_once contract."""
+    try:
+        from ._fused import map_once as run
+    except ModuleNotFoundError as error:
+        _unavailable(error)
+    return run(function, items)
+
+
+class _Bundled:
+    """Integer binding only. Keep build helpers off the first-job path."""
+
+    __slots__ = ("program",)
+    bounds = top = words = queries = rows = objects = edits = None
+
+    def __init__(self):
+        try:
+            from ._fused import first
+        except ModuleNotFoundError as error:
+            _unavailable(error)
+        from . import _fused
+
+        def program(*args, **kwargs):
+            # Only a continuing stream needs the stateful program wrapper.
+            from .fastprogram import _factory
+            return _factory(_fused)(*args, **kwargs)
+
+        program.first = first
+        self.program = program
 
 
 def _direct(function, items):

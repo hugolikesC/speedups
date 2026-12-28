@@ -1,6 +1,18 @@
 # Try the accelerator from a terminal
 
-Use Python 3.10 or newer in an environment where the current package is installed, or run these commands at the root of the source checkout. All four commands use local data. Building the native extensions also needs regular GIL-enabled CPython, a C11 compiler and matching Python development headers on macOS or Linux.
+Use Python 3.10 or newer in an environment where the current package is installed, or run these commands at the root of the source checkout. All commands use local data. Building the native extensions also needs regular GIL-enabled CPython, a C11 compiler and matching Python development headers on macOS or Linux.
+
+## Get and check a first answer
+
+~~~sh
+python -m speedups first
+~~~
+
+This example normalizes 16,384 product labels, looks up inventory and ranks three positions. It checks the full answer against a direct calculation after the clock stops. A correct run returns `positions` equal to `[1, 5, 9]` and `training_jobs` equal to zero. The portable command requires no compiler or file setup.
+
+If you installed the matching native wheel, try `python -m speedups first --bundled` from outside the source checkout. The switch explicitly loads the packaged extension. The command reports an error if it is missing. It never attempts to download or compile a replacement.
+
+The JSON `total_ns` covers helper import and engine initialization (`setup_ns`), label normalization (`map_ns`), then lookup, job construction and ranking (`lookup_and_rank_ns`). It excludes interpreter launch, CLI parsing, importing the accelerator class, making the inputs, the independent check and printing. This single local observation helps you see the work involved. For a paired performance comparison, use [the experiments](../benchmarks/accelerator/INDEX.md).
 
 ## Check a complete pipeline
 

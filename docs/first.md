@@ -15,6 +15,12 @@ assert answer == ("blue xl", "café", "blue xl", "red") * 1000
 assert answer == tuple(map(clean, items))
 ~~~
 
+## Use an installed native wheel
+
+When the optional platform wheel matches your interpreter, replace `map_once` with `map_bundled` from the same module. The callback and output contracts are identical. Each call starts empty. The implementation handles exact homogeneous integers, strings and bytes in blocks of 1,024 items. It samples a block for duplicates or continues reuse from a block with at least a quarter of positions served by previous results. A bounded table holds up to 4,096 entries. Each lookup checks at most eight slots and verifies equality before sharing any value. An eviction or a missed repeat can cause extra evaluations. A run of distinct values followed by repeats gives a later block another chance to find them.
+
+This option needs the packaged binary and never invokes a compiler. It raises `ImportError` if the extension cannot be loaded. The ordinary `map_once` stays portable even with that wheel installed. Both methods allocate space for the full output.
+
 ## When can it help?
 
 The opportunity is an expensive calculation applied to equal values several times in one batch. The function must return interchangeable immutable answers for equal inputs of the same plain type. Reusing an answer can change object identity, skip a callback or change call counts. Avoid side effects such as reading changing settings, writing to a file or sending a request. Exceptions from the calculation propagate. A callback raising `StopIteration` raises `RuntimeError` so a partial output cannot pass as a complete answer.
