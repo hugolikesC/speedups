@@ -29,6 +29,8 @@ Run `python3 -B -m examples.accelerator` in a source checkout to see [a branch c
 | A batch of independent items | `engine.map(fn)` | A repeated item or a whole batch |
 | Computations over editable fields | `engine.watch(fn, initial)` | Answers whose actual reads are unchanged |
 | A later pure transformation | `program.then(fn)` | Equal intermediate inputs from different items |
+| Two stages using plain integers | `engine.integers(score, post, initial, k)` | [Specialized Python or native execution](integers.md) |
+| A complete JSON response | `program.emit(names)` | [Final encoded output and row fragments](accelerated-output.md) |
 | The best positions | `program.top(k)` | [An ordered set of candidates](ranking.md) during local edits |
 | Direct score updates | `engine.rank(initial, k)` | Stored scores and leading IDs without callbacks |
 | Ordered records with explicit edits | `engine.edits(project, merge, identity)` | [Unchanged projections and ordered aggregates](accelerated-edits.md) |
@@ -38,6 +40,8 @@ Run `python3 -B -m examples.accelerator` in a source checkout to see [a branch c
 | A known word list | `engine.words(vocabulary, k)` | [Word counts and rankings](words.md) outside the edited region |
 | Text or byte revisions | `engine.bounds(old, new)` | [Equal prefix and suffix](fastdiff.md) for planning an edit |
 | Explicit nodes or conditional queries | `engine.graph()` or `engine.queries(initial, count, fn)` | [Graph nodes](graph.md) or [nested answers](nested.md) affected by edits |
+
+Other adapters expose [range statistics](ranges.md) with `engine.ranges(samples)`, [overlap queries](intervals.md) with `engine.intervals(pairs)`, [asynchronous load sharing](flight.md) with `engine.fetch(loader)`, [file path checks](pathindex.md) with `engine.paths(root)`, [counting bytes](bytepair.md) with `engine.byte_pair(first, second)` and [adaptive index preparation](../benchmarks/queries/README.md) with `engine.prepare(direct, build, prepared, build_cost=cost, quote=quote)`. They keep the underlying APIs and their own safety and lifecycle requirements. Use stable paths for offline analysis only.
 
 The engine holds configuration. Each returned object owns an independent stream. No process-wide result cache, background worker, network service or external dependency is required. Importing the accelerator loads the other engines only when needed.
 
@@ -98,4 +102,4 @@ assert native.bounds(b"bat", b"cat") == (0, 1, 0, 1)
 assert native.words_from_first(b"red blue red", 1).apply(b"blue blue") == (0,)
 ~~~
 
-Only load binaries you trust, compiled for the current platform and interpreter. See [build requirements](fastwords.md). This optional pair accelerates edit detection, ordered ranking and the combined word tracker. The program also uses the supplied ranking engine for indexed `top` updates. User-defined Python callbacks remain Python calls. Include build, loading and initialization costs when they matter to your application.
+Only load binaries you trust, compiled for the current platform and interpreter. See [build requirements](fastwords.md). This optional pair accelerates edit detection, ordered ranking and the combined word tracker. The program also uses the supplied ranking engine for indexed `top` updates. User-defined Python callbacks remain Python calls. To build the [full set of six optional engines](integers.md), use `Accelerator.build_all(directory)`. Include build, loading and initialization costs when they matter to your application.

@@ -65,7 +65,7 @@ def verify_archive(wheel, root):
 
     src = root / "speedups"
     paths = [*src.rglob("*.py"), src / "pair.c"]
-    for source in ("rows.c", "queries.c", "objects.c", "top.c", "diff.c"):
+    for source in ("rows.c", "queries.c", "objects.c", "top.c", "diff.c", "fused.c"):
         if (src / source).is_file():
             paths.append(src / source)
     wanted = {p.relative_to(root).as_posix(): p for p in paths}
@@ -122,7 +122,7 @@ def smoke(wheel, version, native):
         bundled = resources.files("speedups")
         source = bundled.joinpath("pair.c").read_bytes()
         require(source == archive.read("speedups/pair.c"), "wrong pair.c resource")
-        for name in ("top.c", "diff.c"):
+        for name in ("top.c", "diff.c", "fused.c"):
             require(bundled.joinpath(name).read_bytes() == archive.read("speedups/" + name),
                     f"wrong {name} resource")
         fast = "speedups/fastrows.py" in archive.namelist()
@@ -155,6 +155,10 @@ def smoke(wheel, version, native):
     orders = ("oak", "pine", "maple") * 2
     require(leaders(orders) == (0, 3) and leaders(orders, {"maple": 132}) == (2, 5)
             and leaders.stats.evaluations == 1, "accelerated ranking")
+    fold = engine.edits(abs, lambda a, b: a + b, 0)
+    require(fold.apply((2, -3, 6)) == 11 and fold.edit(1, 2, (5,)) == 13, "ordered splices")
+    scores = engine.integers(abs, lambda x: x // 10)
+    require(scores.apply((17, 32, -17)) == (1, 3, 1), "portable integer pipeline")
     hits = engine.search(r"\bfox(\d)").apply(("fox2", "fox2"))
     require(hits[0] == hits[1] and hits[0][0].values == ("fox2", "2"), "accelerated search")
     scan = engine.scan((bytes(256),), (tuple(int(i == 10) for i in range(256)),))
@@ -220,7 +224,8 @@ def smoke(wheel, version, native):
         pairs(s.BytePair, build_pair(source))
         from speedups import fastwords, fasttop, fastdiff
 
-        diff_path, top_path = fastwords.build("words-build")
+        paths = Accelerator.build_all("all-engines")
+        diff_path, top_path = paths.diff_path, paths.top_path
         bounds = fastdiff.load(diff_path).bounds
         require(bounds("aβ中z", "aβλz") == (2, 3, 2, 3), "native edit bounds")
         ranker = fasttop.load(top_path)((4, -2, 4), 2)
@@ -229,7 +234,12 @@ def smoke(wheel, version, native):
                 "native top-k")
         stream = fastwords.load(diff_path, top_path).from_first(b"one two one", 2)
         require(stream.apply(b"two two one") == (1, 0), "native word ranking")
-        engine = Accelerator.from_native(diff_path, top_path, verify=True, strategy="reuse")
+        engine = Accelerator.from_native(*paths, verify=True, strategy="reuse")
+        seats = engine.integers(lambda x, r: r("factor") * x, abs, {"factor": -2}, 2)
+        require(seats.backend == "native" and seats((3, -1, 2)) == (0, 2) and
+                seats((3, -1, 2), {"factor": 0}) == (0, 1), "native integer pipeline")
+        display = engine.watch(lambda x, r: r(x), {"A": 7, "B": 9}).emit(("a", "b"), style="object")
+        require(display(("A", "B")) == b'{"a":7,"b":9}', "composed object writer")
         op = engine.map(abs).top(1)
         require(op((-7, 0, 2)) == (0,) and engine.bounds("aaa", "aa") == (2, 3, 2, 2),
                 "explicit native accelerator")
@@ -237,9 +247,7 @@ def smoke(wheel, version, native):
         if fast:
             from speedups import fastrows
 
-            destination = Path("rows-build").resolve()
-            destination.mkdir()
-            library = fastrows.build(destination)
+            library = paths.row_path
             rows_binary = library
             writer = fastrows.load(library)(("x",))
             require(writer.encode((1,)) == b'[["x",1]]\n', "fastrows")
@@ -247,7 +255,7 @@ def smoke(wheel, version, native):
         if queries:
             from speedups import fastqueries
 
-            library = fastqueries.build("query-build")
+            library = paths.query_path
             make = fastqueries.load(library)
             engine = make((17, 22, 1), 4, lambda q, read, ask: read(q) if q < 3 else ask(ask(2)))
             require(engine.apply({}, (3,)) == (22,), "initial selection")
@@ -264,7 +272,7 @@ def smoke(wheel, version, native):
         if objects:
             from speedups import fastobjects
 
-            writer = fastobjects.load(fastobjects.build("objects-build"))()
+            writer = fastobjects.load(paths.object_path)()
             value = writer.encode({"β": 17, "a": False})
             require(value == '{"β":17,"a":false}'.encode(), "flat UTF-8 object")
             require(writer.clear() is None and writer.encode({}) == b"{}", "cleared object")

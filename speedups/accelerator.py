@@ -60,12 +60,12 @@ def _keys(items, key):
         if len(projection) != len(items):
             raise RuntimeError("key raised StopIteration")
         items = projection
-    if set(map(type, items)) <= _SIMPLE:
-        return items
-    return tuple(map(_stamp, items))
+    for item in items:
+        if type(item) is not int and type(item) is not str and item is not None:
+            return tuple(map(_stamp, items))
+    return items
 
 
-_SIMPLE = {int, str, type(None)}
 _MISS = object()
 
 
@@ -102,8 +102,9 @@ def _update(fields, changes):
 def _fresh(scores, k):
     if k is None:
         return scores
-    if set(map(type, scores)) != {int}:
-        raise TypeError("top needs plain integer scores")
+    for score in scores:
+        if type(score) is not int:
+            raise TypeError("top needs plain integer scores")
     if k == 1:
         return (scores.index(max(scores)),)
     order = sorted(range(len(scores)), key=scores.__getitem__, reverse=True)
@@ -140,12 +141,13 @@ def _lookup(values, keys):
 class Program:
     """An independent stream. Build with Accelerator.map or Accelerator.watch."""
 
-    def __init__(self, engine, first, initial, steps=(), k=None):
+    def __init__(self, engine, first, initial, steps=(), k=None, output=None):
         self._engine = engine
         self._first, self._key = first
         self._initial = self._fields = initial
         self._steps = steps
         self._k = k
+        self._output = output
         self._busy = False
         self._stats = BatchStats()
         self._discard()
@@ -162,8 +164,10 @@ class Program:
     def _derive(self, steps, k=None):
         if self._busy:
             raise RuntimeError("program is already in use")
+        if self._output is not None:
+            raise ValueError("emit is terminal")
         if self._k is not None:
-            raise ValueError("top is terminal")
+            raise ValueError("only emit may follow top")
         return Program(self._engine, (self._first, self._key), self._fields, steps, k)
 
     def then(self, post, *, key=None):
@@ -178,7 +182,22 @@ class Program:
             raise ValueError("k must be positive")
         return self._derive(self._steps, k)
 
+    def emit(self, names, *, style="rows"):
+        """Return a program that atomically produces complete JSON bytes."""
+        if self._busy:
+            raise RuntimeError("program is already in use")
+        if self._output is not None:
+            raise ValueError("emit is terminal")
+        from ._output import Output
+        output = Output(self._engine, names, style)
+        if self._k is not None and len(names) != self._k:
+            raise ValueError("expected one name per top position")
+        return Program(self._engine, (self._first, self._key), self._fields,
+                       self._steps, self._k, output)
+
     def _discard(self):
+        if self._output is not None:
+            self._output.clear()
         self._cache = {}
         self._tables = tuple({} for _ in self._steps)
         self._reads = {}
@@ -407,7 +426,7 @@ class Program:
                 self._subscribers.setdefault(name, set()).add(key)
 
     def apply(self, items, changes=None):
-        """Apply absolute field updates and return one immutable reply.
+        """Apply absolute updates and return an immutable tuple or encoded bytes.
 
         The state transition commits only after all callbacks and optional
         independent verification succeed. A failure can discard caches.
@@ -427,6 +446,8 @@ class Program:
                 expected = _direct(self._first, self._steps, items, fields)
                 if _stamp(_fresh(expected, self._k)) != _stamp(reply):
                     raise AssertionError("answer differs from independent direct evaluation")
+            if self._output is not None:
+                reply = self._output.encode(reply)
             stats = BatchStats(len(items), self._evaluations, self._calls, route,
                                len(changed), self._invalid, len(self._cache), self._edges)
             self._fields, self._stats = fields, stats
@@ -480,6 +501,11 @@ class Accelerator:
     def verify(self):
         return self._verify
 
+    def integers(self, score, post, initial=None, k=None):
+        """Specialize two pure integer stages and optional stable ranking."""
+        from ._integers import IntegerProgram
+        return IntegerProgram(score, post, initial, k, self)
+
     def map(self, function, *, key=None) -> Program:
         """Apply a pure function to each item and preserve its position."""
         return Program(self, _stage(function, key), None)
@@ -494,35 +520,39 @@ class Accelerator:
         from .fastwords import build
         return build(directory)
 
+    @staticmethod
+    def build_all(directory):
+        """Build every optional CPython engine in a new or empty directory."""
+        from ._extensions import build_all
+        return build_all(directory)
+
     @classmethod
-    def from_native(cls, diff_path, top_path, **settings):
-        """Load two trusted, locally built libraries for the current interpreter."""
-        from . import fastdiff, fasttop, fastwords
+    def from_native(cls, diff_path=None, top_path=None, program_path=None,
+                    query_path=None, row_path=None, object_path=None, **settings):
+        """Load trusted files for the current interpreter, keeping portable fallbacks."""
+        from ._extensions import load
         instance = cls(**settings)
-        instance._native = (
-            fastdiff.load(diff_path).bounds,
-            fasttop.load(top_path),
-            fastwords.load(diff_path, top_path),
-        )
+        instance._native = load(diff_path, top_path, program_path, query_path,
+                                row_path, object_path)
         return instance
 
     def bounds(self, old, new, *window):
         """Locate the differing windows in two bytes or Unicode values."""
-        if self._native:
-            return self._native[0](old, new, *window)
+        if self._native and self._native.bounds:
+            return self._native.bounds(old, new, *window)
         from .fastdiff import bounds
         return bounds(old, new, *window)
 
     def rank(self, initial, k):
         """Maintain ordered IDs from batches of explicit score edits."""
-        if self._native:
-            return self._native[1](initial, k)
+        if self._native and self._native.top:
+            return self._native.top(initial, k)
         from .ranking import TopK
         return TopK(initial, k)
 
     def _words(self):
-        if self._native:
-            return self._native[2]
+        if self._native and self._native.words:
+            return self._native.words
         from .words import WordRanking
         return WordRanking
 
@@ -571,8 +601,67 @@ class Accelerator:
         from .graph import Graph
         return Graph()
 
-    @staticmethod
-    def queries(initial, count, compute):
+    def queries(self, initial, count, compute):
         """Track conditional dependencies among numbered queries."""
+        if self._native and self._native.queries:
+            return self._native.queries(initial, count, compute)
         from .nested import NestedQueries
         return NestedQueries(initial, count, compute)
+
+    def rows(self, names):
+        """Create a writer for fixed, sorted name/value rows with a final LF."""
+        if self._native and self._native.rows:
+            return self._native.rows(names)
+        from .fixed import FixedRows
+        return FixedRows(names)
+
+    def objects(self):
+        """Create a checked flat UTF-8 JSON object writer."""
+        if self._native and self._native.objects:
+            return self._native.objects()
+        from ._output import Objects
+        return Objects()
+
+    @staticmethod
+    def snapshots():
+        """Encode complete sorted rows from a versioned mapping."""
+        from .snapshots import SnapshotEncoder
+        return SnapshotEncoder()
+
+    @staticmethod
+    def intervals(intervals):
+        """Build one index for repeated point and window utilization queries."""
+        from .intervals import IntervalIndex
+        return IntervalIndex(intervals)
+
+    @staticmethod
+    def ranges(samples):
+        """Build one index for repeated range counts and ordered statistics."""
+        from .ranges import RangeIndex
+        return RangeIndex(samples)
+
+    @staticmethod
+    def paths(root):
+        """Index paths relative to a stable directory tree."""
+        from .pathindex import PathIndex
+        return PathIndex(root)
+
+    @staticmethod
+    def byte_pair(first, second, library=None):
+        """Count two byte values together with an optional trusted library."""
+        from .bytepair import BytePair
+        return BytePair(first, second, library)
+
+    @staticmethod
+    def prepare(direct, build, prepared, *, build_cost, quote):
+        """Pay for a reusable index only after sufficient potential savings."""
+        from .queries import AdaptiveQuery
+        return AdaptiveQuery(direct, build, prepared, build_cost=build_cost, quote=quote)
+
+    def fetch(self, load, *, concurrency=16, ttl=0):
+        """Share identical asynchronous loads in one event loop."""
+        from .flight import SingleFlight
+        if not self.capacity and ttl:
+            raise ValueError("a positive ttl requires capacity")
+        return SingleFlight(load, concurrency=concurrency, ttl=ttl,
+                            max_entries=max(1, self.capacity))

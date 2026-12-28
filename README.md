@@ -20,6 +20,8 @@ assert leaders.apply(("red", "blue", "red"), {"red": 30}) == (0, 2)
 
 The [99-application results](benchmarks/accelerator/RESULTS.md) show repeatable ordinary-case gains over direct calculation in 52 applications. The fastest alternative for each workload remained ahead overall. Verification repeats the calculation independently. Turn it off for performance measurements. This is an opt-in Python library. Whether it saves time depends on how much work repeats, the cost of the callbacks and the overhead of maintaining indexes.
 
+Use [explicit edits](docs/accelerated-edits.md) when the caller already knows what changed. [Integer programs](docs/integers.md) support an optional native loop for two stages. [Output composition](docs/accelerated-output.md) commits field changes only after the complete JSON response is ready. These newer APIs are available in the current source checkout.
+
 ## Try the package
 
 Use Python 3.10 or later. Run these examples from the source checkout. The core uses the standard library. An optional native build needs a trusted C11 compiler and development headers for regular GIL-enabled CPython. The package does not download binaries or compile anything on import.

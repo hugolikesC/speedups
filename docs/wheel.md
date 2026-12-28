@@ -19,7 +19,7 @@ and the static project fields in `pyproject.toml`.
   SHA-256 and byte length of every file except RECORD itself, whose own
   digest and size must be empty.
 * Compare the archive payload byte for byte with the package's Python
-  files and bundled `pair.c`, `rows.c`, `queries.c`, `objects.c`, `top.c` and `diff.c` where present.
+  files and bundled `pair.c`, `rows.c`, `queries.c`, `objects.c`, `top.c`, `diff.c` and `fused.c` where present.
 * Start a fresh isolated interpreter in temporary storage. Import every
   package module directly from the copied wheel and check its ZIP origin.
   Exercise examples including both graph interfaces, JSON writers, range
@@ -34,15 +34,11 @@ line tools before running the check.
 python3 -I -B -S tools/check_wheel.py --native "$wheel"
 ```
 
-This builds the bundled byte counter from the wheel resource and checks
-buffers, prefixes and a file against built-in counts. Wheels with
-`speedups.fastrows` also build the JSON writer in a fresh directory and
-encode a row through the loaded extension. With `speedups.fastqueries`,
-the checker builds a third library and switches the active dependency
-before clearing and reloading answers. It tests both libraries through
-the lighter prebuilt loader too. With `speedups.fastobjects` it builds a
-fourth library and checks UTF-8, booleans and empty objects. The edit detector and
-ranking engine are compiled together and used from the accelerator, including
-a complete word-count update. These tests exercise the
-current machine only. Archive consistency alone cannot establish who
+This checks the bundled byte counter on buffers, prefixes and a file.
+It then builds and loads the six CPython extensions together with
+`Accelerator.build_all`. The checks include switching an active query
+dependency, encoding JSON with both writers, detecting an edit, updating a
+word ranking and processing integer callbacks with a live top-k reply.
+The prebuilt loader is also checked on rows and queries. These tests
+exercise the current machine only. Archive consistency alone cannot establish who
 built a wheel or whether its code is safe to execute.
