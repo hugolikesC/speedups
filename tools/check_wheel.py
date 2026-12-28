@@ -155,6 +155,14 @@ def smoke(wheel, version, native):
     orders = ("oak", "pine", "maple") * 2
     require(leaders(orders) == (0, 3) and leaders(orders, {"maple": 132}) == (2, 5)
             and leaders.stats.evaluations == 1, "accelerated ranking")
+    from speedups.__main__ import demo
+    require(demo(engine)["frames"][-1]["evaluations"] == 0, "package demo")
+    lookup = engine.map(lambda x: x % 2).top(2).table(4)
+    require(lookup((0, 3, 1)) == (1, 2), "rank after lookup")
+    clean = engine.map(lambda code: code if code else None).bytes()
+    selected = engine.tune(lambda job: job.replace(b"\x00", b""), {"clean": clean},
+                           (b"", b"a\x00b", b"c" * 2048))
+    require(selected(b"d\x00e") == b"de" and clean(b"q\x00") == b"q", "tuning and bytes")
     fold = engine.edits(abs, lambda a, b: a + b, 0)
     require(fold.apply((2, -3, 6)) == 11 and fold.edit(1, 2, (5,)) == 13, "ordered splices")
     scores = engine.integers(abs, lambda x: x // 10)

@@ -1,0 +1,52 @@
+# Try the accelerator from a terminal
+
+Use Python 3.10 or newer in an environment where the current package is installed, or run these commands at the root of the source checkout. All three commands use local data. Building the native extensions also needs regular GIL-enabled CPython, a C11 compiler and matching Python development headers on macOS or Linux.
+
+## Check a complete pipeline
+
+~~~sh
+python3 -m speedups demo
+~~~
+
+The scanner reads four order positions. A [byte transformation](tables.md) removes separators and folds product letters to uppercase. The [watched calculation](accelerator.md) then looks up stock, converts units to boxes, keeps the best two positions and [encodes a response](accelerated-output.md). A separate [integer program](integers.md) checks each ranking. The program stops if the answers differ from the expected positions.
+
+| Event | Winning positions | First-stage calls in the watched calculation |
+| --- | --- | ---: |
+| First scan of ABCA | 0 and 3 | 3 |
+| Raise stock for C from 6 to 16 | 2 and 0 | 1 |
+| Repeat the request | 2 and 0 | 0 |
+
+Positions start at zero. The two orders for A share a calculation but keep distinct positions. Independent verification runs for every frame and its extra calls are excluded from the counts. The output is JSON. Use `python3 -m speedups demo --native` to compile the optional extensions into a temporary directory and repeat the same check.
+
+## Compare an ordinary loop with local selection
+
+~~~sh
+python3 -m speedups compare
+python3 -m speedups compare --json
+~~~
+
+A pure byte transformation competes with the same operation compiled into a translation table. The [selector](tuning.md) trains on four examples and then handles a short and a long block of other sizes. Both methods see the same data. The display gives median costs in microseconds from ten calls in alternating order. The JSON option uses nanoseconds. A ratio above one means that the selected call was faster. Dispatch is included and can slow a short job even when the selector chooses the original function.
+
+Warm-up, checks and tuning take real time. The command reports that setup cost separately. For a rough break-even estimate with similar jobs, divide it by the time saved on each future job. A zero or negative saving never pays for setup. These short trials are a local illustration. Use your actual jobs before making a deployment choice.
+
+## Build once for repeated use
+
+~~~sh
+python3 -m speedups build local-engines > engines.json
+~~~
+
+Choose a new or empty output directory. Keep the JSON outside it. The command prints absolute paths for loading these extensions with the same platform and interpreter. Only use local trusted sources, binaries and path files. A native extension executes code in your Python process.
+
+~~~python
+import json
+from pathlib import Path
+from speedups.accelerator import Accelerator
+
+paths = json.loads(Path("engines.json").read_text(encoding="utf-8"))
+engine = Accelerator.from_native(**paths, verify=True)
+op = engine.integers(abs, lambda n: n * 2)
+assert op.backend == "native"
+assert op((-3, 7, -3)) == (6, 14, 6)
+~~~
+
+Rebuild when changing Python versions, operating systems or processor architectures. These optional binaries are outside the portable wheel.

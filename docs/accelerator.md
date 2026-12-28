@@ -22,6 +22,8 @@ assert leaders.stats.evaluations == 1
 
 Run `python3 -B -m examples.accelerator` in a source checkout to see [a branch change](../examples/accelerator.py) where a product switches warehouses. The old warehouse stops affecting that product. The output remains ordered by position even when two requests refer to the same item.
 
+Run [the command-line demo](command-line.md) with `python3 -m speedups demo` after installation. Use `python3 -m speedups compare` for a local example of choosing between the original code and an accelerator.
+
 ## Choose an operation
 
 | Work you have | Start here | What can be reused |
