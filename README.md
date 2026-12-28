@@ -19,7 +19,13 @@ The examples are in the source checkout. For an installed wheel see [nested quer
 
 [The short answer](reports/universal.md) explains why no method can beat every correct program on every input. The [broader trial](benchmarks/universal/README.md) tests how often one automatic policy helps on unfamiliar workloads.
 
+One [shared interval engine](benchmarks/intervals/RESULTS.md) beat direct recomputation on 56 of 66 streams on both tested interpreters. The three methods chosen for their individual tasks beat the shared engine on every stream. The [cross-application collection](benchmarks/general/README.md) follows 99 proposals, including adverse inputs and independently written comparisons.
+
 ## Recent experiments
+
+- When edits are provided, [a state table can automate local reprocessing](benchmarks/automata/SUMMARY.md). On 22 synthetic streams the geometric mean speedup was 11.01× to 12.17× over a direct C scan, and 1.13× to 1.18× over a previous incremental editor. Specialists won most comparisons.
+- When only entire files arrive, [a snapshot experiment](benchmarks/revisions/SUMMARY.md) found that searching for shifted blocks helped expensive scans and hurt cheap scans over unrelated data. The [package implementation](docs/revisions.md) adds a direct path for low reuse.
+- For [live rankings](benchmarks/sets/SUMMARY.md), keeping a sorted reserve beat heap selection by a geometric mean of 11.98× to 13.11× in the original prevalidated experiment. The [package interface](docs/ranking.md) checks each update and uses a different policy.
 
 - When edit offsets are available, [updating a whole-document summary](benchmarks/splices/SUMMARY.md) beat a full scan in 21 of 22 new streams on each Python version. The geometric mean speed ratio was 7.33× against rescanning and 1.58× to 1.75× against a simple block cache. Application specialists were faster.
 
@@ -36,6 +42,8 @@ For applications using native queries or fixed-row output, [build once and reuse
 
 | Workload | Start here | When to skip it |
 |---|---|---|
+| Ordered top k after batches of score changes | [TopK](docs/ranking.md) | A one-off sort or a small number of known priority bands |
+| Repeated complete files with no edit positions | [SnapshotReducer](docs/revisions.md) | Cheap scans, unrelated snapshots or summaries that cannot be combined in order |
 | Flat dictionaries as UTF-8 JSON, including changing keys | [Optional native object writer](docs/fastobjects.md) | Nested objects, floats, or a general encoder already meets your needs |
 | The same JSON fields with new scalar values | [FixedRows](docs/fixed.md) or the [optional C writer](docs/fastrows.md) | Labels change, payloads are nested or you only need one reply |
 | Conditional calculations with changing requests | [NestedQueries](docs/nested.md) or the [checked C engine](docs/fastqueries.md) | Inputs have hidden side effects or work changes almost every time |

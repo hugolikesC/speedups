@@ -8,10 +8,20 @@ For a saved check under `batched-cache` or `changes` that pins the original pack
 
 The [splice trial](splices/PLAN.md) tests complete summaries after variable-length byte edits. The [finite-state trial](automata/PLAN.md) asks how much of this work a scanner can do automatically.
 
+## Testing broad optimizations
+
+The [general optimization collection](general/README.md) pairs demonstrations with direct and stronger baselines. See [independent checks](general/reviews/README.md), the [selection rule](general/PLAN.md), and two follow-up comparisons for [conditional memoization](general/learned/RESULTS.md) and [index admission](general/promotion/RESULTS.md). The timing records report local runs on a single shared arm64 Mac. The project serializes timed experiments, while other applications and system work can still affect the durations.
+
 ## Completed comparisons
 
 | Workload | Command | Recorded data |
 |---|---|---|
+| Three families served by one evaluator | `python3 -B benchmarks/intervals/compare.py --report` | [Direct, simple and selected methods](intervals/RESULTS.md) |
+| Live top k, repeated actions and range minima | [Shared commands](BULK.md) | [Rankings](sets/README.md) · [Runs](runs/README.md) · [Minima](lookups/README.md) |
+| Shared transformations on edited pieces | `python3 -B benchmarks/shared/tables.py` | [Fused and cache controls](shared/RESULTS.md) |
+| Automatic finite-state editing | `python3 -B benchmarks/automata/tables.py` | [Times and work](automata/RESULTS.md) |
+| Complete file snapshots | `python3 -B benchmarks/revisions/tables.py` | [Shifted and positional blocks](revisions/RESULTS.md) |
+| Repeating edits in fresh processes | `python3 -B benchmarks/splices/repeat/tables.py` | [Six workers per interpreter](splices/repeat/RESULTS.md) |
 | Variable-length edits | `python3 -B benchmarks/splices/tables.py` | [Complete comparison](splices/RESULTS.md) · [File histories](splices/project/README.md) |
 | Wider conditional queries | `python3 -B benchmarks/requests/native/wide/tables.py` | [Timing and calls](requests/native/wide/RESULTS.md) · [Resident memory](requests/native/wide/resident/RESULTS.md) |
 | Handle long strings and escapes | `python3 -B benchmarks/objects/next/tables.py` | [Complete comparison](objects/next/RESULTS.md) · [18-process repeat](objects/next/repeat/RESULTS.md) |

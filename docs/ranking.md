@@ -50,7 +50,8 @@ def reference(scores, k, batch):
 The first call ranks the scores after its edits. Most rankings also keep a
 sorted reserve below the visible winners. The last selected reserve ID
 and its score fix an inclusive boundary. Every ID at least that good is
-present. When all IDs are present the boundary admits every score.
+present. When a rebuild selects every ID, the boundary admits every score.
+Later arrivals can also fill a reserve while leaving an older cutoff in place.
 
 Updates compare both the old and new score against the **same** boundary,
 including when its original owner moves. This gives the exact number of
@@ -77,12 +78,15 @@ scores can admit all n IDs. Initial or large-batch selection with k = 1
 uses two linear scans. A later loss of the sole winner can trigger a
 refill with a larger reserve.
 
-With ordinary bounded-cost integers and dictionary operations, a batch
-of b replacements below the boundary takes O(b + 1). An empty read after
+Assume bounded-cost integers and ordinary dictionary operations. After
+initialization, a batch of b replacements that stay below the boundary
+takes O(b + 1) when `4*b < n`. A larger batch can trigger a full selection
+even if all its changes are below the cutoff. An empty read after
 initialization is constant time. The reserve target is
 `m = min(n, max(32, 2*k))`. After maintenance it contains at most 2m
-IDs. Up to eight affected candidates with an existing index cost
-O(b + m + k), including list shifts. A larger edit or a first index build
+IDs. When maintenance keeps enough entries and `4*b < n`, up to eight
+affected candidates with an existing index cost O(b + m + k), including
+list shifts. A larger edit or a first index build
 can sort O(m + b) candidates. A single demotion can deplete the reserve,
 so the worst case for one call is O(n log(n + 1)). Space is O(n)
 excluding earlier answers kept by the caller. Larger integers also cost

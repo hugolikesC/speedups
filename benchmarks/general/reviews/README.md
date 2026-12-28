@@ -19,12 +19,12 @@ python3 -B -S -bb A/independent.py
 | [G](G/review.md) | [Run](G/independent.py) | [S](../ideas/S/idea.md) |
 | [H](H/review.md) | [Run](H/independent.py) | [H](../ideas/H/idea.md) |
 | [I](I/review.md) | [Run](I/independent.py) | [I](../ideas/I/idea.md) |
-| J | Pending | [G](../ideas/G/idea.md) |
+| [J](J/review.md) | [Run](J/independent.py) | [G](../ideas/G/idea.md) |
 | [K](K/review.md) | [Run](K/independent.py) | [K](../ideas/K/idea.md) |
 | [L](L/review.md) | [Run](L/independent.py) | [D](../ideas/D/idea.md) |
 | [M](M/review.md) | [Run](M/independent.py) | [M](../ideas/M/idea.md) |
 | [N](N/review.md) | [Run](N/independent.py) | [N](../ideas/N/idea.md) |
-| O | Pending | [Q](../ideas/Q/idea.md) |
+| [O](O/review.md) | [Run](O/independent.py) | [Q](../ideas/Q/idea.md) |
 | [P](P/review.md) | [Run](P/independent.py) | [P](../ideas/P/idea.md) |
 | [Q](Q/review.md) | [Run](Q/independent.py) | [J](../ideas/J/idea.md) |
 | [R](R/review.md) | [Run](R/independent.py) | [O](../ideas/O/idea.md) |
