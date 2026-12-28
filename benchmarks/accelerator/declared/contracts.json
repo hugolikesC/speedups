@@ -1,0 +1,695 @@
+{
+  "A": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "Both _revisions and _new_batches allow shell codes 0 through 127. In _spec, shell 127 with front 3 and three drawers permits at most five shelves, so the largest generated code is 16381. A dense table would need 16382 entries, exceeding the 4096 limit.",
+    "edge": "Shell 32 with no fronts, drawers or shelves gives code 4096, exactly one past the largest allowed index."
+  },
+  "B": {
+    "size": 88,
+    "reason": "accepted",
+    "octets": true,
+    "evidence": "live and replay use 8 groups of 11 keys. replay includes all 0 to 87. opening defines t0 to t87 and p0 to p7. Each start stays known at 0 to 525. At most 10 steps of 435 to 821 seconds measured or 438 to 818 projected, plus one possible correction of up to 12 seconds either way, give score 0 to 8747 and post 0 to 146.",
+    "edge": "In the first live frame t78 through t87 are missing. For item 87, score must reach t77 at 525 seconds and return 525 plus 20 times p7, giving post at most 143."
+  },
+  "C": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "_ticket packs 4096 times family plus 64 times target plus count. With target at most 36 and count at most 42, _stream bounds ordinary keys by 22826 and adverse keys by 47402. Every ordinary board includes family 1, whose keys start at 4864. A larger shared range would also make score read absent sold_6 on ordinary boards.",
+    "edge": "A family 1 ticket with target 12 and count 0 has key 4864. Masking it to 768 would read family 0 sales instead."
+  },
+  "D": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "Both _boards and _catalogue pack trail, pace and two leg indices into 14 bits, with codes from 0 to 16383. Every first frame of _boards includes trail 1, whose four-leg minimum forces codes of at least 4099. Reversed endpoints yield empty slices in score, so the obstacle is the 4096 limit.",
+    "edge": "Even at 144 trips on all 28 pages, _catalogue emits 4032 distinct codes. Only 4 times 528 valid codes fit below 4096, leaving at least 1920 above 4095."
+  },
+  "E": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "In package, the smallest volume is 200000 and the minimum density is 80, so mass is at least 56. Its upper bound is 11960 for ordinary and popular items and 20977 for mixed items. Shifting mass by eight bits gives a minimum key of 14336, already above 4095.",
+    "edge": "The first frame has L0_on equal to 1. Every positive table includes unused key 0, where score divides L0_g by zero."
+  },
+  "F": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "_photo shifts serial left by 27 bits. The first _ordinary sheet contains serial 1 for every seed, so its key is at least 134217728. Each _adverse sheet samples at least 168 distinct serials from 0 through 959, so it also contains keys above 4095.",
+    "edge": "Even with quality zero and no tags, serial 1 produces key 134217728. A table of size 4096 ends at key 4095."
+  },
+  "G": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "In both streams _panel chooses photo from 72 through 360 in steps of 6. _revision keeps that height or calls _panel again. Since _pack shifts photo left by 9 bits and all other fields are nonnegative, every key is at least 36864, above the maximum table index 4095.",
+    "edge": "Three words of width 1 at 18 columns with photo height 72 and room 60 give key 2290651196 and final result -1."
+  },
+  "H": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "In both streams _stream selects six distinct parks from 1 to 30. Every _roster includes wash stations for the largest park, whose number is at least 6. Their codes are at least 6108, above the 4095 limit. The generator bounds are 1108 through 30322.",
+    "edge": "Even with a larger budget, score(0, read) requests open_0. Neither stream defines that field, so every nonempty dense range contains an invalid key."
+  },
+  "I": {
+    "size": 64,
+    "reason": "accepted",
+    "octets": true,
+    "evidence": "_bay_rows combines all 16 zones with covers 0 through 3 to give integer codes 0 through 63. _ordinary and _snapshot maintain open, roof and awning fields for every zone, including those omitted from a route. score adds two readings in 0 through 100 or doubles one, so post adds 25 and divides by 50 rounding down to 0 through 4.",
+    "edge": "Two adverse snapshots omit bay P from the route. With P_open at 100 and P_roof at 0, switching P_awning from 0 to 1 changes the badge for unused code 63 from 4 to 0."
+  },
+  "J": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "cases packs w in the high 16 bits and h in the low 16 bits. Before swapping, ordinary custom widths span 250 to 2150 and heights span 200 to 2300. Both stock and bespoke sizes fit those bounds. Including swaps, all keys lie between 13107450 and 150734950, entirely above 4095.",
+    "edge": "Swapping the ordinary custom dimensions 250 and 200 produces key 13107450, already outside a table of 4096 entries."
+  },
+  "K": {
+    "size": 256,
+    "reason": "accepted",
+    "octets": true,
+    "evidence": "Both _requests branches encode 8 times the pool (0 to 31) plus quantity (1 to 8) minus 1, giving 0 to 255. _stream maintains integer fields for all 8 desks and all 32 pools, so score can read free, back and wait even for quantities 5 and 7 omitted in ordinary requests. post returns 0 outside 0 to 120 minutes and 1 to 9 inside.",
+    "edge": "For key 255 with desk_7 open now, free_31 at 7 and back_31 at 1, raising wait_31 from 120 to 121 changes the output from 9 to 0."
+  },
+  "L": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "_stream shifts budget left by 12 bits. Ordinary budgets are 10 to 250 and adverse budgets are 25 to 175. With distinct stops in 0 to 27 and profile in 0 to 3, _route ranges from 1 to 3962. All tickets, including copies, lie between 40961 and 1027962, above 4095.",
+    "edge": "Budget 10, profile 0 and a trip from stop 0 to 1 encode 40961. Even a larger table would include unused key 924, where score reads the absent dock_28."
+  },
+  "M": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "_ticket packs 4096 times the copy count plus pages minus one. _proofs has 1000 to 14150 copies and 70 to 674 pages even after six shared and 25 local edits. _quotes has 200 to 34000 copies and 64 to 960 pages. Every key exceeds 4095.",
+    "edge": "Even the lower bound of 64 pages and 200 copies in _quotes gives ticket 819263, requiring a table of at least 819264 entries."
+  },
+  "N": {
+    "size": 0,
+    "reason": "holes",
+    "octets": false,
+    "evidence": "In both streams _history samples 12 products from 10 through 299. The sheet and lookups use eight times the product plus a stop from 0 through 7, so keys lie between 80 and 2399. Only sampled products have fields, yet any covering table includes product 0.",
+    "edge": "On the first frame score(0, read) requests need_0_0 before any early return. This field is absent for every seed."
+  },
+  "O": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "_book packs bases 0 through 11 above three color bytes. Centers from 40 to 215 and _sample offsets from -36 to 36 bound each byte to 4 through 251. Both _job branches preserve item codes in 0x00040404 through 0x0BFBFBFB, all above 4095.",
+    "edge": "Even base 0 with red, green and blue all 4 gives item 263172. A 4096-entry table ends at key 4095."
+  },
+  "P": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "The 4095 limit applies only to ahead. Both streams pass the full _pack result to score. In _report event 2, first is at least 12 and blocks is at least 1, so the key is at least 1097728 even with later and ahead both zero.",
+    "edge": "_pack(0, 12, 1, 0) gives 1097728 and displays 5 minutes. Keeping only its low 12 bits gives key 0, which displays -1."
+  },
+  "Q": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "_stream packs four location bytes into route, giving unsigned keys from 0 through 4294967295. Each fresh location uses rng.randrange(256) in the adverse stream and can take that same branch one time in 20 in the ordinary stream. Any nonzero origin puts the key above 4095.",
+    "edge": "Locations 0, 0, 16, 0 pack to 0x00001000, or 4096. Even with a zero origin this valid route needs at least 4097 table entries."
+  },
+  "R": {
+    "size": 64,
+    "reason": "accepted",
+    "octets": true,
+    "evidence": "_studio starts with all IDs 0 to 63. Restocks and _guest_sellers use randrange(64). _sheet supplies all 64 grades, every price, selector and packing cost for forms 0 to 7, and all three fees. Updates preserve these fields. score returns -1 or nonnegative integer proceeds. post maps -1 to 0 and caps other bands at 16.",
+    "edge": "With accept_7 at 0, studio_7 at 11900, studio_bp at 250 and wrap_7 at 200, changing grade_63 from 0 to 1 changes score from -1 to 11402 and post from 0 to 16."
+  },
+  "S": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "_board fills twelve two-bit slots with codes 1 through 3. Both _archive and _live shift the second board left by 24 bits. Even before restoration, _live leaves eleven occupied slots on that board. Every item is at least 16777216, above the maximum table index of 4095.",
+    "edge": "If _live clears the first tile of the second seat, the next two-bit slot starting at bit 26 still holds a nonzero code. The key is at least 67108864."
+  },
+  "T": {
+    "size": 1024,
+    "reason": "accepted",
+    "octets": true,
+    "evidence": "Even during disruption, booking keeps both train IDs in 0..31, so 32 times inbound plus d lies in 0..1023. plan defines arr, dep, src and dst for every ID. bulletin only replaces integers, so score is defined even for unused pairs. post returns 0 below zero, 1..6 for 0..29 and 7 from 30 onward.",
+    "edge": "At key 1023 with dep31=832, src31=0 and dst31=15, restoring arr31 from -1 to 762 changes the grade from 0 to 7. The 70-minute gap leaves exactly 30 minutes of slack."
+  },
+  "U": {
+    "size": 0,
+    "reason": "holes",
+    "octets": false,
+    "evidence": "_stream encodes distinct clubs 0 through 23 as 32 times home plus away. The ordinary board reaches 758 and cross contains codes up to 747. Any covering table includes code 24, where score calls _form for away club 24 and reads g24, absent from every generated state.",
+    "edge": "On the first ordinary board, code 32 represents clubs 1 and 0. A table covering it must also score 24, which raises KeyError for g24."
+  },
+  "V": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "In both streams, line produces 10 to 1560 grams because ranges spans 5 to 130 grams per serving and yields spans 2 to 12 servings. In request, shifting grams left by 25 bits contributes at least 335544320 to every key, already above 4095.",
+    "edge": "Cocoa with 10 grams for two servings, two requested servings and zero stock gives key 336101380, even at the minimum weight."
+  },
+  "W": {
+    "size": 0,
+    "reason": "holes",
+    "octets": false,
+    "evidence": "_scene emits both sides of every tile, yielding keys 0 through 95 on the ordinary 8 by 6 grid and 0 through 119 on the adverse 10 by 6 grid. A shared table needs at least 120 entries. On the ordinary grid, score calls _height for tile 48 at key 96 and reads the absent field top_48.",
+    "edge": "On the first ordinary frame, key 95 belongs to tile 47 but key 96 requires top_48. The adverse frame includes key 119, ruling out a shared size of 96."
+  },
+  "X": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "In both streams booking packs 4 to 84 people starting at bit 11. Every first-frame key is at least 8192, already beyond the 4096-entry cap. Later ordinary edits allow 1 to 127 people and cannot remove the first-frame requirement.",
+    "edge": "Even with a larger table, key 192 would make score select room 12 from _ROOM_FIELDS, whose valid indices are 0 through 11."
+  },
+  "Y": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "Every _queues run includes jobs from the first entry of _SERVICES. For these jobs _ticket sets colour bit 19, so each key is at least 524288 and exceeds the largest allowed index 4095. The 2048 plan slots cover only recipes.",
+    "edge": "A five-page monochrome simplex job in _intake can produce _ticket(1, 5, 0, 0, 0, 0) = 4096, the first excluded index."
+  },
+  "Z": {
+    "size": 20,
+    "reason": "accepted",
+    "octets": true,
+    "evidence": "_panel emits five consecutive IDs starting at 0, 5, 10 or 15 in _ordinary and all IDs 0 through 19 in _adverse. _metadata supplies all six integer fields for each ID plus parser and radius. Updates preserve those fields, so score is defined even for hidden files. post returns only 0 through 4.",
+    "edge": "In the last ordinary cycle, file 19 is hidden at step 5. Its full replacement at step 6 gives a positive badge, then _finish at step 7 makes the badge 0."
+  },
+  "AA": {
+    "size": 4081,
+    "reason": "accepted",
+    "octets": false,
+    "evidence": "_PANELS uses at most seven distinct bits and custom_panel draws at most eight without replacement from bits 0 through 11. Thus _items ranges from 1 to at most 4080, the sum of bits 4 through 11. All 24 fields persist, so score and post use defined integer arithmetic for every mask through 4080, including zero.",
+    "edge": "For mask 21 with heat, range and charger at 1000, 1200 and 1800 Wh and references at 200, 240 and 360 Wh, the excess is 3200 Wh and post returns 320, exceeding 255."
+  },
+  "AB": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "In both streams _frame packs kind into bits 20 and 21 of each item. For every seed, cases starts the fourth ordinary call with kind 3, so each opening for it in the first frame produces a key of at least 3145728. The table budget permits keys only through 4095.",
+    "edge": "In the first ordinary frame, the item at index len(openings) belongs to the second call. Its kind 1 alone contributes 1048576."
+  },
+  "AC": {
+    "size": 768,
+    "reason": "accepted",
+    "octets": true,
+    "evidence": "In both streams grid has 12 styles and 8 colours. Edits preserve family 0..95 and wrap size modulo 8, giving keys 0..767. featured repeats grid keys. For every key, score has all 96 stock, 8 fabric, 6 line and 12 work fields plus orders and packing. post maps negatives to 0 and caps rounded days at 7.",
+    "edge": "For key 767 with orders 1, fabric_7 3360, line_5 0, work_11 30 and packing 30, changing stock_95 from 128 to 0 changes the badge from 1 to 7."
+  },
+  "AD": {
+    "size": 56,
+    "reason": "accepted",
+    "octets": true,
+    "evidence": "The 7 branches and 8 collections give codes 0 through 55. Ordinary substitutions and insertions use randrange(56), and adverse samples use range(56). _inventory defines mode and closing for every branch and holds and queue for every code. Updates keep counts nonnegative, so score is nonnegative and post caps the result at 8.",
+    "edge": "For code 55 with holds_55 at 6 and closing_6 at 1, switching mode_6 from 0 to 1 changes the score from 0 to 240 and the final band from 0 to 8."
+  },
+  "AE": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "_preview packs opacity starting at bit 16. In _ordinary the paint and erase minima are 176 and 120. In _adverse the minimum is 144. Every key is therefore at least 7864320, already above 4095, even without the _ERASE bit.",
+    "edge": "The first _ordinary frame starts with zero tip, zero alpha and mask 255. Its first key is at least 11599616 even though score returns zero."
+  },
+  "AF": {
+    "size": 3328,
+    "reason": "accepted",
+    "octets": true,
+    "evidence": "Both streams bound q by 0 to 12 via pick(13) or tick division plus at most 2, reaching 10 plus 2 at tick 31. Groups span 1 to 255 including presets, so the largest key is 3327. listing supplies all 128 integer fields. score reads only quarters 0 to 15 and channels 0 to 7. Zero masks return 60 without reads. post returns 0 to 5.",
+    "edge": "When q12c7 is 0, key 3327 includes channel 7 and returns badge 0. Unused key 3072 starts at the same quarter with a zero mask and returns badge 5."
+  },
+  "AG": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "_ticket uses 288 codes per plan, 12 plans per site and six sites. Slots range from 87 to 141 in _ordinary and 79 to 183 in _adverse. The upper bound is 20631. Even site 1, plan 2 starts at 4032 before adding a slot of at least 79, exceeding 4095.",
+    "edge": "A regular pickup at site 1 with plan 2, base slot 84 and delay 6 gives _ticket(1, 2, 90) equal to 4122."
+  },
+  "AH": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "_request selects an eligibility mask from 1 through 7. Both branches of _stream preserve that mask or draw a new one from the same set. _encode shifts it left by 60 bits, so every item is at least 1152921504606846976, above the largest permitted index 4095.",
+    "edge": "An empty board with arrival 0, dwell 1, deadline 1 and only platform 1 eligible encodes as 1152921504606846976 even though the final offer is 1."
+  },
+  "AI": {
+    "size": 180,
+    "reason": "accepted",
+    "octets": true,
+    "evidence": "Both streams in cases use slots 0 through 11 and 15 columns per slot. Alerts stay within columns 0 through 4. The archive requests every key from 0 through 179. _snapshot supplies all nine fields per slot. Nonnegative counts bound score at 0 to 10000 unless games is zero. Then score returns -1. post yields 0 to 100 or 255.",
+    "edge": "If slot 11 opens the archive at home, key 179 has no away games at half time and must display 255. Key 180 would read an unregistered slot."
+  },
+  "AJ": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "In both streams, bowl sets one bit in each of four six-bit groups. Keys range from 266305 to 8521760, so even the smallest exceeds 4095. A larger dense table would still include zero, where score returns None and post fails.",
+    "edge": "Rice, beans, carrot and tahini set bits 0, 6, 12 and 18, giving key 266305 regardless of stock."
+  },
+  "AK": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "Before any edits, _terrain interpolates heights from 100 to 124 in _sculpt and 76 to 148 in _inspect. Both first frames start with pin. In _view the southwest height occupies the high byte, so each first key is at least 76 times 16777216, above 4095 for every seed.",
+    "edge": "Even the northeast byte of the first pinned tile in _sculpt contributes at least 100 times 256, or 25600, to the key."
+  },
+  "AL": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "In both streams, _calendar uses request to encode layout 0 to 2 and slot 0 to 20 in blocks of 256. Club sizes 8 to 48 give a maximum key of 15919. Other sizes 1 to 160 allow keys from 0 through 16031, requiring 16032 entries.",
+    "edge": "An individual request for layout 0, slot 16 and size 1 has key 4096, one past the last index of a 4096-entry table."
+  },
+  "AM": {
+    "size": 192,
+    "reason": "accepted",
+    "octets": false,
+    "evidence": "Both streams add a recipe from 0 through 31 to 32 times a press index from 0 through 5, giving codes 0 through 191. Every code selects a valid _PRESSES entry and one of four _SHEETS sizes. All 30 fields remain present, both rates per press stay at least 10, and post negates a positive minute count.",
+    "edge": "For code 191 with F_ready 120, F_duplex 25 and F_swap 60, changing F_stock from 3 to 0 activates the swap and moves the final score from -12 to -13."
+  },
+  "AN": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "In both streams, _metadata uses at least 20 breaks and 24 columns, so file size is at least 480 bytes. The large branch starts at 1200 breaks and _edit only increases size. Since _pack shifts size left by 32 bits, every key exceeds 4095.",
+    "edge": "Even a 480-byte file with 2 symbols and 20 breaks packs to 2061584433172, outside any table of at most 4096 entries."
+  },
+  "AO": {
+    "size": 0,
+    "reason": "negative",
+    "octets": false,
+    "evidence": "In week 25 of _archive, solar is at least 3025 and sunlight at least 907. At hours 11 and 12, generation is at least 881. The single daily cycle in _meter can affect only one of them, leaving usage at most 617 in the other. Its rounded key is at most -265 for every seed.",
+    "edge": "With cycle at noon, hour 11 usage of 617 and generation of 881 give net -264. Rounding yields -265, outside every zero-based table."
+  },
+  "AP": {
+    "size": 336,
+    "reason": "accepted",
+    "octets": true,
+    "evidence": "In both streams, offer encodes 7 days, 3 periods, 4 rooms and 4 sessions as integers 0 through 335. Every code gives score a window 0 through 83, day 0 through 6 and room and session 0 through 3. All fields in _WINDOWS, _CREW, _PREP and _RUN remain defined integers. post maps every integer score to 0, 1, 2 or 3.",
+    "edge": "At code 335 with open_83 = 150, prep_hall = 10 and dress = 110, changing crew_sun from 0 to 1 changes the score from -1 to 30 and the final band from 0 to 3."
+  },
+  "AQ": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "In cases, first is at least 1000. The smallest possible codes are bounded below by 10000003 for staples, 10100000 for other ordinary items and 20240000 for adverse items. All exceed 4095. The remainder modulo 100 used by score does not bound the input codes.",
+    "edge": "The first adverse item uses next_style equal to first plus 1024. Even with cut zero, colour zero and grade zero, its code is at least 20240000."
+  },
+  "AR": {
+    "size": 192,
+    "reason": "accepted",
+    "octets": true,
+    "evidence": "Both streams use scan to form 4 * pick(48) + pick(4), covering 0 through 191. build initializes holds and shelves for all 48 titles, trips and crews for all 4 branches and all 16 queues. Edits keep holds in 0..4 and shelves in 0..2, so lanes and branches stay in 0..3. score guards zero crew before division. post returns 0..25.",
+    "edge": "For code 191 with hold_47 = 4, trip_3 = 3 and ahead_15 = 99, changing crew_3 from 0 to 1 changes score from -1 to 203 and the displayed band from 0 to 25."
+  },
+  "AS": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "Both _pan and _variants use _job to pack layer 0 to 15, brush 0 to 7 and pixel count minus one into keys from 0 to 8388607. Every _pan frame includes at least six distinct layers, so at least one key is 524288 or greater, beyond the 4096 entry limit.",
+    "edge": "Layer 15 and brush 7 with draw(6) equal to zero give 65536 pixels and key 8388607. With gain 255, post returns 256."
+  },
+  "AT": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "In cases, _stamp encodes the full date and clock. Ordinary starts are at least 20240101050000. The earliest adverse Monday is 20240101 and jitter plus correction can move the first start back at most 420 seconds, giving a lower bound of 20240101045300. Both bounds exceed 4095.",
+    "edge": "Even a larger dense table would call score(0), which passes year, month and day zero to date and raises ValueError."
+  },
+  "AU": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "_ticket uses 24 groups with stride 288. Ordinary ticks span 108 to 132 and adverse ticks span 96 to 201. The largest codes are 6756 and 6825 respectively. Although _board supplies every bay for all 24 groups, covering the final group exceeds the 4096 entry budget.",
+    "edge": "In the first adverse frame, depot 4 and package 2 with zero arrival offset give group 14 and tick 96, hence code 4128, already above 4095."
+  },
+  "AV": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "_ticket shifts due left by 11 bits. In both streams _lot uses departures from 100 to 340 and durations from 4 to 23, giving keys from 204864 to 696703. In _adverse the proposals use departures from 135 to 360 and durations from 3 to 38, giving keys from 276528 to 737903. Every key exceeds 4095.",
+    "edge": "_ticket(0, 0, 4, 100) encodes 204864. Even this minimum key would require at least 204865 table entries."
+  },
+  "AW": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "Both _review and _heats include a 10000 metre checkpoint on the first sheet. Since _sheet packs metres in the low 16 bits and initial elapsed times are positive, each such key is at least 10000, above the maximum allowed key of 4095.",
+    "edge": "Even the first 1000 metre crossing in _heats takes at least 216000 ms. Shifting that time left 16 bits and adding 1000 gives a minimum key of 14155777000."
+  },
+  "AX": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "In both streams of cases, supplied starts at 12 times (120 plus draw(3200)) and can only increase. Packing supplied into item at bit 16 makes every key at least 1440 times 65536, or 94371840, above the 4096 limit.",
+    "edge": "Even a larger dense range covering route 1 would include key 51539607552. It selects product 12 on route 0, so score would read the missing plan_12 field."
+  },
+  "AY": {
+    "size": 192,
+    "reason": "accepted",
+    "octets": false,
+    "evidence": "Both branches of cards use hubs 0 to 11 and legs 0 to 15, so 16 times hub plus leg spans 0 to 191. For every code, _approach uses a binary detour to select paths 0 to 23, stops 0 to 11 and reserve waits 12 to 15. Both streams initialize all fields and preserve these ranges. Positive integer times make post negative.",
+    "edge": "For code 191 with detour_11 and closed_11 both 1, stop_23 equal to 11, ride_23 at 1800, link_11 at 120 and wait_15 at 181, score is 3601 and post returns -65."
+  },
+  "AZ": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "In ordinary, _snapshot can keep a key below 4096 only if the first clearance is 0 or 8 and the other six are zero. Only one edit can preserve this condition by reducing 8 to 0. Editing any zero resets it to 64. At least 31 edits across 16 stations force a key above 4095. The adverse stream uses the same packing.",
+    "edge": "With height 8 and all clearances zero, resetting the first bin to 64 changes the packed key from 8 to 16392."
+  },
+  "BA": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "_photos increments serial before packing each original and each rendered copy, even when stamp is zero. It shifts serial left by 36 bits. Both _review and _browse retain these descriptors, so every item is at least 68719476736, above the largest permitted key 4095.",
+    "edge": "The fourth item of the first _review frame follows three pins and is the first original. Its serial is 1, so bit 36 alone puts it outside range(4096)."
+  },
+  "BB": {
+    "size": 992,
+    "reason": "accepted",
+    "octets": false,
+    "evidence": "In both streams _placements starts with 6 to 26 free lines and adjusts by at most 4 either way. Multiplying by 32 and adding slot 0 to 31 gives codes 64 to 991. _library supplies all slots and style fields even for unused codes 0 to 63. Caption widths stay positive and post divides by 12.",
+    "edge": "With captions hidden in a supplement frame, code 991 has 30 free lines. Even the maximum art_31 of 246 gives post(-114) = -9, ruling out octets."
+  },
+  "BC": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "_ordinary sets loops from 2 to 13 because capacity ranges from 36 to 220 and the divisor from 18 to 34. _adverse sets loops from 3 to 15. _record shifts loops left by 28 bits, so every generated key is at least 536870912, above the largest permitted index of 4095.",
+    "edge": "At capacity 36 with divisor 34 and no washhouses, two loops alone contribute 536870912 to the key, even before the daily counts are included."
+  },
+  "BD": {
+    "size": 200,
+    "reason": "accepted",
+    "octets": true,
+    "evidence": "In panels both offsets are at most 13 and runs span at most 12 starts. The signs reach 8*24+7 = 199. Every code 0..199 uses only slots 0..31. stream initializes and retains all three integer fields per slot. forecast bounds chance by 95 and selected depth by 3*60+12 = 192, so post maps sums of 0..8*95*192 to 0..146.",
+    "edge": "Code 199 covers slots 24 through 31. A positive chance at slot 31 uses regional31 because local31 is missing. Unrequested code 198 stops at slot 30."
+  },
+  "BE": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "In both streams _text packs a fifth width of 46 through 128 starting at bit 32. Then _ticket shifts all widths left four bits. Every item, including any repeated ticket, is at least 46 times 2 to the power 36 and exceeds 4095.",
+    "edge": "Widths 85, 72, 58, 54 and 46 with die 0 and no logo give the minimum packed key 0x2E363A48550, already outside the table."
+  },
+  "BF": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "Both streams use _pack to interleave five triples of bits. The adverse stream allows need, equipment() and stock all equal to 31, giving key 32767. Even the ordinary profiles include 17, whose fifth request bit alone contributes 4096, beyond the last permitted index 4095.",
+    "edge": "In the adverse stream, _pack(16, 0, 0) gives 4096. The missing fifth device yields grade 0, while truncating the key to 12 bits would give grade 3."
+  },
+  "BG": {
+    "size": 2303,
+    "reason": "accepted",
+    "octets": false,
+    "evidence": "All _stream branches encode 24 times source 0..95 plus target 0..23, excluding the local start. Source 95 thus allows at most target 22, giving maximum 2302. For unused self trips score returns zero. Each walk stays within its 24 initialized exits and ends on arrival, hold or repeat. post preserves -1.",
+    "edge": "Key 2302 goes from source 95 to local block 22. With exit_95 set to zero its final result is -1. Key 2303 would be a self trip and is never generated."
+  },
+  "BH": {
+    "size": 160,
+    "reason": "accepted",
+    "octets": true,
+    "evidence": "_board encodes plans 0 through 7 and titles 0 through 19 as 20 * plan + title. _review draws and repeats codes from range(160). For every code, divmod recovers a valid pair. _initial fills all 124 integer fields and edits only replace values. score returns a nonnegative integer, so post with _CAP of 32 yields 0 through 32.",
+    "edge": "With code 159 absent, change mode_7 from 0 to 2. For title 19 with equal orders and stock, weekly 100, eta 14 and incoming 100, days_7 of 14 and lift_7 of 100 give 2 lots."
+  },
+  "BI": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "In both streams bin_counts sets stock to 36 through 255. Edits leave stock unchanged. snapshot packs the depot stock primary starting at bit 16, so every key is at least 2359296, above the maximum table index of 4095.",
+    "edge": "An ordinary route can change from 1 to 0. Even with both routes disabled and primary at 36, the packed key still exceeds 4095 although score returns zero."
+  },
+  "BJ": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "Both streams pack tag from 0 through 127 above shade(40). The lowest and highest red bases in _BASES are 44 and 232. Applying the channel offsets and clipping gives item bounds 0x00046A5B through 0x7FFFCC5F. Even the lower bound exceeds 4095.",
+    "edge": "With tag zero and all three offsets at -40, the base (44, 146, 131) gives RGB (4, 106, 91) and key 289371."
+  },
+  "BK": {
+    "size": 234,
+    "reason": "accepted",
+    "octets": false,
+    "evidence": "Both streams encode 13 times ride plus slot for rides 0 to 17. Even with detours, panel filters slots 0 to 12. In proposals the first slot is at most 10 and the last at most 12. Thus keys span 0 to 233. All ride and zone fields exist. At zero rate score returns -1 before division and post returns -125.",
+    "edge": "Item 233 gives -125 when ride 17 is closed. With rate_17 and joins_17 both 10, line_17 and extra_2 both 50, hold_17 zero and wave_2 at minute 60, it gives -10."
+  },
+  "BL": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "Standard picks in both streams lie between 0 and 19199. Both streams always include carton panels. With _DIVIDE equal to 19200 and _BINS equal to 28800, cartons generates keys from 19200 through 28799. Every carton key exceeds the largest permitted index of 4095.",
+    "edge": "Even bin 19200, the first carton bin, needs at least 19201 table entries despite its final result of only 4 slots."
+  },
+  "BM": {
+    "size": 512,
+    "reason": "accepted",
+    "octets": true,
+    "evidence": "In both streams panel encodes 8 glazes, 16 offers and 4 pack indices as 64g + 4o + s, spanning 0 to 511. with_quotes only repeats IDs. All offers are nonempty, all pack sizes are positive and inventory supplies both integer fields for every glaze and form. Edits preserve these fields. post returns only 0, 1, 2 or 3.",
+    "edge": "At ID 511, all five slate forms have 24 ready and only one saucer is held. Releasing it raises the six-pack badge from 2 to 3."
+  },
+  "BN": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "In both streams, _delivery, small and large set one seal bit from 24 through 29 and two to eight distinct cargo bits from 0 through 23. Generated keys lie between 16777219 and 553582592 inclusive. Even the minimum exceeds 4095. At key zero, score also indexes the six entries of _ORDERS at -25.",
+    "edge": "The port 0 starter uses bits 24, 0 and 1. Its key 16777219 alone would require at least 16777220 table entries."
+  },
+  "BO": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "Both streams use _roll to pack 8 tag bits, 6 clarity bits and 2 status bits into keys from 0 to 65535. _edit_selection preserves these widths. Status 1 alone contributes 16384, already above the largest permitted index of 4095.",
+    "edge": "With tags 9 and status 0, raising clarity from 15 to 16 changes key 3849 to 4105. The visible band stays at 2 but the new key exceeds the table budget."
+  },
+  "BP": {
+    "size": 3062,
+    "reason": "accepted",
+    "octets": true,
+    "evidence": "Both streams use 256 times section 0-11 plus _length of 0 or 22-245, at most 3061. _initial supplies all fields. Style 0 skips text. Styles 1-3 have pitch 5-9 and width at least 144, so even 255 cells need at most 16 lines. score is positive and at most 22 pages of 648 plus 492+300+8+272 points, so post returns 1-24.",
+    "edge": "With captions on, intro10=300, photo10=180, width10=252 and style10=3, unused keys 2812 and 2813 span the wrap from 9 to 10 lines and return pages 21 and 22."
+  },
+  "BQ": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "In both streams, tickets encodes area 0 to 5, due 10 to 180 and duration 5 to 40 as area times 100000 plus due times 100 plus duration. Keys range from 1005 to 518040. Every board has at least 18 tickets in area 5, each with a key of at least 501005, beyond the 4096 entry limit.",
+    "edge": "Even the smallest area 5 ticket, due in 10 minutes with duration 5, has key 501005 and needs at least 501006 table entries."
+  },
+  "BR": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "Both streams use _record. The initial target ranges from 500 to 12500. The later cap of 15500 and maximum increment of 600 after averaging bound readings to 0 through 20300. At tick 0, _requests includes the third reading, which exceeds 4095 whenever the initial target is at least 6000.",
+    "edge": "At an initial target of 6000, the first three readings are at least 5400, 4875 and 4415. The third is the first item in the cafe strip."
+  },
+  "BS": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "Both streams use _caption. Each of 16 profiles contributes offsets 159 through 1023 in a block of 1024, giving keys up to 16383. Even unused offsets have a positive divisor in score, all fields exist, and post selects from _SIZES. A dense table requires 16384 entries, above the 4096 limit.",
+    "edge": "Template 2 without an icon and two advance draws of 80 gives item 4255, already above the largest permitted index 4095."
+  },
+  "BT": {
+    "size": 128,
+    "reason": "accepted",
+    "octets": true,
+    "evidence": "Both streams in _job use zones 0 to 15. Every item, including insertions, comes from _room as eight times the zone plus a mask from 0 to 7, giving codes 0 to 127. Each zone retains all four integer fields, so score can take the minimum for any mask. post returns 0 below 20, 1 to 5 through 94 and 6 from 95.",
+    "edge": "For code 127, keep camera_15 and speaker_15 at 100. With open_15 at 0, lower adapter_15 from 95 to 90, then reopen at 100. The grade must rise from 0 to 5."
+  },
+  "BU": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "_timetable speeds span 50 to 245 after allowing a reduction of up to 40. _open_running uses 60 to 300. _request shifts speed left 12 bits. With closure codes 0 to 14 and distinct stations 0 to 12, packed keys range from 204801 to 1232587. Even the minimum exceeds 4095.",
+    "edge": "Even with a larger budget, score(1) decodes a trip from 0 to 1 at speed zero, so _duration divides by zero while filling the table."
+  },
+  "BV": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "In cases, series runs from 1 to 10 and contributes 10000 times its value to each key. Ordinary keys lie between 10056 and 100328 including two edits to one book. Adverse scaling and rounding give 52 to 388 pages, hence keys from 10052 to 100388. Every key exceeds 4095.",
+    "edge": "Even with a larger table, score at key 0 reads run_0. Both streams define only run_1 through run_10."
+  },
+  "BW": {
+    "size": 48,
+    "reason": "accepted",
+    "octets": true,
+    "evidence": "In both streams _pick_list encodes shops 0 to 7 and products 0 to 5 as 6 times shop plus product, giving 0 to 47. _job keeps all inputs named by _fields nonnegative integers even for omitted codes. score guards zero demand and shortage cannot exceed demand, so score is 0 to 10000 and post rounds up by 2500 to bands 0 to 4.",
+    "edge": "With code 47 absent, rate_47 at 2, factor_5 at 100 and stock_47 at 0, changing days_7 from 0 to 1 should move table entry 47 from band 0 to 4."
+  },
+  "BX": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "Every ordinary shelf includes all staples and every adverse shelf includes the first four. The first staple is the packed _TARGET color 0x408C90, so every seed requires a key above 4095. The paint function also draws from the full 24-bit range.",
+    "edge": "RGB (64, 140, 144) gives badge 100, but its input key 4230288 alone requires at least 4230289 table entries."
+  },
+  "BY": {
+    "size": 192,
+    "reason": "accepted",
+    "octets": false,
+    "evidence": "_panels uses rides 0 to 23 and leads 0 to 6 plus 0 or 1. _crowd_shift covers all 24 rides and eight leads, giving codes 0 to 191. _initial supplies all 78 fields for every score branch. Zero capacity returns -1 before division, and post preserves -1.",
+    "edge": "At tick 10 in _panels, the paused ride's lead 7 card returns -1 even if absent from requests. At tick 15 its capacity is positive again."
+  },
+  "BZ": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "In cases, due ranges from 29100 to 35835 for ordinary releases and from 29700 to 31544 for rush releases. Packing due above the low 17 bits makes every item at least 3814195200, outside the 4096-entry budget.",
+    "edge": "With due 29100, one piece and zero depth, zone and lane, all low bits vanish but the key is still 3814195200."
+  },
+  "CA": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "piece packs the rim into the top byte of each final item. In studio the rim ranges from 62 to 218 and the rate from 67 to 167, including edits. In kiln_trials the rim ranges from 57 to 223 and the rate from 75 to 156. The rim alone contributes at least 956301312 to every key, exceeding 4095.",
+    "edge": "In kiln_trials the smallest form reduced by 8 mm in each dimension gives 57, 35, 47. At rate 75 the packed key is 0x39232F4B, already outside a 4096-entry table."
+  },
+  "CB": {
+    "size": 96,
+    "reason": "accepted",
+    "octets": true,
+    "evidence": "In both streams line encodes seats 0 to 5 and turns 0 to 15 as 16 times seat plus turn, reaching 95. Every sheet supplies all 16 rows of A through F and T, including passes beyond play. Edits preserve these fields. The first turn earns at most 2 tokens and each later turn at most 3, so score is 0 to 47 and post is 0 to 15.",
+    "edge": "After 16 turns with all F tiles and banners equal to 1, key 95 yields 15 points. A 12-turn import with the same first 12 rows resets F12 through F15 to passes. Unrequested key 95 now yields 11."
+  },
+  "CC": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "In manifest, slots range from 99 to 108 and disruption adds at most two ticks in either direction. Shifting tick left by 14 bits makes every item at least 1589248, above 4095. Incoming and outgoing IDs reach 23 and bay reaches 11, giving an upper bound of 1814391.",
+    "edge": "Even a larger dense table would include key 12288. Its incoming ID is 24, so score immediately reads eta_24, which base never defines."
+  },
+  "CD": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "In both streams _play keeps each history in 0 through 242. Packing two histories in _page bounds keys by 62194. The documented adverse seed 1 has 4528 distinct nonnegative keys, so at least one exceeds 4095. Even a larger dense table would fail at score(243).",
+    "edge": "Key 243 has an unused away code. In _form, dividing 243 by 81 gives index 3, outside the three entries of _POINTS."
+  },
+  "CE": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "_menu packs four choices from 0 to 7 into the low 12 bits and stores trays minus one above them. Ordinary requests span 1 to 16 trays and codes 0 to 65535. Adverse requests span 8 to 16 trays, so even the smallest adverse code is 28672, beyond the 4096-entry budget.",
+    "edge": "With all four choices zero, two trays give key 4096. At 12 prepared portions per layer this returns two trays, while key 0 returns one."
+  },
+  "CF": {
+    "size": 256,
+    "reason": "accepted",
+    "octets": true,
+    "evidence": "Both streams use _terrain to pack material 0 to 15, including 8 + draw(8), and four wall bits totaling at most 240 into codes 0 to 255. _settings defines all 65 integer fields. Updates keep ink indices 0 to 31, camera 0 to 3 and lighting 0 to 2 valid for every code. post clips to 0 to 255 and subtracts the high nibble from 15, giving 0 to 15.",
+    "edge": "For code 255 and camera 3, material 15 linked to ink31 at 56 with day_w edited to -72 under day lighting gives score -16 and post result 15."
+  },
+  "CG": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "The first _calendar frame always contains _pack(16, (16, 16, 32, 64)), which equals 275415830544. In _travelling_fair at most one room closes, so room C contributes at least 24 times 2^24 or room D contributes at least 48 times 2^32. Both streams exceed 4095.",
+    "edge": "The first registration edit changes the key from 275415830544 to 275415830545. Indexing by just 16 and 17 would discard all four room capacities."
+  },
+  "CH": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "With _REAM equal to 500, _ordinary uses recipes 0, 1, 2, 5 and 6 for base codes from 0 to 3499. _adverse allows 0 to 3999. For every ticket, _previews adds 0, 4000, 8000 and 12000. Both streams therefore exceed the 4096 entry limit in every frame, with an overall upper bound of 15999.",
+    "edge": "Even base ticket 0 produces keys 0, 4000, 8000 and 12000. The last two are outside a table of size 4096."
+  },
+  "CI": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "Both streams use candidates. The maxima for root, source, before, skipped and after are 15, 16, 26, 22 and 27, giving packed keys from 0 up to 908127 with gaps. A single trailing character contributes 32768, exceeding the 4096-entry budget.",
+    "edge": "With style 1, root 0, source 0 and one trailing character, before and skipped are zero. The key is 32768 and requires at least 32769 entries."
+  },
+  "CJ": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "_pack stores duration minus one starting at bit 20. Every _daily reading has duration 2. The first _archive interval of each circuit lasts at least 2 slots even with a delayed reading. These keys are at least 1048576, exceeding the largest allowed index of 4095.",
+    "edge": "Even a two-slot reading at start zero with zero Wh packs to 1048576 from the duration alone."
+  },
+  "CK": {
+    "size": 252,
+    "reason": "accepted",
+    "octets": true,
+    "evidence": "Both streams use _board with 7 days, 3 types and _proposal lengths of 1 to 12 blocks, so codes span 0 to 251. Every code decodes to a valid day and rule, including unused lengths 5, 7, 9 and 11. _schedule supplies every field on every branch. score returns 0 to 180 missing minutes and post rounds up to 0 to 12 blocks.",
+    "edge": "With both Sunday studio and meeting room closed, unused code 250 yields 11 missing blocks and the highest generated code 251 yields 12."
+  },
+  "CL": {
+    "size": 96,
+    "reason": "accepted",
+    "octets": true,
+    "evidence": "editing and regional sample IDs from range(96), including shelf replacements from unused. initial supplies stock for every ID, price and rate for all 12 styles, sizes, retiring and clearance. Updates preserve all fields. score uses integer arithmetic and post returns 0 for unavailable stock or 1 through 21 via its cap of 20.",
+    "edge": "For ID 95 with sizes 1, retiring 129, price_11 19999 and clearance 7000, changing stock_95 from 0 to 1 raises the tier from 0 to 21 even if no tile uses that ID."
+  },
+  "CM": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "In _ordinary, mode contributes 0 or 8192, zone contributes 0 to 6144 in steps of 2048 and draw(2048) adds 0 to 2047. Copies preserve these bounds. In _adverse, mode adds 0 or 8192 to draw(8192). Both ranges span 0 to 16383, requiring 16384 entries.",
+    "edge": "The first ticket in zone 2 of _ordinary is at least 4096 for every seed. Even mode 0 with offset 0 exceeds the last permitted index, 4095."
+  },
+  "CN": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "Both _ordinary and _adverse pass layers 0 through 15 and tools 0 through 7 to _stroke. It adds pressure 1 through 63 to (layer * 8 + tool) * 64, giving keys from 1 to 8191 with multiples of 64 unused. Every stroke on layer 8 or higher exceeds the 4096-entry budget.",
+    "edge": "On layer 8 with tool 0 and starting pressure 20, the first sample tapers to 9 even after the largest decrease. Its key is 4105."
+  },
+  "CO": {
+    "size": 256,
+    "reason": "accepted",
+    "octets": true,
+    "evidence": "In both streams _panel uses channels 0 to 31 and slots 0 to 7, giving keys 0 to 255. _market supplies all 104 fields and edits preserve them. Missing live counts fall back to base. Nonnegative audiences and shares give integer scores, unlisted slots score zero, and post returns an integer from 0 to 12.",
+    "edge": "For key 255 with slots_31 equal to 128, base_31 equal to 14000 and share_7 equal to 75, the band is 11. Clearing bit 7 changes it to 0."
+  },
+  "CP": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "_reservation packs a minute of at least 360 and a nonnegative order into every initial ordinary key, giving a minimum of 92160 before _revise runs. In cases, adverse arrivals start at minute 240 or later, so every adverse key is at least 61440. Both lower bounds exceed 4095.",
+    "edge": "Order 0 at minutes 360 and 375 gives keys 92160 and 96000. Both have low byte zero, yet the final slots are 26 and 27."
+  },
+  "CQ": {
+    "size": 256,
+    "reason": "accepted",
+    "octets": true,
+    "evidence": "_ticket and _revise keep station 0..7 and size index 0..31, hence keys 0..255. Both streams fill all station and relief fields. Zero crew selects relief_crew 2. Starts are bounded by 375 + 22 times 30 = 1035 in _ordinary and 4 times 385 / 2 = 770 in _adverse. Adding up to 160 labor minutes puts post in 1..80.",
+    "edge": "Ticket 255 with seat_crew 0, seat_kit 200, cart_minutes 10 and relief_crew 2 moves from slot 20 to 21 when relief_free rises from 220 to 225."
+  },
+  "CR": {
+    "size": 1533,
+    "reason": "accepted",
+    "octets": true,
+    "evidence": "Gates are 0..11. Minutes are 0..111 in _monitor including comparisons and 0..124 in _scenarios, so keys lie in 0..1532. _plan supplies all fields and score checks ages. Starts at least 3 apart give weight at most 4 alone or 3 combined. Two transfers of at most 12 keep entries in 106..424, so post is 0..170.",
+    "edge": "At step 35 a window starting at minute 107 with length 18 includes key 1532 at gate 11. Unrequested key 127 reads delay_00 and scores zero."
+  },
+  "CS": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "_reading packs the profile above 12 mass bits. Every _ordinary stream includes a bank drawn only from profiles 4 through 7, so its keys are at least 16384, beyond the 4096 entry budget. In _adverse, profile 7 with 24 packets and 93 grams of positive noise gives the upper bound of 32613.",
+    "edge": "An empty profile 4 tray with zero noise gives 16384 plus 112, or key 16496. Using only 112 would select profile 0."
+  },
+  "CT": {
+    "size": 1728,
+    "reason": "accepted",
+    "octets": true,
+    "evidence": "draw(3 * ROUTES) gives 0..1727. Both streams use groups 0..2, starts 0..23 and lengths 1..24 (planning max 6+3*6). All profile fields exist. LEGS and WAITS wrap mod 24. Wait caps are 480 in planning and 300+4*5*90 otherwise, at most one rise per stop per edit frame. Thus 0 < score <= 24*350*140/100+2100+900 = 14760 and post is 5..250.",
+    "edge": "Key 1727 uses profile 2 from junction 23 for 24 legs. On a qualifying ride with junction 12 open, changing wait_11 from -1 to 0 moves the selected stop from 12 to 11."
+  },
+  "CU": {
+    "size": 0,
+    "reason": "large",
+    "octets": false,
+    "evidence": "In parcel, ordinary and catalog volumes are at least 480 cubic centimetres and heavy volumes are at least 1920. The _item encoding shifts volume left by 27 bits, so even the volume field alone contributes at least 64424509440 to every key, exceeding 4095.",
+    "edge": "A lane 0 parcel measuring 12 by 8 by 5 with density 80 has mass 138 and span 12. Its packed key is 64424792160."
+  }
+}
