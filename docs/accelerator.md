@@ -26,6 +26,7 @@ Run `python3 -B -m examples.accelerator` in a source checkout to see [a branch c
 
 | Work you have | Start here | What can be reused |
 | --- | --- | --- |
+| Several ways to do the same job | `engine.tune(reference, alternatives, samples)` | [A measured choice for each input group](tuning.md) |
 | A batch of independent items | `engine.map(fn)` | A repeated item or a whole batch |
 | Computations over editable fields | `engine.watch(fn, initial)` | Answers whose actual reads are unchanged |
 | A later pure transformation | `program.then(fn)` | Equal intermediate inputs from different items |

@@ -511,6 +511,13 @@ class Accelerator:
     def verify(self):
         return self._verify
 
+    def tune(self, reference, alternatives, samples, *, group=None, rounds=4,
+             min_gain=10, max_loss=20):
+        """Time equivalent whole jobs and keep the reference when gains are weak."""
+        from ._tune import Tuned
+        return Tuned(reference, alternatives, samples, group=group, rounds=rounds,
+                     min_gain=min_gain, max_loss=max_loss, verify=self.verify)
+
     def integers(self, score, post, initial=None, k=None):
         """Specialize two pure integer stages and optional stable ranking."""
         from ._integers import IntegerProgram
