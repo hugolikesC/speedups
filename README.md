@@ -4,11 +4,28 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 
 [Latest release and wheel](https://github.com/hugolikesC/speedups/releases/latest) · [Row demo](examples/rows/README.md) · [Query demo](examples/queries/README.md) · [Best results and tradeoffs](reports/best.md) · [Highlights](reports/highlights.md) · [Performance reports](reports/README.md) · [Experiment catalog](labs/README.md) · [Benchmarks](benchmarks/README.md) · [Independent tests](labs/CHALLENGES.md)
 
+## One accelerator
+
+Use the [accelerator guide](docs/accelerator.md) to combine repeated work, changes to individual fields, shared transformations and a live ranking. The same interface supports document summaries, state machines, searches and word counts. The [complete application benchmark](benchmarks/accelerator/README.md) compares the portable calculation path against direct evaluation, two caching strategies and a solution written for each application.
+
+```python
+from speedups.accelerator import Accelerator
+
+a = Accelerator(verify=True)
+totals = a.watch(lambda item, read: read(item), {"red": 18, "blue": 27})
+leaders = totals.then(lambda units: units // 3).top(2)
+assert leaders.apply(("red", "blue", "red")) == (1, 0)
+assert leaders.apply(("red", "blue", "red"), {"red": 30}) == (0, 2)
+```
+
+Verification repeats the calculation independently. Turn it off for performance measurements. This is an opt-in Python library. Whether it saves time depends on how much work repeats, the cost of the callbacks and the overhead of maintaining indexes.
+
 ## Try the package
 
 Use Python 3.10 or later. Run these examples from the source checkout. The core uses the standard library. An optional native build needs a trusted C11 compiler and development headers for regular GIL-enabled CPython. The package does not download binaries or compile anything on import.
 
 ```sh
+python3 -B -m examples.accelerator
 python3 -B -m examples.queries.try_queries
 python3 -B -m examples.rows.try_rows
 ```
