@@ -2,7 +2,7 @@
 
 The accelerator exposes named tuples for diagnostics. Callers that never read those counters can avoid loading `typing`. The candidate keeps counters in private tuples, materializes the original named records on first access and preserves their import and pickle names. Reading the first record can therefore move the import cost to that point. Include the `stats` row when deciding whether this helps your application.
 
-[The probe](probe.py) compares the pre-change source at `1e8057bac7ec49e118de3ab4432e325310bd142d` with the revision supplied by `--after`. The direct comparison concerns the package's own prior implementation. It does not compare the library with calling a Python function directly.
+[The probe](probe.py) compares the pre-change source at `1e8057bac7ec49e118de3ab4432e325310bd142d` with the revision supplied by `--after`. For the [recorded runs](RESULTS.md), `AFTER` was `ed21621173a04a92318cf02b3a8c7692710fdfc1`. The direct comparison concerns the package's own prior implementation. It does not compare the library with calling a Python function directly.
 
 | Task | Included in each interval |
 | --- | --- |

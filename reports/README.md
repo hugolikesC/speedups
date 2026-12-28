@@ -6,6 +6,9 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## Installable package
 
+- [A faster first frame still has to pay for loading](../benchmarks/accelerator/first-native/SUMMARY.md)
+- [The cost of asking for statistics](../benchmarks/accelerator/imports/SUMMARY.md)
+- [When can the first frame pay for itself?](../benchmarks/accelerator/first/SUMMARY.md)
 - [Can the first answer arrive sooner?](../benchmarks/accelerator/startup/SUMMARY.md)
 - [One accelerator for different kinds of repeated work](combined.md)
 - [What if the fastest method is the one you already use?](../benchmarks/accelerator/baseline/SUMMARY.md)
