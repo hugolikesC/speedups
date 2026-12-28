@@ -1,0 +1,7 @@
+# Completing the UTF-8 record experiment
+
+The [archived snapshot](https://github.com/hugolikesC/speedups/commit/b2786e1474ee11a559cd449b5780667b6fa75023) exposed all four [document exports](documents/README.md) before any selection. Keep the [original design](PLAN.md) and identify those exports as known project data. Keep the [length and escape diagnostics](scale/scale.py) separate. Neither group can serve as a blind test.
+
+The choice still uses only the original 37 development streams. Publish all five method fingerprints, development observations and the decision before opening five new synthetic applications from one additional contributor. Use seeds 632473 and 174937 for each application, giving ten streams. The new comparison uses the same flat record contract and timing protocol as development. Check complete output and record order. A broken method is disqualified. Do not reselect after seeing new data.
+
+Compare direct orjson with the fixed selection by sums of complete stream medians on the compatible new streams. Include all other methods, wins and losses, the first reply, the four public exports and the targeted diagnostics. Measure separately how much a fresh object, a warmed object and a shared decode step change the result. Do not treat a small difference on one machine as evidence for other deployments. The [memory study](space/PLAN.md) estimates CPython allocations separately.
