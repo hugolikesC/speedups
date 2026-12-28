@@ -7,7 +7,6 @@ from importlib.util import module_from_spec, spec_from_file_location
 import json
 import os
 from pathlib import Path
-import re
 import shutil
 import subprocess
 import sys
@@ -39,6 +38,10 @@ def documents():
     module = module_from_spec(spec)
     spec.loader.exec_module(module)
     targets = module.PathIndex(ROOT)
+    spec = spec_from_file_location("guarded", ROOT / "speedups/guarded.py")
+    guarded = module_from_spec(spec)
+    spec.loader.exec_module(guarded)
+    pattern = guarded.compile_guarded("](", "!", r"([^#()\s]*)(?:#[^)]*)?\)")
     links = 0
     for folder in ("reports", "docs", "labs", "benchmarks", "examples", "tools", "speedups", ""):
         source = ROOT / folder
@@ -47,7 +50,7 @@ def documents():
             if any(piece.startswith(".") for piece in page.relative_to(ROOT).parts):
                 continue
             text = page.read_text(encoding="utf-8")
-            for link in re.findall(r"(?<!!)\]\(([^#()\s]*)(?:#[^)]*)?\)", text):
+            for link in pattern.findall(text):
                 if not link or ":" in link:
                     continue
                 if not targets.contains(page.parent, unquote(link)):

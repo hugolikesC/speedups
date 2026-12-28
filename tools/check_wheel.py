@@ -142,6 +142,7 @@ def smoke(wheel, version, native):
     from speedups.ranking import TopK
     from speedups.revisions import SnapshotReducer
     from speedups.pathindex import PathIndex
+    from speedups.guarded import compile_guarded
     from speedups.words import WordRanking
 
     ranking = TopK((4, 5, 5, 0), 2)
@@ -153,6 +154,9 @@ def smoke(wheel, version, native):
     require(words.vocabulary == (b"and", b"from", b"with")
             and words.apply(b"from with and with") == (2, 0)
             and words.apply(b"from from and") == (1, 0), "word ranking")
+    pattern = compile_guarded("](", "!", r"([^#()\s]*)(?:#[^)]*)?\)")
+    require(pattern.findall("!](skip) [read](first#ok) [a](last)") == ["first", "last"],
+            "guarded pattern")
     parent = Path(wheel).resolve().parent
     require(PathIndex(parent).contains(parent, Path(wheel).name), "indexed wheel path")
 
