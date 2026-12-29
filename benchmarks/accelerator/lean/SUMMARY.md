@@ -27,8 +27,8 @@ The [plan](PLAN.md) paired seven methods on 28 inputs per build on one arm64 Mac
 | 3.15.3 | 131072 | Unique | 158.67 | 178.39 | 185.63 | 188.12 | 216.20 | 163.65 | 193.99 |
 | 3.15.3 | 131072 | Shared | 154.50 | 91.00 | 94.66 | 100.21 | 140.12 | 93.65 | 125.39 |
 
-Both new helpers beat Direct on all 14 large Shared jobs. On those jobs, Keys had the best median on both builds and beat Blocks in 11 of those 14 pairs. Direct had the lowest median on large Unique inputs. Direct also had lower medians than both new helpers at 256 rows.
+Both helpers beat Direct on all 14 large Shared jobs. Keys won 11 of those pairs against Blocks and all 14 against LeanNative. Direct led on large Unique inputs and had lower medians than both helpers for 256 rows.
 
-LeanNative beat Native on 53 of 56 launches. Median setup plus cleanup fell from 55.00 to 36.25 ms for large Shared jobs on CPython 3.13. Blocks beat File on 39 launches and LeanNative on all 56. The [measurements](RESULTS.md) include paired losses and component medians.
+LeanNative beat Native on 53 of 56 launches. Median setup plus cleanup fell from 55.00 to 36.25 ms for large Shared jobs on CPython 3.13.18. Blocks beat File on 39 launches and LeanNative on all 56. For setup plus cleanup, Blocks beat File 48 times. The [measurements](RESULTS.md) include paired losses and component medians.
 
-The clock includes starting Python, reading the file, loading code, all wheel checks, computing the tuple and required cleanup. Files were already local. Only wheel launchers verified hashes on the clock. No installation was needed. Validation and shutdown came later. Operating system caches may have been warm. Twenty inputs came from the [earlier study](../no-install/PLAN.md). A useful next test would vary label counts on a second machine to find when setup pays for itself.
+The clock includes starting Python, reading the file, loading code, all launcher checks, computing the tuple and required cleanup. Files were already local. Only wheel launchers verified hashes on the clock. No installation was needed. Validation and shutdown came later. Operating system caches may have been warm. Twenty inputs came from the [earlier study](../no-install/PLAN.md). A useful next test would vary label counts on a second machine to find when setup pays for itself.
