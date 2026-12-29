@@ -57,3 +57,7 @@ The reusable path checks all item types, evaluates distinct values and reconstru
 ## Choosing a comparison
 
 Compare with `tuple(map(clean, items))`, including the full call, import if relevant, and at least one case where inputs are all new. The sample may miss repetitions that occur late. The extra work can lose to a cheap function even if many values repeat. A direct call also avoids importing this module. The [stream planner](streams.md) remains available for learning a choice from earlier, separate jobs when there is sufficient demand to cover the training cost.
+
+## Check the first two steps together
+
+[Try an event export](../examples/stages/README.md) or use the generated examples to compare the first reply from each method with a direct pipeline and a dictionary. To check a source tree or installed package against independent reference values, use [the two-stage checker](check-stages.md).
