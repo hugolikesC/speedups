@@ -4,7 +4,7 @@ Start with [the package guide](../../docs/accelerator.md) and [the installed dem
 
 ## Pick the closest comparison
 
-All twenty-seven studies below used synthetic inputs on one shared arm64 Mac with ordinary CPython 3.13.18 and 3.15.3. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
+The thirty-one studies below ran on one shared arm64 Mac with ordinary CPython 3.13.18 and 3.15.3. Two heading studies used the project's own documentation. The other studies used synthetic inputs. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
 
 | Question | What happened | Where to look |
 | --- | --- | --- |
@@ -35,6 +35,10 @@ All twenty-seven studies below used synthetic inputs on one shared arm64 Mac wit
 | Can one job repay installation? | With local pip installation included, neither two-stage method beat a bare direct call in any of 80 comparisons. With installation already paid, the 131,072-row shared-label job could benefit on launch one. | [Offline installation](new-install/RESULTS.md) · [Method](new-install/README.md) |
 | Can local files skip the installation cost? | For 131,072 records with shared labels the single module finished 1.44× and 1.60× faster than direct Python from launch. A simple dictionary beat it on both medians. Direct won every large unique-label pairing against the module. | [Local files](no-install/RESULTS.md) · [Method](no-install/README.md) |
 | Can the two-stage portable method avoid expensive misses? | BJ beat the original portable API on 2,458 and 2,389 of 2,592 confirmation jobs, by 1.255× and 1.215× in total. The ratios against a plain dictionary were 0.975× and 1.010×. | [Five finalists](dual/RESULTS.md) · [Screen](dual/DEVELOPMENT.md) |
+| Can a smaller local helper cut setup? | From launch on 131,072 rows with shared labels, Blocks beat direct by 1.70× and 1.65×. A dictionary was slightly faster. The lean loader cut setup and cleanup from about 54–55 ms to 36 ms on that job. | [Seven methods](lean/RESULTS.md) · [What was timed](lean/PLAN.md) |
+| Does this help with real documents? | On 4,224 references to 1,633 Markdown files, a first portable call with data ready was 2.21× and 2.23× faster than scanning for each occurrence. A one-pass dictionary and a specialized index each finished sooner by median. | [Heading index](real-docs/RESULTS.md) · [Corpus](real-docs/AUDIT.md) |
+| What if every callback succeeds and each stage has one key type? | In confirmation AU achieved 1.204× and 1.110× against a fresh cache, and 1.095× against a dictionary on both builds. When neither step repeated, direct calculation finished slightly sooner overall. | [Five strategies](total/RESULTS.md) · [Selection](total/DEVELOPMENT.md) |
+| Can the heading scan itself get faster? | DL won all 24 rounds on 2,003 held-back Markdown pages. Its paired median time ratios were 1.351× and 1.425×, including first imports and compilation of the scanner on in-memory input. | [Scanner confirmation](headings/RESULTS.md) · [Selection](headings/DEVELOPMENT.md) |
 
 The [review of 99 specialists](transfer/README.md) describes which ideas require extra facts about the problem. For example, a complete lookup table requires a guarantee that the function works for every key it will precompute. The review is a classification of code, separate from the timed experiments.
 

@@ -41,6 +41,12 @@ STUDIES = {
     "stages": ("driver", PAIR, "file"),
     "new-install": ("driver", PAIR, "file"),
     "no-install": ("driver", PAIR, "file"),
+    "real-docs": ("driver", PAIR, "check"),
+    "lean": ("driver", PAIR, "file"),
+    "total": ("driver", ("probes313.json", "probes315.json", "devjobs.json",
+                         "dev313.json", "dev315.json", "selection.json", "confirmjobs.json",
+                         "confirm313.json", "confirm315.json"), "check"),
+    "headings": ("driver", (), "scanner"),
     "dual": ("driver", ("probes313.json", "probes315.json", "dev313.json", "dev315.json",
                         "confirm313.json", "confirm315.json"), "check"),
     "portable-map": ("driver", ("probes313.json", "probes315.json",
@@ -72,6 +78,11 @@ def compare(folder, result, filename="RESULTS.md"):
 
 def check(name, runner, files, mode):
     folder = ROOT / name
+    if mode == "scanner":
+        execute(folder, runner + ".py", "verify")
+        execute(folder, "tables.py", "dev", "--check", "DEVELOPMENT.md")
+        execute(folder, "tables.py", "confirm", "--check", "RESULTS.md")
+        return
     execute(folder, runner + ".py", "--verify", *files)
     if mode == "check":
         execute(folder, "tables.py", "--check", "RESULTS.md")
@@ -87,13 +98,15 @@ def check(name, runner, files, mode):
             compare(folder, target.read_bytes())
     else:
         raise ValueError(mode)
+    if name == "real-docs":
+        execute(folder, "tables.py", "--audit", "--check", "AUDIT.md")
     if name == "first-maps":
         execute(folder, "calls.py", "--check", "CALLS.md")
     if name == "baseline":
         compare(folder, execute(folder, "pooled.py"), "POOLED.md")
     if name == "declared":
         execute(folder, "tables.py", "--coverage", "--check", "COVERAGE.md")
-    if name in ("kernels", "first", "portable-map", "dual"):
+    if name in ("kernels", "first", "portable-map", "dual", "total"):
         execute(folder, "tables.py", "--development", "--check", "DEVELOPMENT.md")
 
 

@@ -1,6 +1,6 @@
 # Seven ways to answer one local catalogue request
 
-[Study plan](PLAN.md) · [Registration](sources.json)
+[Study plan](PLAN.md) · [Registration](sources.json) · [Results](RESULTS.md)
 
 The two new options are the [standalone Python helper](../../../examples/blocks/BLOCKS.md) and [reduced-import native launcher](../../../examples/lean-native/lean_native_from_wheel.py). The study runs all seven methods in separate interpreters on the same files. It requires no installation.
 

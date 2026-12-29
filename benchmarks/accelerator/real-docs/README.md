@@ -2,7 +2,7 @@
 
 A link checker needs the heading list for every linked Markdown page. The [source audit](AUDIT.md) found 4,224 resolved link occurrences pointing to 1,633 pages. **All** keeps them in reading order. **Unique** keeps one per page to show what happens without repeated target paths.
 
-The [plan](PLAN.md) specifies exactly which links count, how headings are parsed and where the clock starts. Compare both two-stage maps with the one-pass dictionary, `functools.cache` and a specialized indexer as well as direct computation. The checks use only the standard library and local files.
+The [measurements](RESULTS.md) include the full range and all six observations per method and task. The [plan](PLAN.md) specifies exactly which links count, how headings are parsed and where the clock starts. Compare both two-stage maps with the one-pass dictionary, `functools.cache` and a specialized indexer as well as direct computation. The checks use only the standard library and local files.
 
 ## Verify the archive
 
