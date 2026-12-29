@@ -38,6 +38,9 @@ STUDIES = {
     "on-demand": ("driver", PAIR, "file"),
     "installed": ("driver", PAIR, "file"),
     "first-bundled": ("driver", PAIR, "file"),
+    "portable-map": ("driver", ("probes313.json", "probes315.json",
+                                "dev313.json", "dev315.json",
+                                "confirm313.json", "confirm315.json"), "check"),
 }
 HISTORY = {
     "deferred": ("driver", PAIR, "check"),
@@ -85,7 +88,7 @@ def check(name, runner, files, mode):
         compare(folder, execute(folder, "pooled.py"), "POOLED.md")
     if name == "declared":
         execute(folder, "tables.py", "--coverage", "--check", "COVERAGE.md")
-    if name in ("kernels", "first"):
+    if name in ("kernels", "first", "portable-map"):
         execute(folder, "tables.py", "--development", "--check", "DEVELOPMENT.md")
 
 
