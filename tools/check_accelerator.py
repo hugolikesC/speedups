@@ -85,6 +85,8 @@ def check(name, runner, files, mode):
     if mode == "stress":
         execute(folder, runner + ".py", "verify")
         execute(folder, "tables.py", "--check", "RESULTS.md")
+        if name == "one-shot":
+            execute(folder, "repeat.py", "verify")
         return
     if mode == "scanner":
         execute(folder, runner + ".py", "verify")

@@ -2,6 +2,10 @@
 
 This experiment tests a narrow first-run question. With the programs already available, how soon does a caller receive the complete ordered index after launching a new process? The [registered plan](PLAN.md) fixes the methods and comparisons. The [results](RESULTS.md) retain each control and task.
 
+## Repeat at normal priority
+
+The [second session](REPEAT.md) used the exact downloaded binary and reversed the order of the Python versions. All 16 primary comparisons passed again. The speed ratios against the fastest Python control in the extracted folder were 2.06× and 2.01×. One 141 ms launch lost to all four controls. Read the [second plan](REPEAT-PLAN.md) for what changed. The original and repeat results are separate measurements on one Mac.
+
 ## Try the command
 
 [Get the Apple Silicon executable and SHA-256 manifest](https://github.com/hugolikesC/speedups/releases/tag/speedindex-v1.0.0), or follow the [offline Go build guide](METHOD.md). The published build targets arm64 macOS 13.0. The executable is ad hoc signed and has no Apple notarization. Check the release file against a trusted source before running it. Build locally if your system requires it. The commands below assume the executable is called `speedindex` in the current directory.
@@ -25,6 +29,7 @@ From this directory in a complete source snapshot, run with Python 3.10 or later
 python3 -IBS check.py
 python3 -IBS driver.py verify
 python3 -IBS tables.py --check RESULTS.md
+python3 -IBS repeat.py verify
 ```
 
 These checks reconstruct all 150 generated files from [the templates](inputs/), obtain the expected output from the prior line parser, check the locked vault and installed module identities, validate call positions, recompute the paired statistics and compare the report bytes. Live execution is needed to verify that a command still computes the right answers. Neither a source lock nor replay can authenticate a past clock.
