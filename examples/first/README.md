@@ -1,6 +1,6 @@
 # Try one real job in a fresh process
 
-Download [try_first.py](https://github.com/hugolikesC/speedups/releases/download/v0.20.0/try_first.py) and run it with the Python interpreter that already has the `speedups-lab` 0.20.0 wheel. The [installation guide](../../docs/first-install.md) covers both portable and platform wheels. The one file needs only Python 3.10+ and the installed package. The tool performs no installation, native compilation, tuning or network requests.
+Download [try_first.py](https://github.com/hugolikesC/speedups/releases/download/v0.21.0/try_first.py) and run it with the Python interpreter that already has a `speedups-lab` 0.20.0 or 0.21.0 wheel. The [installation guide](../../docs/first-install.md) covers both portable and platform wheels. The one file needs only Python 3.10+ and the installed package. The tool performs no installation, native compilation, tuning or network requests.
 
 ```sh
 python -I -B try_first.py

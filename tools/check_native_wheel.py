@@ -262,6 +262,16 @@ if mode == "map":
     from speedups.first import map_bundled
     assert map_bundled(abs, items) == tuple(map(abs, items))
     assert map_bundled(str.upper, ("é", "a") * 60) == ("É", "A") * 60
+elif mode == "stages":
+    from speedups.first import map_stages_bundled
+    assert map_stages_bundled(items=items, prepare=abs, finish=str) == tuple(map(str, map(abs, items)))
+    assert map_stages_bundled(lambda x: x[0], str.upper, ("a/1", "b/2", "a/3")) == ("A", "B", "A")
+    try:
+        map_stages_bundled(abs, lambda value: next(iter(())), (1,))
+    except RuntimeError as exc:
+        assert "StopIteration" in str(exc)
+    else:
+        raise AssertionError("incomplete two-stage response")
 elif mode == "engine":
     from speedups.accelerator import Accelerator
     engine = Accelerator.from_bundled()
@@ -329,10 +339,12 @@ def exercise(src, target, files, raw, *, installed=False, require_api=False):
     modes = ["core"]
     if b"def map_bundled(" in files["speedups/first.py"]:
         modes.append("map")
+    if b"def map_stages_bundled(" in files["speedups/first.py"]:
+        modes.append("stages")
     if b"def from_bundled(" in files["speedups/accelerator.py"]:
         modes.append("engine")
     has_map = bool(re.search(rb'\{\s*"map_once"\s*,', files["speedups/fused.c"]))
-    require(not require_api or (len(modes) == 3 and has_map), "both bundled public APIs required")
+    require(not require_api or (len(modes) == 4 and has_map), "all three bundled public APIs required")
     with TemporaryDirectory(prefix="test-") as temporary:
         directory = Path(temporary)
         if installed:
@@ -363,7 +375,7 @@ def main():
     parser.add_argument("--sha256", help="expected SHA-256 of the complete native wheel")
     parser.add_argument("--rebuild", action="store_true", help="require matching local compilation")
     parser.add_argument("--install", action="store_true", help="also install offline in a clean venv")
-    parser.add_argument("--require-api", action="store_true", help="require both public bundled APIs")
+    parser.add_argument("--require-api", action="store_true", help="require all three public bundled APIs")
     args = parser.parse_args()
     target, src = host(), portable(args.portable)
     require(args.native.name == src.wheel(target.tag) and args.native.stat().st_size < LIMIT,

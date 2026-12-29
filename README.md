@@ -6,12 +6,12 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 
 ## One accelerator
 
-[Quick start](docs/command-line.md) · [Operations](docs/accelerator.md) · [Stream planner](docs/streams.md) · [Measured gains and losses](benchmarks/accelerator/INDEX.md) · [Download the offline explorer](https://github.com/hugolikesC/speedups/releases/download/v0.20.0/speedups-results.html)
+[Quick start](docs/command-line.md) · [Operations](docs/accelerator.md) · [Stream planner](docs/streams.md) · [Measured gains and losses](benchmarks/accelerator/INDEX.md) · [Download the offline explorer](https://github.com/hugolikesC/speedups/releases/download/v0.21.0/speedups-results.html)
 
 Install the wheel in a virtual environment with Python 3.10 or later. It has no required dependencies. The commands use local data.
 
 ~~~sh
-python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.20.0/speedups_lab-0.20.0-py3-none-any.whl
+python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.21.0/speedups_lab-0.21.0-py3-none-any.whl
 python3 -m speedups first
 python3 -m speedups demo
 python3 -m speedups plan
@@ -20,7 +20,7 @@ python3 -m speedups compare
 
 ### Get the first result without tuning
 
-Use [`map_once`](docs/first.md) to process one tuple with a pure function and immutable answers. It can skip equal work inside the first call. For a sequence of changes use [`first_integers`](docs/first-integers.md) or [`jobs.first(job)`](docs/streams.md) to avoid generating examples and timing multiple strategies. [Prebuilt Apple Silicon wheels](docs/first-install.md) add `map_bundled` and `Accelerator.from_bundled()` for CPython 3.10–3.15. Choose that installation if you want native execution without running a local compiler.
+Use [`map_once`](docs/first.md) to process one tuple with a pure function and immutable answers. It can skip equal work inside the first call. When distinct records share an intermediate value, [`map_stages`](docs/first.md#two-transformations-in-one-call) can skip the second step for repeated values. For a sequence of changes use [`first_integers`](docs/first-integers.md) or [`jobs.first(job)`](docs/streams.md) to avoid generating examples and timing multiple strategies. [Prebuilt Apple Silicon wheels](docs/first-install.md) add `map_bundled`, `map_stages_bundled` and `Accelerator.from_bundled()` for CPython 3.10–3.15. Choose that installation if you want native execution without running a local compiler.
 
 ~~~python
 from speedups.first import map_once

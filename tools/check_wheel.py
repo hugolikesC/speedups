@@ -156,9 +156,10 @@ def smoke(wheel, version, native):
     require(leaders(orders) == (0, 3) and leaders(orders, {"maple": 132}) == (2, 5)
             and leaders.stats.evaluations == 1, "accelerated ranking")
     from speedups.__main__ import demo, first, plan
-    from speedups.first import map_once
+    from speedups.first import map_once, map_stages
     values = (-3, 5, -7) * 100
     require(map_once(abs, values) == tuple(map(abs, values)), "first map")
+    require(map_stages(abs, str, values) == tuple(map(str, map(abs, values))), "two-stage map")
     require(first()["positions"] == (1, 5, 9), "first report")
     job = ((), (((), values),))
     require(engine.first_integers(abs, int, job, k=2) == ((2, 5),), "first integers")

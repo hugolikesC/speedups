@@ -117,15 +117,15 @@ def installed(bundled):
         for dist in metadata.distributions(name="speedups-lab", path=[folder]):
             if dist.metadata.get("Name", "").lower().replace("_", "-") != "speedups-lab":
                 continue
-            if dist.version != "0.20.0":
-                raise Problem("use the installed speedups-lab 0.20.0 wheel in this interpreter")
+            if dist.version not in ("0.20.0", "0.21.0"):
+                raise Problem("use the installed speedups-lab 0.20.0 or 0.21.0 wheel in this interpreter")
             package = dist.locate_file("speedups")
             if not (package / "first.py").is_file():
                 raise Problem("use a regular wheel installation")
             if bundled and not any((package / ("_fused" + s)).is_file()
                                    for s in machinery.EXTENSION_SUFFIXES):
                 raise Problem("no matching native extension, omit --bundled or use the native wheel")
-            return str(package.parent.resolve())
+            return str(package.parent.resolve()), dist.version
     raise Problem("no installed speedups-lab wheel found, use its virtual environment's Python")
 
 
@@ -180,7 +180,7 @@ def observe(site, args, n, seed, method):
 
 
 def collect(args):
-    site = installed(args.bundled)
+    site, version = installed(args.bundled)
     methods = ("direct", "map_once") + (("map_bundled",) if args.bundled else ())
     blocks, custom = [], None
     for n in args.size:
@@ -203,7 +203,7 @@ def collect(args):
                     custom = identity[-1]
                     samples.append(sample)
                 blocks.append(dict(n=n, seed=seed, distinct=expected[0], samples=samples))
-    return dict(python=".".join(map(str, sys.version_info[:3])), speedups="0.20.0",
+    return dict(python=".".join(map(str, sys.version_info[:3])), speedups=version,
                 job=args.job, unique=args.unique if args.job != "file" else None,
                 custom_direct=custom, rounds=args.rounds, blocks=blocks)
 

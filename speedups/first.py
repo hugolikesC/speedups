@@ -1,6 +1,6 @@
 """Accelerate one batch of pure calculations without training or external state."""
 
-__all__ = ("map_once", "map_bundled")
+__all__ = ("map_once", "map_bundled", "map_stages", "map_stages_bundled")
 
 
 def _unavailable(error):
@@ -18,6 +18,15 @@ def map_bundled(function, items):
     except ModuleNotFoundError as error:
         _unavailable(error)
     return run(function, items)
+
+
+def map_stages_bundled(prepare, finish, items):
+    """Use the wheel's native backend for the map_stages contract."""
+    try:
+        from ._fused import map_stages as run
+    except ModuleNotFoundError as error:
+        _unavailable(error)
+    return run(prepare, finish, items)
 
 
 class _Bundled:
@@ -111,3 +120,65 @@ def map_once(function, items):
         return tuple(output)
     except StopIteration as error:
         raise RuntimeError("callback raised StopIteration") from error
+
+
+def map_stages(prepare, finish, items):
+    """Return a tuple of finish(prepare(item)) in input order, with local reuse.
+
+    Both functions must be pure, independent of identity and produce immutable
+    values. Equal plain ints, strings or bytes of the same type may share the
+    whole calculation as inputs or just the final step as intermediate values.
+    Each table retains at most 4,096 keys and lasts only for this call.
+    """
+    if type(items) is not tuple:
+        raise TypeError("items must be a plain tuple")
+    if not callable(prepare) or not callable(finish):
+        raise TypeError("expected two callables")
+    try:
+        if len(items) < 2:
+            return (finish(prepare(items[0])),) if items else ()
+
+        # Check the ends for changing traffic and the interior for repetition.
+        # The intermediate table remains active even for all-unique inputs.
+        raw_type = None
+        initial = type(items[0])
+        if initial is int or initial is str or initial is bytes:
+            sample = items
+            if len(items) > 64:
+                stride = (len(items) + 31) // 32
+                sample = items[:16] + items[16:-16:stride] + items[-16:]
+            if all(type(x) is initial for x in sample) and len(set(sample)) < len(sample):
+                raw_type = initial
+
+        raw, done = {}, {}
+        missing = object()
+        result = []
+        for item in items:
+            # Check unsampled values too, including bool and subclasses.
+            remember = raw_type is not None and type(item) is raw_type
+            if remember:
+                answer = raw.get(item, missing)
+                if answer is not missing:
+                    result.append(answer)
+                    continue
+            mid = prepare(item)
+            kind = type(mid)
+            if kind is int or kind is str or kind is bytes:
+                # Keep equal-hash bytes and text apart under Python's -bb.
+                key = (mid,) if kind is bytes else mid
+                answer = done.get(key, missing)
+                if answer is missing:
+                    answer = finish(mid)
+                    if len(done) == 4096:
+                        done.clear()
+                    done[key] = answer
+            else:
+                answer = finish(mid)
+            if remember:
+                if len(raw) == 4096:
+                    raw.clear()
+                raw[item] = answer
+            result.append(answer)
+    except StopIteration as error:
+        raise RuntimeError("callback raised StopIteration") from error
+    return tuple(result)

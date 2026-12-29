@@ -1285,7 +1285,176 @@ done:
     return out;
 }
 
+/* The first table borrows its keys from items and both tables borrow their
+   answers from the output scratch. Only the second table owns key references.
+   A hit in the first table skips the entire pure composition. */
+enum { STAGE_SAMPLE = 64 };
+
+typedef struct {
+    PyObject *key, *answer;
+    Py_uhash_t hash;
+} StageSlot;
+
+/* Exact primitive intermediates may have mixed types. Keep four neighbors
+   per bucket. Type equality precedes comparison, even for bytes and str. */
+static StageSlot *stage_lookup(StageSlot *slots, Size mask, PyObject *key,
+                               Py_uhash_t hash, PyObject **hit)
+{
+    Size start = (Size)(hash & (Py_uhash_t)mask) & ~(Size)3;
+    for (Size j = 0; j < 4; ++j) {
+        StageSlot *s = &slots[start + j];
+        if (!s->key) return s;
+        if (hash != s->hash || Py_TYPE(s->key) != Py_TYPE(key)) continue;
+        int same = s->key == key ? 1 : PyObject_RichCompareBool(s->key, key, Py_EQ);
+        if (same < 0) return NULL;
+        if (same) {
+            *hit = s->answer;
+            return s;
+        }
+    }
+    return &slots[hash & (Py_uhash_t)mask];
+}
+
+static PyObject *map_stages(PyObject *module, PyObject *const *args, Size argc)
+{
+    (void)module;
+    if (argc != 3 || !PyCallable_Check(args[0]) || !PyCallable_Check(args[1]) ||
+        !PyTuple_CheckExact(args[2])) {
+        PyErr_SetString(PyExc_TypeError, "expected map_stages(prepare, finish, items) with a plain tuple");
+        return NULL;
+    }
+    PyObject *prepare = args[0], *finish = args[1], *items = args[2];
+    Size n = PyTuple_GET_SIZE(items);
+    if (!n) return PyTuple_New(0);
+    if (Py_EnterRecursiveCall(" while evaluating map_stages")) return NULL;
+    PyObject *local[SHORT], **values = local, *out = NULL;
+    MapSlot *source = NULL;
+    StageSlot probe[STAGE_SAMPLE] = {0}, *second = probe;
+    Size used = 0, mask = STAGE_SAMPLE - 1, capacity = STAGE_SAMPLE;
+    if (n > SHORT) {
+        if ((size_t)n > (size_t)PY_SSIZE_T_MAX / sizeof(*values)) goto memory;
+        values = PyMem_Malloc((size_t)n * sizeof(*values));
+        if (!values) goto memory;
+    }
+    while (capacity < n && capacity < MAP_LIMIT) capacity *= 2;
+    int eligible = map_keys(items, n);
+    int cache = 0, active = 0, crowded = 0;
+    while (used < n) {
+        if (used && PyErr_CheckSignals() < 0) goto done;
+        Size width = n - used < MAP_BLOCK ? n - used : MAP_BLOCK;
+        Size start = used, end = used + width;
+        if (eligible && !cache) cache = map_repeats(items, start, width);
+        if (cache < 0) goto done;
+        if (cache && !source) {
+            source = PyMem_Calloc((size_t)capacity, sizeof(*source));
+            if (!source) goto memory;
+        }
+        Size saved = 0, merged = 0;
+        for (; used < end; ++used) {
+            PyObject *key = PyTuple_GET_ITEM(items, used), *hit = NULL;
+            MapSlot *first = NULL;
+            if (cache) {
+                if (used && PyTuple_GET_ITEM(items, used - 1) == key) {
+                    values[used] = Py_NewRef(values[used-1]);
+                    ++saved;
+                    continue;
+                }
+                first = map_lookup(source, capacity - 1, key, &hit);
+                if (!first) goto done;
+                if (hit) {
+                    values[used] = Py_NewRef(hit);
+                    ++saved;
+                    continue;
+                }
+            }
+            /* Never look ahead into prepare. The current finish must succeed
+               before the next input can reach either callback. */
+            PyObject *raw = PyObject_CallOneArg(prepare, key);
+            if (!raw) goto failed;
+            StageSlot *slot = NULL;
+            Py_uhash_t h = 0;
+            Size offset = used - start;
+            if (n > 1 && (active || offset < STAGE_SAMPLE || !(offset & 15)) &&
+                (PyLong_CheckExact(raw) || PyUnicode_CheckExact(raw) || PyBytes_CheckExact(raw))) {
+                Py_hash_t hash = PyObject_Hash(raw);
+                if (hash == -1) {
+                    Py_DECREF(raw);
+                    goto done;
+                }
+                h = (Py_uhash_t)hash;
+                /* Fold higher bits into the 64-slot probe before growing. */
+                h ^= (h >> 6) ^ (h >> 12) ^ (h >> 23);
+                slot = stage_lookup(second, mask, raw, h, &hit);
+                if (!slot) {
+                    Py_DECREF(raw);
+                    goto done;
+                }
+            }
+            PyObject *answer;
+            if (hit) {
+                Py_DECREF(raw);
+                ++merged;
+                active = 1;
+                if (second == probe && crowded && capacity > STAGE_SAMPLE) {
+                    StageSlot *large = PyMem_Calloc((size_t)capacity, sizeof(*large));
+                    if (!large) goto memory;
+                    mask = capacity - 1;
+                    /* Extra hash bits split each old four-slot bucket into
+                       disjoint buckets. No destination can receive over four. */
+                    for (Size i = 0; i < STAGE_SAMPLE; ++i) {
+                        if (!probe[i].key) continue;
+                        Size j = (Size)(probe[i].hash & (Py_uhash_t)mask) & ~(Size)3;
+                        Size pos = j;
+                        while (pos < j + 4 && large[pos].key) ++pos;
+                        if (pos < j + 4) large[pos] = probe[i];
+                        else Py_DECREF(probe[i].key);
+                    }
+                    second = large;
+                }
+                answer = Py_NewRef(hit);
+            } else {
+                answer = PyObject_CallOneArg(finish, raw);
+                if (answer && slot) {
+                    if (slot->key) {
+                        crowded = 1;
+                        Py_DECREF(slot->key);
+                    }
+                    *slot = (StageSlot){raw, answer, h};  /* transfer raw */
+                } else {
+                    Py_DECREF(raw);
+                }
+                if (!answer) goto failed;
+            }
+            values[used] = answer;
+            if (first) *first = (MapSlot){key, answer};
+        }
+        cache = saved * 4 >= width;
+        active = merged * 4 >= width - saved;
+    }
+    out = PyTuple_New(n);
+    if (!out) goto done;
+    for (Size i = 0; i < n; ++i) PyTuple_SET_ITEM(out, i, values[i]);
+    used = 0;
+    goto done;
+failed:
+    if (PyErr_ExceptionMatches(PyExc_StopIteration))
+        PyErr_SetString(PyExc_RuntimeError, "callback raised StopIteration");
+    goto done;
+memory:
+    PyErr_NoMemory();
+done:
+    PyMem_Free(source);
+    for (Size i = 0; i <= mask; ++i) Py_XDECREF(second[i].key);
+    if (second != probe) PyMem_Free(second);
+    while (used) Py_DECREF(values[--used]);
+    if (values != local) PyMem_Free(values);
+    Py_LeaveRecursiveCall();
+    return out;
+}
+
 static PyMethodDef module_methods[] = {
+    {"map_stages", (PyCFunction)(void (*)(void))map_stages, METH_FASTCALL,
+     "Compose two pure functions over one tuple."},
     {"map_once", (PyCFunction)(void (*)(void))map_once, METH_FASTCALL, "Map a pure unary function over one tuple."},
     {"first", (PyCFunction)(void (*)(void))first, METH_FASTCALL, "Evaluate a complete integer job."},
     {"make", make, METH_VARARGS, "Create a checked integer program."},

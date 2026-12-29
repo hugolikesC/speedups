@@ -52,7 +52,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("portable", type=Path)
     parser.add_argument("--outdir", type=Path, required=True)
-    parser.add_argument("--require-api", action="store_true", help="require both public bundled APIs")
+    parser.add_argument("--require-api", action="store_true", help="require all three public bundled APIs")
     args = parser.parse_args()
     src, target = checks.portable(args.portable), checks.host()
     path = args.outdir / src.wheel(target.tag)
