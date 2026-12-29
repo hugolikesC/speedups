@@ -21,7 +21,7 @@ Sea Salt / Green Tea / Oat Milk / Rye Bread / Olive Oil / Dark Roast
 
 On CPython 3.10 through 3.14, a small `zipimporter` subclass supplies the known filenames for `speedups` and `speedups.first`. This avoids compiling each module just to find its path. The normal importer still reads, compiles and executes both modules. Other interpreters use ordinary ZIP imports. The example removes its search path and temporary finder entries afterward. The imported modules stay in memory for the rest of that process.
 
-Use a fresh, single-threaded interpreter and keep the wheel unchanged at its path throughout the run. The importer reopens the archive after verification. A checksum cannot protect against a file being replaced while the program runs. The flags isolate imports, disable bytecode writes and skip site initialization. This is a demonstration for the pinned pure Python wheel. A compiled extension needs a separate installation.
+Use a fresh, single-threaded interpreter and keep the wheel unchanged at its path throughout the run. The importer reopens the archive after verification. A checksum cannot protect against a file being replaced while the program runs. The flags isolate imports, disable bytecode writes and skip site initialization. This is a demonstration for the pinned pure Python wheel. For a compiled extension, see the [verified native wheel example](../examples/native_from_wheel.md).
 
 ## Check the behavior
 

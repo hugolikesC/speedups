@@ -2,6 +2,10 @@
 
 The [0.21.0 release](https://github.com/hugolikesC/speedups/releases/tag/v0.21.0) has a portable Python wheel and optional wheels for standard GIL-enabled CPython 3.10 through 3.15 on Apple Silicon. Each platform wheel contains the same Python package plus one compiled extension, `speedups._fused`. Use it for [one transformation or two successive steps](first.md) and [an integer program](first-integers.md). Other optional extensions still require local builds.
 
+## Run a job without installation
+
+The [single Python file](../examples/drop-in/README.md) contains the two portable map functions. Put it beside your program. It requires no wheel and performs no imports of its own. If a trusted wheel is already available locally, the [portable example](first-from-wheel.md) reads source directly from the archive and the [native example](../examples/native_from_wheel.md) loads three verified files in a temporary directory. The latter requires a matching interpreter and machine. Both examples are specific to the 0.21.0 release. Each new process pays for checking the file and loading its code.
+
 ## Pick a wheel
 
 Start outside the source checkout in a fresh virtual environment. These commands ask pip to look only at the files on this release. Pip chooses a compatible platform wheel when it finds one and otherwise has the portable wheel available.
