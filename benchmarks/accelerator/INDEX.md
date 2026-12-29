@@ -4,7 +4,7 @@ Start with [the package guide](../../docs/accelerator.md) and [the installed dem
 
 ## Pick the closest comparison
 
-All twenty-three studies below used synthetic inputs on one shared arm64 Mac with ordinary CPython 3.13.18 and 3.15.3. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
+All twenty-four studies below used synthetic inputs on one shared arm64 Mac with ordinary CPython 3.13.18 and 3.15.3. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
 
 | Question | What happened | Where to look |
 | --- | --- | --- |
@@ -31,6 +31,7 @@ All twenty-three studies below used synthetic inputs on one shared arm64 Mac wit
 | Does an installed wheel beat direct Python from launch? | For 65,536 repeated labels the wheel finished in 49.65 and 46.05 ms against 75.32 and 76.02 ms direct. It lost on 262,144 unique shipping inputs. A separate prebuilt vs local compilation comparison came to 9.13× and 9.25×. | [New processes](installed/RESULTS.md) · [Study](installed/README.md) |
 | Can the bundled map find repeats late? | On 5,940 first batches per interpreter after imports, its ratio against Direct was 1.82× and 1.81× overall, including 1.83× and 1.81× when repeats started halfway through. Handwritten specialists still won in total. | [Native map](first-bundled/RESULTS.md) · [Method](first-bundled/README.md) |
 | Can portable code notice later repeats? | On 72 confirmation applications, CF achieved 1.090× and 1.157× in total against the portable map. Fully unique inputs cost more on both builds. | [Confirmation](portable-map/RESULTS.md) · [Development](portable-map/DEVELOPMENT.md) |
+| Can distinct inputs still share work? | On 99 two-step applications the ratios for direct composition over the bundled method were 1.62× and 1.64× in aggregate. When each intermediate occurred 16 times the ratios were 4.43× and 4.78×. Unique intermediates offered little. | [Two-stage maps](stages/RESULTS.md) · [Method](stages/README.md) |
 
 The [review of 99 specialists](transfer/README.md) describes which ideas require extra facts about the problem. For example, a complete lookup table requires a guarantee that the function works for every key it will precompute. The review is a classification of code, separate from the timed experiments.
 

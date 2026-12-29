@@ -38,6 +38,7 @@ STUDIES = {
     "on-demand": ("driver", PAIR, "file"),
     "installed": ("driver", PAIR, "file"),
     "first-bundled": ("driver", PAIR, "file"),
+    "stages": ("driver", PAIR, "file"),
     "portable-map": ("driver", ("probes313.json", "probes315.json",
                                 "dev313.json", "dev315.json",
                                 "confirm313.json", "confirm315.json"), "check"),
