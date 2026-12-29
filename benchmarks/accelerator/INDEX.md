@@ -4,7 +4,7 @@ Start with [the package guide](../../docs/accelerator.md) and [the installed dem
 
 ## Pick the closest comparison
 
-All twenty-five studies below used synthetic inputs on one shared arm64 Mac with ordinary CPython 3.13.18 and 3.15.3. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
+All twenty-six studies below used synthetic inputs on one shared arm64 Mac with ordinary CPython 3.13.18 and 3.15.3. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
 
 | Question | What happened | Where to look |
 | --- | --- | --- |
@@ -33,6 +33,7 @@ All twenty-five studies below used synthetic inputs on one shared arm64 Mac with
 | Can portable code notice later repeats? | On 72 confirmation applications, CF achieved 1.090× and 1.157× in total against the portable map. Fully unique inputs cost more on both builds. | [Confirmation](portable-map/RESULTS.md) · [Development](portable-map/DEVELOPMENT.md) |
 | Can distinct inputs still share work? | On 99 two-step applications the ratios for direct composition over the bundled method were 1.62× and 1.64× in aggregate. When each intermediate occurred 16 times the ratios were 4.43× and 4.78×. Unique intermediates offered little. | [Two-stage maps](stages/RESULTS.md) · [Method](stages/README.md) |
 | Can one job repay installation? | With local pip installation included, neither two-stage method beat a bare direct call in any of 80 comparisons. With installation already paid, the 131,072-row shared-label job could benefit on launch one. | [Offline installation](new-install/RESULTS.md) · [Method](new-install/README.md) |
+| Can local files skip the installation cost? | For 131,072 records with shared labels the single module finished 1.44× and 1.60× faster than direct Python from launch. A simple dictionary beat it on both medians. Direct won every large unique-label pairing against the module. | [Local files](no-install/RESULTS.md) · [Method](no-install/README.md) |
 
 The [review of 99 specialists](transfer/README.md) describes which ideas require extra facts about the problem. For example, a complete lookup table requires a guarantee that the function works for every key it will precompute. The review is a classification of code, separate from the timed experiments.
 
