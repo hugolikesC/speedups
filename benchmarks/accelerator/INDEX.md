@@ -4,7 +4,7 @@ Start with [the package guide](../../docs/accelerator.md) and [the installed dem
 
 ## Pick the closest comparison
 
-All twenty-six studies below used synthetic inputs on one shared arm64 Mac with ordinary CPython 3.13.18 and 3.15.3. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
+All twenty-seven studies below used synthetic inputs on one shared arm64 Mac with ordinary CPython 3.13.18 and 3.15.3. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
 
 | Question | What happened | Where to look |
 | --- | --- | --- |
@@ -34,6 +34,7 @@ All twenty-six studies below used synthetic inputs on one shared arm64 Mac with 
 | Can distinct inputs still share work? | On 99 two-step applications the ratios for direct composition over the bundled method were 1.62× and 1.64× in aggregate. When each intermediate occurred 16 times the ratios were 4.43× and 4.78×. Unique intermediates offered little. | [Two-stage maps](stages/RESULTS.md) · [Method](stages/README.md) |
 | Can one job repay installation? | With local pip installation included, neither two-stage method beat a bare direct call in any of 80 comparisons. With installation already paid, the 131,072-row shared-label job could benefit on launch one. | [Offline installation](new-install/RESULTS.md) · [Method](new-install/README.md) |
 | Can local files skip the installation cost? | For 131,072 records with shared labels the single module finished 1.44× and 1.60× faster than direct Python from launch. A simple dictionary beat it on both medians. Direct won every large unique-label pairing against the module. | [Local files](no-install/RESULTS.md) · [Method](no-install/README.md) |
+| Can the two-stage portable method avoid expensive misses? | BJ beat the original portable API on 2,458 and 2,389 of 2,592 confirmation jobs, by 1.255× and 1.215× in total. The ratios against a plain dictionary were 0.975× and 1.010×. | [Five finalists](dual/RESULTS.md) · [Screen](dual/DEVELOPMENT.md) |
 
 The [review of 99 specialists](transfer/README.md) describes which ideas require extra facts about the problem. For example, a complete lookup table requires a guarantee that the function works for every key it will precompute. The review is a classification of code, separate from the timed experiments.
 
@@ -48,6 +49,8 @@ A time ratio above one means the candidate finished sooner. For example, 2× mea
 The fastest control for each job is chosen after seeing measurements. It shows what a good alternative might achieve when the right method is known. The live selector must start from examples and pay for deciding. Count sample preparation, tuning, native compilation, loading and profile I/O where they matter to the caller. The native timing tables exclude compilation and loading unless stated otherwise.
 
 ## Explore different workloads
+
+The [two-stage explorer](https://github.com/hugolikesC/speedups/releases/download/v0.21.0/two-stage.html) separates the first operation after import, a fresh installation and a first process with files ready. Run `python3 -I -B -S tools/explore_stages.py --out two-stage.html` to rebuild it. Use `--check` in place of `--out` to verify an existing copy byte for byte.
 
 The [first-use explorer](../../tools/explore_first.py) shows launch and import medians, control noise and all tested sizes from the installed-wheel study. Open [the offline copy](https://github.com/hugolikesC/speedups/releases/download/v0.20.0/first-run.html) in a browser or regenerate it from this checkout with `python3 -I -B -S tools/explore_first.py --out first-run.html`. Replace `--out` with `--check` to verify a saved copy.
 

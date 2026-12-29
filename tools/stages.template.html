@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Speedups 0.21.0 · Time to the first answer</title>
+<style>
+:root{color-scheme:light dark;--paper:#f5f6f3;--panel:white;--ink:#142f33;--sub:#52686d;--line:#d6dfdc;--green:#006c56;--teal:#058368;--red:#ac4030;--blue:#305798;--track:#e8eeeb;--neutral:#809a9b;--selected:#e0f1eb}
+@media(prefers-color-scheme:dark){:root{--paper:#101b1e;--panel:#182629;--ink:#e7f0f2;--sub:#afc3c2;--line:#334849;--green:#88e4bf;--teal:#5fc8a4;--red:#ffada0;--blue:#a5bef5;--track:#263b40;--neutral:#86a1a3;--selected:#203d35}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0 auto;max-width:1100px;padding:26px clamp(12px,4vw,44px) 40px}
+header,footer,.heading,nav{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+header strong{font-size:19px;letter-spacing:-.03em}
+.logo{display:inline-block;width:27px;height:16px;margin-right:11px;transform:skewX(-18deg);background:linear-gradient(90deg,var(--teal) 0 18%,transparent 18% 33%,var(--teal) 33% 58%,transparent 58% 73%,var(--teal) 73% 100%)}
+main{margin:26px 0 14px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(29px,4.1vw,45px);line-height:1.11;letter-spacing:-.047em;font-weight:665}
+h2{font-size:20px;letter-spacing:-.023em}
+.desc{margin-top:9px;color:var(--sub);max-width:80ch}
+nav{margin-top:22px;justify-content:flex-start;gap:6px}
+button,select{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;cursor:pointer;min-height:44px}
+button{padding:7px 14px;font-size:15px;font-weight:550}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+#filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+label{font-size:13px;color:var(--sub);font-weight:560;min-width:0}
+select{display:block;font-size:16px;font-weight:400;margin-top:5px;padding:6px;width:100%;text-overflow:ellipsis}
+.wide{grid-column:span 2}
+.panel{background:var(--panel);border-radius:15px;border:1px solid var(--line);padding:clamp(14px,3vw,28px)}
+.meta,footer{font-size:14px;color:var(--sub)}
+#callout{font-size:clamp(19px,2.8vw,27px);line-height:1.3;letter-spacing:-.032em;margin:15px 0 6px;max-width:38em;font-weight:550}
+#callout strong{font-weight:700}
+.win{color:var(--green)}.loss{color:var(--red)}
+#bars{margin:22px 0 12px}
+.row{display:grid;grid-template-columns:147px minmax(52px,1fr) 112px 78px;gap:14px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row strong,.row span{font-variant-numeric:tabular-nums}
+.name{font-size:15px;font-weight:570}
+.time,.ratio{text-align:right;white-space:nowrap}
+.time{font-size:15px}.ratio{font-size:15px;font-weight:630}
+.track{height:15px;background:var(--track);border-radius:3px;overflow:hidden}
+.bar{height:100%;border-radius:3px;background:var(--neutral)}
+.bar.fast{background:var(--teal)}.bar.ref{background:var(--blue)}
+#legend{display:flex;gap:15px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+#legend>span{display:flex;align-items:center;gap:6px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px}
+#note{margin-top:14px;color:var(--sub);font-size:15px;max-width:86ch}
+#pairs{margin:20px 0 0}
+table{font-size:14px;font-variant-numeric:tabular-nums;border-collapse:collapse;table-layout:fixed;width:100%;margin-top:10px}
+th,td{border-bottom:1px solid var(--line);padding:8px 5px;text-align:right}
+th{font-weight:510;color:var(--sub)}th:first-child,td:first-child{text-align:left;width:35%}
+details{border-block:1px solid var(--line);margin-top:17px;padding:14px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:10px;max-width:88ch;font-size:15px}
+a{color:var(--blue);text-underline-offset:3px}
+@media(max-width:760px){#filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.row{gap:9px;grid-template-columns:121px minmax(36px,1fr) 96px 65px}.time,.ratio,.name{font-size:14px}nav button{font-size:14px;padding:7px 10px}}
+@media(max-width:525px){body{padding-top:16px}main{margin-top:19px}nav{gap:5px}nav button{flex-grow:1;font-size:14px;padding:5px 7px}.row{grid-template-columns:minmax(94px,1fr) auto 57px;gap:6px 5px;padding:9px 0}.track{grid-column:1/-1;grid-row:2;height:10px}.name,.time,.ratio{font-size:13px}.meta{font-size:13px}th,td{font-size:13px;padding:7px 2px}h2{font-size:18px}header strong{font-size:17px}.desc{font-size:15px}}
+@media(max-width:355px){.panel{padding:11px}.time,.ratio,.name,td,th{font-size:12px}td:first-child,th:first-child{width:33%}nav button{font-size:13px}.meta{font-size:12px}}
+</style>
+</head>
+<body>
+<header><strong><span aria-hidden="true" class="logo"></span>Speedups &nbsp; <span class="meta">0.21.0</span></strong><span class="meta">First use &nbsp; / &nbsp; Apple Silicon</span></header>
+<main>
+<h1>Time to the first answer</h1>
+<p class="desc">Can different records share a calculation? Compare a complete first call, a process launched from local files, or a fresh installation.</p>
+<nav aria-label="Experiment">
+<button type="button" aria-pressed="true" data-study="stages">After imports</button>
+<button type="button" aria-pressed="false" data-study="no-install">Local files</button>
+<button type="button" aria-pressed="false" data-study="new-install">Fresh install</button>
+</nav>
+<div id="filters">
+<label>CPython<select id="python"></select></label>
+<label>Records per job<select id="size"></select></label>
+<label>Intermediate values<select id="shape"></select></label>
+<label>Compare with<select id="base"></select></label>
+<label id="appRow" class="wide">Application<select id="app"></select></label>
+<label id="clockRow" class="wide" hidden>Costs to include<select id="clock"><option value="0">Installation and first launch</option><option value="1">First launch only</option><option value="2">Second launch only</option><option value="3">Environment, pip, install and first launch</option></select></label>
+</div>
+<section class="panel" aria-label="Selected measurements">
+<div class="heading"><h2 id="heading">Time to result</h2><span class="meta" id="amount"></span></div>
+<div id="callout" aria-live="polite"></div>
+<div id="metric" class="meta"></div>
+<div id="bars" role="list" aria-label="Duration for each method"></div>
+<div id="legend"><span><i class="dot" style="background:var(--blue)"></i>Reference</span><span class="win">✓ Shortest time</span><span>Shorter is faster</span></div>
+<div id="note"></div>
+<details id="pairs">
+<summary>Individual wins and losses</summary>
+<table aria-label="Paired comparisons"><thead><tr><th scope="col">Method</th><th scope="col">Wins</th><th scope="col">Ties</th><th scope="col">Losses</th></tr></thead><tbody id="counts"></tbody></table>
+<p class="meta">A win means this method finished sooner than the selected reference for the same job. The total time can favor a method that lost more often.</p>
+</details>
+</section>
+<details><summary>How to read the comparisons</summary>
+<p><strong>After imports</strong> compares 99 applications. All inputs differ. A shared intermediate appears 16 times. Each application contributes five seeds per size and pattern. The chart sums the selected first calls. The handwritten alternative can use application-specific knowledge.</p>
+<p><strong>Local files</strong> starts a new interpreter for each job. Inputs are catalogue lines with unique IDs. After a tab split, the method normalizes the product label. The single file requires no installer. The ZIP and native paths pay their own checksum costs. The native method also loads and cleans up temporary files.</p>
+<p><strong>Fresh install</strong> uses the same catalogue workload in a separate trial. Bare Python has no package. The four other methods start in separate environments with the native wheel installed. Choose whether to charge for creating the environment and bootstrapping pip. First and second launches use different interpreters.</p>
+<p>The launch panels show the median across five seeds. Setup costs are added within each observation before the median. Each ratio divides the selected reference time by the row time. Values above one favor that row. Differences near one can reflect scheduling noise. Downloads are excluded. Operating system caches can be warm.</p>
+</details>
+</main>
+<footer><span>One shared Mac · Synthetic jobs · Complete answers checked</span><a id="source" rel="noreferrer" target="_blank" href="https://github.com/hugolikesC/speedups">Open the recorded results</a></footer>
+<script type="application/json" id="records">@@RECORDS@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const raw=JSON.parse($("records").textContent);
+const methods=["Direct","Keys","Author","Portable","Bundled"];
+const names={Direct:"Direct loop",Keys:"Dictionary",Author:"Handwritten",Portable:"Portable",Bundled:"Native",Bare:"Bare Python",File:"Single file",Zip:"ZIP import",Native:"Native wheel"};
+const labels=items=>items.toLocaleString("en-US");
+let study="stages";
+function options(id,list,initial) {
+  const s=$(id);
+  s.replaceChildren(...list.map(([v,text])=>new Option(text,String(v))));
+  s.value=String(initial);
+}
+const median=values=>[...values].sort((a,b)=>a-b)[2];
+const sum=values=>values.reduce((x,y)=>x+y,0);
+function fmt(t) {
+  if(t<1000)return labels(t)+" ns";
+  if(t<1e6)return (t/1e3).toFixed(2)+" µs";
+  if(t<1e9)return (t/1e6).toFixed(2)+" ms";
+  return (t/1e9).toFixed(3)+" s";
+}
+function refs() {
+  const list=study==="new-install" ? ["Bare","Direct","Keys"] : study==="stages" ? ["Direct","Keys","Author"] : ["Direct","Keys"];
+  const init=study==="new-install" && [0,3].includes(+$("clock").value) ? "Bare" : "Direct";
+  options("base",list.map(k=>[k,names[k]]),init);
+}
+function switchStudy(name) {
+  study=name;
+  document.querySelectorAll("button[data-study]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.study===study)));
+  const full=study==="stages";
+  $("appRow").hidden=!full;
+  $("clockRow").hidden=study!=="new-install";
+  $("clock").value="0";
+  $("app").value="all";
+  const sizes=full ? [16,256,4096] : [256,131072];
+  const all=full ? [["all","All sizes"]] : [];
+  options("size",all.concat(sizes.map(v=>[v,labels(v)])),full?"all":131072);
+  const choices=[["shared","Shared"],["unique","Unique"]];
+  options("shape",full?[["all","Both patterns"],...choices]:choices,full?"all":"shared");
+  refs();
+  paint();
+}
+function compute() {
+  const data=raw[study][$("python").value],size=$("size").value,shape=$("shape").value;
+  const match=(n,k)=>(size==="all" || +size===n) && (shape==="all" || (shape==="unique")===(n===k));
+  const rows=[];
+  if(study==="stages"){
+    for(const [code,[label,jobs]] of Object.entries(data)){
+      if($("app").value!=="all" && $("app").value!==code)continue;
+      for(const [n,k,...values] of jobs){
+        if(match(n,k))rows.push(Object.fromEntries(methods.map((m,i)=>[m,values[i]])));
+      }
+    }
+  }else{
+    const index=study==="new-install"?+$("clock").value:0;
+    for(const [n,k,values] of data)if(match(n,k))
+      rows.push(Object.fromEntries(Object.entries(values).map(([method,x])=>[method,x[index]])));
+  }
+  const base=$("base").value, aggregate=study==="stages"?sum:median;
+  const metrics=Object.keys(rows[0]).map(id=>{
+    const elapsed=aggregate(rows.map(r=>r[id]));
+    const wins=rows.filter(r=>r[id]<r[base]).length;
+    const ties=rows.filter(r=>r[id]===r[base]).length;
+    return {id,elapsed,wins,ties,losses:rows.length-wins-ties};
+  });
+  const reference=metrics.find(m=>m.id===base).elapsed;
+  return {base,count:rows.length,results:metrics.map(m=>({...m,ratio:reference/m.elapsed})).sort((a,b)=>a.elapsed-b.elapsed)};
+}
+function el(tag,text,css) {
+  const node=document.createElement(tag);
+  if(text!==undefined)node.textContent=text;
+  if(css)node.className=css;
+  return node;
+}
+function paint(){
+  const {base,count,results}=compute();
+  const call=study==="stages",file=study==="no-install";
+  const key=file?"File":"Bundled";
+  const chosen=results.find(r=>r.id===key);
+  const best=results[0].elapsed,max=results[results.length-1].elapsed;
+  $("heading").textContent=call?"Total first-call time":"Median time to answer";
+  $("amount").textContent=labels(count)+(call?" matched batches":" paired launches per method");
+  const lead=el("strong",chosen.ratio.toFixed(2)+"×",chosen.ratio>=1?"win":"loss");
+  const subject=key==="File"?"The single file":"The native method";
+  const reference={Direct:"the direct loop",Keys:"the dictionary",Author:"the handwritten code",Bare:"bare Python"}[base];
+  $("callout").replaceChildren(subject+" ran at ",lead," the speed of "+reference+".");
+  const describe=chosen.ratio>=1?"less":"more";
+  $("metric").textContent=fmt(chosen.elapsed)+" · "+Math.abs((1-1/chosen.ratio)*100).toFixed(1)+"% "+describe+" elapsed time. Above 1× favors the row.";
+  $("bars").replaceChildren();
+  $("counts").replaceChildren();
+  for(const r of results){
+    const ref=r.id===base,top=r.elapsed===best;
+    const row=el("div",undefined,"row");
+    row.setAttribute("role","listitem");
+    const track=el("div",undefined,"track");
+    track.setAttribute("aria-hidden","true");
+    const bar=el("div",undefined,"bar"+(ref?" ref":top?" fast":""));
+    bar.style.width=(100*r.elapsed/max)+"%";
+    track.append(bar);
+    const label=el("span",names[r.id],"name");
+    if(top)label.append(el("span"," ✓","win"));
+    row.append(label,track,el("span",fmt(r.elapsed),"time"),
+      el("span",ref?"Base":r.ratio.toFixed(2)+"×","ratio"+(ref?"":r.ratio>=1?" win":" loss")));
+    $("bars").append(row);
+    if(!ref){
+      const tr=el("tr");
+      const header=el("th",names[r.id]);header.scope="row";tr.append(header);
+      for(const number of [r.wins,r.ties,r.losses])tr.append(el("td",labels(number)));
+      $("counts").append(tr);
+    }
+  }
+  const pattern=$("shape").value;
+  const more=pattern==="shared"?(call?"Each intermediate occurred 16 times. ":("The records shared "+($("size").value==="256"?"16":"128")+" labels. ")):pattern==="unique"?"Every intermediate differed. ":"Half of the jobs had unique intermediate values. ";
+  const scope=call?"Code was already loaded. These sums give slow applications more influence.":file?"Each process read its inputs and loaded its code. Wheel approaches also verified the archive.":(["Only Bare Python skipped pip. Times include the local install and first reply.","Each installed method has already paid for pip. This was its first process.","This was a second process in the same environment. Installation is excluded.","Every method created an environment. Bare Python skipped installer setup and wheel installation."][+$("clock").value]);
+  $("note").textContent=more+scope;
+  $("source").href="https://github.com/hugolikesC/speedups/blob/v0.21.0/benchmarks/accelerator/"+study+"/RESULTS.md";
+}
+const interpreters=Object.keys(raw.stages);
+options("python",interpreters.map(k=>[k,k]),interpreters[0]);
+const apps=Object.entries(raw.stages[interpreters[0]]).map(([slot,[label]])=>[slot,slot+" · "+label]);
+options("app",[["all","All 99 applications"],...apps],"all");
+document.querySelectorAll("button[data-study]").forEach(b=>b.addEventListener("click",()=>switchStudy(b.dataset.study)));
+document.querySelectorAll("select").forEach(s=>s.addEventListener("change",()=>{if(s.id==="clock")refs();paint();}));
+switchStudy("stages");
+</script>
+</body>
+</html>

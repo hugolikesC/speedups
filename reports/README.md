@@ -6,6 +6,9 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## Installable package
 
+- [A cheaper guess about which work to share](../benchmarks/accelerator/dual/SUMMARY.md)
+- [Can the first job cover the cost of installing a wheel?](../benchmarks/accelerator/new-install/SUMMARY.md)
+- [Skipping installation on a first run](../benchmarks/accelerator/no-install/SUMMARY.md)
 - [Reusing work when every record is different](../benchmarks/accelerator/stages/SUMMARY.md)
 - [Detecting repetition after the first block](../benchmarks/accelerator/portable-map/SUMMARY.md)
 - [When the repeats arrive late](../benchmarks/accelerator/first-bundled/SUMMARY.md)

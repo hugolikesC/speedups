@@ -41,6 +41,8 @@ STUDIES = {
     "stages": ("driver", PAIR, "file"),
     "new-install": ("driver", PAIR, "file"),
     "no-install": ("driver", PAIR, "file"),
+    "dual": ("driver", ("probes313.json", "probes315.json", "dev313.json", "dev315.json",
+                        "confirm313.json", "confirm315.json"), "check"),
     "portable-map": ("driver", ("probes313.json", "probes315.json",
                                 "dev313.json", "dev315.json",
                                 "confirm313.json", "confirm315.json"), "check"),
@@ -91,7 +93,7 @@ def check(name, runner, files, mode):
         compare(folder, execute(folder, "pooled.py"), "POOLED.md")
     if name == "declared":
         execute(folder, "tables.py", "--coverage", "--check", "COVERAGE.md")
-    if name in ("kernels", "first", "portable-map"):
+    if name in ("kernels", "first", "portable-map", "dual"):
         execute(folder, "tables.py", "--development", "--check", "DEVELOPMENT.md")
 
 
