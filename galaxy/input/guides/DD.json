@@ -1,0 +1,12 @@
+{
+  "answer": "If each batch saves time, divide the time spent choosing a method by the saving per batch and round up to find when it pays off.",
+  "example": "Imagine a stage manager checking which scene changes need more rehearsal. Move one cue and an accelerator could reuse most of the earlier calculations. Rewrite an entire act and little may carry over. The study timed the accelerator and the original method on sample jobs, checked that their answers matched and picked one method per application before testing it on fresh jobs.",
+  "evidence": "In the Python 3.13 theatre example, the program chose the accelerator. On one job with small edits, that choice cut the median time from 4.83 to 2.00 milliseconds. On one job with widespread changes, it raised the median from 4.89 to 5.77 milliseconds. Adding up the median times for two jobs of each kind gave a saving of 4.075 milliseconds per batch. Training cost 183.36 milliseconds, so the study projected that the program would break even after 45 batches.",
+  "limit": "The estimate assumes the same mix of edits every time. On Python 3.13, the study projected no payback for 53 of the 99 applications.",
+  "next": "Over 100 fresh batches of three major rewrites and one light revision each, would the theatre program still beat the original method after counting training time?",
+  "sources": [
+    "benchmarks/accelerator/selection/SUMMARY.md",
+    "benchmarks/accelerator/selection/PLAN.md",
+    "benchmarks/accelerator/selection/RESULTS.md"
+  ]
+}

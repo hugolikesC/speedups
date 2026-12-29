@@ -1,0 +1,12 @@
+{
+  "answer": "When both scans reused outlines and grouped Git requests, skipping unchanged paths saved about 47 ms across 16 revisions.",
+  "example": "Imagine searching old versions of an online shop for the function that calculates postage. Someone moved the shipping file into a new folder without changing a line. Git gives identical contents the same identifier, so a code browser can display the saved list of functions at the new location. It can also update the previous file list using only the changes Git reports.",
+  "evidence": "Across 16 revisions with few edits, reusing Python outlines cut the median scan time from 7.60 seconds to 0.76 seconds. Requesting all changes together brought it to 0.55 seconds, but that also cut the number of Git processes from 18 to four. A second test gave both methods three Git processes each. Reading 424 file entries instead of 6,454 reduced the median from 543.295 ms to 496.014 ms. Both methods still parsed the same 423 distinct file contents.",
+  "limit": "In an earlier stretch with more changes, the median saving shrank to about 12 ms, and scanning only changes lost one of five rounds.",
+  "next": "With 400 files, 16 revisions and three Git processes per scan, how does the median time gap change when 1%, 10% or 50% of files change at each step?",
+  "sources": [
+    "labs/history/SUMMARY.md",
+    "labs/history/README.md",
+    "labs/history/strong/README.md"
+  ]
+}

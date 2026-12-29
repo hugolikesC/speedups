@@ -1,0 +1,87 @@
+/* Speedups Galaxy. Static styling inside this vault only. */
+.theme-dark {
+  --background-primary: #0b1122;
+  --background-primary-alt: #10172b;
+  --background-secondary: #080e1d;
+  --background-secondary-alt: #10172c;
+  --background-modifier-border: #222e47;
+  --background-modifier-hover: #1c2842;
+  --text-normal: #e1e7f8;
+  --text-muted: #9aaecf;
+  --text-faint: #8696b9;
+  --text-accent: #a8c5ff;
+  --text-accent-hover: #b5edff;
+  --interactive-accent: #8791f5;
+  --graph-line: #435476;
+  --graph-node-focused: #ffe5ad;
+  --graph-node: #b2c5e2;
+  --graph-text: #e7f0ff;
+  --graph-line-highlight: #bfe9ff;
+  --canvas-background: #060a16;
+  --canvas-dot: #24314b;
+  --table-border-color: #293752;
+  --table-row-alt-background: #101a30;
+  --table-header-background: #15213a;
+  --table-header-color: #a8c7ec;
+  --code-background: #151e37;
+  --code-normal: #aecdf4;
+  --link-color: #a9d1ff;
+  --link-unresolved-color: #eaa7b9;
+  --link-color-hover: #d1e6ff;
+  --hr-color: #2a3959;
+}
+.theme-dark .zone-1 { --zone: #61e0f3; }
+.theme-dark .zone-2 { --zone: #b7aaff; }
+.theme-dark .zone-3 { --zone: #ffb589; }
+.theme-dark .zone-4 { --zone: #f7d571; }
+.theme-dark .zone-5 { --zone: #8ecbff; }
+.theme-dark .zone-6 { --zone: #9df1c5; }
+.theme-dark .zone-7 { --zone: #f2a6d4; }
+.theme-dark .zone-8 { --zone: #cedf8f; }
+.markdown-preview-view.sky-note {
+  --file-line-width: 850px;
+  --line-height-normal: 1.6;
+  --h1-size: 2.05em;
+  --h1-font: "Iowan Old Style", Georgia, serif;
+  --h1-weight: 500;
+  --h2-size: 1.32em;
+  --h2-weight: 570;
+  --h3-size: 1.07em;
+  --bold-weight: 620;
+  --h1-color: var(--zone, currentColor);
+  --h2-color: var(--zone, currentColor);
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+  --table-text-size: .94em;
+}
+.sky-note.markdown-preview-view table { width: 100%; font-variant-numeric: tabular-nums; }
+.sky-note.markdown-preview-view th { font-weight: 560; }
+.sky-note.markdown-preview-view :is(td,th) { padding: 8px 12px; }
+.sky-note.markdown-preview-view .callout { border-radius: 10px; padding: 14px 19px; }
+.sky-note.markdown-preview-view .callout-title { margin-bottom: 3px; }
+.sky-note.markdown-preview-view .callout-content p:last-child { margin-bottom: 0; }
+.sky-note.markdown-preview-view h1 { text-wrap: balance; letter-spacing: -.018em; }
+.sky-index .internal-link { font-weight: 520; }
+.sky-home.markdown-preview-view { --file-line-width: 1000px; --zone: #aaeafb; --file-margins: 16px 28px 38px; }
+.sky-home .image-embed, .sky-home .image-embed img { width: 100%; border-radius: 13px; }
+.sky-home .image-embed img { border: 1px solid #29334e; }
+.sky-home h2 { margin-top: 1.08em; }
+.sky-home .el-p:has(.image-embed) p { margin: 0; line-height: 0; }
+.sky-home .el-p:has(a[data-href="The Galaxy.canvas"]) p { font-size: .98em; line-height: 1.9; }
+.sky-home .el-p:has(a[data-href="The Galaxy.canvas"]) a { color: #b1dbff; }
+.sky-home .el-p:has(a[data-href="The Galaxy.canvas"]) strong a { color: #98f8d2; }
+.theme-dark .canvas-node-container { border-radius: 16px; background-color: #0b1327; }
+.theme-dark .canvas-node-content { background-color: transparent; }
+.theme-dark .canvas-node-content .markdown-rendered h2 { font-size: 1.52em; margin-top: .25em; margin-bottom: .15em; }
+.theme-dark .canvas-node-content .markdown-rendered p { margin: 0; font-size: .95em; color: #cfdbf2; }
+.theme-dark .canvas-node-content .markdown-rendered h2 a { text-decoration: none; font-weight: 630; color: rgb(var(--canvas-color, 185, 222, 255)); }
+.theme-dark .canvas-node-content .markdown-rendered h2 a:hover { text-decoration: underline; }
+.theme-dark .canvas-group .canvas-group-label { display: none; }
+@media (max-width: 650px) {
+  .sky-home.markdown-preview-view { --file-margins: 12px; }
+  .sky-note.markdown-preview-view { --h1-size: 1.7em; }
+  .sky-note.markdown-preview-view :is(td,th) { padding: 6px 7px; }
+}
+@media print {
+  .sky-note.markdown-preview-view { --h1-color: #101321; --h2-color: #19243b; }
+}

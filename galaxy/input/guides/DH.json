@@ -1,0 +1,12 @@
+{
+  "answer": "A fixed rule can reuse its last answer if every lookup would give the same result, including the ones that found nothing.",
+  "example": "Imagine a news site that gives a live report first place on its menu. At breakfast, the menu points to the morning briefing instead. The site saves the briefing link and records that the live report was missing. An edit to the crossword leaves both facts intact. At noon the live report appears. That single edit changes the top link even though nobody touched the briefing. If the site misses the update, readers still see the old link.",
+  "evidence": "In one Python 3.15 test across 12 revisions, the package built just 45 article outlines to answer 388 requests. Median time for the full sequence fell from 7.39 ms for rebuilding every time to 0.93 ms for a simple check of saved inputs. The package took 0.88 ms, so the simple check already captured most of the savings.",
+  "limit": "In one test of software build rules, 5,860 of 8,371 requests still needed fresh answers. The package took 4.32 ms, compared with 2.66 ms for recalculating everything.",
+  "next": "With the same 388 requests, how does each method’s total time change as more edits affect fields the outlines use?",
+  "sources": [
+    "benchmarks/changes/validated/SUMMARY.md",
+    "benchmarks/changes/validated/RESULTS.md",
+    "docs/validated.md"
+  ]
+}

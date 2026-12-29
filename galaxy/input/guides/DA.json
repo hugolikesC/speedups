@@ -1,0 +1,12 @@
+{
+  "answer": "For a catalogue with many repeated labels, counting Python startup and file reading cut the measured speedup from 11.21× to 1.52×.",
+  "example": "Imagine a grocer who runs a program each morning to tidy a stock list. Hundreds of boxes carry the label “GREEN TEA”. The direct method converts the text to lowercase and tidies the spacing for every box. The prebuilt version can reuse “green tea” wherever the exact label repeats. Both must read the whole list and return a label for every box.",
+  "evidence": "The test catalogue contained 65,536 labels but only 128 distinct values. The prebuilt program finished sooner in all eight comparisons on each of two Python versions. On the older version, starting the clock after the data was ready gave median times of 32.79 milliseconds for the direct method and 2.93 for the prebuilt program, including package loading. Starting at launch instead, the same runs took 75.32 and 49.65 milliseconds to produce the full result in memory. That saved about 26 milliseconds.",
+  "limit": "When all 65,536 labels were distinct, the result on the older Python version was less clear. The median from launch was 85.07 milliseconds for the prebuilt program and 81.20 for the direct method. Each was faster in four of eight comparisons.",
+  "next": "With 65,536 labels of equal length, how often does the prebuilt program win when measured from launch as the number of distinct labels doubles from 128 to 65,536?",
+  "sources": [
+    "benchmarks/accelerator/installed/SUMMARY.md",
+    "benchmarks/accelerator/installed/PLAN.md",
+    "benchmarks/accelerator/installed/RESULTS.md"
+  ]
+}

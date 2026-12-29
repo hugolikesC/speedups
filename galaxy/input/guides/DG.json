@@ -1,0 +1,11 @@
+{
+  "answer": "With 17 items in a fixed rotation, keeping the last 16 results saved no work, while keeping all 17 eliminated every repeat calculation.",
+  "example": "Imagine a screen that shows yesterday’s sales for 17 shops, one shop at a time. It remembers the 16 totals it displayed most recently. By the end of the first pass, it has forgotten shop 1. To store that total again, it drops the total for shop 2, the very next one due on screen. The same thing happens at every step.",
+  "evidence": "In a Python 3.15.3 test, 4,112 requests cycled through 17 documents already in memory. Each calculation summed the amounts in 24 records. The cache with 16 slots required 4,112 calculations. Adding one slot cut that count to 17. Across 14 runs, the median time for the full sequence fell from 16.42 ms to 0.20 ms, about an 82-fold speedup.",
+  "limit": "With 33 documents in rotation, both caches missed every time. The 17-slot cache took 17.27 ms, slightly longer than the 17.13 ms without caching.",
+  "next": "If we shuffle the 17 documents before each pass, how many calculations and how much time does the extra slot save over 4,112 requests?",
+  "sources": [
+    "benchmarks/batched-cache/cycle/SUMMARY.md",
+    "benchmarks/batched-cache/cycle/RESULTS.md"
+  ]
+}

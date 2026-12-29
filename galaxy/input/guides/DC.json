@@ -1,0 +1,12 @@
+{
+  "answer": "When identical labels recur, a pipeline can clean each distinct label once and reuse the result wherever it appears.",
+  "example": "A timber yard gets a packing list with one row per plank. To match the catalogue, its software trims stray spaces and converts names to lowercase. If the supplier types “OAK” with a trailing space on every line, the software can do both steps once and still put “oak” in a separate row for each plank.",
+  "evidence": "In a test on CPython 3.13, a planner tried different methods on sample lists, then chose a method for each of four new synthetic label jobs. It chose reuse for both jobs with small edits and beat handwritten Python each time. It recalculated every entry for both jobs with widespread changes and lost both times. Excluding setup, the four median runtimes added up to 0.835 ms for the planner and 1.018 ms for handwritten Python.",
+  "limit": "Setup cost 16.554 ms. The planner would need 91 rounds of four jobs to break even if the mix and runtimes stayed the same.",
+  "next": "If we replay a day’s packing lists and vary the fraction of rows edited per update, when, if ever, does the planner beat the yard’s existing code including setup?",
+  "sources": [
+    "benchmarks/accelerator/streams/SUMMARY.md",
+    "benchmarks/accelerator/streams/RESULTS.md",
+    "docs/streams.md"
+  ]
+}

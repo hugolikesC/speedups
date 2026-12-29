@@ -1,0 +1,121 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'kind != "Template"'
+properties:
+  file.name:
+    displayName: Note
+  note.position:
+    displayName: Order
+  note.shared_ratio:
+    displayName: Shared ×
+  note.unique_ratio:
+    displayName: Unique ×
+  note.new_rank:
+    displayName: Total study rank
+  note.rank:
+    displayName: Earlier rank
+  note.topic:
+    displayName: Question or project
+  note.next_step:
+    displayName: Next measurement
+  note.owner:
+    displayName: Curator
+  note.status:
+    displayName: Status
+  note.priority:
+    displayName: Priority
+  note.role:
+    displayName: Assignment
+views:
+  - type: table
+    name: Teams
+    filters:
+      and:
+        - 'kind == "Team"'
+    order:
+      - file.name
+      - note.role
+      - note.status
+      - note.topic
+      - note.position
+    sort:
+      - property: note.position
+        direction: ASC
+    columnSize:
+      file.name: 138
+      note.role: 164
+      note.topic: 405
+      note.status: 138
+  - type: table
+    name: Reviews
+    filters:
+      and:
+        - 'kind == "Review"'
+    order:
+      - file.name
+      - note.owner
+      - note.priority
+      - note.status
+      - note.next_step
+    sort:
+      - property: note.owner
+        direction: ASC
+    columnSize:
+      file.name: 335
+      note.next_step: 480
+  - type: table
+    name: Comparisons
+    filters:
+      and:
+        - 'kind == "Team"'
+        - 'rank > 0'
+    order:
+      - file.name
+      - note.topic
+      - note.shared_ratio
+      - note.unique_ratio
+      - note.rank
+      - note.new_rank
+    sort:
+      - property: note.new_rank
+        direction: ASC
+    columnSize:
+      note.topic: 330
+  - type: table
+    name: Studies
+    filters:
+      and:
+        - 'kind == "Study"'
+    order:
+      - file.name
+      - note.region
+      - note.study
+      - note.original
+    columnSize:
+      file.name: 425
+  - type: table
+    name: Reading list
+    filters:
+      and:
+        - 'kind == "Guide"'
+    order:
+      - file.name
+      - note.region
+      - note.slot
+    sort:
+      - property: note.slot
+        direction: ASC
+    columnSize:
+      file.name: 390
+  - type: table
+    name: Reports
+    filters:
+      and:
+        - 'kind == "Report"'
+    order:
+      - file.name
+      - note.region
+      - note.original
+    columnSize:
+      file.name: 432

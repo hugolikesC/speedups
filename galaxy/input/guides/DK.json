@@ -1,0 +1,12 @@
+{
+  "answer": "A ready queue let nine long jobs overlap because each could start as soon as its own inputs arrived and a worker was free.",
+  "example": "Imagine scanning family photos for a shared album. The first photo is still uploading when the scanner finishes the second print. A rule that waits for both jobs leaves the scanner idle. With a ready queue, the scanner can take the third print straight away. Only the complete album needs every upload.",
+  "evidence": "In the study, each of nine short steps unlocked a long job. Waiting for each group to finish forced the long jobs to run one at a time. Across five trials with nine workers and artificial delays, that rule took a median of 482.07 ms. Taking jobs in the order they became ready cut the median to 101.72 ms.",
+  "limit": "When each group needed every result from the previous group, there was little waiting to cut. With four workers, the median was 31.60 ms with group waits and 31.49 ms with the ready queue.",
+  "next": "With four workers, the same photos and the same connection, how do the two rules compare on median time from the first scan to the last upload?",
+  "sources": [
+    "labs/dependencies/SUMMARY.md",
+    "labs/dependencies/README.md",
+    "labs/dependencies/SCHEDULING.md"
+  ]
+}

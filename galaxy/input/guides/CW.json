@@ -1,0 +1,12 @@
+{
+  "answer": "Different rows can share an answer when the final calculation depends only on a value they have in common.",
+  "example": "A morning delivery and an afternoon pickup on 30 December 2019 have different booking numbers. A weekly dispatch report gives both a surprising label. Under ISO calendar rules, that Monday belongs to the first week of 2020. The program can read the date from each booking, calculate the week once and reuse the label whenever that date turns up again in the batch.",
+  "evidence": "Across 1,485 synthetic batches on CPython 3.13.18, every row was distinct within its batch and each value passed to the final step appeared 16 times. After imports, the native Speedups method took 0.345 seconds in total, compared with 1.529 seconds for ordinary Python maps that recalculated every answer. That 4.43× speedup shrank to 1.18× against a Python dictionary that also reused answers.",
+  "limit": "On the same Python version, when every value reaching the final step was unique, the native method lost to ordinary maps in 1,091 of 1,485 batches.",
+  "next": "For 4,096 shuffled bookings, which of the three methods has the lowest median runtime including startup at one, two, four and eight bookings per date?",
+  "sources": [
+    "benchmarks/accelerator/stages/SUMMARY.md",
+    "benchmarks/accelerator/stages/RESULTS.md",
+    "examples/stages/README.md"
+  ]
+}

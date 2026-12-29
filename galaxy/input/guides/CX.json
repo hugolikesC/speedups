@@ -1,0 +1,12 @@
+{
+  "answer": "A plain dictionary had the lowest median time of five methods when 131,072 catalogue rows shared just 128 labels.",
+  "example": "Imagine a grocer tidying the day’s sales records. Two sales of “OAT MILK” have different record numbers, so comparing whole rows would miss the repeat. The script first separates each label from its record number. It cleans up capitalisation and spacing once per distinct label and saves the result in a dictionary. It then looks up the cleaned labels in the original sales order.",
+  "evidence": "On one Mac running Python 3.15.3, the median time from launch to a complete result over five runs was 90.76 milliseconds for the dictionary, 97.61 for the single Speedups file and 156.48 for cleaning each row separately. The dictionary beat the file in four of the five paired runs.",
+  "limit": "When all 131,072 labels were distinct, building the dictionary saved no cleaning work. The median was 189.05 milliseconds with the dictionary and 165.85 for row-by-row cleaning.",
+  "next": "If we hold the catalogue at 131,072 rows and double the number of distinct labels from 128 at each step, when does row-by-row cleaning first win on median time?",
+  "sources": [
+    "benchmarks/accelerator/no-install/SUMMARY.md",
+    "benchmarks/accelerator/no-install/RESULTS.md",
+    "benchmarks/accelerator/no-install/PLAN.md"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "answer": "Across 16 revisions, a tool that restarted each time built Python outlines 5.06× as fast by reusing just the previous revision’s results.",
+  "example": "Imagine a code browser that saves each Python file’s list of top-level functions and classes under the label Git gives its contents. Overnight, a teammate moves the invoice code to a new folder. When you reopen the project, the browser recognizes the label. It can point you to the new location of the print function without rereading the file.",
+  "evidence": "In one repository, saving the first set of outlines raised the median wait from 811 to 823 milliseconds. On the second revision, only seven of 782 files needed new outlines. The wait fell from 816 to 132 milliseconds. Across six runs of all 16 revisions, the median total fell from 13.585 seconds for fresh scans to 2.687 seconds with reuse, including the first save. Every result matched a full scan byte for byte.",
+  "limit": "No Python file paths disappeared in this test. If the last copy of a file disappears for one revision, the browser loses its saved outline and must rebuild it when the file returns.",
+  "next": "If we vary how many files return after a gap of one revision, when does keeping two revisions of outlines save more time than the extra disk reads and writes cost?",
+  "sources": [
+    "reports/restarts.md",
+    "labs/history/restart/RESULTS.md",
+    "labs/history/restart/PLAN.md"
+  ]
+}

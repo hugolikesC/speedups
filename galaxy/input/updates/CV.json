@@ -1,0 +1,12 @@
+{
+  "now": "Two clocks tracked the same runs on Python 3.13.18 as it cleaned 65,536 catalogue entries with repeated labels. With Speedups installed and input ready, loading the bundled code and producing the answer took a median of 2.93 ms, against 32.79 ms for direct processing. Starting the clock before launch gave 49.65 and 75.32 ms respectively. The speedup fell from 11.21× to 1.52×.",
+  "why": "Even when labels repeat, a fresh copy of Python still has to start and read every row. In a separate study that counted local installation, the two accelerated methods lost all 80 paired comparisons to direct processing. In a third study using local files without installation, a dictionary that cleaned each distinct label once beat the native code in all ten paired launches on 131,072 rows with repeated labels.",
+  "pending": "Time Blocks and LeanNative from launch until every result is ready in the original order and cleanup is complete. Compare both with direct processing and the dictionary. Also compare Blocks with File and LeanNative with Native, measuring setup and cleanup together within each run.",
+  "check": "For each Python version, size and label pattern, report each comparison’s median saving across seven matched pairs, its wins, ties and losses, and its largest delay.",
+  "adverse": "The case for switching would weaken if LeanNative cut setup and cleanup time yet increased the median wait compared with Native on 131,072 rows with repeated labels.",
+  "sources": [
+    "benchmarks/accelerator/installed/RESULTS.md",
+    "benchmarks/accelerator/new-install/SUMMARY.md",
+    "benchmarks/accelerator/no-install/RESULTS.md"
+  ]
+}

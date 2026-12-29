@@ -1,0 +1,12 @@
+{
+  "answer": "K beat direct calculation in half the tests, yet one win on gray tiles saved more than twice the time all 16 losses cost.",
+  "example": "Imagine adding white lettering to a mosaic of gray tiles. A photo editor checks how clearly the letters stand out against each tile. Wherever the same shade appears, the contrast is identical. K times its first few calculations and keeps the answers. It can then calculate contrast for each tile or reuse an answer when a shade repeats.",
+  "evidence": "On CPython 3.15.3, K beat the faster of two direct loops on eight of 16 new batches in each of two runs. In the second run, K made just 32 contrast calculations for 2,048 tiles. The median time fell from 1.267 ms to 0.096 ms, saving 1.17 ms. Adding up the extra time K took on all 16 losses gives about 0.48 ms. Across all 32 tests, the medians totaled 18.297 ms for K and 30.006 ms for direct calculation.",
+  "limit": "K won none of the 32 tests against the fastest of seven fixed methods chosen for each test in hindsight. Bulk lookup took 0.086 ms on those same tiles.",
+  "next": "How does the gap in median time between K and bulk lookup change when we shuffle the same 2,048 tiles after sorting them by shade?",
+  "sources": [
+    "benchmarks/confirmation/SUMMARY.md",
+    "benchmarks/confirmation/RESULTS.md",
+    "benchmarks/confirmation/K/README.md"
+  ]
+}

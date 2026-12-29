@@ -1,0 +1,11 @@
+{
+  "answer": "In these trials, installing Speedups for one catalogue took longer than processing the entire file directly.",
+  "example": "Imagine a shop tidying a supplier’s catalogue before a sale. Every row has a different stock number, yet hundreds of rows say “Blue mug”. Strip away the numbers and the program can clean up the spacing and capitalisation of that name once and reuse the result. Even with the package on disk, the installer still has to copy and compile it.",
+  "evidence": "For 131,072 rows sharing 128 labels, the portable method in Speedups won all five paired trials on each of two Python versions when the package was already installed. Median times from launch to result ranged from 87 to 107 ms for the portable method and 154 to 159 ms for direct processing. Counting local installation reversed all ten outcomes. Even with the installer ready, the median wait for installation and the first result was 456–461 ms, against 146–149 ms for direct processing without the package.",
+  "limit": "With 131,072 distinct labels, direct processing had the faster median first run on both versions even with Speedups already installed.",
+  "next": "If the shop processes one new catalogue with repeated labels each day for 30 days, on which day, if any, do the total time savings cover one installation?",
+  "sources": [
+    "benchmarks/accelerator/new-install/RESULTS.md",
+    "benchmarks/accelerator/new-install/PLAN.md"
+  ]
+}

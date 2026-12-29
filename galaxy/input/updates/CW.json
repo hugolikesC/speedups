@@ -1,0 +1,12 @@
+{
+  "now": "On CPython 3.13.18, the native Speedups method took 4.20 seconds across 5,940 batches after imports. Direct Python took 7.64 seconds, a dictionary that reused answers took 4.87 seconds and the application authors’ specialized code took 2.05 seconds. In a separate two-stage study on the same Python version, portable Speedups beat the dictionary in just 44 of 2,970 batches.",
+  "why": "Two links can spell the same destination differently. Once a checker resolves both links to one page, a dictionary can save the headings from the first scan. Comparing Speedups with that dictionary shows whether the library saves time when the checker already avoids repeated scans.",
+  "pending": "The follow-up will time the first call with this project’s pages in memory, including the cost of importing Speedups. For each Python version, compare median times to process all 4,224 resolved links by scanning afresh for each link and by using portable Speedups. Compare all six methods within that task and separately on one link per page for 1,633 pages.",
+  "check": "Verify every ordered result across six rounds, report any failures and withhold the affected method’s median for that task and Python version.",
+  "adverse": "If the dictionary matches or beats both Speedups methods on median time for the full link set on both Python versions, the case for switching this checker to Speedups weakens.",
+  "sources": [
+    "benchmarks/accelerator/first-bundled/RESULTS.md",
+    "benchmarks/accelerator/stages/RESULTS.md",
+    "benchmarks/accelerator/first-bundled/SUMMARY.md"
+  ]
+}

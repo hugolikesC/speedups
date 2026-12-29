@@ -1,0 +1,7 @@
+{
+  "verdict": "AU, chosen before confirmation, took less time overall than Python’s cache and a two-pass dictionary on each Python version. The study kept AU as its main comparison even though the second choice, AC, later recorded slightly lower totals on both versions.",
+  "change": "The comparison method runs the first step for every item and caches only the second step’s answer. Identical inputs make it possible to reuse both steps. Across 2,592 jobs per build, total first-call time fell from 803.21 milliseconds with the cache to 667.21 with AU on Python 3.13.18 and from 759.13 to 684.19 milliseconds on 3.15.3. Dividing total cache time by total AU time gives 1.204 and 1.110 respectively.",
+  "limit": "The test covered 72 familiar applications on one Mac. When each input appeared eight times, the ratios rose to 1.493 and 1.477. When eight different inputs produced each key, the ratios fell to 0.980 and 0.967, favouring the cache.",
+  "next": "Test AU unchanged on new applications. Keep eight occurrences per key and vary the number of distinct inputs per key through one, two, four and eight.",
+  "criteria": "The reversal holds only if the ratio exceeds one for a single repeated input per key and falls below one for eight distinct inputs per key on each build."
+}

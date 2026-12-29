@@ -1,0 +1,12 @@
+{
+  "now": "The portable map study chose CF before timing 72 more applications. Across 2,592 calls on Python 3.13, CF took 1.559 seconds in total against 1.700 for the original method. The second choice, CA, finished in 1.451 seconds. CA also edged out CF on Python 3.15, taking 1.514 seconds against 1.518.",
+  "why": "The two-stage study kept its first pick, BJ, as the main comparison even though its fourth choice, X, recorded a lower total on Python 3.13. Switching to X after seeing the times would use the same measurements to choose a strategy and judge it. Keeping BJ shows how the original decision held up on other jobs.",
+  "pending": "The follow-up assumes both steps always succeed and each batch produces keys of one type. It will rank strategies by total development time across both Python versions. For each version separately, divide the total time for Python’s built-in cache, started empty on every call, by the first pick’s total over all 2,592 confirmation jobs. Include every loss and show the same comparison with a two-pass dictionary.",
+  "check": "Verify the first pick against the recorded development ranking and mark the main result unavailable if that strategy fails, without promoting another finalist.",
+  "adverse": "A ratio of one or less on either Python version would mean the first pick failed to beat the cache there, even if it won most individual jobs.",
+  "sources": [
+    "benchmarks/accelerator/portable-map/SUMMARY.md",
+    "benchmarks/accelerator/portable-map/RESULTS.md",
+    "benchmarks/accelerator/dual/RESULTS.md"
+  ]
+}

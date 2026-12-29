@@ -1,0 +1,7 @@
+{
+  "verdict": "LeanNative had a shorter median wait from launch to the complete answer than Native in all eight combinations of Python version, catalogue size and label pattern. The clock included package checks and cleanup.",
+  "change": "Native checks the package and extracts three files to disk. LeanNative checks the same package and each of the three files, compiles the Python code in memory and writes only the extension to disk. For 256 unique labels, median setup and cleanup time fell from 52.73 ms to 35.97 ms on Python 3.13.18 and from 50.78 ms to 35.31 ms on 3.15.3. The study added both times within each run before taking the median of seven runs.",
+  "limit": "The study used trusted local files on one Mac. On Python 3.13.18, with 256 rows sharing 16 labels, LeanNative spent 9.23 ms longer on setup and cleanup than Native in one of seven pairs.",
+  "next": "Compare LeanNative and Native on 256 rows sharing 16 labels on a second Mac with both Python versions. Time verification, disk writes and cleanup separately and include all three in the full launch measurement.",
+  "criteria": "Count the gain as reproduced if every answer matches in order and LeanNative lowers both the median combined setup and cleanup time and the median wait for the answer on each Python version."
+}

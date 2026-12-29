@@ -1,0 +1,12 @@
+{
+  "answer": "For a fixed task, machine and input, some correct program already uses the fewest possible steps, so no tool can always save one.",
+  "example": "Imagine importing an online shop’s catalogue. Hundreds of listings share a delivery notice full of symbols encoded for the web. AdaptiveMap samples the batch to decide whether saving decoded text will pay off. If it chooses to reuse results, it can decode the notice once and look up the answer for every identical copy.",
+  "evidence": "In one test, two batches of 1,024 computer-generated HTML strings had the same pattern of repeats. AdaptiveMap skipped 749 decoding calls in each. When the costly strings repeated, median time per batch fell from 9.19 ms for decoding each entry separately to 0.37 ms with AdaptiveMap. When the costly strings appeared only once, AdaptiveMap took 3.20 ms against 3.15 ms for direct decoding. All times included setup.",
+  "limit": "Even in the first batch, a simpler method that always saved decoded text for reuse was slightly faster at 0.35 ms.",
+  "next": "Keeping the repeat pattern fixed, how does median batch time for each of the three methods change as we move costly passages one by one from unique entries to recurring ones?",
+  "sources": [
+    "reports/universal.md",
+    "docs/adaptive.md",
+    "benchmarks/holdout2/REPORT.md"
+  ]
+}

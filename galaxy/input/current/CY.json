@@ -1,0 +1,7 @@
+{
+  "verdict": "On 15 deliberately difficult pages, DL won all 30 comparisons when first imports counted. It won 2 of 30 with the regular expression library loaded and 4 of 30 with both scanners prepared.",
+  "change": "Each comparison used the median of six paired ratios. The two builds were CPython 3.13.18 and 3.15.3. One page contained 4,684 links to four sections and just five headings. DL checked each inline hash before rejecting it. With both scanners prepared, median time per page rose from 151 to 919 microseconds on 3.13 and from 160 to 625 microseconds on 3.15. No frequency in ordinary documents can be inferred from this set.",
+  "limit": "DL won all 24 earlier rounds on 2,003 held-back pages, with setup charged once per batch. Both studies began with text already in memory. In a separate test of a full link index, the specialist Indexed method beat the portable map and a simple dictionary on both builds. Keep that strong method as the baseline.",
+  "next": "On an unrelated project, replace only the scanner in Indexed with DL. Test all links and one link per page under each setup condition. Report the link-heavy case separately.",
+  "criteria": "Check all ordered answers. Divide the original Indexed time by the time with DL in each round. Require a median ratio above one on each list and build before recommending DL for that setup condition."
+}

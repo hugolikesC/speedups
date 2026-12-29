@@ -1,0 +1,7 @@
+{
+  "verdict": "For this documentation checker, a simple dictionary returned the same headings in the same order with a lower median time than either Speedups method on both Python versions.",
+  "change": "The 4,224 links led to 1,633 pages. When different links point to the same page, portable Speedups can reuse its headings. Compared with scanning for every link, median time fell from 35.56 to 16.10 ms on CPython 3.13.18 and from 35.02 to 15.71 ms on 3.15.3. Dividing each direct median by the portable median gives 2.21× and 2.23×. The dictionary medians were 15.44 and 15.24 ms, respectively.",
+  "limit": "With one link per page, portable Speedups lost to direct scanning in all six rounds on 3.13.18 and five of six on 3.15.3. The study covered one project on one Mac. Timing included Speedups imports with documents already in memory.",
+  "next": "Repeat six rounds on an independent documentation collection with repeated links. Measure the first call separately from the full run including startup, document loading and link discovery.",
+  "criteria": "Count a practical win for portable Speedups if every ordered result matches and its median full run takes less time than the dictionary on both Python versions."
+}

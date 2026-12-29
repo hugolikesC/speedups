@@ -1,0 +1,7 @@
+{
+  "verdict": "On 131,072 catalogue rows sharing 128 labels, Blocks beat Direct in all seven matched first launches on each Python build. Keys beat Blocks in five of seven on Python 3.13.18 and six of seven on 3.15.3.",
+  "change": "Direct cleans every row. Keys cleans each distinct label once and restores the original order. Blocks, a standalone Python file, had lower median setup and calculation times than its predecessor File on both builds. The full timing included Python startup, reading the catalogue and producing the complete ordered answer. Switching from File to Blocks reduced that median from 101.68 ms to 93.29 ms on 3.13.18 and from 94.66 ms to 93.65 ms on 3.15.3.",
+  "limit": "On 3.15.3, Blocks still lost four of seven matched launches to File. Taking the difference within each pair gave a median delay of 1.71 ms for Blocks. Both builds ran on one Mac with local files and no installation.",
+  "next": "On a second machine, test all four methods on fresh catalogues of 131,072 rows, varying the number of distinct labels.",
+  "criteria": "At each label count, call Blocks consistently faster than File only if it has a lower median time to the complete answer and wins most matched launches on each build."
+}

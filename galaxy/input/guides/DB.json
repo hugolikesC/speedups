@@ -1,0 +1,12 @@
+{
+  "answer": "A compiled integer pipeline pays when requests repeat often enough to justify checking and reusing earlier answers.",
+  "example": "Imagine a bakery that charges a fixed price per box. For orders of up to four pastries, each box holds two. For larger orders, each box holds five. Orders of three and eight both need two boxes, so the pipeline can calculate the packaging charge once. If the supplier changes how many pastries fit in a large box, the pipeline can still reuse the answer for three pastries. It checks only the box size that order used.",
+  "evidence": "On one machine running Python 3.13, the median times for 198 ordinary jobs across 99 applications added up to 559 ms for direct calculation, 558 ms for the compiled pipeline with reuse disabled and 246 ms with automatic reuse. Across a second set of 198 jobs, the pipeline reused fewer answers and lost its advantage. It took 605 ms with automatic reuse against 535 ms for direct calculation.",
+  "limit": "Those totals exclude setup. Across the two Python versions tested, compilation alone took about 229 to 603 ms per process.",
+  "next": "For a fixed mix of bakery orders, how many batches would it take for savings over direct calculation to cover the cost of compiling and loading the pipeline once?",
+  "sources": [
+    "benchmarks/accelerator/integers/SUMMARY.md",
+    "benchmarks/accelerator/integers/RESULTS.md",
+    "docs/integers.md"
+  ]
+}

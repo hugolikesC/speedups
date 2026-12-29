@@ -1,0 +1,12 @@
+{
+  "now": "On one Apple Silicon Mac running Python 3.13.18, an installed accelerator cleaned 65,536 catalogue labels drawn from 128 distinct values. Across eight paired runs, the median time from launch to the complete answer was 1.52 times as long for direct processing as for the accelerator. Starting the clock after input preparation gave a ratio of 11.21 in those same runs.",
+  "why": "To reproduce a result, match the starting point. The first-frame study began timing at the function call. The import study began when Python started loading the library. Someone running a command once also waits for Python to start and the file to load.",
+  "pending": "With the files available locally and no installation, time Blocks and LeanNative from launch until the full answer is ready in input order and cleanup is complete. Compare each with its predecessor, direct processing and cleaning each distinct label once. Test 256 and 131,072 rows with and without repeated labels.",
+  "check": "For each comparison, Python version, size and repeat pattern, use all seven verified pairs to report the ratio of median times, wins, ties, losses, the median saving across pairs and the largest delay.",
+  "adverse": "A longer median wait with LeanNative than with Native on 256 unique labels across both Python versions would weaken the case for switching on small jobs.",
+  "sources": [
+    "benchmarks/accelerator/first/SUMMARY.md",
+    "benchmarks/accelerator/imports/SUMMARY.md",
+    "benchmarks/accelerator/installed/SUMMARY.md"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "now": "Across five applications on Python 3.13 and 3.15, the existing code won every comparison that included setup and the first four jobs. In a separate pricing study, loading and running a previously chosen method took roughly half as long as the original calculation when product codes repeated. When codes kept changing, it took over three times as long.",
+  "why": "Across 99 applications on Python 3.13, choosing a method for each application saved 6.8% of total time after training. On jobs where all inputs changed, the chosen approach took 1.1% longer in total than the original code. Keep the original code in each test and include fresh inputs that leave little work to reuse.",
+  "pending": "Measure each method’s first complete call to collect headings, including any library import, with documents already in memory. Compare Direct, which scans each page for every link to it, with Portable on all 4,224 resolved links. Repeat with one link per page for the same 1,633 pages. Include Bundled, Dictionary, Cache and Indexed in both tests.",
+  "check": "For each list and Python version, show median times, ranges and paired wins, ties and losses over six rounds, flagging failures and withholding the affected summaries.",
+  "adverse": "If Dictionary beats Portable on median time for the full list and Direct beats it on distinct pages, the case for adopting Portable across both tasks weakens.",
+  "sources": [
+    "benchmarks/accelerator/baseline/SUMMARY.md",
+    "benchmarks/accelerator/profiles/SUMMARY.md",
+    "benchmarks/accelerator/selection/SUMMARY.md"
+  ]
+}

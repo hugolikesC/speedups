@@ -1,0 +1,11 @@
+{
+  "answer": "A local index earns back its setup cost when enough searches revisit the same stretch of time.",
+  "example": "You’re checking a charging station’s dashboard to see how many sessions were active at once during the morning rush. Each drag of the chart’s edge changes the time window. Before it has an index, the dashboard scans sorted lists of start and end times to find the peak. At any instant, the active count equals the number of starts so far minus the number of ends so far. For each part of the log, the planner adds up how much work an index could save on those scans. When the total covers the estimated setup cost, it builds the index.",
+  "evidence": "The study tested two sets of 480 distinct time windows on a fixed log of 6,805 simulated charging sessions. For one morning, indexing on first use took 1.720 ms. The planner waited until request 63 and took 2.169 ms. When searches cycled through 28 days, indexing on first use took 8.278 ms and waiting took 3.907 ms. Each figure is the median CPU time for all 480 searches including setup, measured over five rounds.",
+  "limit": "Scanning the sorted lists took just 3.585 ms on the 28-day test, beating both indexing strategies.",
+  "next": "How would each strategy’s total CPU time change if we grouped the same 480 windows by day instead of cycling through the 28 days?",
+  "sources": [
+    "benchmarks/interval-transfer/SUMMARY.md",
+    "benchmarks/interval-transfer/README.md"
+  ]
+}

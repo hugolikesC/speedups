@@ -1,0 +1,12 @@
+{
+  "answer": "BJ beat the library’s Map method overall on both Python versions, yet counting wins alone can lead you to the slower choice.",
+  "example": "Imagine printing 384 shipping labels for different addresses, two per postal code. First extract each postal code, then calculate its delivery zone. If the code alone determines the zone, the second label can reuse the first label’s result. Checking for a match takes time, too.",
+  "evidence": "The study used 27 synthetic applications to choose BJ from 99 methods. The researchers fixed that choice before measuring the other 72 applications, which came from the same families. They measured one complete call per method per batch, including all lookups and the work of putting results in order. Across 2,592 batches per version, BJ took about 20.3% less total time than Map on Python 3.13 and 17.7% less on Python 3.15.",
+  "limit": "On Python 3.15, BJ won 158 of 216 batches matching the size and repetition pattern of the label example. Its losses outweighed those wins. BJ took 49.56 milliseconds in total and Map took 48.11.",
+  "next": "If we replay a week of real shipping addresses in batches of 384, how many milliseconds does each method take in total?",
+  "sources": [
+    "benchmarks/accelerator/dual/RESULTS.md",
+    "benchmarks/accelerator/dual/PLAN.md",
+    "benchmarks/accelerator/dual/README.md"
+  ]
+}

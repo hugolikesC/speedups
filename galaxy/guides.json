@@ -1,0 +1,193 @@
+{
+  "teams": [
+    [
+      "CV",
+      "First run",
+      "First run",
+      "Why an installation can erase the win",
+      "benchmarks/accelerator/new-install/RESULTS.md"
+    ],
+    [
+      "CW",
+      "Sharing",
+      "Two stages",
+      "Why different rows can share an answer",
+      "benchmarks/accelerator/stages/SUMMARY.md"
+    ],
+    [
+      "CX",
+      "Controls",
+      "Direct controls",
+      "When the plain dictionary wins",
+      "benchmarks/accelerator/no-install/SUMMARY.md"
+    ],
+    [
+      "CY",
+      "Selection",
+      "Holdouts",
+      "How to read the independent confirmation",
+      "benchmarks/accelerator/dual/RESULTS.md"
+    ],
+    [
+      "CZ",
+      "Research log",
+      "Universal claims",
+      "What would a universal speedup require",
+      "reports/universal.md"
+    ],
+    [
+      "DA",
+      "Timing",
+      "Imports",
+      "What a launch actually costs",
+      "benchmarks/accelerator/installed/SUMMARY.md"
+    ],
+    [
+      "DB",
+      "Programs",
+      "Integer programs",
+      "When a compiled pipeline pays",
+      "benchmarks/accelerator/integers/SUMMARY.md"
+    ],
+    [
+      "DC",
+      "Streams",
+      "Shared computations",
+      "Avoiding duplicate work in a pipeline",
+      "benchmarks/accelerator/streams/SUMMARY.md"
+    ],
+    [
+      "DD",
+      "Training",
+      "Choosing methods",
+      "How to pay for choosing a route",
+      "benchmarks/accelerator/selection/SUMMARY.md"
+    ],
+    [
+      "DE",
+      "Profiles",
+      "Saved decisions",
+      "When an old choice still helps",
+      "benchmarks/accelerator/profiles/SUMMARY.md"
+    ],
+    [
+      "DF",
+      "Order",
+      "Input order",
+      "How a late repeat can fool sampling",
+      "benchmarks/accelerator/portable-map/SUMMARY.md"
+    ],
+    [
+      "DG",
+      "Bounds",
+      "Working sets",
+      "When one more cache slot matters",
+      "benchmarks/batched-cache/cycle/SUMMARY.md"
+    ],
+    [
+      "DH",
+      "Edits",
+      "Changing inputs",
+      "What must stay true after an edit",
+      "benchmarks/changes/validated/SUMMARY.md"
+    ],
+    [
+      "DI",
+      "History",
+      "Git history",
+      "What remains after simple reuse",
+      "labs/history/SUMMARY.md"
+    ],
+    [
+      "DJ",
+      "Validations",
+      "Repeat launches",
+      "Carrying work across restarts",
+      "reports/restarts.md"
+    ],
+    [
+      "DK",
+      "Schedules",
+      "Dependencies",
+      "Why a ready queue changed elapsed time",
+      "labs/dependencies/SUMMARY.md"
+    ],
+    [
+      "DL",
+      "Indexing",
+      "Time windows",
+      "When to pay for an index",
+      "benchmarks/interval-transfer/SUMMARY.md"
+    ],
+    [
+      "DM",
+      "Workloads",
+      "Mixed tasks",
+      "How to read a selector that wins half the time",
+      "benchmarks/confirmation/SUMMARY.md"
+    ],
+    [
+      "DN",
+      "Pareto",
+      "Specialists",
+      "What specialists know about a workload",
+      "benchmarks/accelerator/transfer/README.md"
+    ],
+    [
+      "DO",
+      "Robustness",
+      "Costly keys",
+      "Where a cheap lookup stops being cheap",
+      "benchmarks/map-stress/SUMMARY.md"
+    ]
+  ],
+  "curators": [
+    [
+      "First launches",
+      "Bringing startup into the first-run measurement",
+      "installed new-install no-install",
+      "lean-study/public/PLAN.md"
+    ],
+    [
+      "Real workloads",
+      "Checking whether useful work survives stronger controls",
+      "stages first-bundled",
+      "real-docs/PLAN.md"
+    ],
+    [
+      "Portable algorithms",
+      "Choosing one strategy before opening the confirmation results",
+      "dual portable-map",
+      "total-study/public/PLAN.md"
+    ],
+    [
+      "Comparisons",
+      "Keeping strong alternatives and novel inputs in each test",
+      "selection baseline profiles",
+      "real-docs/PLAN.md"
+    ],
+    [
+      "Distribution",
+      "Making the first result easy to reproduce",
+      "first imports installed",
+      "lean-study/public/PLAN.md"
+    ]
+  ],
+  "speed": [
+    "Use a fast precheck for uncommon markers before parsing a page",
+    "Make individual candidate lines cheap using string find",
+    "Move as much of the grammar as possible into a linear regex",
+    "Handle pages with no code fences cheaply",
+    "Try a fast path for ordinary unfenced headings and a clean fallback",
+    "Optimize the common ASCII title, preserve every other character",
+    "Try compiled capture groups with few allocations",
+    "Use builtin string scanning for rare newline marker pairs",
+    "Try processing several candidate lines per loop",
+    "Try a different way to skip text inside long code examples",
+    "Optimize empty results and pages with a single heading",
+    "Try fast membership or partition tests with direct slicing",
+    "Minimize the cost of producing a complete tuple",
+    "Use conditional searches on text shape, with linear bounds",
+    "Choose a fresh approach of your own"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "answer": "Specialists know which parts of a calculation stay the same even when two orders look different.",
+  "example": "Imagine a cabinet shop quoting prices for narrow and wide doors. If fitting a particular hinge costs the same at every width, the shop can calculate that charge once and reuse it across widths. The cabinet benchmark applies this principle by separating costs before building a table of answers.",
+  "evidence": "Of 99 teams studying synthetic applications, 34 named lookup tables as their main shortcut. Only 3 of those 34 thought a general library might copy the technique with the information it already received. Across all 198 ordinary request sequences on Python 3.13, median times including setup added up to 74.233 milliseconds for the specialist programs and 500.742 milliseconds for the automatic accelerator.",
+  "limit": "The comparison measured whole programs, so it cannot isolate the savings from tables. If customers request only a few designs, most of a full table may go unused.",
+  "next": "For a fixed number of quotes, what fraction of the catalogue must customers request before building the full table takes less total time than saving each price on first use?",
+  "sources": [
+    "benchmarks/accelerator/transfer/README.md",
+    "benchmarks/accelerator/RESULTS.md",
+    "benchmarks/accelerator/README.md"
+  ]
+}

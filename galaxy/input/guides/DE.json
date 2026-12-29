@@ -1,0 +1,12 @@
+{
+  "answer": "A saved pricing choice roughly halved the time when product codes repeated often and more than tripled it when they rarely did.",
+  "example": "Imagine a grocer selling milk, bread and eggs basket after basket. Delivery fees change, so yesterday’s prices may be wrong today. The checkout software tries two pricing methods on sample orders and saves the name of the faster one. For the next batch, it skips the trials and calculates fresh prices at current rates.",
+  "evidence": "In a synthetic test, the training orders drew from just 24 product codes. On one new batch of 2,048 requests with the same pattern, loading the saved choice and calculating prices took 188 microseconds versus 388 for the original method. On an equally large batch with a fresh pool of 65,536 codes each round, the saved choice took 1,216 microseconds versus 383 for the original.",
+  "limit": "On both software versions tested, the time lost on two batches with little repetition outweighed the savings on two with frequent repeats, even before counting the initial trials.",
+  "next": "Including the cost of testing and saving the choice, how many of 100 equal batches can draw from fresh product lists before the original method wins overall?",
+  "sources": [
+    "benchmarks/accelerator/profiles/SUMMARY.md",
+    "benchmarks/accelerator/profiles/RESULTS.md",
+    "benchmarks/accelerator/profiles/PLAN.md"
+  ]
+}

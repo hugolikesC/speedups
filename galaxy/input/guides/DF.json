@@ -1,0 +1,12 @@
+{
+  "answer": "Checking only the start of a list can hide repeats further down, where one calculation could serve many rows.",
+  "example": "Imagine printing parcel labels. Every postcode in the first half of the list is different. Then come stacks of parcels for the same few office towers. The original method checks the start of the list and can miss those repeats. A method called CF samples neighbouring pairs in later sections too. Once it spots the pattern, it can reuse the delivery zone it calculated for a postcode. Each parcel still gets its own label.",
+  "evidence": "The study tested both methods across 72 applications. In the Python 3.15 tests, 648 batches had repeats confined to the second half. CF finished sooner in 452 of them and took 381 milliseconds in total, compared with 600 milliseconds for the original method.",
+  "limit": "Among the 216 batches of 16 items with that pattern, CF won 161 times yet took 2.76 milliseconds in total, against 2.38 milliseconds for the original.",
+  "next": "In a list of 4,096 parcels, how many rows at the end must share one postcode before CF saves time overall?",
+  "sources": [
+    "benchmarks/accelerator/portable-map/SUMMARY.md",
+    "benchmarks/accelerator/portable-map/PLAN.md",
+    "benchmarks/accelerator/portable-map/RESULTS.md"
+  ]
+}

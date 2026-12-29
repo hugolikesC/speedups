@@ -1,0 +1,11 @@
+{
+  "answer": "Sorting a list to look up a saved answer can take longer than adding up the numbers again.",
+  "example": "One shopper scans bread, milk and apples. The next scans apples, bread and milk. Imagine a checkout app that sorts the prices on each bill so either order leads to the same saved subtotal. If every sorted list is different, the app sorts every bill and still has to add up each one.",
+  "evidence": "The study used the same sorting trick to look up the integer square root of each row’s sum. All 896 sorted rows were distinct. On CPython 3.13.18, the median time for the whole batch was 9.632 ms with strategy E, which saves earlier answers. That was about 18 times the median of 0.535 ms for the faster of two direct methods. In a separate test with just 16 field values across 4,096 records, E took a median of 0.684 ms versus 6.286 ms for the faster direct method.",
+  "limit": "The researchers deliberately chose difficult cases, so the study cannot tell us how often a slowdown like this occurs in everyday use.",
+  "next": "How do median batch times for E and both direct methods change as we replace one quarter of the 896 rows at a time with shuffled copies of earlier rows?",
+  "sources": [
+    "benchmarks/map-stress/SUMMARY.md",
+    "benchmarks/map-stress/README.md"
+  ]
+}
