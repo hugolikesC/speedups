@@ -48,6 +48,7 @@ STUDIES = {
                          "confirm313.json", "confirm315.json"), "check"),
     "headings": ("driver", (), "scanner"),
     "heading-cases": ("driver", (), "stress"),
+    "native-headings": ("driver", (), "stress"),
     "dual": ("driver", ("probes313.json", "probes315.json", "dev313.json", "dev315.json",
                         "confirm313.json", "confirm315.json"), "check"),
     "portable-map": ("driver", ("probes313.json", "probes315.json",

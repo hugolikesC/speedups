@@ -43,7 +43,7 @@ def documents():
     spec.loader.exec_module(guarded)
     pattern = guarded.compile_guarded("](", "!", r"([^#()\s]*)(?:#[^)]*)?\)")
     links = 0
-    for folder in ("reports", "docs", "labs", "benchmarks", "examples", "tools", "speedups", ""):
+    for folder in ("reports", "docs", "labs", "benchmarks", "examples", "tools", "galaxy", "speedups", ""):
         source = ROOT / folder
         pages = source.rglob("*.md") if folder else source.glob("*.md")
         for page in pages:
