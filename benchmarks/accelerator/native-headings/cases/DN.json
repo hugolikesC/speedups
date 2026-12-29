@@ -1,0 +1,78 @@
+{
+  "topic": "Resuming at the next line after an invalid marker",
+  "examples": [
+    {
+      "text": "#x\n##y\n#######\n######\tok\n#z\n##",
+      "want": [
+        [
+          6,
+          "ok"
+        ],
+        [
+          2,
+          ""
+        ]
+      ]
+    },
+    {
+      "text": "    #\n \t# x\n   #x\n   # a\n    ## b\n # c",
+      "want": [
+        [
+          1,
+          "a"
+        ],
+        [
+          1,
+          "c"
+        ]
+      ]
+    },
+    {
+      "text": "``\n~~\n`~~\n~``\n#```\n# a\n##~~~\n## b\n",
+      "want": [
+        [
+          1,
+          "a"
+        ],
+        [
+          2,
+          "b"
+        ]
+      ]
+    },
+    {
+      "text": "#x # a\n####### b\nx# c\n##\r\n\t#\n``~\n~~`",
+      "want": []
+    },
+    {
+      "text": "```\n``\n# a\n```x\n# b\n```\n#c\n# d\n",
+      "want": [
+        [
+          1,
+          "d"
+        ]
+      ]
+    },
+    {
+      "text": "###\n##!\n#\n#a\n#\t#\n##?\n###",
+      "want": [
+        [
+          3,
+          ""
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          ""
+        ],
+        [
+          3,
+          ""
+        ]
+      ]
+    }
+  ]
+}

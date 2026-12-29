@@ -1,0 +1,91 @@
+{
+  "topic": "Heading and fence indentation with spaces, tabs and no-break spaces",
+  "examples": [
+    {
+      "text": " # one\n  ## two\n   ### three\n    #### four\n     ##### five\n###### flush",
+      "want": [
+        [
+          1,
+          "one"
+        ],
+        [
+          2,
+          "two"
+        ],
+        [
+          3,
+          "three"
+        ],
+        [
+          6,
+          "flush"
+        ]
+      ]
+    },
+    {
+      "text": "\t# tab\n \t# mixed\n  \t# late\n   \t# later\n\t   ## after tab\n   ##\tkept",
+      "want": [
+        [
+          2,
+          "kept"
+        ]
+      ]
+    },
+    {
+      "text": "\u00a0# first\n\u00a0   ## before\n \u00a0 # between\n   \u00a0# after\n  # \u00a0kept",
+      "want": [
+        [
+          1,
+          "\u00a0kept"
+        ]
+      ]
+    },
+    {
+      "text": "     # five\n    ## four\n \t   # mixed\n\u00a0  # padded",
+      "want": []
+    },
+    {
+      "text": "   ######\n    #####\n     ####\n  ###\n ##",
+      "want": [
+        [
+          6,
+          ""
+        ],
+        [
+          3,
+          ""
+        ],
+        [
+          2,
+          ""
+        ]
+      ]
+    },
+    {
+      "text": "    ```\n # visible\n   ```\n    ```\n # hidden\n     ```\n # hidden\n  ```\n   ### back",
+      "want": [
+        [
+          1,
+          "visible"
+        ],
+        [
+          3,
+          "back"
+        ]
+      ]
+    },
+    {
+      "text": "\t~~~\n\u00a0~~~\n  ## open\n ~~~\n \t~~~\n# hidden\n\u00a0~~~\n# hidden\n   ~~~\n # clear",
+      "want": [
+        [
+          2,
+          "open"
+        ],
+        [
+          1,
+          "clear"
+        ]
+      ]
+    }
+  ]
+}

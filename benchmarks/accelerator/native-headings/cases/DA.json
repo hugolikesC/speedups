@@ -1,0 +1,91 @@
+{
+  "topic": "Lone carriage returns, CRLF, vertical tabs and form feeds",
+  "examples": [
+    {
+      "text": "plain\r# hidden\u000b## hidden\f### hidden",
+      "want": []
+    },
+    {
+      "text": "# north\r## south\n### east\r",
+      "want": [
+        [
+          1,
+          "north\r## south"
+        ],
+        [
+          3,
+          "east\r"
+        ]
+      ]
+    },
+    {
+      "text": "#\r\n## \r\n###\tRain ###\r\n####\n######",
+      "want": [
+        [
+          2,
+          "\r"
+        ],
+        [
+          3,
+          "Rain ###\r"
+        ],
+        [
+          4,
+          ""
+        ],
+        [
+          6,
+          ""
+        ]
+      ]
+    },
+    {
+      "text": "#\u000bno\n##\fno\n\r# no\n\u000b# no\n\f## no\n  ###\tok",
+      "want": [
+        [
+          3,
+          "ok"
+        ]
+      ]
+    },
+    {
+      "text": "# \u000bwind\f \t\n## air\u000b###\n### cloud\f##\n#### sky\r #",
+      "want": [
+        [
+          1,
+          "\u000bwind\f"
+        ],
+        [
+          2,
+          "air\u000b###"
+        ],
+        [
+          3,
+          "cloud\f##"
+        ],
+        [
+          4,
+          "sky\r"
+        ]
+      ]
+    },
+    {
+      "text": "~~~\r\n# hidden\r\n~~~\r\n## hidden\n~~~\t\n### visible\r\n",
+      "want": [
+        [
+          3,
+          "visible\r"
+        ]
+      ]
+    },
+    {
+      "text": "```\n```\u000b\n# hidden\n```\f\n## hidden\n```\r```\n### hidden\n``` \t\n# out",
+      "want": [
+        [
+          1,
+          "out"
+        ]
+      ]
+    }
+  ]
+}

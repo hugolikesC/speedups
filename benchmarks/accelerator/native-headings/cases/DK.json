@@ -1,0 +1,70 @@
+{
+  "topic": "Inline hashes that resemble heading markers",
+  "examples": [
+    {
+      "text": "Lead # one  ## two   ### three\t#### four ##### five ###### six\nMore\t#\tseven   ##\teight  ###",
+      "want": []
+    },
+    {
+      "text": "##tight # one ## two\n####### over ### three\n    # deep  #### four\n\t## tab   # five\n   #####\tKept ##",
+      "want": [
+        [
+          5,
+          "Kept"
+        ]
+      ]
+    },
+    {
+      "text": "## Before # middle ### after ##\nword# tail ## more\n# End ###### inside#\n### Solo # ###",
+      "want": [
+        [
+          2,
+          "Before # middle ### after"
+        ],
+        [
+          1,
+          "End ###### inside#"
+        ],
+        [
+          3,
+          "Solo #"
+        ]
+      ]
+    },
+    {
+      "text": "Text\r# one\r  ## two\u2028### three\u2029   #### four\u0000# five\n  ## Real\n\u96ea   # six\t### seven",
+      "want": [
+        [
+          2,
+          "Real"
+        ]
+      ]
+    },
+    {
+      "text": "x # a  ## b   ### c\t#### d ##### e ###### f # a  ## b   ### c\t#### d ##### e ###### f # a  ## b   ### c\t#### d ##### e ###### f # a  ## b   ### c\t#### d ##### e ###### f # a  ## b   ### c\t#### d ##### e ###### f # a  ## b   ### c\t#### d ##### e ###### f # a  ## b   ### c\t#### d ##### e ###### f # a  ## b   ### c\t#### d ##### e ###### f\n### Last",
+      "want": [
+        [
+          3,
+          "Last"
+        ]
+      ]
+    },
+    {
+      "text": "x #\n  #\n  x ###\n  ##\t\nx   ######\n######",
+      "want": [
+        [
+          1,
+          ""
+        ],
+        [
+          2,
+          ""
+        ],
+        [
+          6,
+          ""
+        ]
+      ]
+    }
+  ]
+}

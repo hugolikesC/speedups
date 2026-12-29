@@ -1,0 +1,75 @@
+{
+  "topic": "Bare markers and headings without a final newline",
+  "examples": [
+    {
+      "text": "#",
+      "want": [
+        [
+          1,
+          ""
+        ]
+      ]
+    },
+    {
+      "text": "# Solo",
+      "want": [
+        [
+          1,
+          "Solo"
+        ]
+      ]
+    },
+    {
+      "text": "   #",
+      "want": [
+        [
+          1,
+          ""
+        ]
+      ]
+    },
+    {
+      "text": "#\n#",
+      "want": [
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          ""
+        ]
+      ]
+    },
+    {
+      "text": "## First\nplain\n#",
+      "want": [
+        [
+          2,
+          "First"
+        ],
+        [
+          1,
+          ""
+        ]
+      ]
+    },
+    {
+      "text": "#\nplain\n###### Last",
+      "want": [
+        [
+          1,
+          ""
+        ],
+        [
+          6,
+          "Last"
+        ]
+      ]
+    },
+    {
+      "text": "#x\nplain\n#x",
+      "want": []
+    }
+  ]
+}

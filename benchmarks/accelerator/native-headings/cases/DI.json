@@ -1,0 +1,58 @@
+{
+  "topic": "Unicode separators within a single line",
+  "examples": [
+    {
+      "text": "text\u0085# one\u2028## two\u2029### three",
+      "want": []
+    },
+    {
+      "text": "##\u2028 title",
+      "want": []
+    },
+    {
+      "text": "# before\u2028## after",
+      "want": [
+        [
+          1,
+          "before\u2028## after"
+        ]
+      ]
+    },
+    {
+      "text": "   ######\t\u2029second\u0085 \t###  ",
+      "want": [
+        [
+          6,
+          "\u2029second\u0085"
+        ]
+      ]
+    },
+    {
+      "text": "### end\u2029###",
+      "want": [
+        [
+          3,
+          "end\u2029###"
+        ]
+      ]
+    },
+    {
+      "text": "#### last ###\u2028 \t",
+      "want": [
+        [
+          4,
+          "last ###\u2028"
+        ]
+      ]
+    },
+    {
+      "text": "## \u0085",
+      "want": [
+        [
+          2,
+          "\u0085"
+        ]
+      ]
+    }
+  ]
+}

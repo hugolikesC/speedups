@@ -1,0 +1,11 @@
+{
+  "topic": "Malformed heading markers and trailing hashes",
+  "examples": [
+    {"text": "#nospace\n######! ##\n####### over\n########\t#\n  ##\u00a0text\n#\r\n\t# tab\n    # deep", "want": []},
+    {"text": "###\n#######\n ######\t\t#\n  # ###\t\n   ##", "want": [[3, ""], [6, ""], [1, ""], [2, ""]]},
+    {"text": "# word###\t \n## word###\t## \n### word # #\n#### ###x##\n##### x #\t# \t", "want": [[1, "word###"], [2, "word###"], [3, "word #"], [4, "###x##"], [5, "x #"]]},
+    {"text": "##no # fake\n  ###\tleft ## right ###\t \n# ####### inside\n###### #stop\n##\t#\t###", "want": [[3, "left ## right"], [1, "####### inside"], [6, "#stop"], [2, "#"]]},
+    {"text": "#\r\n# \r\n## tail #\r\n### tail\u00a0##\n#### tail\u00a0\t##\n#####\u000bskip\n###### end\r", "want": [[1, "\r"], [2, "tail #\r"], [3, "tail\u00a0##"], [4, "tail\u00a0"], [6, "end\r"]]},
+    {"text": "\\# escaped\n# \\#\n## x\\ ###\n### a\u0000b\t###\n#\u0000 x\n#\t\u0000#", "want": [[1, "\\#"], [2, "x\\"], [3, "a\u0000b"], [1, "\u0000#"]]}
+  ]
+}

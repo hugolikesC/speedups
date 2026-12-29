@@ -1,0 +1,62 @@
+{
+  "topic": "Backtick and tilde fences that appear to nest",
+  "examples": [
+    {
+      "text": "```\n~~~\n# Hidden\n```\n## Visible",
+      "want": [
+        [
+          2,
+          "Visible"
+        ]
+      ]
+    },
+    {
+      "text": "~~~~\n```text\n# Hidden\n```\n## Hidden\n~~~\n### Hidden\n   ~~~~~\t\n#### Visible",
+      "want": [
+        [
+          4,
+          "Visible"
+        ]
+      ]
+    },
+    {
+      "text": "````\n~~~~~\n# Hidden\n~~~~~\n## Hidden\n```\n### Hidden",
+      "want": []
+    },
+    {
+      "text": "# Before\n~~~\n```\n~~~\n### Between\n```\n~~~\n```\n# After",
+      "want": [
+        [
+          1,
+          "Before"
+        ],
+        [
+          3,
+          "Between"
+        ],
+        [
+          1,
+          "After"
+        ]
+      ]
+    },
+    {
+      "text": "  ```~~~\n~~~\n# Hidden\n```~~~\n## Hidden\n   ````\t\n##### Visible",
+      "want": [
+        [
+          5,
+          "Visible"
+        ]
+      ]
+    },
+    {
+      "text": "~~~\n````\n~~~\n````\n## Hidden\n~~~\n### Hidden\n````\n###### Outside",
+      "want": [
+        [
+          6,
+          "Outside"
+        ]
+      ]
+    }
+  ]
+}

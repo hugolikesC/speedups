@@ -1,0 +1,82 @@
+{
+  "topic": "Quoted headings, invisible indentation and trailing backslashes",
+  "examples": [
+    {
+      "text": "\"# quoted\"\n'## literal'\n`### inline`\n> # nested\n   ## \"quoted\" ###",
+      "want": [
+        [
+          2,
+          "\"quoted\""
+        ]
+      ]
+    },
+    {
+      "text": "\"\"\"\n# first\\\n## second\n\"\"\"",
+      "want": [
+        [
+          1,
+          "first\\"
+        ],
+        [
+          2,
+          "second"
+        ]
+      ]
+    },
+    {
+      "text": "```text\n\"# literal\"\n## hidden\\\n```\\\n# still hidden\n   ````\t\n### visible\\",
+      "want": [
+        [
+          3,
+          "visible\\"
+        ]
+      ]
+    },
+    {
+      "text": "\t# tab\n \t## mixed\n\u00a0# hard space\n\u200b# zero width\n\ufeff# mark\n    # four",
+      "want": []
+    },
+    {
+      "text": "\t~~~\n   ####\t\\\t###  \n\u200b```\n#\u00a0gap\n## \u200btitle\u00a0",
+      "want": [
+        [
+          4,
+          "\\"
+        ],
+        [
+          2,
+          "\u200btitle\u00a0"
+        ]
+      ]
+    },
+    {
+      "text": "\\# escaped\n# one\\\n## two\\###\n### three\\ ###\n#### four\\\\\n##### five\\\r\n###### \\",
+      "want": [
+        [
+          1,
+          "one\\"
+        ],
+        [
+          2,
+          "two\\###"
+        ],
+        [
+          3,
+          "three\\"
+        ],
+        [
+          4,
+          "four\\\\"
+        ],
+        [
+          5,
+          "five\\\r"
+        ],
+        [
+          6,
+          "\\"
+        ]
+      ]
+    }
+  ]
+}

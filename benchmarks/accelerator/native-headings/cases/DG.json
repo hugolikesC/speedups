@@ -1,0 +1,79 @@
+{
+  "topic": "NUL in titles, fence lines and ordinary text",
+  "examples": [
+    {
+      "text": "\u0000# inline\nplain\u0000text\n# after",
+      "want": [
+        [
+          1,
+          "after"
+        ]
+      ]
+    },
+    {
+      "text": "## \t\u0000a\u0000b\u0000 \t###  \n### end\u0000",
+      "want": [
+        [
+          2,
+          "\u0000a\u0000b\u0000"
+        ],
+        [
+          3,
+          "end\u0000"
+        ]
+      ]
+    },
+    {
+      "text": "#\u0000 invalid\n   ##\u0000\n### \u0000###\n####\t\u0000",
+      "want": [
+        [
+          3,
+          "\u0000###"
+        ],
+        [
+          4,
+          "\u0000"
+        ]
+      ]
+    },
+    {
+      "text": "```\n   ```` \t\u0000 \n# hidden\n```\t\n## visible",
+      "want": [
+        [
+          2,
+          "visible"
+        ]
+      ]
+    },
+    {
+      "text": "~~~\u0000info\n# hidden\n~~~~\u0000\n## still hidden",
+      "want": []
+    },
+    {
+      "text": "   ##### 雪\u0000山 ####\n\u0000\n# 雨",
+      "want": [
+        [
+          5,
+          "雪\u0000山"
+        ],
+        [
+          1,
+          "雨"
+        ]
+      ]
+    },
+    {
+      "text": "###### 🌱\u0000🌿\t##\n# next",
+      "want": [
+        [
+          6,
+          "🌱\u0000🌿"
+        ],
+        [
+          1,
+          "next"
+        ]
+      ]
+    }
+  ]
+}

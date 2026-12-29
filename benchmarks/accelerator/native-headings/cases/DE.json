@@ -1,0 +1,79 @@
+{
+  "topic": "Closing hashes and trailing whitespace",
+  "examples": [
+    {
+      "text": "# Tide \t ###\t  \n## Tide### \t\n",
+      "want": [
+        [
+          1,
+          "Tide"
+        ],
+        [
+          2,
+          "Tide###"
+        ]
+      ]
+    },
+    {
+      "text": "###\t#########\t \n####  \t# \t",
+      "want": [
+        [
+          3,
+          ""
+        ],
+        [
+          4,
+          ""
+        ]
+      ]
+    },
+    {
+      "text": "##### North # \t##\t \n###### South##\t###  \t",
+      "want": [
+        [
+          5,
+          "North #"
+        ],
+        [
+          6,
+          "South##"
+        ]
+      ]
+    },
+    {
+      "text": "## East\u00a0## \t\n## West ###\u00a0\t ",
+      "want": [
+        [
+          2,
+          "East\u00a0##"
+        ],
+        [
+          2,
+          "West ###\u00a0"
+        ]
+      ]
+    },
+    {
+      "text": "# Cloud \t### \t\r\n# Cloud \t### \t\n",
+      "want": [
+        [
+          1,
+          "Cloud \t### \t\r"
+        ],
+        [
+          1,
+          "Cloud"
+        ]
+      ]
+    },
+    {
+      "text": "  ###\tLine\tone \t################## \t",
+      "want": [
+        [
+          3,
+          "Line\tone"
+        ]
+      ]
+    }
+  ]
+}
