@@ -6,6 +6,7 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## Installable package
 
+- [Detecting repetition after the first block](../benchmarks/accelerator/portable-map/SUMMARY.md)
 - [When the repeats arrive late](../benchmarks/accelerator/first-bundled/SUMMARY.md)
 - [How much faster is the first answer after installation?](../benchmarks/accelerator/installed/SUMMARY.md)
 - [How much is it worth to skip training?](../benchmarks/accelerator/on-demand/SUMMARY.md)

@@ -1,0 +1,893 @@
+{
+  "A": {
+    "source_sha256": "7e0d02b98d07b9f62656fe4aee1b066c358b22ec70fa193a2608dd102263f8e0",
+    "reviewer": "BK",
+    "status": "pass",
+    "capacity": "There is no raw cache, and the two distinct sample and last keys seed three type-specific tables whose shared used count stops insertion at 4096 before the tables are dropped.",
+    "order": "Both loops consume the same iterator, resolve each finish or exact-type hit before advancing, bypass opaque keys and convert only StopIteration to RuntimeError.",
+    "concern": "",
+    "idea": "Start with 0, b'x', 0, then integers 1 through 4094 to fill the index. Follow with text 'x' and a repeated byte key under -bb to check the full-table miss and return to inline processing."
+  },
+  "B": {
+    "source_sha256": "183693ee9cb44c5550da69bb3fd551c6623affd6441a243fb117e5d1682c4eff",
+    "reviewer": "BL",
+    "status": "pass",
+    "capacity": "inputs clears before a 4097th insertion, history grows only to 4096, and last either stands alone or duplicates a history key after each update.",
+    "order": "Each lookup admits one exact eligible type, both loops resolve the current answer before advancing, and the outer handler converts only StopIteration.",
+    "concern": "",
+    "idea": "Use 64 distinct inputs with recurring byte intermediates to keep history when inputs is dropped, then interleave matching text, a hostile bytes subclass and the original bytes under -bb."
+  },
+  "C": {
+    "source_sha256": "2cd2e7a8ef3e80f7e4899d7269f72f7c7c8fd2bb48cffc5acc87118175d12a30",
+    "reviewer": "BM",
+    "status": "pass",
+    "capacity": "There is no input cache, and positions holds one exact primitive type at a time, clears before a 4097th insertion or a type switch, and already includes last at each lookup.",
+    "order": "Each prepared key is resolved before advancing, direct finish calls convert StopIteration, length checks catch truncated maps, and other callback errors propagate.",
+    "concern": "",
+    "idea": "Feed 4097 distinct integers in adjacent pairs to keep lookup active through the reset, then alternate equal-spelling bytes and text under -bb."
+  },
+  "D": {
+    "source_sha256": "9cfc634877c56cd9bef2757e0dca92970ac44936d19c68959c06d380049aa95b",
+    "reviewer": "BN",
+    "status": "pass",
+    "capacity": "No raw keys are cached, and the intermediate anchor and last key belong to the single table of at most 4096 keys whenever it exists, leaving at most two keys when it is absent.",
+    "order": "Each prepare is followed by finish or a same-type exact primitive hit before advancing, and only StopIteration is translated to RuntimeError.",
+    "concern": "",
+    "idea": "With identity prepare, use 0, 1, 0 followed by 2 through 4097 and then 4096 to exercise a full table reset and a second promotion with unhashable answers."
+  },
+  "E": {
+    "source_sha256": "8bbc187b13289c971c4e12f068d1f6eb7d4051c650035272c0345766a5324f71",
+    "reviewer": "BO",
+    "status": "pass",
+    "capacity": "No raw keys are cached, and the shared room counter limits all three exact-type tables together to 4095 keys plus one possible extra key in previous.",
+    "order": "Each prepare resolves through an exact-type hit or finish before the next item, opaque values bypass lookup, and only StopIteration is caught and converted to RuntimeError.",
+    "concern": "",
+    "idea": "Alternate integer 0 with 4095 distinct new int, str and bytes keys to keep admission credit high, then revisit keys of each type after the reset with None and False outputs."
+  },
+  "F": {
+    "source_sha256": "149b0cf027c56ca026119aab79cdb5e66a9e8e1a571a5566eac70e22e14b5235",
+    "reviewer": "BP",
+    "status": "pass",
+    "capacity": "No raw keys are cached, and the two exact-type intermediate keys seed the sole table at lines 59-60, so the guard before insertion at lines 26-28 keeps the total at most 4096 even across type changes.",
+    "order": "Both loops consume one shared iterator and resolve each result before advancing, with only the table lookup catching KeyError and the outer handler converting callback StopIteration to RuntimeError.",
+    "concern": "",
+    "idea": "With identity preparation, start with 0, 1, 0 and follow with pairs (0, i) for i from 2 through 4096, then matching text and bytes under -bb to check the capacity exit and type switch."
+  },
+  "G": {
+    "source_sha256": "984e8eee1bdf887855342e169a2985276125803300c7cdaad07d88e5382df923",
+    "reviewer": "BQ",
+    "status": "pass",
+    "capacity": "One previous input supports adjacent reuse, and stored counts the first prepared key and all later insertions across typed tables up to 4096, with last already included.",
+    "order": "Each iteration resolves a hit or finishes the current item before advancing, guards comparisons by exact eligible type and converts only StopIteration to RuntimeError.",
+    "concern": "",
+    "idea": "Fill all 4096 slots across int, str and bytes, then follow an isolated miss in a different type with a hit, two consecutive misses and a revisit to an old key under -bb."
+  },
+  "H": {
+    "source_sha256": "68e0fc95733ca7b0e9997ccb725fde9467746577e9c827248f206dd64ee079ae",
+    "reviewer": "BR",
+    "status": "pass",
+    "capacity": "The raw tables share 4096 slots, and the prepared stage replaces its two tracked keys with two indexed keys plus 4094 shared slots, dropping the index before restarting.",
+    "order": "Each iteration copies a completed answer or finishes the current item before advancing, and only StopIteration is caught and converted to RuntimeError.",
+    "concern": "",
+    "idea": "Use distinct inputs yielding 1, '1', 1 to activate the index, fill it with mixed exact types, then force 64 misses and repeat the last key to check the reset under -bb."
+  },
+  "I": {
+    "source_sha256": "132f5ded00e7f3f7b9b20c14a5f385e5b24a9b48907ca4361b0de3daf86a2d12",
+    "reviewer": "BS",
+    "status": "pass",
+    "capacity": "No raw keys are cached, last duplicates a stored key once indexed, and used counts all type banks together, dropping the other banks and clearing the current table before a miss could exceed 4096 entries.",
+    "order": "Both loops resolve each finish or prior output before the next prepare, only exact same-type int, str and bytes keys can hit, and the outer handler converts only StopIteration.",
+    "concern": "",
+    "idea": "Start with a nonconsecutive hit to raise the limit, alternate integers, text and bytes with adjacent repeats to keep tracking active, then revisit each type after the 4097th distinct key under -bb."
+  },
+  "J": {
+    "source_sha256": "609a75113c1d107c17713f1d5d0553f3455156a88c04eab32c2959cc3dafe32e",
+    "reviewer": "BT",
+    "status": "pass",
+    "capacity": "Each _layer shares one 4096-entry budget across its exact int, str and bytes tables, bypasses other types and clears all tables before inserting beyond that budget.",
+    "order": "Each map resolves one position before advancing, and immediate length checks turn callback StopIteration into RuntimeError while other exceptions propagate.",
+    "concern": "",
+    "idea": "Repeat a key in each block prefix to keep caching active, fill the layer with 4096 mixed eligible keys, switch type on the next miss and revisit keys from all three tables under -bb."
+  },
+  "K": {
+    "source_sha256": "7c57791f82234c9fb3de7d47b96e425edb4569b70f05c57374a4a37ea9df4db7",
+    "reviewer": "BU",
+    "status": "pass",
+    "capacity": "_page isolates exact int, str and bytes keys, so the three pages peak at 385 raw keys and 3073 prepared keys, including the one insertion before a page clears.",
+    "order": "Each setdefault hit refers to a completed result, misses finish before the next input, and only StopIteration is caught and converted to RuntimeError.",
+    "concern": "",
+    "idea": "Interleave 1025 distinct prepared values per type from unique inputs, pairing each text key with its byte encoding under -bb, then revisit the first and last keys of each page."
+  },
+  "L": {
+    "source_sha256": "9eced9f4f3a75319a467c6c2d92db9dcaae9afdd4959e02f0e529b96f3872e6c",
+    "reviewer": "BV",
+    "status": "pass",
+    "capacity": "The eight-key sample ends before caching, then used counts all three exact-type tables together, clearing them before a 4097th distinct key and replacing them on the switch to prepared keys.",
+    "order": "Each position resolves before the stream advances, opaque keys bypass lookup, and explicit iteration catches StopIteration while both bulk paths check output length and propagate other errors.",
+    "concern": "",
+    "idea": "Start with eight identical integers, then switch to unique inputs with distinct prepared keys and raise KeyError in finish inside the first direct gap to check that no later input is prepared."
+  },
+  "M": {
+    "source_sha256": "0bca0a375f139f2abaa2ae225d953ccb530391c47a44ce4400966f7ab9e2cb22",
+    "reviewer": "BW",
+    "status": "pass",
+    "capacity": "The input sample expires before caching, and raw_free and mid_free each bound three type-specific dictionaries together to 4095 entries plus one last key per stage.",
+    "order": "Each item finishes before the next prepare, last-key comparisons require matching eligible types, and only StopIteration is caught and converted to RuntimeError.",
+    "concern": "",
+    "idea": "Fill the shared slots with 4095 alternating int, str and bytes keys, then interleave repeated late misses, old hits and a hostile subclass under -bb."
+  },
+  "N": {
+    "source_sha256": "15552ce79c6392d21a48da4c56b451ec1e8dd36aee96a8348d8c3625a40ccb09",
+    "reviewer": "BX",
+    "status": "pass",
+    "capacity": "_room separately reserves the block length across each stage's three exact-type dictionaries, clearing them if necessary, and each position adds at most one key per stage.",
+    "order": "Hits copy completed outputs, misses resolve finish before advancing, and nested maps preserve that order while length checks or explicit handling convert StopIteration to RuntimeError.",
+    "concern": "",
+    "idea": "With inputs 0 through 63 and identity prepare, let finish raise StopIteration at 8 and KeyError at 9. After eight misses the direct tail should raise RuntimeError without visiting 9."
+  },
+  "O": {
+    "source_sha256": "7d39700d0a5d396d4e9e817647c94f70ac16c28066cc424b4458d04796e14b8d",
+    "reviewer": "BY",
+    "status": "pass",
+    "capacity": "There is no raw cache, and one counter covers all three exact-type dictionaries, which clear together before a miss would add key 4097.",
+    "order": "Lazy maps resolve each item in order, only the dictionary lookup catches KeyError, and explicit handling or length checks turn callback StopIteration into RuntimeError.",
+    "concern": "",
+    "idea": "With 49 distinct prepared integers, raise StopIteration in each callback separately at positions 17 and 48, the first and last items of the initial direct span, and assert no later callback runs."
+  },
+  "P": {
+    "source_sha256": "f2254e9dbb73f553745db891989ab04c4577ea48f028f519b8b9ac6ac00bdcca",
+    "reviewer": "BZ",
+    "status": "pass",
+    "capacity": "Each stage shares one 4096-slot counter across its exact int, str and bytes dictionaries, charges only new positions and uses get after exhaustion, including when switching types.",
+    "order": "Nested maps detect early termination by length, and the loop appends a resolved result before advancing, bypasses opaque keys and converts only StopIteration to RuntimeError.",
+    "concern": "",
+    "idea": "Feed distinct inputs whose prepared values alternate across all three types through entry 4096, then switch types and revisit both early keys and new keys with matching text and bytes under -bb."
+  },
+  "Q": {
+    "source_sha256": "429f7d79433fa320c880755ec016ac3db3add2fc190100e4c6a4d1c6fd1285c1",
+    "reviewer": "CA",
+    "status": "pass",
+    "capacity": "Each block holds at most 4096 distinct input keys, and the intermediate tables together insert at most one key per evaluated position in that block.",
+    "order": "Insertion order preserves first occurrences, each prepared value is resolved before the next, and explicit catches or length checks convert StopIteration while other errors propagate.",
+    "concern": "",
+    "idea": "With 512 ascending integers starting at zero and identity preparation, let finish raise StopIteration at 127 and check that the gap raises RuntimeError before preparing 128."
+  },
+  "R": {
+    "source_sha256": "aafbff26aba88aa597cb873a9ad3bdfc0fb9c91d7966d71bc3d0e0dae0d30e4b",
+    "reviewer": "CB",
+    "status": "pass",
+    "capacity": "_reserve sums all three exact-type tables per stage and clears them in place if adding one key per tracked position could exceed 4096, while skipped stages add no entries.",
+    "order": "Hits reference completed positions, explicit calls and lazy maps resolve each finish before the next prepare, and the exception handler and map length check convert StopIteration while other errors propagate.",
+    "concern": "",
+    "idea": "With identity prepare, use 66 groups of 63 fresh mixed keys starting and ending with an int, then repeat each group's first key as its 64th item. Both indexes reach 4095 before the final group, exercising both bound int writers across the reset."
+  },
+  "S": {
+    "source_sha256": "97da3153e3ada2e6d175a1a838571168228c8df24bebccaba47237a7c4a7bf9b",
+    "reviewer": "CC",
+    "status": "pass",
+    "capacity": "No input keys are retained, and each indexed block clears all three exact-type tables if their combined size plus the block length would exceed 4096.",
+    "order": "Each position completes finish or reuses an earlier output before the next prepare, and both nested map paths check for truncation while the indexed loop converts StopIteration and propagates other errors.",
+    "concern": "",
+    "idea": "After 64 distinct prepared keys, test a finish KeyError at index 64 and a prepare StopIteration at index 127 in separate runs to cover both ends of the first bypass span."
+  },
+  "T": {
+    "source_sha256": "fab08134ed9e076b9617ee9ee8d169fd076dfaab589bdf84208a5a2404fec42c",
+    "reviewer": "CD",
+    "status": "pass",
+    "capacity": "There is no input cache, and used counts all intermediate insertions across exact-type tables plus opaque misses, so clearing the tables and active reference before used plus the next window exceeds 4096 bounds even the final window.",
+    "order": "The loop resolves each finish or earlier answer before advancing, nested maps preserve that order, and explicit catches or length checks convert StopIteration while other errors propagate.",
+    "concern": "",
+    "idea": "Feed 4098 distinct intermediate keys in adjacent duplicate pairs, cycling through integer, text and matching byte spellings, then repeat the first keys after the reset and verify type-specific results under -bb."
+  },
+  "U": {
+    "source_sha256": "d2a2ef29c0685e10830ceb3c53ec7cebb359faf1943b22b84d40b69a040c8e1f",
+    "reviewer": "CE",
+    "status": "pass",
+    "capacity": "There is no input index, and the single slots dictionary clears before inserting a 4097th key or changing its exact primitive type.",
+    "order": "Each prepared value resolves through finish or an earlier output before the next item, with explicit StopIteration conversion and length checks on every mapped segment.",
+    "concern": "",
+    "idea": "With 257 distinct integers and identity preparation up to position 15, raise StopIteration at position 16 in the direct gap and check that RuntimeError occurs before position 17 is visited."
+  },
+  "V": {
+    "source_sha256": "cefa666424095cfbbc2b6d32881fda3a244a9b23d1da29c89bf9842c0783caac",
+    "reviewer": "CF",
+    "status": "pass",
+    "capacity": "There is no raw cache, and stored limits the three exact-type dictionaries together to 4095 prepared keys, leaving room for last even when it is outside the tables.",
+    "order": "Each lazy prepare result is resolved before the next pull, opaque keys go straight to finish, and explicit handling plus length checks convert StopIteration while other errors propagate.",
+    "concern": "",
+    "idea": "With identity preparation, send integers 1 through 4095 twice each in adjacent pairs, then 4096 through 4161 once each, then 4161 again and a hostile int subclass to check the retained answer and type guard after a clear."
+  },
+  "W": {
+    "source_sha256": "d71c5728d8de1652b58140c394f84cec8713811dbe7007d74481bf239763a68c",
+    "reviewer": "CG",
+    "status": "pass",
+    "capacity": "Only prepared keys are stored, and one shared used counter clears all three exact-type dictionaries before inserting a 4097th distinct key.",
+    "order": "Each loop iteration appends a finished answer before the next prepare, nested maps check for early exhaustion, and callback KeyError propagates.",
+    "concern": "",
+    "idea": "Feed adjacent pairs of 4096 distinct prepared keys alternating among int, str and bytes, then add one new key and revisit one key of each type under -bb."
+  },
+  "X": {
+    "source_sha256": "66d9716ef4e6fcd4efb32a91b3ff7372ddb7dc54e55c3fe4b183d3e180cfa6ea",
+    "reviewer": "CH",
+    "status": "pass",
+    "capacity": "There is no source index, the exact-type dictionaries together gain at most one key per prefix position up to 4096, and after del groups only the active dictionary remains and clears before a 4097th insertion.",
+    "order": "Each prepared value resolves to a previous answer or a finish call before map advances, and run converts StopIteration through a handler or a short result check while other errors propagate.",
+    "concern": "",
+    "idea": "Under -bb, start the intermediate stream with text x, bytes x and text x again, then supply 4096 new text keys and revisit x to check index zero, type separation and clearing."
+  },
+  "Y": {
+    "source_sha256": "12e90112fc90cb74fa4a5c789b4eacb26583800f108f2c28c4d86ba60ed2a60b",
+    "reviewer": "CI",
+    "status": "pass",
+    "capacity": "There is no raw cache, and check_at enforces a combined limit of 4096 keys across numbers, text and binary by switching to get at capacity and clearing the largest table before inserting again.",
+    "order": "Each prepare is followed by finish or a prior output for the same exact primitive type and value before advancing, with only StopIteration translated to RuntimeError.",
+    "concern": "",
+    "idea": "Fill with 4094 distinct integers, 'x' and b'x', then add 'y', repeat b'x' and revisit the first integer to exercise eviction and type switching at capacity."
+  },
+  "Z": {
+    "source_sha256": "ba7983944548ae8547b1e2b55f2cab6ee0c3cfd19aa3242649a23a6e1a557048",
+    "reviewer": "CJ",
+    "status": "pass",
+    "capacity": "Lines 12-14 and 26-55 share 4096 slots across three exact-type intermediate tables, bypass opaque keys, switch to get when full and clear all tables before the next insertion.",
+    "order": "Lines 24-56 finish each value or copy an earlier resolved answer before preparing the next item, and lines 6-10 and 68-74 guard nested maps and convert StopIteration while other exceptions propagate.",
+    "concern": "",
+    "idea": "Repeat each of 4096 distinct keys twice, cycling through int, str and bytes to keep lookups active, then hit a different type at capacity and insert a new key under -bb."
+  },
+  "AA": {
+    "source_sha256": "fc02689a0cd5d5b995dbf48ed11f05999f0a248783882f9454c4b8623bda5e7c",
+    "reviewer": "CK",
+    "status": "pass",
+    "capacity": "The three exact-type dictionaries share one room counter decremented on every insertion, limiting them to 4096 intermediate keys in total, with no raw input cache.",
+    "order": "The loop resolves each finish or cached output before advancing prepare, and direct maps check output counts for swallowed StopIteration while other errors propagate.",
+    "concern": "",
+    "idea": "Cycle through int, str and bytes for 4097 distinct prepared keys, repeating each immediately under -bb to check the shared limit without triggering the cold path."
+  },
+  "AB": {
+    "source_sha256": "b1eada66502c0f139700ee67bb0ff4992331b0af5a1d50039bd0796ff9797b27",
+    "reviewer": "CL",
+    "status": "pass",
+    "capacity": "Each _memo instance shares one used counter across exact int, str and bytes tables, clears all three before inserting a 4097th key and bypasses other types.",
+    "order": "Each map resolves a hit or finishes the current item before advancing, checks the resulting length for StopIteration and lets other callback errors propagate.",
+    "concern": "",
+    "idea": "Exercise the shared limit with a repeating mix of integer, text and byte keys followed by new keys, and raise KeyError in finish on the first miss after a reset."
+  },
+  "AC": {
+    "source_sha256": "72fdb5fbf7695e0b64bf6e0960dcf7eefa042e30331a3540067f3b44ab3531f0",
+    "reviewer": "CM",
+    "status": "pass",
+    "capacity": "Each stage has one dictionary restricted to one exact eligible type, and the loop reserves up to 192 insertions before each block to keep each dictionary at or below 2048 keys.",
+    "order": "Each position resolves through an earlier output, an immediate finish or nested maps, with length checks and an explicit handler converting StopIteration while other errors propagate.",
+    "concern": "",
+    "idea": "Force a table reset with repeated keys followed by many distinct keys per block, then switch from text to matching bytes and include an unhashable subclass under -bb."
+  },
+  "AD": {
+    "source_sha256": "9c4e121ebd5b5bbae12c9103b5358cd9c3d5a0b6244f0d93d38fa838c992c37f",
+    "reviewer": "CN",
+    "status": "pass",
+    "capacity": "_reserve sums the three exact-type dictionaries separately for each stage and replaces that stage's tables if even one new key per block position could exceed 4096.",
+    "order": "Each hit uses a completed earlier output, misses finish before the next prepare, and direct maps check for truncation before proceeding while other callback errors propagate.",
+    "concern": "",
+    "idea": "With 512 distinct integers and identity preparation, raise StopIteration in finish at index 127, the last item of the first direct span. Expect RuntimeError and no preparation of index 128."
+  },
+  "AE": {
+    "source_sha256": "13b4a0fbc84944515486bf43d65f6c17ed2020598ebc1f77d66b182f92e88be3",
+    "reviewer": "CO",
+    "status": "pass",
+    "capacity": "Before each block of at most 1024 positions, each of the two tables clears if its size plus the block length exceeds 4096, and each can add at most one key per position.",
+    "order": "The probe and tail resolve each result before advancing, exact type guards restrict lookups to one primitive type per table, and only StopIteration is caught and converted to RuntimeError.",
+    "concern": "",
+    "idea": "Use distinct raw integers with prepare returning text for the first 64 positions and identical ASCII bytes for the next 256, then a hostile str subclass. Check the finish trace and exact output types under -bb."
+  },
+  "AF": {
+    "source_sha256": "d03d671bca520608f699e5417f83e5ab1de1e5af66fd14914cef047be9990109",
+    "reviewer": "CP",
+    "status": "pass",
+    "capacity": "Each stage starts a round with at most 3840 keys across its three exact-type tables by the prior position count or _reserve, then adds at most 16 observation keys plus 240 continuation keys since direct gaps insert none.",
+    "order": "Each lookup hit reads a completed earlier output, each miss resolves finish before the next prepare, and explicit handlers or map length checks convert StopIteration while other errors propagate.",
+    "concern": "",
+    "idea": "Exercise the 3840-key boundary with mixed int, str and bytes tables, then force a 240-item continuation and revisit keys after the next reservation under -bb."
+  },
+  "AG": {
+    "source_sha256": "c4c14b00df6925125076573ad95063ac80ba77125e3a3212b7c68e46966967c9",
+    "reviewer": "CQ",
+    "status": "pass",
+    "capacity": "Each stage has one exact-type dictionary, cleared before a block if its size plus the block length exceeds 4096, and each position adds at most one key per stage.",
+    "order": "The loops and nested maps resolve each finish or cache hit before the next prepare, with length checks for swallowed StopIteration, explicit conversion otherwise and no KeyError handler.",
+    "concern": "",
+    "idea": "Test a block of repeated text followed by two blocks of matching bytes under -bb to exercise type release and reacquisition at both stages."
+  },
+  "AH": {
+    "source_sha256": "583b1acc6d4d5b139b01caaaf200d7fee01fd818100661bad8d0ab076a55df44",
+    "reviewer": "CR",
+    "status": "pass",
+    "capacity": "Lines 51-55 reserve two keys per position across six exact-type tables, then lines 70-72 and 89-92 keep only one table and clear it before a 4097th insertion.",
+    "order": "Both loops resolve each result before the next prepare, and lazy maps use length checks to detect StopIteration while other errors propagate.",
+    "concern": "",
+    "idea": "With 128 distinct integers, raise StopIteration in prepare at index 12 after either 12 distinct or 12 identical intermediate values to check both the direct gap and the selected intermediate table."
+  },
+  "AI": {
+    "source_sha256": "31be94f7b779413455ea4cbb462beb29960ec29350e80fa5713663ec6ded055a",
+    "reviewer": "CS",
+    "status": "pass",
+    "capacity": "Each stage has one dictionary restricted to one exact eligible type, cleared before a type switch or when its size plus the next page length exceeds 4096.",
+    "order": "Each loop or lazy map resolves the current answer before the next preparation, with explicit StopIteration conversion and length checks for truncated maps.",
+    "concern": "",
+    "idea": "Use distinct integers 0 through 23 and prepare parity for the first 16 to enter mode 2. Raise StopIteration at input 16 and require RuntimeError with no later preparations."
+  },
+  "AJ": {
+    "source_sha256": "0aea488929f0316edf1c70147bd6cc34e9105ba66077b64ecaa76bd98b2a45d0",
+    "reviewer": "CT",
+    "status": "pass",
+    "capacity": "Each stage clears its three type tables if their combined size plus span exceeds 4096, and the probe and continuation together insert at most span keys because a mode change can only shorten the reserved span.",
+    "order": "Each scan appends a finished answer or copies an earlier resolved position before advancing, and both nested map paths check for truncation while callback KeyError propagates.",
+    "concern": "",
+    "idea": "Exercise a table reset with alternating exact integers, text and bytes, then repeat keys from both sides of the reset and compare all output positions with direct evaluation under -bb."
+  },
+  "AK": {
+    "source_sha256": "72155c4e2f132d18ed9bdcb99885e852547606fab309be1a8e202e75af788ee6",
+    "reviewer": "CU",
+    "status": "pass",
+    "capacity": "Lines 77-84 and 94-98 group at most 4096 raw keys per block, and lines 51-62 clear all three prepared-key tables together before inserting a 4097th distinct key.",
+    "order": "Lines 77-78 preserve first appearances, and lines 23-27 and 38-69 resolve each finish before the next prepare, detecting short maps while lines 100-101 convert explicit StopIteration and other exceptions propagate.",
+    "concern": "",
+    "idea": "Interleave a frequent prepared integer with distinct text and byte strings through the shared 4096-key limit, then revisit early keys to verify the saved output indices after a reset."
+  },
+  "AL": {
+    "source_sha256": "422c638ddd857d65493148bdd7bf7d3164ea8f05d67a43935517ebc51e1e3512",
+    "reviewer": "A",
+    "status": "pass",
+    "capacity": "Lines 90-92 isolate blocks of at most 1024 inputs, and lines 48-64 cap the sole raw or intermediate dictionary at 128 entries even when the input types change.",
+    "order": "Exact type guards protect comparisons, the loops and nested maps resolve each answer before advancing, and lines 85-97 convert early exhaustion or StopIteration while letting KeyError propagate.",
+    "concern": "",
+    "idea": "Use 64 copies of 'x' with b'x' at index 9 and 0 at index 10, both outside the probe. Under -bb, have prepare raise StopIteration on exact ints and verify RuntimeError before index 11."
+  },
+  "AM": {
+    "source_sha256": "9c8d59829cf3d9e73d59245f7b0368330e0872596906c933934163fbb93871ef",
+    "reviewer": "B",
+    "status": "pass",
+    "capacity": "Lines 61-80 clear all exact-type intermediate tables together at 4096 entries and the single raw table independently at 4096, while the final echo uses a flag and output slot zero.",
+    "order": "Nested maps resolve each item in order and detect StopIteration by short output, while the explicit loop finishes each miss before advancing, converts StopIteration and lets other callback errors propagate.",
+    "concern": "",
+    "idea": "Use (0, 0) + tuple(range(1, 8192)) + (0,) with prepare returning x % 3 to keep caching active across a raw reset and verify the final echo after the first key has been evicted."
+  },
+  "AN": {
+    "source_sha256": "8ea3e7cb4ac6864eb13918266b42a5a79ee8264476dd915874af1b445d40301c",
+    "reviewer": "C",
+    "status": "pass",
+    "capacity": "_pattern limits a verified raw period to 4096 positions, and _apply uses one exact-type table at one stage with a sample and insertion limit of 4096, clearing it for single-key reuse.",
+    "order": "Each miss resolves finish before the next prepare, exact primitive type checks guard comparisons, and run converts explicit StopIteration or short map output to RuntimeError while letting other errors propagate.",
+    "concern": "",
+    "idea": "Under -bb, append the string 'x' to twenty repetitions of the byte pair (b'x', b'y') and make finish raise KeyError only for text after identity preparation. The final item must break the pattern and propagate that error."
+  },
+  "AO": {
+    "source_sha256": "db58ed16339212d39b28acb23e8987dde263e02d223e0d6f51e38cafb1d24fbb",
+    "reviewer": "D",
+    "status": "pass",
+    "capacity": "Exact type checks isolate eligible keys in answers (at most 3072) and the current block (at most 1024), while done clears before a 4097th intermediate is inserted.",
+    "order": "The code processes first occurrences in order, resolves each finish before the next prepare, converts StopIteration by length checks or a handler, and catches KeyError only during dictionary replay.",
+    "concern": "",
+    "idea": "With 26 distinct integers and distinct intermediates, raise StopIteration in prepare and KeyError in finish in separate runs at index 24, inside the one-item islice gap, and check that index 25 is untouched."
+  },
+  "AP": {
+    "source_sha256": "ea265fd070b486d7a7cdee1bff3e13fbf2e6402804773564b9395759564dbe75",
+    "reviewer": "E",
+    "status": "pass",
+    "capacity": "The sample set expires before grouping, which rejects a 4097th distinct input, and one shared counter clears all three exact-type intermediate tables before a 4097th insertion.",
+    "order": "Grouping preserves first occurrence order, opaque values bypass reuse, and ordered loops and maps propagate errors while explicit catches or short result checks convert StopIteration to RuntimeError.",
+    "concern": "",
+    "idea": "With tuple(range(50)) and identity preparation, raise StopIteration in finish(46) at the end of the first direct gap and verify RuntimeError occurs before prepare(47)."
+  },
+  "AQ": {
+    "source_sha256": "70e03db80c7317915effc56a589bbdfc1559dd039c71729f1dd52546947506de",
+    "reviewer": "F",
+    "status": "pass",
+    "capacity": "_by_source clears known before a fresh block could exceed 4096 keys, and each _pipeline invocation uses one misses counter to cap all three exact-type tables together.",
+    "order": "First occurrences keep input order, nested maps resolve each finish before the next prepare, and length checks or the outer handler convert StopIteration without intercepting callback KeyError.",
+    "concern": "",
+    "idea": "With 4096 distinct integers and identity prepare, let finish raise StopIteration at index 2047. The middle slice should raise RuntimeError before prepare sees index 2048."
+  },
+  "AR": {
+    "source_sha256": "8f1e6d38a11ff4803f372faf566819301903c9fda49f02a87c194959c5c7d9ce",
+    "reviewer": "G",
+    "status": "pass",
+    "capacity": "Lines 62-80 and 98-102 process one page of at most 4096 inputs at a time, so all raw samples and dictionary keys come from that page and the positions map cannot exceed its size.",
+    "order": "Lines 8-59 resolve each new intermediate before the next prepare, lines 73-79 preserve first occurrences, and lines 57-58 and 104-105 convert shortened maps and explicit StopIteration while other errors propagate.",
+    "concern": "",
+    "idea": "Use tuple(range(16)) with prepare returning zero until it raises StopIteration at 5, then assert RuntimeError and no later calls to cover the constant-key loop at lines 36-45."
+  },
+  "AS": {
+    "source_sha256": "0e27ca16922167020be7d1f42adab72e3ec00bfa72be2ea20b156ebce2393000",
+    "reviewer": "H",
+    "status": "pass",
+    "capacity": "Lines 22-28 reset both tables every 4096 positions, and the disjoint prefix and tail admit at most one key per stage per position, restricted to one exact eligible type per table.",
+    "order": "Each item finishes or reuses a completed answer before the next prepare, with nested map truncation checks at lines 15 and 65 and the handler at 83 converting StopIteration while other errors propagate.",
+    "concern": "",
+    "idea": "Use 63 and 64 distinct integers with identity preparation, then make each callback separately raise StopIteration on the last item and verify RuntimeError and the exact call trace on both map paths."
+  },
+  "AT": {
+    "source_sha256": "91d3bbc46adbdd9f849f8d09842c5d231d8d206933771fd35027b605ab9063c0",
+    "reviewer": "I",
+    "status": "pass",
+    "capacity": "_operation sums all three exact-type tables per stage and reserves the group width, at most 285 positions, switching to read-only get or clearing all three before setdefault could exceed 4096 keys.",
+    "order": "Hits refer only to earlier completed output positions, misses finish before the next prepare, and both direct map paths detect early StopIteration by length while the explicit loop converts it and lets other errors propagate.",
+    "concern": "",
+    "idea": "Keep a stage active with mixed int, str and bytes hits near capacity, then raise KeyError on a new key during read-only lookup and check that no later item is prepared."
+  },
+  "AU": {
+    "source_sha256": "68a71e0fb79a1950210a91d462902000af2c52e5e4849c2ed7cae6e55715acc8",
+    "reviewer": "J",
+    "status": "pass",
+    "capacity": "The raw lookup holds at most 256 keys, and the three separate intermediate tables clear before exceeding 1024 keys each, for 3072 in total.",
+    "order": "_group preserves first occurrences, _resolve finishes each prepared value before advancing, and length checks or the outer handler convert StopIteration while other errors propagate.",
+    "concern": "",
+    "idea": "Place a hostile integer subclass at an unsampled position in a repeated integer block and verify that both grouping and prior-block replay reject the block without hashing or comparing that item."
+  },
+  "AV": {
+    "source_sha256": "4a1e8230f5c793aa60e22bffe916e60521835e5e2b46ed73625d49a8cb0768fe",
+    "reviewer": "K",
+    "status": "pass",
+    "capacity": "Each stage clears its single dictionary when its size plus the probe width would exceed 4096, replaces it on eligible type changes, and adds at most one key per probed row and none in gaps.",
+    "order": "Only exact int, str and bytes keys can reuse completed positions, nested maps resolve each row in order, and explicit catches or length checks convert StopIteration while other errors propagate.",
+    "concern": "",
+    "idea": "Use 49 distinct integers with identity preparation to force a gap after row 15, then test StopIteration at index 47 and KeyError at index 48 in separate runs with a callback trace."
+  },
+  "AW": {
+    "source_sha256": "bfcaa1e2c195340d28e36ce19b8606e31ac787653177be016430e478951b7c63",
+    "reviewer": "L",
+    "status": "pass",
+    "capacity": "The three intermediate tables share a 4096-entry counter and clear together before the next miss is stored, while raw grouping covers 1024 items and a retained cycle has at most 512.",
+    "order": "Grouping preserves first occurrence, replay checks exact homogeneous keys, and each prepare resolves before the next through a hit or finish, with StopIteration translated and other errors propagated.",
+    "concern": "",
+    "idea": "Use 2050 items cycling through 0, 1 and 2 with distinct outputs to check rotation across both 1024-item boundaries and the short final replay for keys 2 and 0."
+  },
+  "AX": {
+    "source_sha256": "4be7258ca0dd01c05176715267d7a0712c7abc762ad9405c58800d6893b6f4d2",
+    "reviewer": "M",
+    "status": "pass",
+    "capacity": "Lines 27-43 reserve a whole block in one table per stage, with at most one insertion per position and exact primitive type checks plus clearing on type switches at lines 11-12 and 63-84.",
+    "order": "Lines 10-16, 21-25 and 47-93 resolve each position by an earlier answer or ordered calls, detecting swallowed StopIteration by length and converting explicit StopIteration while letting other errors propagate.",
+    "concern": "",
+    "idea": "Use tuple(range(66)) and prepare returning zero except for StopIteration at 16 to exercise the intermediate-only tail at line 54 and require RuntimeError before item 17."
+  },
+  "AY": {
+    "source_sha256": "244eec143dc972ea02de3363a5aba598393b0067870c2f0600fda4db75d92b84",
+    "reviewer": "N",
+    "status": "pass",
+    "capacity": "The saved and current raw groups each cover at most 256 positions, and free counts misses across all three intermediate dictionaries, which clear together before insertion beyond 4096.",
+    "order": "Exact-type checks protect lookups, grouped keys follow first occurrence, each prepare resolves through a hit or finish before the next, and length checks or the outer handler convert StopIteration while other errors escape.",
+    "concern": "",
+    "idea": "Fill the shared budget with alternating integers, text and bytes, then cross the limit with a new key and repeat an earlier key of each type to check lookup routing after the clear."
+  },
+  "AZ": {
+    "source_sha256": "fe83a3f4ad2e6680a0df4b4c25bdf9ebb8bf45042a4cbfec15644660afa0a139",
+    "reviewer": "O",
+    "status": "pass",
+    "capacity": "Each stage sums its three table sizes before a block and uses read-only get calls if adding the full block width could exceed 4096 keys.",
+    "order": "The loop resolves each result from an earlier position or ordered calls, and both the loop and nested maps convert callback StopIteration to RuntimeError while letting KeyError propagate.",
+    "concern": "",
+    "idea": "Interleave integers, strings and bytes near the shared limit, then repeat early and new keys across a frozen block and the subsequent clear."
+  },
+  "BA": {
+    "source_sha256": "48ca4271e636b0e91059b72c2e185b31b2683a091fcd49f2b23252901bd8ab32",
+    "reviewer": "P",
+    "status": "pass",
+    "capacity": "Each source dictionary covers at most 4096 positions, and _resolve counts all three exact-type intermediate tables together and clears them before inserting a new key at capacity.",
+    "order": "Grouping preserves first occurrence, each prepared value is resolved before advancing, length checks and an explicit handler convert StopIteration, and other errors propagate.",
+    "concern": "",
+    "idea": "Use distinct inputs 0 through 69 with identity preparation and raise StopIteration in finish at 32, the first direct-gap position. Expect RuntimeError before preparing 33."
+  },
+  "BB": {
+    "source_sha256": "38a518636f42e39c9c3dbf611775cef19b3dadcc1cb78871cbcc087a01e18562",
+    "reviewer": "Q",
+    "status": "pass",
+    "capacity": "Each stage has one dictionary, cleared if its size plus the next block of at most 257 positions exceeds 4096, and each position adds at most one key per stage.",
+    "order": "Exact type guards isolate eligible keys, each finish or hit precedes the next prepare, and explicit catches or length checks handle StopIteration while other exceptions propagate.",
+    "concern": "",
+    "idea": "Use the integers 0 through 15 with prepare returning 0 for the first eight and raising StopIteration at 8. With finish returning False, the intermediate cache path must raise RuntimeError without preparing 9."
+  },
+  "BC": {
+    "source_sha256": "28aff0bb83beef36368e5c9527f65e6edeb674663d8530c8c3ff8710e1c086e0",
+    "reviewer": "R",
+    "status": "pass",
+    "capacity": "Lines 16-21 select one reuse stage, and lines 44-55 charge every insertion across all exact-type tables to one 4096-key budget.",
+    "order": "Lines 17, 25, 51 and 59 resolve each position before advancing, and lines 75-79 convert both explicit and map-swallowed StopIteration while allowing KeyError to propagate.",
+    "concern": "",
+    "idea": "Force an early hit, alternate matching text and bytes with distinct integers across the 4096-key boundary, then revisit both retained and excess keys under -bb."
+  },
+  "BD": {
+    "source_sha256": "af9d1780c5a3bb6ce4f7b4e6b38dff7e7ff9f7a0f72d0cb520ddb098b143405a",
+    "reviewer": "S",
+    "status": "pass",
+    "capacity": "_prefix stores at most 128 keys per stage, then run keeps at most one index and clears it before inserting a 257th distinct key.",
+    "order": "Each loop or nested map resolves the current answer before the next prepare, with exact type checks before lookup, explicit or short-result detection of StopIteration and no KeyError handler.",
+    "concern": "",
+    "idea": "Use integers 0 through 1023 with prepare returning one common string for the first 128 and distinct strings thereafter. Raise StopIteration at 400 to check that the intermediate index clears and the lazy map reports RuntimeError without processing 401."
+  },
+  "BE": {
+    "source_sha256": "eb8535490c5c1306515cc14df8e2f80fdf5865b13b59eb7038b3cecef995270b",
+    "reviewer": "T",
+    "status": "pass",
+    "capacity": "_segments keeps no input index and inserts into one intermediate table only below 4096 entries, using the first eligible exact type and bypassing all others.",
+    "order": "Lazy maps and the indexed loop resolve each finish before pulling another item, with length checks or generator semantics converting StopIteration to RuntimeError and other errors propagating.",
+    "concern": "",
+    "idea": "For 256 distinct intermediates, let finish raise StopIteration at position 17 in the direct gap and check for RuntimeError with no prepare call at position 18."
+  },
+  "BF": {
+    "source_sha256": "5a2362d05b1a4d60282a9671858de1784e2ef07d8db91c3ebf112ad052eacdf6",
+    "reviewer": "U",
+    "status": "pass",
+    "capacity": "_groups deletes each input lookup of at most 4096 keys before the next block, and _chain keeps last in its table when present and drops a full table on a miss.",
+    "order": "Grouping preserves first occurrences, verified periods start at the first item, and _chain resolves each finish or hit before advancing, with run translating only StopIteration.",
+    "concern": "",
+    "idea": "Test a five-item period over several 2048-item comparison blocks, then change only the last item to a new key whose finish raises KeyError to verify fallback and propagation."
+  },
+  "BG": {
+    "source_sha256": "5e9530ec67a722d9b986a12c0feaeff765e586fbbd580adffbefbd531c61fd54",
+    "reviewer": "V",
+    "status": "pass",
+    "capacity": "There is no input cache, and stored counts keys across the separate exact int, str and bytes tables, clearing them before insertion on a miss at 4096.",
+    "order": "Each lazy map resolves the current finish or output position before advancing, with direct catches and length checks converting StopIteration while other errors propagate.",
+    "concern": "",
+    "idea": "Repeat each of 4097 distinct intermediate keys twice in adjacent positions, cycling through int, str and bytes, then revisit keys of all three types across the reset under -bb."
+  },
+  "BH": {
+    "source_sha256": "edc943fc8db4650d658e6b9eb6697f772d32ad5b49d07772fd52660c6ed7bc5a",
+    "reviewer": "W",
+    "status": "pass",
+    "capacity": "Each stage has at most one dictionary, before or after, restricted to one exact eligible type and cleared before inserting a 4097th distinct key.",
+    "order": "Each iteration appends a completed result or reuses a prior output position before advancing, and the short nested maps check for early termination while the outer handler converts explicit StopIteration and lets other errors propagate.",
+    "concern": "",
+    "idea": "Use identity preparation on two zeros followed by integers 1 through 4096, then alternate zero and 4096 to check that both tables still point to correct outputs after clearing."
+  },
+  "BI": {
+    "source_sha256": "d544147aad9a1fcacee8845f5cf2ad30d0d3b09cc4c0c47600735ccb6e739735",
+    "reviewer": "X",
+    "status": "pass",
+    "capacity": "Each _block handles at most 4096 positions and keeps one local dictionary per stage, admitting at most one key per position of the first eligible exact type for that stage.",
+    "order": "Each position resolves from an earlier answer or finishes before the next prepare, and the lazy map tail checks the cumulative output length for StopIteration while other errors propagate.",
+    "concern": "",
+    "idea": "Use tuple(range(4130)) with identity prepare and a finish that raises StopIteration at 4128. The second block should raise RuntimeError in its direct tail without preparing 4129."
+  },
+  "BJ": {
+    "source_sha256": "f63e7eacdd2a785b2cc08ca175d687d1f2d1e16f928112610aa50bf1da11e252",
+    "reviewer": "Y",
+    "status": "pass",
+    "capacity": "Short requests retain one pair, and each independent block gives both the raw dictionary and the intermediate table at most 4096 distinct keys apiece.",
+    "order": "Insertion order and lazy maps resolve each first occurrence before the next, with guarded exact types and a length check for swallowed StopIteration.",
+    "concern": "",
+    "idea": "For nine integers 0 through 8 with identity preparation, let finish raise StopIteration on 8 to check RuntimeError immediately after the switch to direct mapping."
+  },
+  "BK": {
+    "source_sha256": "812e38c37818941eb933a49fbf45f8e643fb0a817ed13d70abda57b720884a35",
+    "reviewer": "Z",
+    "status": "pass",
+    "capacity": "Lines 13-17 and 31-63 share 4096 slots across three exact-type intermediate tables and clear all three before inserting on a full-table miss, leaving 4095 slots free.",
+    "order": "Lines 28-63 resolve each finish or earlier result before the next prepare, and the nested maps on lines 7 and 78 preserve order with length checks for StopIteration while other errors propagate.",
+    "concern": "",
+    "idea": "Fill the tables with pairs of 4096 distinct keys split across int, str and bytes, then switch types for a hit, insert a new key and revisit an evicted key to check the reset."
+  },
+  "BL": {
+    "source_sha256": "3a3cd22c07c7bfa914f54e6073ab911507c0b99a97503fdd234dd5102b6a670e",
+    "reviewer": "AA",
+    "status": "pass",
+    "capacity": "There is no raw cache, and the front and back arrays hold at most 2039 plus 2041 intermediate keys, with recent sharing a stored entry after insertion.",
+    "order": "Each prepare resolves through an exact-type guarded hit or finish before advancing, and the nested direct maps check for truncation while only StopIteration is translated.",
+    "concern": "",
+    "idea": "With identity preparation and negation as finish, (0, 35, 0, 70, 35) forces collisions in both arrays of widths 5 and 7 and exercises promotion followed by eviction."
+  },
+  "BM": {
+    "source_sha256": "97a1c34959292984afbd5d9302a4375acb6d4377ca08d7941121ed05d93ce3f4",
+    "reviewer": "AB",
+    "status": "pass",
+    "capacity": "Each stage has one key array of at most 257 slots shared across eligible types, with exact type checks before equality and replacement on collisions.",
+    "order": "The loop resolves each result before advancing, and nested maps do the same on direct spans, with StopIteration converted by the loop handler or a short result check.",
+    "concern": "",
+    "idea": "With 257 distinct consecutive integers and identity preparation, raise StopIteration at position 32 and then at 256 in separate runs to check the direct span and the return to lookup."
+  },
+  "BN": {
+    "source_sha256": "cc4478e1065cf48097c73f4a57a915aae4a6e15b9604a4ce46928a3fa170f7d4",
+    "reviewer": "AC",
+    "status": "pass",
+    "capacity": "Each enabled table clears above 4096 minus the block width, adds at most one key per position and clears on eligible type changes, so the last-key shortcut adds no distinct key.",
+    "order": "Each position resolves by a prior output or by finishing before the next prepare, with length checks for truncated maps, explicit StopIteration conversion and other errors left to propagate.",
+    "concern": "",
+    "idea": "Map 32 distinct inputs to one intermediate, then raise StopIteration in prepare on input 33 to check the intermediate-only loop rejects a truncated block."
+  },
+  "BO": {
+    "source_sha256": "bab15412e96b6bb15a06c704e354e51bcd397bf0ec5538ab2fda0192f8e22a9a",
+    "reviewer": "AD",
+    "status": "pass",
+    "capacity": "The shared size cap limits raw_hint to 4096 input positions and keys to 4096 prepared values across all types, with key_hint indexing that same ring.",
+    "order": "Hits require matching eligible types and values, _periodic checks both spans before copying completed replies, and the sequential loop converts only StopIteration to RuntimeError.",
+    "concern": "",
+    "idea": "Use 8192 distinct raw integers with prepared keys 0 through 4095 repeated twice to exercise key_gap equal to zero at ring wraparound."
+  },
+  "BP": {
+    "source_sha256": "0ce565d3cc950095d2314cf7634c4b8919dcb1484ce2304a1eb34701695befa0",
+    "reviewer": "AE",
+    "status": "pass",
+    "capacity": "Each stage has at most 2039 slots and one promoted key across all types, with positions referring to existing inputs or results.",
+    "order": "Exact-type checks guard equality on hits, misses resolve finish before the next prepare, and the direct maps detect StopIteration by a short result count while other errors propagate.",
+    "concern": "",
+    "idea": "Promote -1, displace its slot with -2, then request both again to check the promoted result and the replacement despite their equal integer hashes."
+  },
+  "BQ": {
+    "source_sha256": "79d5e94f6d986fd3e18dfa15129bc425a806c01dd2ad32c30fdebb594699d33f",
+    "reviewer": "AF",
+    "status": "pass",
+    "capacity": "The 32-item sample set expires before the loop, and each stage keeps at most 4096 keys through source positions or paired intermediate slots for one exact type.",
+    "order": "Each hit uses an earlier completed result, each miss resolves finish before the next prepare, and the sole exception handler translates StopIteration while preserving other errors.",
+    "concern": "",
+    "idea": "Alternate -1 and -2 through an identity preparation with None and False as distinct results to exercise collisions at both stages and check output types."
+  },
+  "BR": {
+    "source_sha256": "5739e545fec47b1408445b2117c0bfa584acc2ff866d5d89e9dec7179b6af976",
+    "reviewer": "AG",
+    "status": "pass",
+    "capacity": "Each stage shares at most 4096 slots across types, and each usable recent key equals a key still represented in its stage's table.",
+    "order": "The loop appends a resolved answer before advancing, checks exact eligible types before equality, and catches only StopIteration to raise RuntimeError.",
+    "concern": "",
+    "idea": "Test a full table with 0 through 4095, then 4096, an opaque object, 0 and 4096, using distinct raw keys to force these collisions at the prepared stage."
+  },
+  "BS": {
+    "source_sha256": "65f834df0bfd7d11e137aa7d60f0bc776a98e87b3f75d8e188c17a019dd1774d",
+    "reviewer": "AH",
+    "status": "pass",
+    "capacity": "Lines 36-40 allocate two slots per bucket in each stage with at most 2047 buckets, bounding each table at 4094 keys.",
+    "order": "Lines 56-74 resolve each answer before advancing, and nested maps preserve that order while length checks and the outer handler convert StopIteration without catching KeyError.",
+    "concern": "",
+    "idea": "Use distinct integer inputs that prepare to alternating 'x' and b'x' under -bb, with different results for each type, to exercise the back-slot promotions and exact-type guards in _probe."
+  },
+  "BT": {
+    "source_sha256": "e0dc168c084ed48c981ab2638973d14a27108c248e9ff9d6cee5435cd994a13d",
+    "reviewer": "AI",
+    "status": "pass",
+    "capacity": "The width cap of 1024 gives inputs and prepared one key per slot across all types, while direct and finished store answers only.",
+    "order": "Exact primitive hits require matching type and value, misses resolve finish before the next prepare, and _complete catches early map termination while the loop converts StopIteration and propagates other errors.",
+    "concern": "",
+    "idea": "Alternate b'x' and 'x' with identity preparation and distinct integer results for bytes and text under -bb to challenge same-hash collisions at both stages."
+  },
+  "BU": {
+    "source_sha256": "ce19a5cf649b671fb2144eeb1575fe73392841c8d3a47bd9b5368e86b11186ab",
+    "reviewer": "AJ",
+    "status": "pass",
+    "capacity": "Each stage starts empty, inserts at most one key per position and uses _reserve before each later block to clear all three exact-type tables if their combined size plus the block width would exceed 4096.",
+    "order": "Both paths resolve each position before advancing, reuse only earlier completed outputs, convert StopIteration to RuntimeError and let all other callback errors propagate.",
+    "concern": "",
+    "idea": "Test a full intermediate cache split among int, str and bytes followed by a one-item final block whose finish raises KeyError, using distinct raw inputs."
+  },
+  "BV": {
+    "source_sha256": "a3439e7d0d844070f0da3cd5e99640c0e9c3137fe5d7f57ca51d64016c2d4990",
+    "reviewer": "AK",
+    "status": "pass",
+    "capacity": "There is no raw cache, and the three exact-type tables together start each 64-item window with at most 1024 keys, bounding the peak at 1088 even in the final window.",
+    "order": "Each prepare resolves through finish or an earlier output before the next prepare, and both map paths detect truncation while the loop converts only StopIteration.",
+    "concern": "",
+    "idea": "Test b'x', a hostile bytes subclass, b'x' again and then 'x' within one indexed window under -bb to verify that previous stays valid across the bypass and the text lookup stays separate."
+  },
+  "BW": {
+    "source_sha256": "7f35e198775946f0379ec49ea4ee9904a19b7191747b5e50aeffbadd0267f80d",
+    "reviewer": "AL",
+    "status": "pass",
+    "capacity": "Each stage has one dictionary restricted to a single exact primitive type, and _access clears it or uses read-only get whenever the full window would exceed 4096 keys.",
+    "order": "Each item finishes or copies an earlier output before advancing, with StopIteration converted explicitly or detected by both map length checks and other errors propagated.",
+    "concern": "",
+    "idea": "Fill both tables near capacity, force a window without hits, then switch from text to matching bytes at the next probe and compare with direct evaluation under -bb."
+  },
+  "BX": {
+    "source_sha256": "8aa371d84fc37713e410a17a60be617ca0efced166ae92a499a00e0827079e81",
+    "reviewer": "AM",
+    "status": "pass",
+    "capacity": "Each _misses instance counts all three exact-type tables together and compacts at 4096 before insertion, retaining only a subset of the same keys.",
+    "order": "Each yielded miss resolves its output slot before the next prepare, opaque keys pass through, and explicit handling or a short result catches StopIteration while other exceptions propagate.",
+    "concern": "",
+    "idea": "Start with two copies of 0 to enable raw indexing, then add 4096 new keys alternating int, str and bytes with identity preparation. Revisit retained and discarded keys after both stages compact and compare every position with direct evaluation."
+  },
+  "BY": {
+    "source_sha256": "d246f0deed0c1974444ef45637d37f1a9534c7bc91ca3a3c47af12a46e290157",
+    "reviewer": "AN",
+    "status": "pass",
+    "capacity": "Each stage shares 4096 slots across its three exact-type dictionaries, debits one per miss inserted and credits only the entries cleared from the largest dictionary before inserting at capacity.",
+    "order": "Each hit supplies a completed answer, explicit misses finish before the next prepare, and nested maps preserve order with a length check for StopIteration while KeyError propagates.",
+    "concern": "",
+    "idea": "With identity preparation, cycle through 4097 distinct int, str and bytes keys in adjacent pairs to keep input probes active. Revisit the first integer and string after eviction with None and False as results."
+  },
+  "BZ": {
+    "source_sha256": "eb3129a47f7038f75136471595dada3d4ef100d31b5f508bb912adc967bd8919",
+    "reviewer": "AO",
+    "status": "pass",
+    "capacity": "Each stage has one dictionary restricted to one exact eligible type and seeded with at most 128 keys, and only the selected dictionary grows in _fill while its length is below 4096.",
+    "order": "Each finish or lookup resolves before the next prepare, the KeyError guard excludes callbacks, and explicit catches or length checks convert StopIteration to RuntimeError.",
+    "concern": "",
+    "idea": "With identity preparation, 24 zeros then a one, and finish defined by a lookup containing only zero, verify that the final hot-path miss propagates the callback's KeyError for one."
+  },
+  "CA": {
+    "source_sha256": "50d0f20a2765a40b9f7447dfce8b83cf7250c0e03813a25f2278de5072c77dc5",
+    "reviewer": "AP",
+    "status": "pass",
+    "capacity": "Lines 31-38 clear the single raw table before a 4097th key, and lines 51-65 count all intermediate tables together and clear the largest on a full-cache miss.",
+    "order": "Lines 30-70 finish each item or copy a completed earlier position before advancing, guard keys by exact type and translate only StopIteration.",
+    "concern": "",
+    "idea": "Fill the intermediate tables with 2048 ints, 1024 strings and 1024 byte strings, then add a fresh int and revisit one key of each type to check eviction of the active table."
+  },
+  "CB": {
+    "source_sha256": "cb8b1733f32897cfb99ef01cd3439fb7bd669c83c7da46d0a6f202b1754c83aa",
+    "reviewer": "AQ",
+    "status": "pass",
+    "capacity": "Each _block covers at most 4096 positions and inserts at most one key per position per stage across its separate exact int, str and bytes tables.",
+    "order": "Each position copies an earlier resolved output or finishes before the next prepare, and the lazy maps check for truncation while explicit calls convert StopIteration and let other errors propagate.",
+    "concern": "",
+    "idea": "Use distinct integers 0 through 4609 with identity prepare and raise StopIteration in finish at 4160, the start of the second block's direct gap. Expect RuntimeError before prepare sees 4161."
+  },
+  "CC": {
+    "source_sha256": "6b93c5770868389278971e0c4c0910f972e64cf84389d8cbd01aad3ac99993a6",
+    "reviewer": "AR",
+    "status": "pass",
+    "capacity": "The source map reserves a full block within 4096 keys, and the three prepared maps share 4096 slots, switching to get at capacity and clearing together on the next miss.",
+    "order": "Exact type guards restrict reuse to completed positions, each miss finishes before the next preparation, and both the short generator and the explicit handler convert StopIteration to RuntimeError.",
+    "concern": "",
+    "idea": "Start a block with 4095 distinct prepared keys across all three types, fill the last slot, then alternate text and bytes hits before a new integer triggers the reset."
+  },
+  "CD": {
+    "source_sha256": "604c3b87fc28130aa542a2bb72d2aec64e709e44721f8dce1473ef5a103a019d",
+    "reviewer": "AS",
+    "status": "pass",
+    "capacity": "Each _block owns fresh tables for int, str and bytes, with at most one insertion per position across the three tables at each stage and at most 4096 positions.",
+    "order": "Each position resolves before the next prepare, with length checks for truncated maps, explicit StopIteration conversion in loops and no KeyError handler.",
+    "concern": "",
+    "idea": "Use 256 distinct integers and identity preparation. Raise StopIteration in finish at position 127 and check that RuntimeError occurs before prepare reaches the second window at 128."
+  },
+  "CE": {
+    "source_sha256": "cceccda42caa08d20e624761f914193e4a89793ae94d6bf81dafe87ad6cac456",
+    "reviewer": "AT",
+    "status": "pass",
+    "capacity": "Each _block owns one dictionary per stage, with at most one insertion per position over 4096 positions and an exact type guard restricting each table to one eligible primitive type.",
+    "order": "Each loop finishes or copies an earlier result before the next prepare, and length checks catch truncated maps while explicit StopIteration is converted and KeyError propagates.",
+    "concern": "",
+    "idea": "Use 64 distinct inputs whose first 16 prepared values coincide, then raise StopIteration in prepare at index 16 to exercise the middle-only enumerate path and verify no later calls."
+  },
+  "CF": {
+    "source_sha256": "8362cd4ad9c8c377168055e280fc943fbfb00e729b2d03a73c3fc6336ed9b51b",
+    "reviewer": "AU",
+    "status": "pass",
+    "capacity": "The two initial dictionaries each hold at most 96 keys of one exact eligible type, and only the selected dictionary grows further, stopping before a miss could add key 4097.",
+    "order": "The probe and lazy maps resolve each result before the next prepare, with explicit StopIteration handling and length checks for early map exhaustion.",
+    "concern": "",
+    "idea": "For inputs 0 through 127, let prepare return x modulo 2 through input 7, then bytes at 8. Check that finish runs once for 8 and a KeyError from prepare at 9 propagates during the direct fallback."
+  },
+  "CG": {
+    "source_sha256": "7d7c2f708f2b5a9a7680b1b051f1ee7ba4b814597fd6b2a670e4fb26e6b4582b",
+    "reviewer": "AV",
+    "status": "pass",
+    "capacity": "Each stage indexes one exact primitive type in a single dictionary, clears it before inserting a 4097th distinct key, and uses no extra key table for period checks.",
+    "order": "Nested maps and the indexed loop resolve each item in order, replay requires a verified period with a completed cycle, and run converts raised StopIteration or short output to RuntimeError while other errors propagate.",
+    "concern": "",
+    "idea": "Use 64 alternating integers with the final item replaced by an object that rejects hashing and comparison. Verify that the period check falls back and a KeyError from prepare on that object propagates."
+  },
+  "CH": {
+    "source_sha256": "0955b2525c950bc5a16465cc0b843ecd4442e59caa87490649ad5dd11b784a4f",
+    "reviewer": "AW",
+    "status": "pass",
+    "capacity": "Each stage inserts at most once per position, and beyond position 4096 _reserve clears its three exact-type tables together if their combined size plus the active span could exceed 4096.",
+    "order": "Each hit copies an earlier resolved out entry, misses finish before the next prepare, and both map length checks and the loop handler convert StopIteration while other errors propagate.",
+    "concern": "",
+    "idea": "Interleave int, str and bytes keys past 4096 positions with identical text and byte spellings, then repeat old keys after a clear to check type separation and saved indices under -bb."
+  },
+  "CI": {
+    "source_sha256": "8ef7e592c2468f60b4d0bde5ee25aa56ebb7b4b02485b48ec32f55b35d0862d9",
+    "reviewer": "AX",
+    "status": "pass",
+    "capacity": "The sample set expires before caching, and _resolve clears its single-type table before a 4097th key while _pair keeps a separate, equally capped table of type-tagged intermediates only in raw mode.",
+    "order": "Each loop or nested map resolves one reply before fetching the next item, only the cache lookup handles KeyError, and run converts both explicit and map-truncated StopIteration to RuntimeError.",
+    "concern": "",
+    "idea": "Send 4097 distinct integers twice each in adjacent pairs, with prepare alternating text and bytes for the same digits and finish distinguishing their types, to exercise both table resets under -bb."
+  },
+  "CJ": {
+    "source_sha256": "cd6d8dc813679f548429d94cea1ac3c610088d95d0110238c4baf440d9b66d68",
+    "reviewer": "AY",
+    "status": "pass",
+    "capacity": "Each _share instance counts keys across its three exact-type tables and clears all three on a miss at 4096 before inserting the new key.",
+    "order": "Both the fused callback and the nested maps resolve each item before advancing, and the length checks turn early StopIteration into RuntimeError while other errors propagate.",
+    "concern": "",
+    "idea": "Use 32 distinct inputs whose first eight prepare to the same key. Let the ninth produce a new key that raises KeyError in finish. Verify the post-only route propagates it before preparing the tenth."
+  },
+  "CK": {
+    "source_sha256": "73c223b707ecaaec520a0251f23a152ba0ffa1f4f4bb7c048bd6c56e33556123",
+    "reviewer": "AZ",
+    "status": "pass",
+    "capacity": "Each stage uses one dictionary, raw or ready, cleared on an eligible type change and before inserting a new key at 4096 entries.",
+    "order": "Each position finishes or reuses a completed output before the next prepare, and run converts both raised StopIteration and truncated maps to RuntimeError while other exceptions propagate.",
+    "concern": "",
+    "idea": "Use ten distinct integers with the same prepared value for the first eight, then raise StopIteration in the ninth prepare during middle_only and check for RuntimeError with no tenth call."
+  },
+  "CL": {
+    "source_sha256": "85c6fa832048bc943b51d83a3f9ef06af53f9ceb45a1188ba0ac6eb7c9400ee8",
+    "reviewer": "BA",
+    "status": "pass",
+    "capacity": "Each stage uses one dictionary for its first eligible exact type and clears it before inserting a new key when all 4096 slots are occupied.",
+    "order": "Each reserved position is filled by a hit or finish before the next prepare, and explicit exception handling plus length checks on lazy maps convert StopIteration while preserving other errors.",
+    "concern": "",
+    "idea": "For inputs 0 through 15, let prepare return 0 except for StopIteration at 5. The first four inputs disable the input cache. Expect RuntimeError with no call for 6."
+  },
+  "CM": {
+    "source_sha256": "731b36e5c69af7b011c9c447c4c6ebb0e32efae6768c29c357b1727587b695e2",
+    "reviewer": "BB",
+    "status": "pass",
+    "capacity": "Each block has at most 4096 inputs, and the three exact-type tables in _pipeline share that bound because each source entry adds at most one intermediate key.",
+    "order": "_raw_keys preserves first occurrences, lazy maps resolve each result in order, and length checks plus the outer handler convert StopIteration while other errors propagate.",
+    "concern": "",
+    "idea": "For 36 distinct inputs and identity preparation, let finish raise StopIteration at index 17, the last position in the direct slice. Expect RuntimeError before index 18 is prepared."
+  },
+  "CN": {
+    "source_sha256": "dcbb00a5756f8ee4b4b056b4b3ed85cdf9a3a7792b685ed7511143e18f39d4df",
+    "reviewer": "BC",
+    "status": "pass",
+    "capacity": "No raw keys are stored, and one retained counter clears all three exact-type intermediate dictionaries in place on the 4096th insertion.",
+    "order": "The lazy prepare map feeds one finish or prior output lookup at a time, with explicit StopIteration handling and length checks for both direct spans and final replies.",
+    "concern": "",
+    "idea": "Alternate 4097 distinct int, str and bytes keys, each repeated immediately, then revisit the first three. Pairing prevents the 32-miss bypass and exercises the bound setdefault method across a clear."
+  },
+  "CO": {
+    "source_sha256": "7cf71f96e345e3d82feb7d46f578f451af22821317aa8f8accf5d9ea0eedfea6",
+    "reviewer": "BD",
+    "status": "pass",
+    "capacity": "There is no input index, and one shared held count clears all three exact-type intermediate dictionaries before inserting a 4097th distinct key.",
+    "order": "Each next(keys) resolves a hit or finishes the item before advancing, and lazy maps preserve that order while length checks and the explicit handler convert StopIteration without catching KeyError.",
+    "concern": "",
+    "idea": "Exercise a shared reset with alternating exact int, str and bytes keys and adjacent duplicate pairs to keep lookup windows active, then revisit a key from each type after the boundary."
+  },
+  "CP": {
+    "source_sha256": "86d23ff85545e9da42abafb46e2ce644c94982a71138f5d121d8c7314e5fd670",
+    "reviewer": "BE",
+    "status": "pass",
+    "capacity": "The probe runs only without an input index, inputs holds one block of at most 4096 keys, and answers clears on eligible type changes or before adding a 4097th key.",
+    "order": "Only exact primitive types enter either index, and map resolves each finish in input or first-occurrence order, with StopIteration converted by length checks or an explicit handler and KeyError caught only in _gather's lookup path.",
+    "concern": "",
+    "idea": "Use identity prepare with 4096 zeros followed by 4095 zeros and a one. Let finish raise KeyError on one. The second block's gather miss must lead to the callback error reaching the caller."
+  },
+  "CQ": {
+    "source_sha256": "4c15b5c58971ca9992dfcb08dd3383b48fc2c010b1d12e38af31e2ea4069aa5b",
+    "reviewer": "BF",
+    "status": "pass",
+    "capacity": "The retained raw group has at most 192 keys alongside a block of at most 256, and lines 70-75 clear all three exact-type tables together before a 4097th intermediate entry.",
+    "order": "Ordered grouping and nested maps resolve each finish before the next prepare, with length checks for swallowed StopIteration, explicit conversion for escaping StopIteration and no KeyError handler.",
+    "concern": "",
+    "idea": "Use distinct raw integers and prepare the first two positions of each block as -1 to force a hit, then alternate distinct int, str and bytes keys through a shared reset and revisit old keys with type-specific results."
+  },
+  "CR": {
+    "source_sha256": "e471d363b64317fa0ef5cc80be645cebfe9087e722d706598652d46f97574c55",
+    "reviewer": "BG",
+    "status": "pass",
+    "capacity": "Each block has at most 4096 items, the prefix keys are a subset of the raw keys, and the three exact-type position tables together insert at most one key per work item.",
+    "order": "Grouping preserves first occurrences, each loop iteration resolves finish before advancing map, and the length check and outer handler convert StopIteration while other failures propagate.",
+    "concern": "",
+    "idea": "Start with 32 copies of a byte string, then an unhashable bytes subclass and matching text and bytes under -bb to test rejection of late mixed groups and separate intermediate lookups."
+  },
+  "CS": {
+    "source_sha256": "8e7f28405112b02140aea4659d9695ded724879d7276f2a41f8837eb6ea5dab0",
+    "reviewer": "BH",
+    "status": "pass",
+    "capacity": "The sample set expires before caching, then one 4096-entry LRU covers all eligible prepared types and at most one more covers fully type-checked homogeneous inputs.",
+    "order": "Lazy maps resolve each finish before the next prepare, and _complete detects StopIteration at every slice boundary while other exceptions propagate.",
+    "concern": "",
+    "idea": "Use 64 distinct integers with identity preparation and raise StopIteration in finish at index 32, the first uncached position after a hit-free prefix. Check that prepare never reaches index 33."
+  },
+  "CT": {
+    "source_sha256": "63590dc7beae2f39843b1e4bfafdf152cbe27e2fafda5b63274c8462c3d5f60c",
+    "reviewer": "BI",
+    "status": "pass",
+    "capacity": "Each block has at most 4096 items, so the input sample and grouping dictionary together cover at most 4096 distinct keys, and positions indexes at most one exact type from that block's prepared values.",
+    "order": "Grouping preserves first occurrences, each map or loop resolves finish before advancing, and the length check plus the outer handler convert callback StopIteration while other errors propagate.",
+    "concern": "",
+    "idea": "For 64 distinct inputs, return identical bytes for the first 12 preparations, matching text on the 13th and bytes again afterward. Check distinct results under -bb when the constant prefix ends."
+  },
+  "CU": {
+    "source_sha256": "e0017d4fed3e3d5cb26fc116ca9ef206c4c64f6a9964aa5dd60a020fdd154e8c",
+    "reviewer": "BJ",
+    "status": "pass",
+    "capacity": "Each _layer counts keys across its three exact-type buckets with one used counter and clears all three before a 4097th insertion.",
+    "order": "Nested maps resolve each position in turn, length checks detect callback StopIteration, and the callback-free dictionary path resumes at len(output) after a miss.",
+    "concern": "",
+    "idea": "Use (0,) * 45 + (1,) + (2,) * 18 with prepare raising KeyError on 1. The second probe hits throughout, then five cached positions precede the miss. Verify the callback error escapes before 2 is prepared."
+  }
+}
