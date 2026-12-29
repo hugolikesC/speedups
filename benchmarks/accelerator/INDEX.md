@@ -4,7 +4,7 @@ Start with [the package guide](../../docs/accelerator.md) and [the installed dem
 
 ## Pick the closest comparison
 
-The thirty-one studies below ran on one shared arm64 Mac with ordinary CPython 3.13.18 and 3.15.3. Two heading studies used the project's own documentation. The other studies used synthetic inputs. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
+The thirty-two studies below ran on one shared arm64 Mac with ordinary CPython 3.13.18 and 3.15.3. Two heading studies used the project's own documentation. The other studies used synthetic inputs. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
 
 | Question | What happened | Where to look |
 | --- | --- | --- |
@@ -39,6 +39,7 @@ The thirty-one studies below ran on one shared arm64 Mac with ordinary CPython 3
 | Does this help with real documents? | On 4,224 references to 1,633 Markdown files, a first portable call with data ready was 2.21× and 2.23× faster than scanning for each occurrence. A one-pass dictionary and a specialized index each finished sooner by median. | [Heading index](real-docs/RESULTS.md) · [Corpus](real-docs/AUDIT.md) |
 | What if every callback succeeds and each stage has one key type? | In confirmation AU achieved 1.204× and 1.110× against a fresh cache, and 1.095× against a dictionary on both builds. When neither step repeated, direct calculation finished slightly sooner overall. | [Five strategies](total/RESULTS.md) · [Selection](total/DEVELOPMENT.md) |
 | Can the heading scan itself get faster? | DL won all 24 rounds on 2,003 held-back Markdown pages. Its paired median time ratios were 1.351× and 1.425×, including first imports and compilation of the scanner on in-memory input. | [Scanner confirmation](headings/RESULTS.md) · [Selection](headings/DEVELOPMENT.md) |
+| How can the scanner win a first call and lose once loaded? | DL won all 30 comparisons when the reference had to import the regex library. It won six of the other 60. Across all conditions 20 comparisons showed at least a twofold slowdown. A separate routing rule failed its target. | [Fifteen stress cases](heading-cases/RESULTS.md) · [Method](heading-cases/PLAN.md) |
 
 The [review of 99 specialists](transfer/README.md) describes which ideas require extra facts about the problem. For example, a complete lookup table requires a guarantee that the function works for every key it will precompute. The review is a classification of code, separate from the timed experiments.
 

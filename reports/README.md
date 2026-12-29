@@ -6,6 +6,7 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## Installable package
 
+- [When a first scan wins and prepared scans lose](../benchmarks/accelerator/heading-cases/SUMMARY.md)
 - [Why the faster calculation finished later](../benchmarks/accelerator/lean/SUMMARY.md)
 - [When does a first call pay for its own lookup table?](../benchmarks/accelerator/total/SUMMARY.md)
 - [A faster way to find headings on the first pass](../benchmarks/accelerator/headings/SUMMARY.md)

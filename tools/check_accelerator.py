@@ -47,6 +47,7 @@ STUDIES = {
                          "dev313.json", "dev315.json", "selection.json", "confirmjobs.json",
                          "confirm313.json", "confirm315.json"), "check"),
     "headings": ("driver", (), "scanner"),
+    "heading-cases": ("driver", (), "stress"),
     "dual": ("driver", ("probes313.json", "probes315.json", "dev313.json", "dev315.json",
                         "confirm313.json", "confirm315.json"), "check"),
     "portable-map": ("driver", ("probes313.json", "probes315.json",
@@ -78,6 +79,10 @@ def compare(folder, result, filename="RESULTS.md"):
 
 def check(name, runner, files, mode):
     folder = ROOT / name
+    if mode == "stress":
+        execute(folder, runner + ".py", "verify")
+        execute(folder, "tables.py", "--check", "RESULTS.md")
+        return
     if mode == "scanner":
         execute(folder, runner + ".py", "verify")
         execute(folder, "tables.py", "dev", "--check", "DEVELOPMENT.md")
