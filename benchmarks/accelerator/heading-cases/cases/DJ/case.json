@@ -1,0 +1,8 @@
+{
+  "title": "Trailing hashes beside inline fence markers",
+  "reason": "After checking the trailing hashes, the scanner finds the same newline again to rule out an inline fence marker.",
+  "prefix": "# ###\n",
+  "cycle": "   ###### ```~~~ ###\n   ###### ```~~~###\n   ######\t~~~```\t###\t\n   ######\t~~~```\t###\r\n   ###### ```~~~# ##\n   ###### ~~~``` # ### \n",
+  "suffix": "## end ###",
+  "idea": "When a fence marker falls inside a heading already read, resume the search for that marker after the newline."
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Short rows of color swatches",
+  "reason": "Each color code prompts an indentation check after a space, while single backticks and tildes trigger two searches across the page for fences that never appear.",
+  "prefix": "Swatch  Color  Tint\n",
+  "cycle": "`A` #fc9 ~8%\n`B` #9cf ~2%\n`C` #4bd ~5%\n`D` #333 ~7%\n`E` #cec ~4%\n`F` #85a ~6%\n`G` #f80 ~3%\n`H` #6db ~9%\n",
+  "suffix": "`Z` #fff ~0%",
+  "idea": "Before checking indentation, keep only hashes followed by another hash, a space, a tab, a line feed or the end of the page."
+}

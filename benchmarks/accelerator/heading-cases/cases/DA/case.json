@@ -1,0 +1,8 @@
+{
+  "title": "Hashes in inline code",
+  "reason": "The first hash comes before three inline backticks, so the scanner revisits each sample line to rule out a code fence.",
+  "prefix": "# Samples\n",
+  "cycle": "Mix `#1`, ```#2``` and `#3`.\nCheck `` #x `` and ``` #y ```.\n",
+  "suffix": "## End",
+  "idea": "When the hash search skips to the next line, advance any fence searches still on the previous line."
+}

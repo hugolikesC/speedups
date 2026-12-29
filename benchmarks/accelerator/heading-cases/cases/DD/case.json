@@ -1,0 +1,8 @@
+{
+  "title": "Emoji and heading spaces",
+  "reason": "The emoji share the last eight bits of their character codes with a hash, line feed, backtick or tilde, testing searches among tabs and nonbreaking spaces.",
+  "prefix": "   ##\t🔣 #\t\n",
+  "cycle": "🔣🔊👠👾🔣🔊👠👾🔣🔊👠👾🔣🔊👠👾🔣🔊👠👾🔣🔊👠👾🔣🔊👠👾🔣🔊👠👾🔣🔊👠👾🔣🔊👠👾🔣🔊👠👾🔣🔊👠👾\n # 👾\n #　🔊\n\t# 🔣\n   ######\t 🔊\t## \t\n##  🔣　### \t\n ## 🔊\t###\r\n###\r\n#\t \t#\t\n",
+  "suffix": "  #\t👾 \t###\t",
+  "idea": "Try searching directly for three backticks and three tildes without first checking for each character on its own."
+}

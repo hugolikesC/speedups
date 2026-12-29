@@ -1,0 +1,8 @@
+{
+  "title": "Empty headings at all six levels",
+  "reason": "Bare headings make the parser count hashes one by one and trim an empty title, while the first line checks that seven hashes are rejected.",
+  "prefix": "#######\n",
+  "cycle": "######\n#\n######\n##\n######\n###\n######\n####\n######\n#####\n######\n#\n######\n##\n######\n###\n######\n####\n######\n#####\n######\n#\n######\n##\n######\n###\n######\n####\n######\n#####\n######\n######\n#\n",
+  "suffix": "######",
+  "idea": "For lines one to six characters long, count hashes in one call and append the level and an empty title if the count equals the line length."
+}

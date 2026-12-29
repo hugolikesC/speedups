@@ -1,0 +1,8 @@
+{
+  "title": "One hash past the heading limit",
+  "reason": "Every line in the cycle makes the scanner count six hashes before the seventh rules out a heading.",
+  "prefix": "#######\n###### A\n",
+  "cycle": "#######\n########\n####### \n#######\t\n#######\r\n####### #\n#########\n#######\n########\t\n#######\n#########\n",
+  "suffix": "######\tB ##\n#######",
+  "idea": "Try checking for seven consecutive hashes in one step before counting shorter runs one character at a time."
+}

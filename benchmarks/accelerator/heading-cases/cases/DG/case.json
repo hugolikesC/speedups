@@ -1,0 +1,8 @@
+{
+  "title": "A long fence line ending in a carriage return",
+  "reason": "The parser copies and scans a long stretch of spaces and tabs before a final carriage return rules out the closing fence and keeps the middle heading hidden.",
+  "prefix": "# Before\n~~~~~\n   ~~~~~~",
+  "cycle": "       \t       \t       \t       \t       \t       \t       \t       \t       \t       \t       \t       \t       \t       \t       \t       \t",
+  "suffix": "\r\n## Hidden\n   ~~~~~~ \t\n### After",
+  "idea": "Check the last character before copying the line, since only the matching fence mark, a space or a tab can end a closing fence."
+}

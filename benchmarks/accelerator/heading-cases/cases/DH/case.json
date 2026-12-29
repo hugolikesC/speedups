@@ -1,0 +1,8 @@
+{
+  "title": "One heading above a long signal log",
+  "reason": "Inline backticks and a tilde trigger two full searches for fences even though the only heading is on the first line.",
+  "prefix": "# Signal log\nEach `pulse` lasts ~4 beats.\n",
+  "cycle": "The east lamp flashes amber while the west lamp stays dark.\nThe west lamp flashes blue while the east lamp stays dark.\n",
+  "suffix": "Both lamps go dark.",
+  "idea": "Find the last hash and limit both fence searches to the text before it."
+}

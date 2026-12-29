@@ -1,0 +1,8 @@
+{
+  "title": "Six adjacent fenced samples",
+  "reason": "Each block contains a hash and the other kind of fence marker, so the scanner has to find all three markers again after every close.",
+  "prefix": "# Start\n",
+  "cycle": "```\n# ~~~\n```\n~~~\n# ```\n~~~\n````a\n# ~~~\n```\n`````\n~~~~b\n# ```\n~~~\n~~~~~\n   ```\n# ~~~\n``` x\n   ```\t\n ~~~\n# ```\n~~~\r\n ~~~~\n## Gap\n",
+  "suffix": "### End",
+  "idea": "After a fence closes, check the next line for another opening fence and skip any adjacent blocks before resuming the heading search."
+}

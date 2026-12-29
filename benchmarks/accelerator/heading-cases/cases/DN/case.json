@@ -1,0 +1,8 @@
+{
+  "title": "Indented headings between alternating fences",
+  "reason": "Each short block hides a hash and the opposite fence marker, forcing three fresh searches before the next heading indented by three spaces.",
+  "prefix": "   # Start\n",
+  "cycle": "   ````\n   ````x\n# ~~~\n   `````\t\n   ###### A ###\n   ~~~~\n   ~~~~\r\n# ```\n   ~~~~~\t\n   ###### B ###\n",
+  "suffix": "   # End",
+  "idea": "Try scanning line starts for all three markers in one pass when short fenced blocks repeat."
+}

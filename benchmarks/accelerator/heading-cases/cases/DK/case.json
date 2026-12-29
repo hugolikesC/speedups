@@ -1,0 +1,8 @@
+{
+  "title": "Blank lines and false fence closers",
+  "reason": "Inside an unclosed fence, each indented run between blank lines invites a closing check, but even a lone carriage return after the marks must keep later headings hidden.",
+  "prefix": "# Visible\n\n   ```` sample # tag\n\n",
+  "cycle": "   ````x\n\n   ````` \tlabel\n\n   ````\r\n\n   ``````\t\r\n\n   ```` \t`\n\n   ```` #\n\n   ````\t~~~\n\n   `````end\n\n## Hidden\n\n",
+  "suffix": "   ````\t\r\n\n### Still hidden",
+  "idea": "Check the last character before copying the tail and reject a possible closer immediately if it ends in a letter or carriage return."
+}

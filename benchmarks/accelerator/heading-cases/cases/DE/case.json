@@ -1,0 +1,8 @@
+{
+  "title": "Tabs before a carriage return",
+  "reason": "Repeated fence markers and paired headings test how a carriage return after tabs keeps a fence open and preserves trailing hashes.",
+  "prefix": "#\tBatch\t0\t##\t\r",
+  "cycle": "\n  ##\tRow\tA\t###\t\n  ##\tRow\tA\t###\t\r\n###\r\n###\t\r\n\t#\tRow\tB\r\n   ```\tblock\r\n```\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\r\n#\tInner\t1\r\n ````\t \t \t \t \t \t \t \t \t \t \t \t \t\r\n##\tInner\t2\n   ```\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\r\n###\tInner\t3\r\n````\t \t\n   ####\tRow\tC\t##\t\r",
+  "suffix": "\n#####\tTail\tD\t#\t\r",
+  "idea": "Reject a closing fence that ends in a carriage return before copying or trimming the text after the marker."
+}

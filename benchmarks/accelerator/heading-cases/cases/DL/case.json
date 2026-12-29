@@ -1,0 +1,8 @@
+{
+  "title": "A long list of links to four sections",
+  "reason": "For every link, the scanner finds the end of the line before rejecting the hash inside the parentheses.",
+  "prefix": "# Index\n\nChoose a link to jump to a topic.\n\n",
+  "cycle": "- [Map](#map)\n- [Key](#key)\n- [Log](#log)\n- [FAQ](#faq)\n",
+  "suffix": "\n## Map\n## Key\n## Log\n## FAQ",
+  "idea": "If no space directly precedes a hash anywhere on the page, check the first line separately and search for line feeds followed by hashes while keeping the fence checks."
+}

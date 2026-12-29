@@ -1,0 +1,8 @@
+{
+  "title": "Three or four spaces before a hash",
+  "reason": "Each eight-byte line in the cycle makes the parser try all three indentation checks, and only half qualify as headings.",
+  "prefix": "   # first\n    ```\n",
+  "cycle": "   # A1\n    # x\n    # y\n   # A2\n    # z\n   # A3\n   # A4\n    # w\n",
+  "suffix": "   ```\n    ```\n   # hidden\n   ```\n   # finish",
+  "idea": "If three spaces immediately precede a marker, check only whether those spaces start the document or follow a newline."
+}

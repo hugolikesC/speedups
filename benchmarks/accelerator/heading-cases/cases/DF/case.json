@@ -1,0 +1,8 @@
+{
+  "title": "One tilde short",
+  "reason": "The search for a closing run of 55 tildes must skip repeated runs of 54, each followed by a heading that would reveal an early close.",
+  "prefix": "# Start\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n",
+  "cycle": "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n# One\n   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\t \n## Two\n",
+  "suffix": "  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n## End",
+  "idea": "Try checking the 55th character after indentation first, since a newline or tab there rules out a close without comparing the whole run."
+}
