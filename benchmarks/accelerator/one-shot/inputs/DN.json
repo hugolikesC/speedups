@@ -1,0 +1,6 @@
+{
+  "title": "Pocket notebook assembly checklist",
+  "intro": "# Pocket notebook lot %p\n\nUse one card per tray of 24 books. The blank headings leave space to name extra checks after binding or packing.\n\n",
+  "cycle": "## Tray %p-%r\n\n### 10 · Count stock\n\n| Books | Colour | Cover code | Covers | Sheets | Staples | Bands |\n|---|---|---:|---:|---:|---:|---:|\n| 01–06 | Clay | 4102 | 6 | 72 | 12 | 6 |\n| 07–12 | Moss | 4105 | 6 | 72 | 12 | 6 |\n| 13–18 | Ink | 4113 | 6 | 72 | 12 | 6 |\n| 19–24 | Sand | 4118 | 6 | 72 | 12 | 6 |\n| 01–24 | Total | — | 24 | 288 | 48 | 24 |\n\n### 20 · Fold and bind\n\n- [ ] Fold 12 sheets inside each cover to make 48 pages.\n- [ ] Fit 2 staples along each fold.\n\n#### 21 · Check books 01, 07, 13 and 19\n\n- [ ] Open each sample at pages 24 and 25.\n- [ ] Check all 8 staples for raised ends.\n\n####\n\n- [ ] ____________________  Books ____ to ____\n\n### 30 · Pack by colour\n\n- [ ] Fit 1 band per book and wrap 4 bundles of 6.\n- [ ] Mark bundles 01 to 04 with tray %p-%r.\n\n###\n\n- [ ] ____________________  Bundle ____ of 04\n\n",
+  "end": "## Release lot %p\n\n- [ ] Confirm 4 sealed bundles for each completed tray.\n- [ ] Check that every extra inspection has been signed off."
+}

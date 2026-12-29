@@ -1,0 +1,6 @@
+{
+  "title": "Tile bank API reference",
+  "intro": "# Tile bank %p\n\nEach tile in bank %p exposes the same methods. A tile holds 64 × 64 pixels. The origin is the upper left corner. Palette indices range from 0 to 255.\n\n",
+  "cycle": "## Tile %r ##\n\n### `sample(x, y)`\n\nRead a single pixel.\n\n#### `x` ####\nColumn number from 0 to 63.\n\n#### `y`\nRow number from 0 to 63.\n\n#### Returns ##\nThe palette index at that position.\n\n### `span(y, left, right, ink)` ###\n\nPaint part of a row.\n\n#### `y`\nRow to edit.\n\n#### `left` ####\nFirst column to paint.\n\n#### `right`\nFirst column to leave untouched. Use 64 to paint through the last column.\n\n#### `ink` #\nPalette index to write.\n\n#### Returns\nThe number of pixels that changed.\n\n### `bounds(skip)`\n\nFind the smallest rectangle around all pixels except those of one color.\n\n#### `skip` ####\nOptional palette index to ignore. Defaults to 0.\n\n#### Returns ###\nA rectangle or an empty result if every pixel matches `skip`.\n\n",
+  "end": "## Range errors ##\n\nAn invalid coordinate or palette index raises a range error before any pixel changes. A span with equal endpoints changes nothing."
+}

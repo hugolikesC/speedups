@@ -1,0 +1,6 @@
+{
+  "title": "Troubleshooting a garden handbook index",
+  "intro": "# Repairing the chapter index in volume %p\n\n## Missing entry\n\nFind the heading in the chapter itself. If a stray quotation mark sits before the hashes, remove it and rebuild the index.\n\n## Extra entry\n\nFollow both entries. Keep the one that opens the chapter. Exclude the one that lands in a reader’s note, but leave the quotation intact.\n\n## Proof cards\n\nEach card reproduces a note from the margin. Use the links beneath it to choose a repair.\n\n",
+  "cycle": "### Card %p-%r\n\n> ## First frost\n>\n> The index sends me here instead of to the autumn chapter.\n>\n> ### Winter stores\n>\n> I can find this heading on the page, but where is it in the index?\n\nIf “## First frost” appears twice, [trace the extra entry](#extra-entry). If “### Winter stores” is absent, [check the missing entry](#missing-entry).\n\nAfter rebuilding, open both chapter links again. Neither should bring you back to [card %p-%r](#card-%p-%r).\n\n",
+  "end": "## Final check\n\nReturn to the [proof cards](#proof-cards) and compare the notes with the repaired index. Each chapter title should appear once, even when readers quote it on several cards."
+}

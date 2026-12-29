@@ -1,0 +1,6 @@
+{
+  "title": "Packing slips from the terminal",
+  "intro": "# Packing bench · Route %p\n\nEach terminal session shows the source of one packing slip. Only the three lines inside the short tilde fences go on the crate.\n\n",
+  "cycle": "## Crate %p-%r\n\n~~~~~console\n$ slip show --source %p-%r\n# Dispatch %p-%r\n\n~~~text\nROUTE %p\nCRATE %r\nKEEP UPRIGHT\n~~~\n\n## Bench note\nTuck the packing list under the lid.\n~~~~~~~\n\n### Label placement\n\nLeave the latch clear so the lid can open without tearing the label for crate %r.\n\n",
+  "end": "## Handoff\n\nStack the spare slips in crate order and clip the route %p card on top."
+}

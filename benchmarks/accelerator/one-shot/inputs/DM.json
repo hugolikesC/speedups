@@ -1,0 +1,6 @@
+{
+  "title": "Drawing revisions and sheet release",
+  "intro": "# Drawing set %p — revision standard\r\n\r\nUse a separate checklist for each sheet. Start each sheet at revision A and advance its letter only when that sheet changes.\t\r\n\r\n",
+  "cycle": "## Sheet %r\t\r\n\r\n### Change marks\r\n\r\n- Draw a cloud around each changed detail.\r\n- Place the new revision letter in a triangle just outside the cloud.\t\r\n- Remove clouds from the previous issue. Keep its entry in the revision block.\r\n\r\n### Revision block\r\n\r\nGive the grid square, then name the feature and describe the change. Use the second line below as a model.\r\n\r\n    Draft\tD3\tView updated\r    Final\tD3\tSection added to show the rear slot\t\r\n\r\n- [ ] The letter in each triangle matches the latest entry.\t\r\n\r\n",
+  "end": "## Release check\r\n\r\nCompare the letter in each title block with the sheet register for set %p. Leave unchanged sheets at their existing letters.\t\r\n"
+}

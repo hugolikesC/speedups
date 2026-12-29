@@ -1,0 +1,6 @@
+{
+  "title": "A recipe for tabbed swatch labels",
+  "intro": "# Swatch labels for book %p\n\nStart with the fabric name. Replace its two leading hashes with four hashes and a tab. Add a tab and four more hashes after the name. A hash touching the end of the name marks a remnant, so leave it in place.\n\nSet the colour tag and lot code below the name. Keep the tab between them and all the hashes attached to either field.\n\n",
+  "cycle": "##\tStrip %p–%r\t##\n\n### Raw rows\n\n##Linen\t#oat\tL%r###\n\n##Felt#\t##moss\tF%r##\n\n### Ready to cut\n\n####\tLinen\t####\n\n#oat\tL%r###\n\n####\tFelt#\t####\n\n##moss\tF%r##\n\n",
+  "end": "## Check the cut labels\n\nCover the four closing hashes with a finger. Only the remnant name should still end in a hash. Match the digits in the lot codes to keep each pair together."
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Dispatch hold at the loading bays",
+  "intro": "# Dispatch incident %p\n\n## First reports\n\n- 05:41:06Z **Open** — A tote bound for bay 4 came off the printer line with a label for bay 7.\n- 05:41:18Z **Contained** — The crew stopped loading route %p and ran a check against the signed route sheet.\n\n## Hold log\n\nThe log records when each tote was put on hold in the dispatch system. All times are UTC.\n\n| Time (UTC) | Status | Tote | Reason and action |\n| --- | --- | --- | --- |\n",
+  "cycle": "| 05:41:23.%rZ | HELD | #%p-%r | Route sheet says bay 4, label says bay 7. Removed from the loading list. |\n",
+  "end": "\n## Release\n\n- 05:47:52Z **Identified** — The label printer still had yesterday’s bay assignments.\n- 05:53:09Z **Corrected** — The crew loaded the current assignments and printed replacement labels for the held totes.\n- 06:18:44Z **Resolved** — Every replacement scanned at bay 4. The crew released the load after matching the tote list to the route sheet.\n"
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Ferry terminal wayfinding cards",
+  "intro": "# Pier %p walking guide\n\nMatch the berth number on your ticket to a card below. Select any stop to see it on the local map. The [route key](#route-key) explains the coloured arrows painted on the floor.\n\n",
+  "cycle": "**Berth %p–%r** · [Show berth](pier-%p.md#berth-%r)\n\n- Blue · [Ticket hall](hall-%p.md#door-%r) → [Footbridge](pier-%p.md#bridge-%r) → [Boarding ramp](pier-%p.md#ramp-%r)\n- Green · [Lift lobby](hall-%p.md#lift-%r) → [Lower deck](pier-%p.md#landing-%r) → [Boarding ramp](pier-%p.md#ramp-%r)\n- Amber · [Arrivals gate](pier-%p.md#gate-%r) → [Tram stop](square-%p.md#stop-%r)\n\n[Route key](#route-key) · [Back to the pier entrance](#pier-%p-walking-guide)\n\n",
+  "end": "## Route key\n\nFollow blue arrows to board by the stairs or green arrows for step-free access. Both routes meet at the same ramp. On arrival, follow amber arrows to the tram.\n\n[Return to the first card](#pier-%p-walking-guide)\n"
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Drawer inventory for spare mounting hardware",
+  "intro": "# Mounting hardware inventory %p\n\nEach drawer holds one repair kit. The count includes pieces set aside for inspection.\n\n## Drawer ledger\n\nThe first column gives the drawer number on each divider and the pocket beneath it on each stock line.\n\n~~~~~text\nPOCKET | ITEM                     | COUNT | HELD\n",
+  "cycle": "~~~~~  +--------------------------+-------+-----\n# %r | Drawer %p-%r           |       |\nA1     | Short mounting bolts     |    12 |    0\nA2     | Long mounting bolts      |     8 |    1\nB1     | Flat washers             |    20 |    2\nB2     | Lock nuts                |    20 |    0\nC1     | Cable clips              |     4 |    1\n~~~~~~ +--------------------------+-------+-----\n       | Drawer total             |    64 |    4\n",
+  "end": "~~~~~\n\n## Inspection\n\nKeep the held pieces in the small pouch inside each drawer. Check the bolt threads and discard bent washers and cracked clips.\n\n## Restocking\n\nReplace rejected pieces from the reserve bins before issuing a complete kit. Leave the drawer number visible."
+}

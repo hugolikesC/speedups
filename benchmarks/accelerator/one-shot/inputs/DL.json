@@ -1,0 +1,6 @@
+{
+  "title": "Cloakroom ticket appendix",
+  "intro": "   # Appendix %p — Cloakroom tickets\n\nPrint each pair on a single card and cut between the two blocks. Give the guest the claim slip and tie the matching tag to the hanger.\n\n",
+  "cycle": "   ## Claim slip %p-%r\n\n   ```text\n   # %p-%r\n   Keep this slip to collect your belongings.\n   ```\n\n   ## Hanger tag %p-%r\n\n   ~~~text\n   # %p-%r\n   Rail ______    Hook ______\n   [ ] Coat   [ ] Bag   [ ] Umbrella\n   ~~~\n\n",
+  "end": "   ## Bundle label\n\n   ```text\n   # Cloakroom series %p\n   First ticket ________    Last ticket ________\n   ```"
+}

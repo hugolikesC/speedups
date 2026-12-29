@@ -1,0 +1,6 @@
+{
+  "title": "Trail card proof checklist",
+  "intro": "# Trail card proofs for batch %p\n\nWork from the batch folder with the printed cards in order. Each card has an approved text file and a plain text export from the artwork.\n\n",
+  "cycle": "## Card %p-%r\n\n- [ ] Match the route name and map symbol on the printed card to the first two lines of the approved copy.\n\n  ```sh\n  # Route name and map symbol\n  head -n 2 approved/%p-%r.txt\n  ```\n\n- [ ] Compare the full text. Investigate any differences before approving the card.\n\n  ```sh\n  ## Compare the artwork export with the approved copy\n  diff -u approved/%p-%r.txt exported/%p-%r.txt\n  ```\n\n- [ ] Check that the fold leaves every direction legible.\n\n",
+  "end": "## Batch sign-off\n\n- [ ] Set aside any cards with open checks.\n- [ ] Return the approved cards to tray %p."
+}

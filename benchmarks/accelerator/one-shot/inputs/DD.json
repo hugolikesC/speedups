@@ -1,0 +1,6 @@
+{
+  "title": "Relief tile glaze cards",
+  "intro": "# Relief tiles · Collection %p\n\nEach card fits behind its matching clay sample. Keep the card with the sample when you take it out of the drawer. The last two letters of the order code identify the glaze.\n\n",
+  "cycle": "## Mould %p–%r\n\n| Glaze | Finish | Order code |\n| --- | --- | --- |\n| Écume | Satin | %p-%r-EC |\n| Añil | Gloss | %p-%r-AN |\n| 木漏れ日 | Matt | %p-%r-KO |\n\n### 🌊 Écume\n\nA milky blue wash pools in the grooves. The raised edges show a fine line of warm clay.\n\n### Añil\n\nDeep indigo gives the relief a crisp outline. Turn the sample towards a window to see the highlights move across the ridges.\n\n### 🍃 木漏れ日\n\nScattered flecks of moss green break up the pale ground. Lay two samples side by side to see how the flecks vary.\n\n---\n\n",
+  "end": "## Returning the cards\n\nFile the cards in drawer %p by mould number. Each tab shows the number without the glaze letters."
+}
