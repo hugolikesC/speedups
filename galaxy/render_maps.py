@@ -57,7 +57,7 @@ def chart(folder,atlas,full=True):
     if full:
         out.append('<text x="66" y="108" class="title">Speedups Galaxy</text>')
         out.append('<text x="1532" y="75" text-anchor="end" class="legend">RESEARCH ATLAS</text>')
-        out.append('<text x="1532" y="108" text-anchor="end" class="mono" style="fill:#bcb3ff">29 DEC 2026   /   01</text>')
+        out.append('<text x="1532" y="108" text-anchor="end" class="mono" style="fill:#bcb3ff">29 DEC 2026   /   02</text>')
         out.append('<path d="M70 913H1530" fill="none" stroke="#8eadd6" stroke-opacity=".42"/>')
         out.append(f'<text x="70" y="955" class="legend">8 CONSTELLATIONS    /    {len(points)} NOTES</text>')
         out.append('<text x="1530" y="955" text-anchor="end" font-size="19" style="fill:#d2d9ec">Each colored point represents one note.</text>')

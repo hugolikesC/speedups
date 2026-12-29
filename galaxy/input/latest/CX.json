@@ -1,0 +1,5 @@
+{
+  "title": "29 December 2026 · A faster scan can still mean a longer wait",
+  "lesson": "On CPython 3.13.18, each round divided the reference scanner’s time by the native scanner’s time. The median was 4.10442× for 2,003 pages already in memory, from scanner import to finished index. For 500 notes in an extracted folder, the median was 0.97072×, favouring the reference scanner. That clock included startup, reading files, writing the index and exiting. Keep the ratios separate because the studies timed overlapping work on different collections.",
+  "action": "Test both scanners on the same 500 notes under both clocks and check that they return identical headings in the same order."
+}

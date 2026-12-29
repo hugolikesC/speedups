@@ -1,0 +1,5 @@
+{
+  "title": "29 December 2026 · When to use a prebuilt heading scanner",
+  "lesson": "On CPython 3.13.18, the prebuilt extension beat both Python scanners on 2,003 pages already in memory. On one page with a long code fence, it lost all six rounds to DL when imports counted and won all six when both scanners were already loaded. The median of the six paired ratios of DL time to extension time rose from 0.50× to 1.15×. From launch to exit on a 500-file folder, the original scanner beat the extension in nine of twelve rounds.",
+  "action": "Run all three scanners on your own files, include the startup and import costs your users pay, and choose the lowest median time among scanners that return every heading in the correct order."
+}

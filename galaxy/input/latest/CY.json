@@ -1,0 +1,5 @@
+{
+  "title": "29 December 2026 · A fair test for the standalone indexer",
+  "lesson": "Native beat both Python scanners on the batch of 2,003 pages already in memory. It lost two of four comparisons on the folder of 500 files. Compare the standalone indexer with the complete Reference, DL and Native commands on Python 3.13 and 3.15. Before timing, freeze the programs, inputs, independently calculated JSON output, balanced run order and decision rule. Measure from launch through file reading, indexing, output and process exit.",
+  "action": "On an unrelated project held back during development, require identical output and a median paired speedup above 1× against every control on both Python versions."
+}

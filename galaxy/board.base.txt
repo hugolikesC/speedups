@@ -119,3 +119,19 @@ views:
       - note.original
     columnSize:
       file.name: 432
+  - type: table
+    name: Updates
+    filters:
+      and:
+        - 'kind == "Update"'
+    order:
+      - file.name
+      - note.owner
+      - note.published
+      - note.next_step
+    sort:
+      - property: note.owner
+        direction: ASC
+    columnSize:
+      file.name: 370
+      note.next_step: 470

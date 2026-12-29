@@ -1,4 +1,4 @@
-"""Build the 500-note edition in a fresh directory using the locked Git tree."""
+"""Build the 512-note edition in a fresh directory using the locked Git tree."""
 from pathlib import Path
 from hashlib import sha256
 from tempfile import TemporaryDirectory
@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tarfile
 
-REVISION='d24700cd52e2c4740969eb0a04c619e1894a4e8a'
+REVISION='c258ea29bd2dcd9170854b161890eeb75e4943ae'
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent
 PYTHON=[sys.executable,'-I','-B','-S']
@@ -18,7 +18,7 @@ PYTHON=[sys.executable,'-I','-B','-S']
 def validate_notes(vault):
     markdown=list(vault.rglob('*.md'))
     all_files=list(vault.rglob('*'))
-    assert len(markdown)==500
+    assert len(markdown)==512
     filenames={p.name for p in all_files if p.is_file()}
     stems={p.stem for p in markdown}
     assert len(stems)==len(markdown)

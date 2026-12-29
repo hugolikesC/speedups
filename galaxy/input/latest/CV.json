@@ -1,0 +1,5 @@
+{
+  "title": "29 Dec 2026 · What a four-millisecond scan leaves out",
+  "lesson": "On Python 3.13 and 3.15, importing Native and scanning 2,003 pages already in memory took a median of 4.12 and 4.17 ms respectively. Median paired speedups over Reference were 4.10× and 4.12×. A separate 500-file test counted Python startup, finding and reading files, writing the index and exiting. Native’s median waits were 64.79 and 62.13 ms. It beat Reference in 3 of 12 runs on 3.13 and 9 of 12 on 3.15. Both tests used fresh processes and could benefit from cached files.",
+  "action": "On the same collection, record both the full wait from launch to exit and the time from scanner import to the completed index within each run."
+}

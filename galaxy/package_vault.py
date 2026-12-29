@@ -34,9 +34,9 @@ def check(v):
     assert not any(p.name.startswith('.') for p in files)
     txt='\n'.join(p.read_text() for p in files if p.suffix!='.png')
     assert not re.search(r'(?i)(?:^|[\s"=])/(?:Users|private|tmp|home)/|[.]codex|[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}|gh[pousr]_|github_[a-z]+_|<script|<iframe|<object |javascript:|@import\s|url\(',txt)
-    assert len(notes)==500
+    assert len(notes)==512
     kinds=Counter(re.search(r'(?m)^kind: "([^"]+)"',p.read_text())[1] for p in notes)
-    for k,n in [('Report',237),('Guide',20),('Review',5),('Study',32),('Team',120),('Manual',44)]:
+    for k,n in [('Report',240),('Update',5),('Guide',20),('Review',5),('Study',35),('Team',120),('Manual',44)]:
         assert kinds[k]==n
     assert len(set(p.stem.casefold() for p in notes))==len(notes)
     roster=sorted((int(re.search(r'(?m)^position: (\d+)',p.read_text())[1]),p.stem) for p in notes if 'kind: "Team"\n' in p.read_text()[:200])

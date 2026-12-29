@@ -1,0 +1,5 @@
+{
+  "title": "29 December 2026 · Which heading scanner was timed?",
+  "lesson": "Choose the speedups-headings 1.0.0 wheel matching your standard GIL-enabled CPython 3.10–3.15 on Apple silicon. All six target macOS 11.0. Each installed offline on one Mac running macOS 27.3, where both functions matched the reference on 13,205 pages. The studies timed separate local binaries built from the same C source. On CPython 3.13.18, median paired ratios of reference time to native time were 4.10442× for importing and scanning 2,003 pages in memory and 0.97072× for indexing 500 extracted files from launch to exit.",
+  "action": "Verify the wheel’s checksum, install it in a fresh environment and compare its full indexing time with the reference on your own files."
+}
