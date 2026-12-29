@@ -4,7 +4,7 @@ Start with [the package guide](../../docs/accelerator.md) and [the installed dem
 
 ## Pick the closest comparison
 
-The thirty-three studies below ran on one shared arm64 Mac with ordinary CPython 3.13.18 and 3.15.3. Three studies included the project's own documentation. The remaining comparisons use controlled workloads. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
+The thirty-four studies below ran on one shared arm64 Mac with ordinary CPython 3.13.18 and 3.15.3. Four studies included the project's own documentation or its published vault. The remaining comparisons use controlled workloads. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
 
 | Question | What happened | Where to look |
 | --- | --- | --- |
@@ -41,6 +41,7 @@ The thirty-three studies below ran on one shared arm64 Mac with ordinary CPython
 | Can the heading scan itself get faster? | DL won all 24 rounds on 2,003 held-back Markdown pages. Its paired median time ratios were 1.351× and 1.425×, including first imports and compilation of the scanner on in-memory input. | [Scanner confirmation](headings/RESULTS.md) · [Selection](headings/DEVELOPMENT.md) |
 | How can the scanner win a first call and lose once loaded? | DL won all 30 comparisons when the reference had to import the regex library. It won six of the other 60. Across all conditions 20 comparisons showed at least a twofold slowdown. A separate routing rule failed its target. | [Fifteen stress cases](heading-cases/RESULTS.md) · [Method](heading-cases/PLAN.md) |
 | Can a built scanner repay its import on a large batch? | On the same 2,003 pages, Native was 4.104× and 4.119× as fast as the regex baseline and 2.879× and 2.626× as fast as DL by paired median. DL still won first use for the single near-miss fence page. Building is a separate cost. | [Import and scan](native-headings/RESULTS.md) · [Method](native-headings/README.md) |
+| Does a faster scanner shorten a complete launch? | On all 500 extracted vault notes, changing only the scanner gave ratios from 0.971× to 1.023× against the two Python controls. Two of four medians fell below one. The three methods agreed byte for byte in all 216 launches. | [Launch through exit](vault-launch/RESULTS.md) · [Method](vault-launch/README.md) |
 
 The [review of 99 specialists](transfer/README.md) describes which ideas require extra facts about the problem. For example, a complete lookup table requires a guarantee that the function works for every key it will precompute. The review is a classification of code, separate from the timed experiments.
 

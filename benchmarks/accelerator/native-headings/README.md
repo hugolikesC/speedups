@@ -4,6 +4,8 @@ The [registered comparison](PLAN.md) asks how quickly three already available im
 
 The primary panel uses the 2,003 previously seen pages from the earlier heading study. The other panels stress different grammars and batch sizes. The [results](RESULTS.md) report both controls separately. The experiment excludes installation. It gives no prediction about build time on another machine or speed on unrelated documents.
 
+For use in a separate project, see the [wheel downloads and installation checks](WHEELS.md). The [complete launch study](../vault-launch/RESULTS.md) shows how much of the batch gain survived process startup, input reads and full output on another collection.
+
 ## Check an existing archive
 
 Run from this directory in an exported tree with `../headings/`, `../heading-cases/` and `../real-docs/` alongside it. Python 3.10 or later suffices for these offline checks. No compiler, binary, Git history, third-party package or downloaded corpus is required.
