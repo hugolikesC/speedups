@@ -54,6 +54,7 @@ STUDIES = {
     "ties": ("driver", (), "stress"),
     "native-ties": ("experiment", (), "stress"),
     "tie-specialists": ("contest", (), "stress"),
+    "tie-boundaries": ("boundary", (), "boundary"),
     "dual": ("driver", ("probes313.json", "probes315.json", "dev313.json", "dev315.json",
                         "confirm313.json", "confirm315.json"), "check"),
     "portable-map": ("driver", ("probes313.json", "probes315.json",
@@ -85,6 +86,9 @@ def compare(folder, result, filename="RESULTS.md"):
 
 def check(name, runner, files, mode):
     folder = ROOT / name
+    if mode == "boundary":
+        execute(folder, runner + ".py", "verify")
+        return
     if mode == "stress":
         execute(folder, runner + ".py", "verify")
         execute(folder, "tables.py", "--check", "RESULTS.md")

@@ -46,6 +46,7 @@ The thirty-five studies below ran on one shared arm64 Mac with ordinary CPython 
 | Can a moving cutoff avoid expensive tie-breaks? | DC beat eager pair sorting by 1.77× and 1.71× on 72 reserved jobs. Grouping with a dictionary was faster in total. | [Portable ranking](ties/RESULTS.md) · [Method](ties/README.md) |
 | Can a compiled grouping method improve on the best fixed Python control? | Chains beat dictionary grouping by 1.412× and 1.378× in total. Radix beat Chains on 51 of 72 individual jobs on each build. | [Compiled ranking](native-ties/RESULTS.md) · [Method](native-ties/README.md) |
 | How much can a dedicated method for each format save? | Across 99 applications, individual Python specialists beat one shared native engine by 1.55× and 1.64× for complete output, and 1.66× and 1.76× for the first 16 rows. The tests used familiar generators with new seeds. | [Format specialists](tie-specialists/RESULTS.md) · [Method](tie-specialists/README.md) |
+| How many extra keys does one more position require? | Moving from 408 to 409 lamps required four extra arm-length checks. For both cabinet lists, Buckets beat Native in all 42 paired rounds on each build. | [Cutoff tests](tie-boundaries/RESULTS.md) · [Method](tie-boundaries/README.md) |
 
 The [review of 99 specialists](transfer/README.md) describes which ideas require extra facts about the problem. For example, a complete lookup table requires a guarantee that the function works for every key it will precompute. The review is a classification of code, separate from the timed experiments.
 
