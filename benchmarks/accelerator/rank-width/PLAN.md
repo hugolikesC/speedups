@@ -1,0 +1,20 @@
+# Does the limit change the best ranking method?
+
+The [0.23.0 comparison](../rank-route/RESULTS.md) included no natural request strictly between 25 and 4,096 rows. A quarter of a batch was a rule of thumb. Here the limit varies on **the same input**. Freeze all implementations, application seeds, full answers, timings protocol, table generator and extension identities before collecting times. Keep every observed positive duration. No selection or tuning uses these results.
+
+## Decision
+
+For 18 new domains at 4,096 rows, combine limits **65, 128, 256, 512, 1,024, 1,025, 2,048 and 3,072**. Sum one median time per application, limit and method. Take the fastest fixed alternative among the four controls on each build. To pass, the new Width method must achieve at least **1.10×** against this method on each build. Report per-limit outcomes even if this test fails. Limits 1, 16, 64 and full output are diagnostics. Also evaluate 99 earlier domains using fresh seeds, separately. These familiar applications cannot rescue a miss.
+
+## Inputs and implementation
+
+* [Eighteen independent applications](outside.py), with six each for integer, text and bytes primary keys, use seeds 829307 + zero-based position. They were prepared independently from the implementation, before timing. The 99 earlier applications use 839307 + spreadsheet position starting at zero. The two studies reuse no timed rows.
+* Use one exact tuple of 4,096 exact tuple rows per application throughout all 12 requests. The limit order is shuffled per application. Integer fields use zero-based indices. Callbacks are total, pure, deterministic and safe to skip. Each key column has one exact type, integer, bytes or string. A projection is verified against the original function before timing.
+* Return a tuple of the original objects ranked by the first key, then the second and finally input position. A short list that ends inside a primary tie must include the best contenders across the whole tie. An independent ordering of indices gives every expected position. Also check exact secondary callback coverage in an untimed rehearsal, including a callback-only variant.
+* **Automatic**, **Columns** and **Getters** are the released 0.23.0 implementations measured [earlier](../rank-route/PLAN.md). Automatic includes its decision and constructs any getters. The direct Getters path receives its getters ready. **Sort** always uses a complete Python stable sort with a ready combined key, slices to the limit when needed, then materializes the tuple. On two plain fields this is a two-field `itemgetter`. **Width** uses a locally built C extension with the same projection and callback contract. On 4,096 rows it keeps a primary heap through 64, then orders the primary keys by stable integer passes or a stable merge. The final tie group can use bounded secondary selection. A large request may need two full arrays of entries. The method has no training or persistent state.
+
+## Clock and checks
+
+Use standard Apple Silicon CPython 3.13.18 and 3.15.3, with previously registered installed wheel images. Pin the normal release compile flags for the new source and record the resulting images independently. Each build visits every job in the same fixed order. Run ten repetitions per method per job. Randomize the initial five-method permutation deterministically per job and use every cyclic shift of that order and of its reverse. Each method appears in each position twice. The timer covers one complete call with ready data and bound functions, through return of the output tuple. Validate every object by identity outside the timer. Garbage collection stays enabled. These are repeated in-memory calls without an index or retained results. No process launch, compilation, loading, input preparation or answer check is timed.
+
+The two controls at the automatic switch and the new candidate at 64 and 65 change their internal work. No differences can be attributed to a single branch without an ablation. An outcome on a grid of limits cannot locate an exact crossover on every workload.
