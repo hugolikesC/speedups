@@ -1,0 +1,6 @@
+{
+  "answer": "No. BySize chose Radix for 64 rows and Chains for 4,096. Across 15 new applications at both sizes, its 30 job medians summed to 4.74117 ms on Python 3.13 and 5.24419 ms on 3.15. Chains took 1.0004× and 1.0011× as long, a narrow win for BySize. Radix took 0.8857× and 0.8786× as long, beating BySize on all 15 small jobs and 13 of 15 large jobs per version. On the large costume sorting job, Radix needed just 44.37% and 43.10% of BySize’s time.",
+  "lesson": "For this mix, use Radix directly. Large jobs accounted for over 98% of BySize’s total time on both versions. These synthetic tests on one Apple Silicon Mac timed individual calls, including the size check, with code and rows ready. Process startup was excluded.",
+  "challenge": "Would BySize beat both fixed methods if each application had just four equally common primary keys?",
+  "metric": "Run 15 new applications with four equally common primary keys at 64 and 4,096 rows and require BySize’s sum of 20-call job medians to fall below both fixed totals on Python 3.13 and 3.15."
+}

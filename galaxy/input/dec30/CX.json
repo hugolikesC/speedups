@@ -1,0 +1,6 @@
+{
+  "answer": "Costlier second keys widened Native’s lead over Pairs and narrowed it over Buckets. To return 409 lamps, Pairs checked all 4,096 arm lengths. Native and Buckets checked 412 each. With 0, 8 and 64 extra steps per check, the median within-round ratio of Pairs time to Native time rose from 4.316× to 5.477× to 7.731× on CPython 3.13 and from 3.844× to 4.590× to 6.692× on 3.15. The corresponding Buckets ratios fell from 1.335× to 1.266× to 1.140× on 3.13 and from 1.299× to 1.254× to 1.163× on 3.15.",
+  "lesson": "If your code already skips unnecessary second keys, compare it with Buckets. Each extra step runs 412 times in both Buckets and Native but 4,096 times in Pairs. The 42 rounds timed single calls with code and data in memory on one Apple Silicon Mac. The catalogue and extra work were synthetic.",
+  "challenge": "Would asking for all 4,096 lamps erase the extra advantage over Pairs when every arm length must be checked?",
+  "metric": "Request all 4,096 lamps on each build and test whether the median within-round change in the ratio of Pairs time to Native time from 0 to 64 extra steps is zero or less across 42 paired rounds."
+}

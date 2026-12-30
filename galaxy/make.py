@@ -1,4 +1,4 @@
-"""Build the 512-note edition in a fresh directory using the locked Git tree."""
+"""Build the 540-note edition in a fresh directory using the locked Git tree."""
 from pathlib import Path
 from hashlib import sha256
 from tempfile import TemporaryDirectory
@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tarfile
 
-REVISION='c258ea29bd2dcd9170854b161890eeb75e4943ae'
+REVISION='2a47e8026cb75a6084d18a41557dd2f7ebdb2070'
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent
 PYTHON=[sys.executable,'-I','-B','-S']
@@ -18,7 +18,7 @@ PYTHON=[sys.executable,'-I','-B','-S']
 def validate_notes(vault):
     markdown=list(vault.rglob('*.md'))
     all_files=list(vault.rglob('*'))
-    assert len(markdown)==512
+    assert len(markdown)==540
     filenames={p.name for p in all_files if p.is_file()}
     stems={p.stem for p in markdown}
     assert len(stems)==len(markdown)
@@ -74,7 +74,7 @@ def run(target):
         with tarfile.open(temp/'source.tar','r') as t:
             t.extractall(src,filter='data')
         gen.mkdir()
-        files=['build.py','regions.json','guides.json','sky.js','render_maps.py',
+        files=['build.py','ranking.py','regions.json','guides.json','sky.js','render_maps.py',
                'galaxy.css','linked_atlas.py','releases.json','teams.py','package_vault.py','board.base.txt']
         for f in files:
             shutil.copyfile(HERE/f,gen/f)

@@ -1,0 +1,6 @@
+{
+  "answer": "On CPython 3.13 and 3.15, Native (Chains) and Buckets each checked 408, 412 and 412 arm lengths for requests of 408, 409 and 412 lamps respectively. Pairs checked all 4,096 every time. The first 102 colours filled 408 places. All four lamps in the next colour competed for place 409. The two shortest tied, so the one earlier in the shuffled input won. Extending the result to 412 required no more length checks. For 409 lamps, Native’s median time per call was 0.264 ms on 3.13 and 0.294 ms on 3.15.",
+  "lesson": "Count whole groups when estimating work. For 409 lamps, Native beat Buckets in 42 of 42 rounds on 3.13 and 41 of 42 on 3.15 despite identical check counts. These were single calls on one Apple Silicon Mac with synthetic data and code already in memory. Startup was excluded.",
+  "challenge": "Would Native still beat Buckets if 1,024 of the 4,096 lamps shared both colour and arm length at the cutoff?",
+  "metric": "Keep 408 lamps ahead of the tie, request 409 and count a win only if Native always returns the earliest tied lamp last and the median of 42 within-round ratios of Buckets time to Native time exceeds 1 on each build."
+}

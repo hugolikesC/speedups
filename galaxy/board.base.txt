@@ -27,6 +27,16 @@ properties:
     displayName: Priority
   note.role:
     displayName: Assignment
+  note.application:
+    displayName: Application
+  note.choice:
+    displayName: Method
+  note.tie_rows:
+    displayName: Tie rows
+  note.ratio_313:
+    displayName: 3.13 ×
+  note.ratio_315:
+    displayName: 3.15 ×
 views:
   - type: table
     name: Teams
@@ -135,3 +145,26 @@ views:
     columnSize:
       file.name: 370
       note.next_step: 470
+  - type: table
+    name: Ranking
+    filters:
+      and:
+        - 'kind == "Team"'
+        - 'ratio_315 > 0'
+    order:
+      - file.name
+      - note.application
+      - note.choice
+      - note.tie_rows
+      - note.ratio_313
+      - note.ratio_315
+    sort:
+      - property: note.ratio_315
+        direction: DESC
+    columnSize:
+      file.name: 114
+      note.application: 400
+      note.choice: 136
+      note.tie_rows: 107
+      note.ratio_313: 106
+      note.ratio_315: 106

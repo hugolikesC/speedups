@@ -1,0 +1,6 @@
+{
+  "answer": "Raising the request from 512 to 513 talks doubled the demand checks for Buckets. The median wait rose on Python 3.13 and fell on 3.15. For 409, 512 and 513 results from 4,096 synthetic talks, median times from launch through output and exit were 41.93, 41.27 and 42.04 ms on Python 3.13 and 42.81, 45.04 and 42.10 ms on 3.15. The code implies 512, 512 and 1,024 checks respectively. Choosing even one talk from the second room requires checking all 512 there.",
+  "lesson": "Compare whole commands before choosing a method. At 409 results, the earlier in-memory test counted 4,096 demand checks for DC and 512 for Buckets. The launch study used recently written files on one Apple Silicon Mac and did not time DC directly. The faster command remains unknown.",
+  "challenge": "Would DC still trail Buckets at 409 results once both pay for startup, file reading and output?",
+  "metric": "For each cutoff on each build, run 12 pairs of fresh DC and Buckets commands, alternate which goes first and count DC as faster only if all outputs match the reference byte for byte and its median time from launch through exit is lower."
+}

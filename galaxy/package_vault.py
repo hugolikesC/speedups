@@ -13,7 +13,7 @@ def zipped(folder, target):
     assert not target.exists()
     with zipfile.ZipFile(target,'x', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as a:
         for p,s in zip(files,names):
-            item=zipfile.ZipInfo(s,(2026,12,29,0,0,0))
+            item=zipfile.ZipInfo(s,(2026,12,30,0,0,0))
             item.create_system=3
             item.external_attr=0o100644<<16
             a.writestr(item,p.read_bytes(),compress_type=zipfile.ZIP_DEFLATED,compresslevel=6)
@@ -34,10 +34,10 @@ def check(v):
     assert not any(p.name.startswith('.') for p in files)
     txt='\n'.join(p.read_text() for p in files if p.suffix!='.png')
     assert not re.search(r'(?i)(?:^|[\s"=])/(?:Users|private|tmp|home)/|[.]codex|[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}|gh[pousr]_|github_[a-z]+_|<script|<iframe|<object |javascript:|@import\s|url\(',txt)
-    assert len(notes)==512
+    assert len(notes)==540
     kinds=Counter(re.search(r'(?m)^kind: "([^"]+)"',p.read_text())[1] for p in notes)
-    for k,n in [('Report',240),('Update',5),('Guide',20),('Review',5),('Study',35),('Team',120),('Manual',44)]:
-        assert kinds[k]==n
+    for k,n in [('Report',247),('Update',10),('Lesson',5),('Guide',20),('Review',5),('Study',42),('Team',120),('Manual',47)]:
+        assert kinds[k]==n, (k,n,kinds)
     assert len(set(p.stem.casefold() for p in notes))==len(notes)
     roster=sorted((int(re.search(r'(?m)^position: (\d+)',p.read_text())[1]),p.stem) for p in notes if 'kind: "Team"\n' in p.read_text()[:200])
     assert [x[0] for x in roster]==list(range(120))

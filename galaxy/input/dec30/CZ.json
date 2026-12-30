@@ -1,0 +1,6 @@
+{
+  "answer": "Splitting the cabinet rails narrowed Native’s disadvantage. Buckets won all 42 rounds in each case on both builds. Equal gave all 4,096 rails one length. Split shortened 256 by 1 mm. Both methods still checked every label for 409 places. The median gap per call (Native time minus Buckets time) was 89.500 µs for Equal and 57.083 µs for Split on CPython 3.13.18, then 141.333 µs and 115.854 µs on 3.15.3. Subtracting the Equal gap from the Split gap within each round gave median changes of −33.209 µs and −26.480 µs, respectively.",
+  "lesson": "Keep Buckets as a baseline when every label matters. This synthetic test on one Apple Silicon Mac timed a single ranking with code and data already in memory. The split can also change which tickets qualify, so the test cannot isolate the cost of grouping.",
+  "challenge": "Would the gap still shrink if the same 409 tickets qualified in exactly the same order?",
+  "metric": "Shorten the first 256 rails in Equal’s ranking by 1 mm, keep the input order, verify the same 409 ticket numbers in order and test whether the median of 42 paired changes (Split gap minus Equal gap) is negative on each build."
+}

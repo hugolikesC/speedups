@@ -90,10 +90,11 @@ def zone(p):
     if p.startswith('benchmarks/general/ideas/'):return 4
     if p.startswith(acc):
         key=p[len(acc):].split('/')[0]
-        if key in ('startup','imports','installed','new-install','no-install','real-docs','lean','first','first-maps','first-native','first-bundled','on-demand','stages','headings','one-shot','native-headings','vault-launch'):return 0
+        if key in ('rank-launch','startup','imports','installed','new-install','no-install','real-docs','lean','first','first-maps','first-native','first-bundled','on-demand','stages','headings','one-shot','native-headings','vault-launch'):return 0
         if key in ('baseline','portable-map','dual','total','selection','heading-cases'):return 6
         if key in ('edits','profiles'):return 2
         return 1
+    if p=='docs/sortfile.md':return 0
     k=p.split('/')[1].replace('.md','')
     if k in ('best','highlights','universal','confirmation','map-stress','map-limits','race','independent-races','uncertainty','lookahead','planning','sampling','weighted-search','filter-order','adaptive'):return 6
     if k in ('changes','graph-edits','batched-cache','restarts','release-windows','live','live-next','replacements','tracked','flight','flight-transfer','revisions','sets','splices','objects','runs','shared','paths','map-guard'):return 2
@@ -148,6 +149,11 @@ for p in titles:
         body+='\n\n## What if we change the entire command?\n\n'+local(acc+'one-shot/SUMMARY.md','See the standalone command and repeat')+'  ·  '+local(acc+'native-headings/SUMMARY.md','Read the narrower scan result')+'\n'
     if p==acc+'one-shot/SUMMARY.md':
         body+='\n\n## See the trail\n\n'+link('Since the first edition')+'  ·  '+local(acc+'vault-launch/SUMMARY.md','Earlier launch results')+'  ·  '+ext(acc+'one-shot/REPEAT.md','Full repeat')+'\n'
+    if p in {acc+study+'/SUMMARY.md' for study in ('ties','native-ties','tie-specialists','tie-boundaries','rank-launch','frontier','rank-route')}:
+        body+='\n\n## Continue reading\n\n'+link('The cost of breaking a tie','Connect the seven studies')
+        if p==acc+'rank-route/SUMMARY.md':
+            body+='  ·  '+local('docs/columns.md','Choose a Python method')+'  ·  '+ext(acc+'rank-route/MIX.md','Change the mix')
+        if p==acc+'rank-launch/SUMMARY.md':body+='  ·  '+local('docs/sortfile.md','Try the command')
     if k==4:
         c=p.split('/')[-2];i=teams.index(c)//9
         foot=link(idea_head(i))+'  ·  '+link('99 ideas')
@@ -174,7 +180,7 @@ for line in src(acc+'INDEX.md').splitlines():
     if p in titles: body+='**Read the report**  '+local(p)+'\n\n'
     body+='## Check the record\n\n'
     foldername=posixpath.dirname(acc+f)
-    for file,alias in [('PLAN.md','What was decided before measurement'),('RESULTS.md','All published results'),('README.md','Method and reproduction'),('REPEAT-PLAN.md','Second session plan'),('REPEAT.md','Repeat at normal priority'),('WHEELS.md','Prebuilt wheels and compatibility'),('DEVELOPMENT.md','How the candidate was chosen'),('py313.json','Raw recording for Python 3.13'),('py315.json','Raw recording for Python 3.15'),('confirm313.json','Confirmation on Python 3.13'),('confirm315.json','Confirmation on Python 3.15')]:
+    for file,alias in [('PLAN.md','What was decided before measurement'),('RESULTS.md','All published results'),('README.md','Method and reproduction'),('MIX.md','Sensitivity to the mix of requests'),('REPEAT-PLAN.md','Second session plan'),('REPEAT.md','Repeat at normal priority'),('WHEELS.md','Prebuilt wheels and compatibility'),('DEVELOPMENT.md','How the candidate was chosen'),('py313.json','Raw recording for Python 3.13'),('py315.json','Raw recording for Python 3.15'),('confirm313.json','Confirmation on Python 3.13'),('confirm315.json','Confirmation on Python 3.15')]:
         doc=foldername+'/'+file
         if (root/doc).is_file():body+='- '+ext(doc,alias)+'\n'
     body+='\nAn elapsed-time ratio above 1 favors the tested method. For paired statements in this series, Python 3.13 comes first and 3.15 second. '+link('Reading the evidence','Check the timing boundary')+' before comparing studies.'
@@ -216,12 +222,18 @@ tp=acc+'total/selection.json'
 pick=load(root/tp)['record']['picks'] if (root/tp).exists() else []
 ht=acc+'headings/selection.json'
 first=load(root/ht)['record']['ranking'][0] if (root/ht).exists() else ''
+sys.path.insert(0,str(here))
+import ranking
+record=ranking.Evidence(root,ext,local,link)
 teamtheme='Assignments are a snapshot. Opening these notes never starts or stops a chat.'
 for i,c in enumerate(teams):
     e=crew[c];k=5
-    intro=heading(team(c)+'  ·  '+e['title'])+e['purpose']+'\n\n'+e['sharing']+'\n\n'
-    body=intro+f"`{e['raw']}` → `{e['intermediate']}` → `{e['output']}`\n\n"
-    body+='## What the package did on this application\n\nAll raw inputs differed. In the shared case each intermediate appeared **16 times**. In the unique case it appeared once. Each row sums 15 first calls after imports. A value above 1 means the native method was faster than the stated comparison.\n\n'
+    application,stats=record.application(c)
+    body=heading(team(c)) + application
+    body+='\n\n## Earlier mapping experiment\n\n**'+e['title']+'**\n\n'
+    body+=e['purpose']+'\n\n'+e['sharing']+'\n\n'
+    body+=f"`{e['raw']}` → `{e['intermediate']}` → `{e['output']}`\n\n"
+    body+='All raw inputs differed. In the shared case each intermediate appeared **16 times**. In the unique case it appeared once. Each row sums 15 first calls after imports. A value above 1 means the native method was faster than the stated comparison.\n\n'
     body+='| Python | Inputs after the first step | vs direct | vs dictionary | vs specialist |\n| :-- | :-- | --: | --: | --: |\n'
     for build,version in [('313','3.13'),('315','3.15')]:
         for shape in ('Shared','Unique'):
@@ -248,6 +260,7 @@ for i,c in enumerate(teams):
         body+='\n\n'+ext(p+'README.md','Design and failure case')+'  ·  '+ext(p+'candidate.py','Code')+'  ·  '+ext(p+'check.py','Checks')
     body+='\n\n*The letter identifies an entry in each series. The application results and the strategy results answer different questions.*'
     props={'slot':c,'position':i+1,'role':'Speedups','topic':e['title'],'rank':e['rank'],'finalist':e['finalist'],'status':'Reviewed','shared_ratio':round(e['bench']['315']['Shared']['Bundled']['Direct'],4),'unique_ratio':round(e['bench']['315']['Unique']['Bundled']['Direct'],4)}
+    props.update(stats)
     if c in ranks:props['new_rank']=ranks[c]
     note(team(c),5,'Team',body,section='Directory',foot=link(grid_head(i//9))+'  ·  '+link('Teams'),props=props)
 def directory_bullet(c):
@@ -270,11 +283,17 @@ for i,grp in enumerate(groups):
     note(idea_head(i),4,'Directory',body,section='Groups',foot=link('99 ideas')+'  ·  '+link(idea_head((i+1)%11),'Next group'))
 watch=[]
 updates=[]
+lessons=[]
+rechecks=[]
 for i,c in enumerate(extra):
     role='Curation' if i<5 else 'Speedups'
     job=guides['teams'][i][1]
     body=heading(team(c)+'  ·  '+job)+'**'+role+'**  ·  '+link(guidepaths[c],'Read the guide')+'\n\n'
     if i<5:
+        demo,follow=ranking.teaching(root/acc,here/'input/dec30',c,note,heading,team,label,link,record.report)
+        lessons.append(demo)
+        rechecks.append(follow)
+        body+=link(demo,'Worked example')+'  ·  '+link(follow,'Ranking question and answer')+'\n\n'
         item=load(here/'input/updates'/(c+'.json'))
         topic,task,refs,future=guides['curators'][i]
         task=label(task)
@@ -284,7 +303,7 @@ for i,c in enumerate(extra):
         update=load(here/'input/latest'/(c+'.json'))
         short=label(update['title'].split(' · ',1)[-1])
         updates.append(short)
-        body+='\n\n'+link(short,'Latest evidence note')
+        body+='\n\n'+link(short,'Earlier evidence on heading indexes')
         page=heading(update['title'].split(' · ',1)[-1])+'29 December 2026  ·  '+link(team(c))+'\n\n'+update['lesson']+'\n\n## Next check\n\n'+update['action']
         page+='\n\n## Follow the evidence\n\n- '+local(acc+'native-headings/SUMMARY.md','The scanner with text ready')+'\n- '+local(acc+'vault-launch/SUMMARY.md','A new Python process with files to read')+'\n- '+local(acc+'one-shot/SUMMARY.md','A stand-alone command, tested twice')
         if c=='CZ':page+='\n- '+ext(acc+'native-headings/WHEELS.md','Wheel checks and installation')
@@ -304,6 +323,7 @@ for i,c in enumerate(extra):
             b+='\n- '+(local(p) if p in paths else ext(p,src(p).splitlines()[0].lstrip('# ')))
         note(stem,7,'Review',b,section='Current work',foot=link('Next tests')+'  ·  '+link(team(c)),props={'owner':c,'status':'Review','priority':'High','next_step':latest['next']})
     else:
+        body+=record.launch(c)+'\n\n## Earlier heading scanner\n\n'
         study=acc+'headings/entries/'+c+'/'
         text=src(study+'README.md')
         body+='The assignment after the guide was to speed up heading extraction while preserving exact Markdown behavior. The starting question was how to '+guides['speed'][i-5][0].lower()+guides['speed'][i-5][1:]+'.\n\n'
@@ -320,7 +340,7 @@ for i,c in enumerate(extra):
         test=acc+'one-shot/inputs/'+c+'.json'
         body+='\n\n## A separate set of documents\n\n**'+load(root/test)['title']+'**  ·  Ten generated files from this template formed part of the separate 150-document folder. '+ext(test,'Template')+'  ·  '+local(acc+'one-shot/SUMMARY.md','Launch comparisons')
     note(team(c),5,'Team',body,section='Directory',foot=link('Teams')+'  ·  '+link('Next tests'),props={'position':100+i,'role':role,'slot':c,'topic':job,'status':('Review' if i<5 else 'Submitted')})
-note('LEADER',5,'Team',heading('LEADER')+'Coordinate the benchmark order, verify results, publish the work and give the user one account of what changed. The directory includes this role, 99 original research slots and 20 later additions. All 20 wrote a guide before splitting into five curators and 15 speed researchers.\n\n'+link('Reading list')+'  ·  '+link('Study index')+'  ·  '+link('Release history')+'\n\n'+teamtheme,section='Directory',props={'position':0,'role':'Coordination','topic':'Research and publication','slot':'LEADER','status':'Coordinator'})
+note('LEADER',5,'Team',heading('LEADER')+'Coordinate the benchmark order, verify results, publish the work and give the user one account of what changed. The directory includes this role, 99 original research slots and 20 later additions. All 20 wrote a guide before splitting into five curators and 15 speed researchers.\n\n'+link(ranking.INTRO)+'  ·  '+link('Reading list')+'  ·  '+link('Study index')+'  ·  '+link('Release history')+'\n\n'+teamtheme,section='Directory',props={'position':0,'role':'Coordination','topic':'Research and publication','slot':'LEADER','status':'Coordinator'})
 
 def links(items):
     return '\n'.join('- '+link(s) for s in items)
@@ -427,7 +447,7 @@ A fresh process can benefit from warm operating-system caches. One Mac and two i
 
 ## The simplest local experiment
 
-Put the [portable file](https://github.com/hugolikesC/speedups/releases/download/v0.21.0/speedups_first.py) in the same directory as your script after verifying its [release digest](https://github.com/hugolikesC/speedups/releases/download/v0.21.0/SHA256SUMS).
+Put the [portable file](https://github.com/hugolikesC/speedups/releases/download/v0.23.0/speedups_first.py) in the same directory as your script after verifying its [release digest](https://github.com/hugolikesC/speedups/releases/download/v0.21.0/SHA256SUMS).
 
 ~~~python
 from speedups_first import map_stages
@@ -522,7 +542,7 @@ body=heading(name)+f"""The eight colors represent research topics. The illustrat
 - Start at [[Start Here]]. Follow a colored region in [[The Galaxy.canvas|the canvas]], or use the topic links on the home page.
 - Use the quick switcher to find a team such as [[Team BJ]] or [[Team DL]]. Search for a task, a code example or a comparison.
 - [[Reading list]] contains 20 short explanations. [[Study index]] follows the measured studies. [[Package manual]] gathers the implementation guides.
-- [[Research desk.base|Research desk]] has separate views for teams, open reviews, studies, reports, comparisons, curator updates and the reading list. [[Next tests]] provides the same work queue in Markdown.
+- [[Research desk.base|Research desk]] has separate views for teams, open reviews, studies, reports, comparisons, curator updates, the reading list and ranking. [[Next tests]] provides the same work queue in Markdown.
 - For a local graph, open a note and choose its local graph command. In the full graph, show attachments only when you want to see the artwork and canvas as nodes.
 
 ## What the numbers cover
@@ -538,6 +558,26 @@ This edition has no community plugins, scheduled jobs or remote fonts. Opening t
 The built-in [Bases format](https://obsidian.md/help/bases/syntax), [Canvas format](https://jsoncanvas.org/spec/1.0/) and [CSS snippets](https://obsidian.md/help/snippets) provide the tables, map and colors. All technical content is readable as plain Markdown.
 """
 note(name,6,'Brief',body)
+name=ranking.INTRO
+body=heading(name)+'''**30 December 2026  ·  Third edition**
+
+A shop needs the next two tickets. Elm has priority one. Oak, ash and ASH have priority two. Elm is certain. If the tie-breaker ignores case, the earlier of ash and ASH wins the last place. Even the final ticket in the file might change the answer.
+
+## Pick the right starting point
+
+'''
+body+='- **An unopened file.** '+local('docs/sortfile.md','Run Sortfile')+' or read '+result_for('rank-launch','the two launch sessions')+'. Against the fastest fixed Python command the repeat ratios were 2.70× and 2.44×. Within one executable the gains were 1.14× and 1.16×. Both measurements include reading input and collecting output.\n'
+body+='- **Rows already in Python.** '+local('docs/columns.md','Choose a column or callback')+'. The '+result_for('rank-route','automatic package method')+' took about 27% less time in total than the fastest fixed control across 99 new applications. It lost on most individual jobs. '+ext(acc+'rank-route/MIX.md','See how request sizes change the choice')+'.\n'
+body+='- **One fixed workload.** '+result_for('tie-specialists','Look at the specialists')+'. A board game stopped at row 146. A pottery studio still read every row but decoded repeated tickets once. The second saved more time.\n\n'
+body+='## How the method changed\n\n'
+body+='1. '+result_for('ties','Postpone the second key')+'. A dictionary beat the winning portable candidate in total.\n'
+body+='2. '+result_for('native-ties','Group rows in compiled code')+'. The fastest total and the largest number of wins belonged to different methods.\n'
+body+='3. '+result_for('tie-boundaries','Move the cutoff by one')+'. The next lamp required checking four more arm lengths.\n'
+body+='4. '+result_for('frontier','Declare the fields')+'. A short list and a full delivery route gave different answers about speed.\n\n'
+body+='## Read a worked example\n\n'+links(lessons)+'\n\n## Follow the questions\n\n'+links(rechecks)
+body+='\n\n## Find your application\n\nOpen '+link('Research desk.base','Research desk')+' and choose Ranking. Each row opens a team page. The ratios compare the fastest fixed control across the 99 natural jobs with Automatic. Above one favors Automatic. The field choices and tied-row counts are from that job, with records ready in memory.\n\n'
+body+=link('Team BM','One large saving')+'  ·  '+link('Team BP','A costly choice')+'  ·  '+link('Why there is no universal win','Limits')
+note(name,6,'Brief',body,foot=link('Start Here')+'  ·  '+link('Study index')+'  ·  '+link('Next tests'))
 name='Since the first edition'
 body=heading(name)+"""**29 December 2026  ·  Second edition**
 
@@ -564,21 +604,22 @@ The standalone tool produces a JSON index for a limited Markdown grammar. It run
 """
 body+=ext(acc+'one-shot/RESULTS.md','Original tables')+'  ·  '+ext(acc+'one-shot/REPEAT.md','Repeat tables')+'  ·  '+ext(acc+'one-shot/METHOD.md','File and size limits')+'\n\n'
 body+='## Five curator notes\n\n'+links(updates)+'\n\n## Downloads\n\n'
-body+='- [Speedindex for Apple Silicon and its source](https://github.com/hugolikesC/speedups/releases/tag/speedindex-v1.0.0)\n- [CPython extension wheels for Apple Silicon](https://github.com/hugolikesC/speedups/releases/tag/headings-v1.0.0)\n- [Initial 500-note snapshot for reproducing the tests](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v1.0.0)\n\nThe extension wheels target an earlier macOS release than the local builds used for measurement. The tests used the same C source with different compiler flags. The new 512-note vault you are reading includes the later results.'
+body+='- [Speedindex for Apple Silicon and its source](https://github.com/hugolikesC/speedups/releases/tag/speedindex-v1.0.0)\n- [CPython extension wheels for Apple Silicon](https://github.com/hugolikesC/speedups/releases/tag/headings-v1.0.0)\n- [Initial 500-note snapshot for reproducing the tests](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v1.0.0)\n\nThe extension wheels target an earlier macOS release than the local builds used for measurement. The tests used the same C source with different compiler flags. The second edition added these results to the original 500 notes. This third edition also covers ranking.'
 note(name,6,'Brief',body,foot=link('Start Here')+'  ·  '+link('Evidence')+'  ·  '+link('Next tests'))
 
-index_c(7,'The five curators recorded what changed, what would count as contrary evidence and how to test it next. Use '+link('Research desk.base','Research desk')+' to edit ownership and priority. These are working notes, separate from the running chats.',[('New evidence',links(['Since the first edition']+updates)),('Current reviews',links(watch)),('Add your own test',links(['Update checklist','New experiment'])),('Read the record',links(['The strongest results','Release history','Study index']))])
+index_c(7,'The five curators recorded what changed, what would count as contrary evidence and how to test it next. Use '+link('Research desk.base','Research desk')+' to edit ownership and priority. These are working notes, separate from the running chats.',[('Five questions revisited',links([ranking.INTRO]+rechecks)),('Earlier evidence',links(['Since the first edition']+updates)),('Current reviews',links(watch)),('Add your own test',links(['Update checklist','New experiment'])),('Read the record',links(['The strongest results','Release history','Study index']))])
 # The home page uses a static local illustration. The graph and Canvas are opened on demand.
 home="""![[Atlas.png]]
 
 **[[The Galaxy.canvas|Explore the galaxy]]**   ·   [[The strongest results|Findings]]   ·   [[Teams|Teams]]   ·   [[Research desk.base|Research desk]]   ·   [[Next tests|Next tests]]
 
-## Does the first run get faster?
+## Where did the first run get faster?
 
-**Yes, for this heading index.** On the original 500-note folder the prebuilt command was about twice as fast as the quickest Python control. The gain held when we timed everything from launching the command through reading files, producing output and exiting. [[Since the first edition|See the repeat, one 141 ms loss and the cost of building it.]]
+**From a file**  ·  Sortfile achieved a 2.44–2.70× speedup over the fastest fixed Python command across 15 synthetic files. Each run launched a new process with the files recently written. **In memory**  ·  The new ranking method saved about 27% across 99 jobs against the fastest fixed method. A fixed method won most individual jobs.
+
+[[The cost of breaking a tie|Read the new results]]   ·   [[Team BM|A win]]   ·   [[Team BP|A loss]]   ·   [[Since the first edition|The 500-note index]]   ·   [[Why there is no universal win|Limits]]
 
 """
-home+='  ·  '.join([result_for('native-headings','4 ms in memory'),result_for('vault-launch','When it lost'),result_for('one-shot','The faster command'),link('Why there is no universal win','Limits')])+'\n\n'
 home+='## Eight ways in\n\n| Topic | Start with this question |\n| :-- | :-- |\n'
 for j,q in enumerate(['Can the first answer repay setup?','Which steps can run together?','Which answers survive a change?','Where did a large gain come from?','How else can we skip work?','Who tested what?','What if we change the comparison?','Which result should we challenge next?']):
     home+=f'| {j+1:02}   {addr(hub(j))} | {q} |\n'
@@ -616,7 +657,7 @@ jo(config+'appearance.json',{'theme':'obsidian','accentColor':'#9ea7ff','cssThem
 jo(config+'core-plugins.json',{'file-explorer':True,'global-search':True,'switcher':True,'graph':True,'canvas':True,'backlink':True,'outgoing-link':True,'tag-pane':True,'properties':True,'page-preview':True,'command-palette':True,'bookmarks':True,'outline':True,'bases':True,'templates':True,'file-recovery':True,'status-bar':True,'daily-notes':False,'publish':False,'sync':False,'random-note':True})
 jo(config+'templates.json',{'folder':folder(7)+'/Templates'})
 jo(config+'community-plugins.json',[])
-jo(config+'bookmarks.json',dict(items=[dict(type='file',ctime=1798502400000,path=p) for p in ['Start Here.md','The Galaxy.canvas','Research desk.base',out['Since the first edition'][1],out['The strongest results'][1],out['Next tests'][1],out['Reading list'][1],out['Teams'][1]]]))
+jo(config+'bookmarks.json',dict(items=[dict(type='file',ctime=1798502400000,path=p) for p in ['Start Here.md','The Galaxy.canvas','Research desk.base',out[ranking.INTRO][1],out['Since the first edition'][1],out['The strongest results'][1],out['Next tests'][1],out['Reading list'][1],out['Teams'][1]]]))
 store(config+'snippets/galaxy.css',read(here/'galaxy.css'))
 store('Research desk.base',read(here/'board.base.txt'))
 # Native Canvas cards link official notes with standard wiki links. The illustration is one static background.
