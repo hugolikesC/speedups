@@ -59,6 +59,8 @@ STUDIES = {
     "rank-launch": ("driver", (), "stress"),
     "rank-route": ("driver", (), "stress"),
     "rank-width": ("driver", (), "stress"),
+    "work-queues": ("audit", (), "boundary"),
+    "rank-prefix": ("driver", (), "stress"),
     "dual": ("driver", ("probes313.json", "probes315.json", "dev313.json", "dev315.json",
                         "confirm313.json", "confirm315.json"), "check"),
     "portable-map": ("driver", ("probes313.json", "probes315.json",
@@ -99,8 +101,10 @@ def check(name, runner, files, mode):
         if name == "ties":
             execute(folder, "qualify.py", "--check")
             execute(folder, "audit.py", "..", "--self-test")
-        if name == "rank-width":
+        if name in ("rank-width", "rank-prefix"):
             execute(folder, "stress.py")
+        if name == "rank-prefix":
+            execute(folder, "edges.py")
         if name == "rank-route":
             execute(folder, "mix.py", "--check", "MIX.md")
         if name == "rank-launch":

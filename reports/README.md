@@ -6,8 +6,13 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 [Open the Speedups Galaxy vault](../galaxy/README.md) to browse 247 reports in Obsidian, compare studies and record a new test.
 
+## Scheduling independent work
+
+- [How many workers should run at once?](../benchmarks/accelerator/work-queues/SUMMARY.md)
+
 ## Installable package
 
+- [Rank a list by reading short key prefixes](../benchmarks/accelerator/rank-prefix/SUMMARY.md)
 - [One extra result can make a ranking faster](../benchmarks/accelerator/rank-width/SUMMARY.md)
 - [How 16 wins paid for 83 losses](../benchmarks/accelerator/rank-route/SUMMARY.md)
 - [How much faster can one command return the right rows?](../benchmarks/accelerator/rank-launch/SUMMARY.md)

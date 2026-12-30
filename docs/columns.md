@@ -34,4 +34,6 @@ For a small prefix, a heap holds the leading primary values. Extra rows at the b
 
 [Twelve limits on unchanged rows](../benchmarks/accelerator/rank-width/RESULTS.md) exposed a boundary in the released method. Asking for 1,025 rows instead of 1,024 out of 4,096 reduced aggregate times on 18 synthetic applications by 27% and 24%. The direct Getters path ran faster in total across the eight intermediate limits than the released rule or the experimental Width implementation. The prototype remains outside the package.
 
+[Speedups Prefix](../benchmarks/accelerator/rank-prefix/README.md) provides another option for intermediate limits. In a separate 24-application trial it beat the strongest fixed control by 1.1385× and 1.1706× in aggregate. It lost consistently on a reverse-ordered rail archive. Its independent `speedups_prefix.rank` import leaves the behavior of `Accelerator` unchanged.
+
 Measure your own prefix lengths, key costs and tie frequencies. For file input the complete cost can be dominated by [launch and parsing](../benchmarks/accelerator/rank-launch/RESULTS.md).

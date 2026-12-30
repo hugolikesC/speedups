@@ -1,0 +1,23 @@
+# Comparing active worker counts
+
+This is the public description of a local experiment. The order, criteria and source assignments for each phase were recorded locally before that phase. The change to the memory policy and the extra checks are disclosed below. These records are being published after measurement.
+
+## What counts as a result?
+
+One worker is an existing conversation processing a request. A separate coordinator assigns work. No worker may use tools, write files or contact another worker. Every request contains one report of 4,000 Unicode characters. Each answer must match a fixed four-field JSON schema. Check the assignment, category, field limits and a continuous 40–175 character quotation against the supplied source. Check for tool use and failed delivery. A failed check earns no credit. Keep the full time of every attempt and count no retries. For the index and proposed test, require a practical question of 30–135 characters. For the review, require a 30–175 character reason.
+
+All phases use the same hosted model, inference effort and priority on one 8 GiB Apple Silicon Mac. The computer handles local orchestration. It does not run inference. The main clock starts before client startup. Resume the selected conversations, check the settings, send requests, collect all replies and apply the checks. Stop the clock after validation. Preparation ends just before the first dispatch. Use a fresh client for every run. Exclude intervals between runs. Avoid concurrent timing or build work. Ordinary local and remote activity can vary.
+
+## Three phases
+
+1. **Index.** Ask for a practical reader question and one of six categories. A separate pilot used one article. Allocate 198 distinct articles to 99 existing worker conversations, using each once per pass. Shuffle the articles separately and rotate the worker permutation by 34 in the second pass. Plan widths 4, 16, 2, 24, 8, 1, 32 and 12, then the reverse. The first pass placed eight ahead of 24 after the initial memory warning. A further exploratory run used 48 articles and 48 workers. Keep it separate from the repeated comparisons.
+2. **Test.** Ask for a condition to change and a question proposing an experiment. Choose 240 of the 247 previously indexed articles without replacement. Give each run 30 jobs. Resume 12, 20, 16 or 24 workers, then repeat in reverse. Use 24 existing threads selected for shorter recent input histories, balancing contexts across groups. Give the next job to a free worker immediately. Measure each queue from startup to completion of all 30 checks.
+3. **Review.** Assess the proposed reader question and experiment against each of 248 articles. Return a decision to keep both, revise one, or revise both, with supporting evidence and a reason. Select 24 other existing workers by a similar history rule. Process each article once. Run a single batch at 20, then 24. Run 40-job queues at 24, 20, 20 and 24. Finish with single batches of 24, then 20. Leave at least 65 seconds between starts to reduce carryover, handling other project work between runs. Exclude these intervals from throughput. This comparison puts the two promising counts in both modes. It changes the task and the worker histories, so it is a sensitivity check.
+
+## Decision
+
+For each workload divide the total number of accepted receipts by the total elapsed time. Report the two individual rates too. Qualifying settings need both runs, at least 95% combined acceptance, no failed requests, no observed critical memory pressure and less than 1 GiB of additional system-wide swap-out per run. An initial conservative rule required normal pressure throughout and less than 128 MiB of swap-out. After the first warning the investigation prioritized throughput, allowing warning pressure. Preserve the results under both rules.
+
+Report the maximum rate and the smallest eligible width within 10% of it. For a shared setting across two workloads, restrict the choices to widths measured twice in both. Express each rate as a fraction of that workload’s maximum. Compare each width’s smaller fraction. The review phase also asks for the smallest width within 10% of the best such fraction. Across the original two workloads the only counts measured twice in both were 12, 16 and 24. An idle roster size cannot enter the calculation.
+
+The time to 90% of responses is a retrospective diagnostic. It is never a stopping rule. The replay comparison holds every observed duration fixed and simulates waiting for each block to finish versus immediate assignment on the earliest available worker. Neither replay can recover how the service would actually have behaved at a different concurrency level.
