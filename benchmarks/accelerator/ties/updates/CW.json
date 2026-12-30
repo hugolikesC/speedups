@@ -1,0 +1,6 @@
+{
+  "title": "Why 409 lamps can need 412 arm length checks",
+  "finding": "Across 72 test inputs of 4,096 rows each, Pairs made 294,912 secondary calls and DC made 215,792. Chains, Radix, Buckets and Runs each made 153,090 by skipping rows with a unique first key and whole groups beyond the cutoff. On 27 inputs there was nothing to skip. Even choosing one hiking pack required all 4,096 rental counts because every pack became available at once.\nThe lamp catalogue sorts by colour code, then arm length. Each colour has four lamps. The first 102 colours fill 408 places. To award place 409, check all four arm lengths in the next colour, bringing the count to 412. The two shortest lamps tie, so the one listed first wins.",
+  "caveat": "Equal call counts can hide different costs. In the native study on CPython 3.13.18, Chains and Runs each checked 412 arm lengths. With the catalogue in memory, their median ranking times over 16 rounds were 0.264 and 0.702 milliseconds respectively.",
+  "next_test": "Ask Chains for 408, 409 and 412 lamps from the same shuffled catalogue and check for 408, 412 and 412 secondary calls respectively."
+}

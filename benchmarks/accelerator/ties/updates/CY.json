@@ -1,0 +1,6 @@
+{
+  "title": "Why choosing a sort before testing matters",
+  "finding": "The study used 27 applications to choose Chains over Radix for two-key sorting before examining 72 others. Each total adds the 72 median times, with 16 calls per method per job. At 4,096 rows, Chains took 48.132 ms on Python 3.13 and 51.157 ms on 3.15. Radix took 48.605 and 51.929 ms, respectively. Radix beat Chains on 51 jobs per version. Larger savings on the other 21 gave Chains the lower total.\nAt 64 rows, Radix led with 0.728 and 0.766 ms against 0.738 and 0.771 ms for Chains. Picking the faster of the two for each job after seeing the results gives 0.707 and 0.739 ms. That calculation uses hindsight. A caller must choose before seeing the times.",
+  "caveat": "Both compiled methods ran on synthetic jobs on one Mac. Each call included sorting and key calculations with inputs in memory and code already loaded.",
+  "next_test": "On both Python versions, test whether using Radix for 64 rows and Chains for 4,096 beats either method alone in total time across new applications run at both sizes."
+}

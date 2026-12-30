@@ -1,0 +1,6 @@
+{
+  "title": "When every cabinet rail has the same length",
+  "finding": "In confirmation job BT, a cabinet shop wanted the first 409 of 4,096 shuffled requests for rails. It ranked them by cut length, then by assembly label, ignoring case and extra spaces. Every rail had the same length, so both methods had to check all 4,096 labels. Matching labels kept their input order.\nChains took longer than Buckets in all 16 rounds on each build. On CPython 3.13.18, the median time per call was 1.525 ms for Chains and 1.414 ms for Buckets. On CPython 3.15.3, Chains took 1.697 ms and Buckets took 1.528 ms.",
+  "caveat": "The study timed key calculations, sorting and returning the complete result on one Mac with code and data already in memory. These times alone cannot explain the gap.",
+  "next_test": "Give tickets 1 through 256 a shorter cut length. Keep the shuffle, labels and limit fixed. Both groups then contribute to the first 409 places, so both methods still check every label. Repeat the paired trials on both versions of the list and compare the gaps."
+}

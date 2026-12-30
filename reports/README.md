@@ -8,6 +8,8 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## Installable package
 
+- [Chains beat Radix in total and lost 51 of 72 individual jobs](../benchmarks/accelerator/native-ties/SUMMARY.md)
+- [Why winning most sorting jobs still took more time](../benchmarks/accelerator/ties/SUMMARY.md)
 - [How long does it take to index 500 notes?](../benchmarks/accelerator/one-shot/SUMMARY.md)
 - [A 78-byte answer can take 43 milliseconds](../benchmarks/accelerator/vault-launch/SUMMARY.md)
 - [How a native scanner indexed 2,003 pages in about four milliseconds](../benchmarks/accelerator/native-headings/SUMMARY.md)

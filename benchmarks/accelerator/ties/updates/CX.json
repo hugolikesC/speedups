@@ -1,0 +1,6 @@
+{
+  "title": "Why Chains wins by less against Buckets",
+  "finding": "Pairs computes both sorting keys for every row. Chains, written in C, links the positions of rows that share the first key and checks the second only for ties that affect the requested result. At 4,096 rows, Chains beat Pairs on all 72 workloads on each build. Replacing this straightforward sort gave a speedup of 2.70× on CPython 3.13.18 and 2.54× on 3.15.3.\nBuckets uses a dictionary to group rows, so it too can skip second keys. This comparison matters if your code already groups rows before breaking ties. Against Buckets, Chains was 1.41× as fast on 3.13 and 1.38× on 3.15, losing on four and six workloads respectively.",
+  "caveat": "Each ratio divides the other method’s total by the Chains total. Each total sums the 72 workload medians, with 16 calls per workload and data already in memory on one Mac. The comparison cannot isolate how much of the gain came from using C.",
+  "next_test": "Keep the rows, ties and requested count fixed, then increase the work needed to compute the second key and compare how both speedups change."
+}

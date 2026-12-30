@@ -37,6 +37,6 @@ The portable implementation combines the moving cutoff from [DC](../benchmarks/a
 
 ## What was measured
 
-On 72 reserved synthetic jobs of 4,096 rows, the selected [compiled kernel](../benchmarks/accelerator/native-ties/PLAN.md) took 48.13 and 51.16 ms in total on CPython 3.13 and 3.15. The fastest fixed Python control grouped rows in a dictionary. It took 67.95 and 70.48 ms in the same comparison. Those are sums of medians on one Apple Silicon Mac with modules and inputs ready. Some jobs took longer.
+On 72 reserved synthetic jobs of 4,096 rows, the selected [compiled kernel](../benchmarks/accelerator/native-ties/RESULTS.md) took 48.13 and 51.16 ms in total on CPython 3.13 and 3.15. The fastest fixed Python control grouped rows in a dictionary. It took 67.95 and 70.48 ms in the same comparison. Those are sums of medians on one Apple Silicon Mac with modules and inputs ready. Some jobs took longer.
 
-The [portable research candidate](../benchmarks/accelerator/ties/PLAN.md) used two eager passes on large requests. It lost to the fixed grouping control in total. The portable package function instead groups such requests. The original timings apply only to the implementations used in those experiments. Module import, installation and reading files can dominate short jobs.
+The [portable research candidate](../benchmarks/accelerator/ties/RESULTS.md) used two eager passes on large requests. It lost to the fixed grouping control in total. The portable package function instead groups such requests. The original timings apply only to the implementations used in those experiments. Module import, installation and reading files can dominate short jobs.

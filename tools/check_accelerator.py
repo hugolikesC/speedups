@@ -51,6 +51,8 @@ STUDIES = {
     "native-headings": ("driver", (), "stress"),
     "vault-launch": ("driver", (), "stress"),
     "one-shot": ("driver", (), "stress"),
+    "ties": ("driver", (), "stress"),
+    "native-ties": ("experiment", (), "stress"),
     "dual": ("driver", ("probes313.json", "probes315.json", "dev313.json", "dev315.json",
                         "confirm313.json", "confirm315.json"), "check"),
     "portable-map": ("driver", ("probes313.json", "probes315.json",
@@ -85,6 +87,9 @@ def check(name, runner, files, mode):
     if mode == "stress":
         execute(folder, runner + ".py", "verify")
         execute(folder, "tables.py", "--check", "RESULTS.md")
+        if name == "ties":
+            execute(folder, "qualify.py", "--check")
+            execute(folder, "audit.py", "..", "--self-test")
         if name == "one-shot":
             execute(folder, "repeat.py", "verify")
         return

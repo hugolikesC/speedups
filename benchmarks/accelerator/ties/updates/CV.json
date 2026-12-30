@@ -1,0 +1,6 @@
+{
+  "title": "Why winning more sorts can still take longer",
+  "finding": "DC beat Buckets in 43 of 72 test cases on Python 3.13 and 48 on Python 3.15. Each case ranked 4,096 rows by two fields. The study took the median of 12 calls per case and added the 72 medians. Buckets had the lowest totals among five fixed alternatives, 67.29 ms and 70.46 ms respectively. DC took 73.41 ms and 75.66 ms.\nOne costly loss came from ranking conference talks by room, then by demand. All 409 requested talks came from the first room. Buckets parsed that room’s 512 booking records. DC parsed all 4,096. On Python 3.13 the median call took 4.07 ms for DC and 0.65 ms for Buckets.",
+  "caveat": "Each call included its own setup, computing sort keys, sorting and building the result. The rows were already in memory on one Mac. The clock excluded installation, Python startup, imports and reading the input.",
+  "next_test": "Time each method from launching Python to writing the results for the same saved talks, requesting 409, 512 and 513 results to see what changes when a second room enters the list."
+}
