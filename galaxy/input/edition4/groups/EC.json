@@ -1,0 +1,100 @@
+[
+  {
+    "title": "Plan a batch of jobs",
+    "purpose": "Decide which jobs can run together, share a result or fit in the same batch.",
+    "why": "Look for a job that has all its inputs but still waits for the rest of the batch.",
+    "pick": "Why a ready queue changed elapsed time",
+    "members": [
+      "Why a ready queue changed elapsed time",
+      "A ready queue cut pipeline time from 482 ms to 103 ms",
+      "How many I or O jobs should run at once",
+      "Faster batch packing under two resource limits",
+      "Do the work once, deliver every result",
+      "How much does a C loop save when Python has repeated work"
+    ]
+  },
+  {
+    "title": "Adapt to changing requests",
+    "purpose": "Use timings from completed jobs to decide when to switch methods or start threads.",
+    "why": "Compare a heap with sorting for the smallest 8 values, then repeat for the smallest 384.",
+    "pick": "Choosing an implementation from real calls",
+    "members": [
+      "Choosing an implementation from real calls",
+      "When is it worth trying a shortcut",
+      "Should this batch use threads"
+    ]
+  },
+  {
+    "title": "Reuse work after edits",
+    "purpose": "Decide what to copy, check or recalculate when part of a file or pipeline changes.",
+    "why": "Hold the number of Git processes steady while you measure the cost of scanning unchanged paths.",
+    "pick": "What remains after simple reuse",
+    "members": [
+      "What remains after simple reuse",
+      "When only a few files change, how much work can a history scan skip",
+      "Sending the changes to a document",
+      "Reuse Unicode records when a document changes",
+      "Faster JSON validation when most of a record stays the same",
+      "Updating an ordered calculation after a batch of edits",
+      "Reuse work when a data pipeline changes"
+    ]
+  },
+  {
+    "title": "Scan files and streams",
+    "purpose": "Find records and patterns across file blocks, shared headers and incoming data.",
+    "why": "Test a ten-byte match with one byte in the first block and nine in the next.",
+    "pick": "Search both ends and cover each position once",
+    "members": [
+      "Search both ends and cover each position once",
+      "Search distinct blocks once, even when priorities disagree",
+      "Find records without storing every line position",
+      "When does a streaming parser pay off",
+      "Search a repeated document header once",
+      "Count shared bytes once, then test the shortcut"
+    ]
+  },
+  {
+    "title": "Rank matches and check routes",
+    "purpose": "Narrow a search without losing a tied match, a top result or a reachable stop.",
+    "why": "Put the same label in two catalog positions and check that a one-letter typo still finds both.",
+    "pick": "Faster exact spelling and catalog searches",
+    "members": [
+      "Faster exact spelling and catalog searches",
+      "Faster BM25 search on local text",
+      "What survives a change of corpus",
+      "When exact vector search can skip 99 of the rows",
+      "A faster way to answer route questions",
+      "When a timetable change can skip route searches"
+    ]
+  },
+  {
+    "title": "Filter tables and images",
+    "purpose": "Count matching rows, choose a cutoff or measure contrast across overlapping windows.",
+    "why": "Divide build time by time saved per count to estimate when a dashboard index pays for itself.",
+    "pick": "Cascade makes repeated queries cheaper on a fixed table",
+    "members": [
+      "Cascade makes repeated queries cheaper on a fixed table",
+      "Counting and weighing records across many filters",
+      "Group repeating records without expanding their joint period",
+      "Choosing exact thresholds for a changing inspection queue",
+      "Exact percentiles across overlapping windows",
+      "Minimum and maximum filters for wide image windows",
+      "Exact minimum and maximum filters for image windows"
+    ]
+  },
+  {
+    "title": "Skip steps in calculations",
+    "purpose": "See which steps a simulation can skip and how many digits a calculation needs.",
+    "why": "Compare the entire tape with a step-by-step simulation at 4,096 steps before testing longer runs.",
+    "pick": "Fast-forwarding a binary tape program",
+    "members": [
+      "Fast-forwarding a binary tape program",
+      "Advancing a simulation without replaying every step",
+      "Jump through long integer recurrences",
+      "Fitting a high-precision mean into less memory",
+      "When quick proofs save time",
+      "Testing a rounding tolerance with 64 low bits",
+      "How far does the 223× result travel"
+    ]
+  }
+]

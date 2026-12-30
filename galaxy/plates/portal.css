@@ -1,0 +1,116 @@
+/* The front page uses native note links. The desktop view and narrow layout
+   expose the same actions in the same order. */
+.markdown-preview-view.sky-note.sky-home {
+  --file-line-width: 940px;
+  --file-margins: 16px 25px 42px;
+  --sky-read-accent: var(--text-normal);
+  --h1-size: 2em;
+  --h2-size: 1.3em;
+  --sky-ring: var(--background-modifier-border);
+  --sky-card: var(--background-secondary);
+  --sky-gold: var(--text-accent);
+  container-type: inline-size;
+}
+.theme-dark .markdown-preview-view.sky-home {
+  --sky-ring: #344667;
+  --sky-card: #111b32;
+  --sky-gold: #f2d59e;
+}
+.theme-light .markdown-preview-view.sky-home {
+  --sky-ring: #b3bfd7;
+  --sky-card: #f0f5fb;
+  --sky-gold: #724217;
+}
+.markdown-preview-view.sky-home .image-embed img {
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:12px;
+  border:1px solid var(--sky-ring);
+}
+.markdown-preview-view.sky-home .el-p:has(.image-embed) p {
+  margin: 0;
+}
+.markdown-preview-view.sky-home .el-h1 h1 {
+  font-family: var(--font-text);
+  font-size: 1.05em;
+  margin: 1.2em 0 .12em;
+  letter-spacing: .015em;
+  color: var(--sky-gold);
+}
+.markdown-preview-view.sky-home .el-h2 h2 {
+  margin: 1.1em 0 .44em;
+}
+.markdown-preview-view.sky-home .el-ul > ul {
+  padding:0;
+  margin: .65em 0;
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.66em;
+}
+.markdown-preview-view.sky-home .el-ul > ul > li {
+  list-style:none;
+  border:1px solid var(--sky-ring);
+  border-radius:10px;
+  background:var(--sky-card);
+  position:relative;
+  padding:.74em .96em;
+  line-height:1.46;
+  color:var(--text-muted);
+  font-size:.94em;
+  margin:0;
+  overflow-wrap:anywhere;
+}
+.markdown-preview-view.sky-home .el-ul > ul > li .list-bullet { display:none; }
+.markdown-preview-view.sky-home .el-ul > ul > li a.internal-link {
+  font-weight:600;
+  color:var(--text-normal);
+  text-decoration-color:var(--sky-ring);
+  text-underline-offset:.22em;
+}
+.markdown-preview-view.sky-home .el-ul:has(a[data-href="The Galaxy.canvas"]) > ul {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+.markdown-preview-view.sky-home .el-ul:has(a[data-href="The Galaxy.canvas"]) > ul > li {
+  border-top:2px solid var(--sky-gold);
+  font-size:1.03em;
+  padding:0;
+}
+.markdown-preview-view.sky-home .el-ul:has(a[data-href="The Galaxy.canvas"]) li a.internal-link {
+  display:block;
+  padding:1em .9em;
+  color:var(--sky-gold);
+}
+.markdown-preview-view.sky-home .el-ul:has(a[data-href="The Galaxy.canvas"]) li a::after {
+  content:" ↗";
+  margin-left:.38em;
+}
+.markdown-preview-view.sky-home .el-ul > ul > li:focus-within,
+.markdown-preview-view.sky-home .el-ul > ul > li:hover {
+  border-color:var(--link-color);
+  background:var(--background-modifier-hover);
+}
+.markdown-preview-view.sky-note a.internal-link:focus-visible {
+  outline:2px solid var(--text-accent);
+  outline-offset:4px;
+  border-radius:3px;
+}
+.markdown-preview-view.sky-subgroup h2 { margin-top:1.35em; }
+.markdown-preview-view.sky-subgroup .callout-title { flex-wrap:wrap; }
+@container (max-width: 680px) {
+  .markdown-preview-view.sky-home .el-ul > ul,
+  .markdown-preview-view.sky-home .el-ul:has(a[data-href="The Galaxy.canvas"]) > ul {
+    grid-template-columns:1fr;
+  }
+  .markdown-preview-view.sky-home .el-ul:has(a[data-href="The Galaxy.canvas"]) li a.internal-link {
+    padding:.74em 1em;
+  }
+}
+@media (max-width: 650px) {
+  .markdown-preview-view.sky-home { --file-margins: 12px; }
+  .markdown-preview-view.sky-home .el-ul > ul,
+  .markdown-preview-view.sky-home .el-ul:has(a[data-href="The Galaxy.canvas"]) > ul {
+    grid-template-columns:1fr;
+  }
+}

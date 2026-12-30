@@ -1,0 +1,110 @@
+[
+  {
+    "title": "Time the first answer",
+    "purpose": "Measure the wait from starting a program to getting a complete result.",
+    "why": "Count startup and file reading. On one catalogue this cut the measured speedup from 11.21× to 1.52×.",
+    "pick": "What a launch actually costs",
+    "members": [
+      "What a launch actually costs",
+      "Choose a first step",
+      "Can the first answer arrive sooner",
+      "Study · Can one batch repay startup",
+      "How much faster is the first answer after installation",
+      "Study · Does an installed wheel beat direct Python from launch"
+    ]
+  },
+  {
+    "title": "Decide whether to install",
+    "purpose": "Choose between a single local file and a Python package for one job.",
+    "why": "Test in a fresh environment. Neither packaged method beat direct Python in 80 trials that included installation.",
+    "pick": "Why an installation can erase the win",
+    "members": [
+      "Why an installation can erase the win",
+      "Can the first job cover the cost of installing a wheel",
+      "Study · Can one job repay installation",
+      "Skipping installation on a first run",
+      "Study · Can local files skip the installation cost",
+      "Manual · First use without a local build",
+      "Manual · Run a first batch directly from the portable wheel",
+      "Manual · Check a local wheel before release",
+      "Release history"
+    ]
+  },
+  {
+    "title": "Trim Python imports",
+    "purpose": "Find which imports a short Python program can skip or delay.",
+    "why": "Try a run without statistics. Reading the counters immediately erased nearly all the import savings.",
+    "pick": "A faster program before the first call",
+    "members": [
+      "A faster program before the first call",
+      "Manual · Load the requested tools on first use",
+      "The cost of asking for statistics",
+      "Study · How much does importing the accelerator cost",
+      "Why the faster calculation finished later",
+      "Study · Can a smaller local helper cut setup",
+      "Manual · Load an existing extension in a short job"
+    ]
+  },
+  {
+    "title": "Find repeats in a batch",
+    "purpose": "Identify work that rows can share even when each record has a different ID.",
+    "why": "Move repeated labels to the end of a test batch to catch methods that check only the beginning.",
+    "pick": "Why different rows can share an answer",
+    "members": [
+      "Why different rows can share an answer",
+      "When the plain dictionary wins",
+      "Reusing work when every record is different",
+      "Study · Can distinct inputs still share work",
+      "Manual · Return the first answer without training",
+      "Manual · Check the two-stage map",
+      "Why the order of a batch can erase a speedup",
+      "Study · Can one map call save time across 99 new tasks",
+      "When the repeats arrive late",
+      "Study · Can the bundled map find repeats late"
+    ]
+  },
+  {
+    "title": "Run once without training",
+    "purpose": "Compare your usual report function with a method that adapts to each new job.",
+    "why": "Include reports with frequent changes. The original function won all ten such jobs in the portable tests.",
+    "pick": "How much is it worth to skip training",
+    "members": [
+      "How much is it worth to skip training",
+      "Study · What if an existing function already handles a whole report",
+      "When can the first frame pay for itself",
+      "Study · Can a new rule choose on a single unseen frame",
+      "A faster first frame still has to pay for loading",
+      "Study · Does the new integer method help on one frame",
+      "Manual · Apply an integer calculation to one complete job"
+    ]
+  },
+  {
+    "title": "Index Markdown headings",
+    "purpose": "Compare scanning pages already in memory with indexing a whole folder from launch.",
+    "why": "Stop the clock when the command exits. A faster scanner alone gave no consistent advantage on the 500-note folder.",
+    "pick": "How long does it take to index 500 notes",
+    "members": [
+      "How long does it take to index 500 notes",
+      "Study · Can a standalone program deliver the whole answer sooner",
+      "A 78-byte answer can take 43 milliseconds",
+      "Study · Does a faster scanner shorten a complete launch",
+      "A faster way to find headings on the first pass",
+      "Study · Can the heading scan itself get faster",
+      "How a native scanner indexed 2,003 pages in about four milliseconds",
+      "Study · Can a built scanner repay its import on a large batch",
+      "When 4,224 links point to 1,633 pages",
+      "Study · Does this help with real documents"
+    ]
+  },
+  {
+    "title": "Rank rows with Sortfile",
+    "purpose": "Rank some or all rows by priority and label, keeping ties in input order.",
+    "why": "Try the --eager option when every row has the same priority and you need the whole file.",
+    "pick": "Manual · Order labeled records with Sortfile",
+    "members": [
+      "Manual · Order labeled records with Sortfile",
+      "How much faster can one command return the right rows",
+      "Study · Does selective ranking survive a completely new process"
+    ]
+  }
+]

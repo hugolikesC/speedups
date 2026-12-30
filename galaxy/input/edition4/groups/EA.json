@@ -1,0 +1,138 @@
+[
+  {
+    "title": "Choose a pipeline",
+    "purpose": "Estimate how many batches it takes to earn back the time spent choosing a method.",
+    "why": "Time the first batch with training, then compare later batches against your existing code.",
+    "pick": "One accelerator for different kinds of repeated work",
+    "members": [
+      "One accelerator for different kinds of repeated work",
+      "Manual · Try the accelerator from a terminal",
+      "Manual · One accelerator for repeated work",
+      "Package manual",
+      "What a shared accelerator saved across 99 applications",
+      "Study · Does the original portable pipeline save work",
+      "Study · Do different components compose well",
+      "Avoiding duplicate work in a pipeline",
+      "One calculation, several ways to run it",
+      "Study · How does the automatic stream planner compare",
+      "Manual · Choose how to run a whole stream",
+      "How to pay for choosing a route",
+      "Manual · Choose an implementation on your own jobs",
+      "Study · Does application knowledge help",
+      "What survived three rounds of competition"
+    ]
+  },
+  {
+    "title": "Map integers and bytes",
+    "purpose": "Choose between calculating values as needed and building a lookup table.",
+    "why": "If a job touches only 16 of 4,096 IDs, try filling each entry on its first request.",
+    "pick": "When a compiled pipeline pays",
+    "members": [
+      "When a compiled pipeline pays",
+      "Manual · Integer pipelines",
+      "Manual · Evaluate integer programs with an optional native loop",
+      "An integer pipeline that beat direct calculation in 87 applications",
+      "Study · Does the integer loop help",
+      "Manual · Reuse a calculation over a fixed set of keys",
+      "A lookup table pays for every possible key",
+      "Study · Is it worth translating an entire byte range",
+      "Study · Should the library always compute all valid IDs"
+    ]
+  },
+  {
+    "title": "Keep cached answers valid",
+    "purpose": "Check which inputs a saved answer depends on after an edit.",
+    "why": "Switch to an equally priced supplier, then raise that supplier’s price and check the total.",
+    "pick": "Can yesterday's answer survive an edit",
+    "members": [
+      "Can yesterday's answer survive an edit",
+      "When checking the work costs more than doing it",
+      "Manual · Run checked nested calculations in C",
+      "A smaller cache and a faster cache won different tests",
+      "A search through 99 implementations changed a design decision",
+      "Study · What happened to the 99 proposed inner loops",
+      "Study · Did the screening winner transfer",
+      "Manual · Reduce an edited sequence in order",
+      "What happened when three different problems used one engine"
+    ]
+  },
+  {
+    "title": "Track counts and scores",
+    "purpose": "Find matches, count lines and update rankings as documents change.",
+    "why": "If each save delivers a whole file, start the clock before looking for the changes.",
+    "pick": "What a faster ranking saves when the file arrives whole",
+    "members": [
+      "What a faster ranking saves when the file arrives whole",
+      "Recounting the edited words instead of the whole document",
+      "Manual · Rank words as a document changes",
+      "Manual · Track the most frequent words across document edits",
+      "Manual · Keep a live top k after score changes",
+      "Manual · Ordered rankings with an optional C backend",
+      "Manual · Search complete documents",
+      "Counting two bytes at once",
+      "Manual · Count two byte values in buffers and files",
+      "Keeping a finite-state scan current after an edit",
+      "Manual · Keep a finite-state scan current"
+    ]
+  },
+  {
+    "title": "Break ties in rankings",
+    "purpose": "Select the first few rows and keep equally ranked entries in arrival order.",
+    "why": "If four lamps share a colour and compete for one last place, compare all four arm lengths.",
+    "pick": "When a tie crosses the cutoff",
+    "members": [
+      "When a tie crosses the cutoff",
+      "Sorting books without reading every title",
+      "Checking a ranking when tickets look identical",
+      "Manual · Sort only the ties that can affect the answer",
+      "Why one more lamp needs four more checks",
+      "Study · How many extra keys does one more position require",
+      "Why a sorting shortcut needs two comparisons",
+      "Why a winning sort needs a fresh test",
+      "Why winning most sorting jobs still took more time",
+      "Study · Can a moving cutoff avoid expensive tie-breaks",
+      "Chains beat Radix in total and lost 51 of 72 individual jobs",
+      "Study · Can a compiled grouping method improve on the best fixed Python control",
+      "When row 146 settles a ranking of 2,048 awards",
+      "Study · How much can a dedicated method for each format save",
+      "Manual · Select a stable prefix by column number",
+      "A fast first page and a costly delivery list",
+      "Study · Can explicit column numbers speed up a short ranking",
+      "How 16 wins paid for 83 losses",
+      "Study · Can a single rule choose the best method for each request"
+    ]
+  },
+  {
+    "title": "Query ranges and time windows",
+    "purpose": "Decide when repeated questions about totals, peaks or percentiles justify an index.",
+    "why": "Include setup when comparing scans and indexed searches over one morning and across four weeks.",
+    "pick": "When to pay for an index",
+    "members": [
+      "When to pay for an index",
+      "Should the next query pay for an index",
+      "When should a parcel dashboard index a delivery log",
+      "When does a time window justify an index",
+      "Answering utilization questions from a calendar of events",
+      "Manual · Booking and job utilization",
+      "Exact percentiles without sorting every window",
+      "Manual · Exact percentiles over many windows",
+      "Finding the first minimum without scanning every interval"
+    ]
+  },
+  {
+    "title": "Write complete JSON replies",
+    "purpose": "Reuse unchanged fields while returning the full report after every update.",
+    "why": "Keep the calculation fixed and swap only the writer, checking every reply byte for byte.",
+    "pick": "The shortcut was in the reply",
+    "members": [
+      "The shortcut was in the reply",
+      "Manual · Send complete reports with fixed labels",
+      "A complete JSON document after every change",
+      "Manual · Calculate and encode one response",
+      "Manual · Connect integer pipelines to JSON output",
+      "Can a checked writer beat a specialist",
+      "Two changes that made the checked writer faster",
+      "Manual · Build and load the optional native row writer"
+    ]
+  }
+]

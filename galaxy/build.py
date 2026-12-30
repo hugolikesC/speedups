@@ -90,6 +90,7 @@ def zone(p):
     if p.startswith('benchmarks/general/ideas/'):return 4
     if p.startswith(acc):
         key=p[len(acc):].split('/')[0]
+        if key == 'work-queues':return 3
         if key in ('rank-launch','startup','imports','installed','new-install','no-install','real-docs','lean','first','first-maps','first-native','first-bundled','on-demand','stages','headings','one-shot','native-headings','vault-launch'):return 0
         if key in ('baseline','portable-map','dual','total','selection','heading-cases'):return 6
         if key in ('edits','profiles'):return 2
@@ -149,8 +150,8 @@ for p in titles:
         body+='\n\n## What if we change the entire command?\n\n'+local(acc+'one-shot/SUMMARY.md','See the standalone command and repeat')+'  ·  '+local(acc+'native-headings/SUMMARY.md','Read the narrower scan result')+'\n'
     if p==acc+'one-shot/SUMMARY.md':
         body+='\n\n## See the trail\n\n'+link('Since the first edition')+'  ·  '+local(acc+'vault-launch/SUMMARY.md','Earlier launch results')+'  ·  '+ext(acc+'one-shot/REPEAT.md','Full repeat')+'\n'
-    if p in {acc+study+'/SUMMARY.md' for study in ('ties','native-ties','tie-specialists','tie-boundaries','rank-launch','frontier','rank-route')}:
-        body+='\n\n## Continue reading\n\n'+link('The cost of breaking a tie','Connect the seven studies')
+    if p in {acc+study+'/SUMMARY.md' for study in ('ties','native-ties','tie-specialists','tie-boundaries','rank-launch','frontier','rank-route','rank-width','rank-prefix')}:
+        body+='\n\n## Continue reading\n\n'+link('The cost of breaking a tie','Connect the ranking studies')
         if p==acc+'rank-route/SUMMARY.md':
             body+='  ·  '+local('docs/columns.md','Choose a Python method')+'  ·  '+ext(acc+'rank-route/MIX.md','Change the mix')
         if p==acc+'rank-launch/SUMMARY.md':body+='  ·  '+local('docs/sortfile.md','Try the command')
@@ -340,7 +341,7 @@ for i,c in enumerate(extra):
         test=acc+'one-shot/inputs/'+c+'.json'
         body+='\n\n## A separate set of documents\n\n**'+load(root/test)['title']+'**  ·  Ten generated files from this template formed part of the separate 150-document folder. '+ext(test,'Template')+'  ·  '+local(acc+'one-shot/SUMMARY.md','Launch comparisons')
     note(team(c),5,'Team',body,section='Directory',foot=link('Teams')+'  ·  '+link('Next tests'),props={'position':100+i,'role':role,'slot':c,'topic':job,'status':('Review' if i<5 else 'Submitted')})
-note('LEADER',5,'Team',heading('LEADER')+'Coordinate the benchmark order, verify results, publish the work and give the user one account of what changed. The directory includes this role, 99 original research slots and 20 later additions. All 20 wrote a guide before splitting into five curators and 15 speed researchers.\n\n'+link(ranking.INTRO)+'  ·  '+link('Reading list')+'  ·  '+link('Study index')+'  ·  '+link('Release history')+'\n\n'+teamtheme,section='Directory',props={'position':0,'role':'Coordination','topic':'Research and publication','slot':'LEADER','status':'Coordinator'})
+note('LEADER',5,'Team',heading('LEADER')+'Coordinate the benchmark order, verify results, publish the work and give the user one account of what changed. The directory includes this role, 99 original researchers, five curators, fifteen additional researchers, thirty Galaxy contributors and one ranking reviewer. The five curators and fifteen researchers each wrote a guide.\n\n'+link(ranking.INTRO)+'  ·  '+link('Reading list')+'  ·  '+link('Study index')+'  ·  '+link('Release history')+'\n\n'+teamtheme,section='Directory',props={'position':0,'role':'Coordination','topic':'Research and publication','slot':'LEADER','status':'Coordinator'})
 
 def links(items):
     return '\n'.join('- '+link(s) for s in items)
@@ -447,7 +448,7 @@ A fresh process can benefit from warm operating-system caches. One Mac and two i
 
 ## The simplest local experiment
 
-Put the [portable file](https://github.com/hugolikesC/speedups/releases/download/v0.23.0/speedups_first.py) in the same directory as your script after verifying its [release digest](https://github.com/hugolikesC/speedups/releases/download/v0.21.0/SHA256SUMS).
+Put the [portable file](https://github.com/hugolikesC/speedups/releases/download/v0.23.0/speedups_first.py) in the same directory as your script after verifying its [release digest](https://github.com/hugolikesC/speedups/releases/download/v0.23.0/SHA256SUMS).
 
 ~~~python
 from speedups_first import map_stages
@@ -488,8 +489,8 @@ index_c(3,'These stand-alone experiments include working implementations, counte
 parts=['- '+link(idea_head(i))+'  ·  '+titles['benchmarks/general/ideas/'+g[0]+'/SUMMARY.md'] for i,g in enumerate(groups)]
 index_c(4,'The original idea screen contains 99 separate proposals. Each group holds nine reports. These letters identify proposals within this screen. For the later first-call comparisons, use '+link('Teams')+'.',[('Groups and their first reports','\n'.join(parts)),('Check the screen',ext('benchmarks/general/RESULTS.md','Results and limits')+'  ·  '+ext('benchmarks/general/PLAN.md','Original decision rule'))])
 tg='| Range | First application |\n| :-- | :-- |\n'+'\n'.join('| '+addr(grid_head(i),g[0]+'–'+g[-1])+' | '+crew[g[0]]['title']+' |' for i,g in enumerate(groups))
-index_c(5,'The group has **120 chats**. '+link('LEADER')+' coordinates 99 original research teams and the 20 later additions. The roster records research assignments at the time of publication. '+teamtheme,
-        [('All 120 in order',link('Research desk.base','Open the team table')+'  ·  '+link('LEADER')+'\n\n'+tg),('Five curators','\n'.join(directory_bullet(c) for c in extra[:5])),('Fifteen speed researchers','\n'.join(directory_bullet(c) for c in extra[5:])),('Look up a result',' · '.join([link(team(c),c) for c in ['BJ','BI','S','X','AA']])+' were selected in the earlier portable study. '+link('Team AU','AU')+' led the later total-function screen. '+link('Team DL','DL')+' was selected for heading extraction.')])
+index_c(5,'The directory includes **151 roles**. '+link('LEADER')+' coordinates the work from A through ET. The roster records research assignments at the time of publication. '+teamtheme,
+        [('All 151 in order',link('Team directory','Browse every role')+'  ·  '+link('Research desk.base','Open the team table')+'  ·  '+link('LEADER')+'\n\n'+tg),('Five curators','\n'.join(directory_bullet(c) for c in extra[:5])),('Fifteen speed researchers','\n'.join(directory_bullet(c) for c in extra[5:])),('Look up a result',' · '.join([link(team(c),c) for c in ['BJ','BI','S','X','AA']])+' were selected in the earlier portable study. '+link('Team AU','AU')+' led the later total-function screen. '+link('Team DL','DL')+' was selected for heading extraction.')])
 index_c(6,'A gain is easier to trust when the losing cases are visible. These notes explain what each comparison establishes and which observations might change the interpretation.',[('Begin with these notes',links(['The strongest results','Why there is no universal win','Reading the evidence','Study index','Reading list','How the atlas works']))]+readings(6))
 body=heading('Update checklist')+"""Use these steps for a new result. The current five review notes are editable. Change their priority or review status in [[Research desk.base|Research desk]]. Add a separate dated note for each new dataset so the old claim stays traceable.
 
@@ -508,7 +509,7 @@ Copy [[New experiment]] into the `Current work` folder. Give the copy a dated na
 
 Editing this vault does not send a message, start a process, change a machine setting or publish to GitHub."""
 note('Update checklist',7,'Checklist',body)
-body=heading('New experiment')+"""A template for a proposed measurement. Duplicate this page, give it a descriptive title and set the copy's `kind` to `Review`.
+body=heading('New experiment')+"""Keep the original blank. Read [[Update checklist|how to add a review]] and [[Record a tiny test|try the example]]. Give your copy a descriptive title and set its `kind` to `Review`.
 
 ## Decision to make
 
@@ -539,19 +540,23 @@ body=heading(name)+f"""The eight colors represent research topics. The illustrat
 
 ## Move around
 
-- Start at [[Start Here]]. Follow a colored region in [[The Galaxy.canvas|the canvas]], or use the topic links on the home page.
+- Start at [[Start Here]]. Follow a colored region in [[The Galaxy.canvas|the canvas]], or use the topic links in [[All topics]]. The eight regional maps open on demand. Select the topic name inside a card to open its subgroup.
 - Use the quick switcher to find a team such as [[Team BJ]] or [[Team DL]]. Search for a task, a code example or a comparison.
 - [[Reading list]] contains 20 short explanations. [[Study index]] follows the measured studies. [[Package manual]] gathers the implementation guides.
-- [[Research desk.base|Research desk]] has separate views for teams, open reviews, studies, reports, comparisons, curator updates, the reading list and ranking. [[Next tests]] provides the same work queue in Markdown.
+- [[Research desk.base|Research desk]] has views for teams, reviews, studies, reports, comparisons, updates, the reading list, ranking, subgroups and questions. [[Next tests]] provides the same work queue in Markdown.
 - For a local graph, open a note and choose its local graph command. In the full graph, show attachments only when you want to see the artwork and canvas as nodes.
+
+## Use the keyboard
+
+Open the quick switcher with **⌘O** on Mac or **Ctrl+O** on Windows. Try **All topics**, **Team directory**, **Find a topic**, or **Start Here**. The text directory covers every subgroup without requiring a pointer or a large display. A subgroup link at the end of a note takes you back to the same set of related notes.
 
 ## What the numbers cover
 
-The vault contains {nreports} indexed research reports. Each original report has 4,000 characters including its final newline. Local copies add properties and links, so their file sizes differ. The roster uses letters within each comparison. Neither common authorship nor identical applications across different experiments can be inferred from the letters alone.
+The vault contains {nreports} indexed research reports. Each source report contains exactly 4,000 Unicode characters. A trailing newline counts if present. Local copies add properties and links, so their file sizes differ. The roster uses letters within each comparison. Neither common authorship nor identical applications across different experiments can be inferred from the letters alone.
 
 The source snapshot is [revision {slug[:9]}]({repo}/tree/{slug}). Source links use this revision. Timing archives and code remain on GitHub to keep this vault light. Report text, diagrams, team notes, study summaries and guides work offline. If a link points to a raw record or code file, opening it requires access to GitHub.
 
-## Local only
+## Full chart\n\n![[Atlas.jpg]]\n\n## Local only
 
 This edition has no community plugins, scheduled jobs or remote fonts. Opening the vault lets Obsidian build its normal local index. A full graph costs resources while open. The default page is a static note so you can leave the graph closed during measurements.
 
@@ -604,28 +609,16 @@ The standalone tool produces a JSON index for a limited Markdown grammar. It run
 """
 body+=ext(acc+'one-shot/RESULTS.md','Original tables')+'  ·  '+ext(acc+'one-shot/REPEAT.md','Repeat tables')+'  ·  '+ext(acc+'one-shot/METHOD.md','File and size limits')+'\n\n'
 body+='## Five curator notes\n\n'+links(updates)+'\n\n## Downloads\n\n'
-body+='- [Speedindex for Apple Silicon and its source](https://github.com/hugolikesC/speedups/releases/tag/speedindex-v1.0.0)\n- [CPython extension wheels for Apple Silicon](https://github.com/hugolikesC/speedups/releases/tag/headings-v1.0.0)\n- [Initial 500-note snapshot for reproducing the tests](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v1.0.0)\n\nThe extension wheels target an earlier macOS release than the local builds used for measurement. The tests used the same C source with different compiler flags. The second edition added these results to the original 500 notes. This third edition also covers ranking.'
+body+='- [Speedindex for Apple Silicon and its source](https://github.com/hugolikesC/speedups/releases/tag/speedindex-v1.0.0)\n- [CPython extension wheels for Apple Silicon](https://github.com/hugolikesC/speedups/releases/tag/headings-v1.0.0)\n- [Initial 500-note snapshot for reproducing the tests](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v1.0.0)\n\nThe extension wheels target an earlier macOS release than the local builds used for measurement. The tests used the same C source with different compiler flags. The second edition added these results to the original 500 notes. The third edition added ranking. The fourth edition adds subgroup maps and questions to help readers choose a report.'
 note(name,6,'Brief',body,foot=link('Start Here')+'  ·  '+link('Evidence')+'  ·  '+link('Next tests'))
 
 index_c(7,'The five curators recorded what changed, what would count as contrary evidence and how to test it next. Use '+link('Research desk.base','Research desk')+' to edit ownership and priority. These are working notes, separate from the running chats.',[('Five questions revisited',links([ranking.INTRO]+rechecks)),('Earlier evidence',links(['Since the first edition']+updates)),('Current reviews',links(watch)),('Add your own test',links(['Update checklist','New experiment'])),('Read the record',links(['The strongest results','Release history','Study index']))])
 # The home page uses a static local illustration. The graph and Canvas are opened on demand.
-home="""![[Atlas.png]]
-
-**[[The Galaxy.canvas|Explore the galaxy]]**   ·   [[The strongest results|Findings]]   ·   [[Teams|Teams]]   ·   [[Research desk.base|Research desk]]   ·   [[Next tests|Next tests]]
-
-## Where did the first run get faster?
-
-**From a file**  ·  Sortfile achieved a 2.44–2.70× speedup over the fastest fixed Python command across 15 synthetic files. Each run launched a new process with the files recently written. **In memory**  ·  The new ranking method saved about 27% across 99 jobs against the fastest fixed method. A fixed method won most individual jobs.
-
-[[The cost of breaking a tie|Read the new results]]   ·   [[Team BM|A win]]   ·   [[Team BP|A loss]]   ·   [[Since the first edition|The 500-note index]]   ·   [[Why there is no universal win|Limits]]
-
-"""
-home+='## Eight ways in\n\n| Topic | Start with this question |\n| :-- | :-- |\n'
-for j,q in enumerate(['Can the first answer repay setup?','Which steps can run together?','Which answers survive a change?','Where did a large gain come from?','How else can we skip work?','Who tested what?','What if we change the comparison?','Which result should we challenge next?']):
-    home+=f'| {j+1:02}   {addr(hub(j))} | {q} |\n'
-home+=f'\n**{nreports} reports**   ·   {nresearch} paired studies   ·   120 chats   ·   20 short guides\n\n'+link('Reading list')+'  ·  '+link('Release history')+'  ·  '+link('How the atlas works')+'  ·  '+ext('reports/README.md','Source archive')
+import topics
+topic_lists=topics.binder(link,note,out,contents,team,paths,hub,ledger,src)
+home=topics.home_page(len(out)+1,nreports,nresearch,counts['Subgroup'])
 note('Start Here',6,'Atlas',home,path='Start Here.md',opt='sky-home')
-assert counts['Team']==120 and counts['Guide']==20 and counts['Report']==len(expected)
+assert counts['Team']==151 and counts['Guide']==20 and counts['Report']==len(expected)
 # Write after all names have been checked.
 for stem,(k,f,kind) in out.items(): store(f,contents[stem])
 atlas=[]
@@ -657,23 +650,18 @@ jo(config+'appearance.json',{'theme':'obsidian','accentColor':'#9ea7ff','cssThem
 jo(config+'core-plugins.json',{'file-explorer':True,'global-search':True,'switcher':True,'graph':True,'canvas':True,'backlink':True,'outgoing-link':True,'tag-pane':True,'properties':True,'page-preview':True,'command-palette':True,'bookmarks':True,'outline':True,'bases':True,'templates':True,'file-recovery':True,'status-bar':True,'daily-notes':False,'publish':False,'sync':False,'random-note':True})
 jo(config+'templates.json',{'folder':folder(7)+'/Templates'})
 jo(config+'community-plugins.json',[])
-jo(config+'bookmarks.json',dict(items=[dict(type='file',ctime=1798502400000,path=p) for p in ['Start Here.md','The Galaxy.canvas','Research desk.base',out[ranking.INTRO][1],out['Since the first edition'][1],out['The strongest results'][1],out['Next tests'][1],out['Reading list'][1],out['Teams'][1]]]))
-store(config+'snippets/galaxy.css',read(here/'galaxy.css'))
+jo(config+'bookmarks.json',dict(items=[dict(type='file',ctime=1798502400000,path=p) for p in ['Start Here.md','The Galaxy.canvas',out['All topics'][1],out['Find a shortcut'][1],out['Choose a tool'][1],out['Team directory'][1],'Research desk.base',out[ranking.INTRO][1],out['Since the first edition'][1],out['The strongest results'][1],out['Next tests'][1],out['Reading list'][1],out['Teams'][1]]]))
+parts=[here/'galaxy.css']+[here/'plates'/name for name in ('reading.css','cards.css','portal.css')]
+store(config+'snippets/galaxy.css','\n'.join(map(read,parts)))
 store('Research desk.base',read(here/'board.base.txt'))
-# Native Canvas cards link official notes with standard wiki links. The illustration is one static background.
-bg='Artwork/Orbits.png'
-nodes=[dict(id=uid('base'),type='group',x=-800,y=-500,width=1600,height=1000,background=bg,backgroundStyle='cover')]
-for j,(name,guide,c,x,y) in enumerate(regions):
-    cardX=-759 if j<4 else 402
-    message=f'{j+1:02}  ·  {len(atlas[j])} NOTES\n\n## '+link(name)+'\n\n'+guide
-    nodes.append(dict(id=uid(name),type='text',x=cardX,y=-323+(j%4)*171,width=357,height=140,text=message,color=c))
-nodes.extend([dict(id=uid('go-home'),type='text',x=-759,y=-461,width=357,height=92,text='## '+link('Start Here','Speedups Galaxy'),color='#c2b4fe'),
-              dict(id=uid('desk'),type='text',x=402,y=-461,width=357,height=92,text='## '+link('Research desk.base','Research desk'),color='#8bbcdf')])
-jo('The Galaxy.canvas',dict(nodes=nodes,edges=[]))
+from render_maps import render, canvases
+for name,canvas in canvases(atlas,topic_lists).items():
+    jo(name,canvas)
 if not ns.draft:
-    sys.path.insert(0,str(here))
-    from render_maps import render
     proof=jsonfile.parent/(vault.name+' proof')
-    render(proof,atlas)
+    render(proof,atlas,topic_lists)
     (vault/'Artwork').mkdir(exist_ok=True)
-    for art in ['Atlas','Orbits']:shutil.copyfile(proof/(art+'.png'),vault/'Artwork'/(art+'.png'))
+    static=['First light.jpg','Milestones.png','Atlas.jpg','Orbits.jpg']
+    static+=[f'Region {j+1:02}.jpg' for j in range(8)]
+    for art in static:
+        shutil.copyfile(proof/art,vault/'Artwork'/art)

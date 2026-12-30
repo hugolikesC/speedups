@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="130" viewBox="0 0 1600 130">
+  <title>Speedups Galaxy region compass</title>
+  <desc>Eight regions in atlas order, from First runs on the left to Next tests on the right.</desc>
+  <defs>
+    <linearGradient id="dy-ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070e20"/><stop offset=".39" stop-color="#0d1c33"/><stop offset="1" stop-color="#070e1e"/></linearGradient>
+    <linearGradient id="dy-limb"><stop offset="0" stop-color="#688cbc" stop-opacity=".14"/><stop offset=".5" stop-color="#f6d8a0" stop-opacity=".43"/><stop offset="1" stop-color="#688cbc" stop-opacity=".14"/></linearGradient>
+    <linearGradient id="dy-meridian" gradientUnits="userSpaceOnUse" x1="0" x2="1600" y1="0" y2="0"><stop offset="0" stop-color="#8ba3c7" stop-opacity=".43"/><stop offset=".5" stop-color="#d8c5a0" stop-opacity=".72"/><stop offset="1" stop-color="#8ba3c7" stop-opacity=".43"/></linearGradient>
+    <radialGradient id="dy-pole"><stop offset="0" stop-color="#ffc05a" stop-opacity=".20"/><stop offset=".5" stop-color="#ffc05a" stop-opacity=".10"/><stop offset="1" stop-color="#ffc05a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="dy-halo-01"><stop offset="0" stop-color="#61e0f3" stop-opacity=".20"/><stop offset=".5" stop-color="#61e0f3" stop-opacity=".10"/><stop offset="1" stop-color="#61e0f3" stop-opacity="0"/></radialGradient>
+    <radialGradient id="dy-halo-02"><stop offset="0" stop-color="#a697ff" stop-opacity=".20"/><stop offset=".5" stop-color="#a697ff" stop-opacity=".10"/><stop offset="1" stop-color="#a697ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="dy-halo-03"><stop offset="0" stop-color="#fcaa77" stop-opacity=".20"/><stop offset=".5" stop-color="#fcaa77" stop-opacity=".10"/><stop offset="1" stop-color="#fcaa77" stop-opacity="0"/></radialGradient>
+    <radialGradient id="dy-halo-04"><stop offset="0" stop-color="#f7d571" stop-opacity=".20"/><stop offset=".5" stop-color="#f7d571" stop-opacity=".10"/><stop offset="1" stop-color="#f7d571" stop-opacity="0"/></radialGradient>
+    <radialGradient id="dy-halo-05"><stop offset="0" stop-color="#73b7ff" stop-opacity=".20"/><stop offset=".5" stop-color="#73b7ff" stop-opacity=".10"/><stop offset="1" stop-color="#73b7ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="dy-halo-06"><stop offset="0" stop-color="#9df1c5" stop-opacity=".20"/><stop offset=".5" stop-color="#9df1c5" stop-opacity=".10"/><stop offset="1" stop-color="#9df1c5" stop-opacity="0"/></radialGradient>
+    <radialGradient id="dy-halo-07"><stop offset="0" stop-color="#f293cc" stop-opacity=".20"/><stop offset=".5" stop-color="#f293cc" stop-opacity=".10"/><stop offset="1" stop-color="#f293cc" stop-opacity="0"/></radialGradient>
+    <radialGradient id="dy-halo-08"><stop offset="0" stop-color="#cedf8f" stop-opacity=".20"/><stop offset=".5" stop-color="#cedf8f" stop-opacity=".10"/><stop offset="1" stop-color="#cedf8f" stop-opacity="0"/></radialGradient>
+    <g id="dy-bezel" fill="none">
+      <circle r="26.5" stroke-width="1.2" opacity=".76"/>
+      <circle r="29.5" stroke-width=".8" opacity=".42"/>
+      <path d="M30.93 4.07L32.82 4.32M30.14 8.08L31.97 8.57M28.83 11.94L31.69 13.13M27.02 15.6L28.67 16.55M24.75 18.99L26.26 20.15M22.06 22.06L25.24 25.24M18.99 24.75L20.15 26.26M15.6 27.02L16.55 28.67M11.94 28.83L13.13 31.69M8.08 30.14L8.57 31.97M4.07 30.93L4.32 32.82M-4.07 30.93L-4.32 32.82M-8.08 30.14L-8.57 31.97M-11.94 28.83L-13.13 31.69M-15.6 27.02L-16.55 28.67M-18.99 24.75L-20.15 26.26M-22.06 22.06L-25.24 25.24M-24.75 18.99L-26.26 20.15M-27.02 15.6L-28.67 16.55M-28.83 11.94L-31.69 13.13M-30.14 8.08L-31.97 8.57M-30.93 4.07L-32.82 4.32M-30.93 -4.07L-32.82 -4.32M-30.14 -8.08L-31.97 -8.57M-28.83 -11.94L-31.69 -13.13M-27.02 -15.6L-28.67 -16.55M-24.75 -18.99L-26.26 -20.15M-22.06 -22.06L-25.24 -25.24M-18.99 -24.75L-20.15 -26.26M-15.6 -27.02L-16.55 -28.67M-11.94 -28.83L-13.13 -31.69M-8.08 -30.14L-8.57 -31.97M-4.07 -30.93L-4.32 -32.82M4.07 -30.93L4.32 -32.82M8.08 -30.14L8.57 -31.97M11.94 -28.83L13.13 -31.69M15.6 -27.02L16.55 -28.67M18.99 -24.75L20.15 -26.26M22.06 -22.06L25.24 -25.24M24.75 -18.99L26.26 -20.15M27.02 -15.6L28.67 -16.55M28.83 -11.94L31.69 -13.13M30.14 -8.08L31.97 -8.57M30.93 -4.07L32.82 -4.32" stroke-width="1.1" opacity=".68"/>
+      <path d="M-30 0H-38M30 0H38" stroke-width="1.35"/>
+      <path d="M0-38L3-34L0-30L-3-34ZM0 38L3 34L0 30L-3 34Z" stroke-width="1.25"/>
+    </g>
+  </defs>
+  <g aria-hidden="true">
+    <rect width="1600" height="130" fill="url(#dy-ink)"/>
+    <path d="M0 .5H1600M0 129.5H1600" fill="none" stroke="url(#dy-limb)"/>
+    <g fill="none" stroke="#92b8e4" stroke-width=".8">
+      <path d="M0 10Q800 86 1600 10M0 85Q800 9 1600 85" opacity=".15"/>
+      <path d="M0 14Q800 90 1600 14M0 81Q800 5 1600 81" stroke-dasharray="2 5" opacity=".19"/>
+    </g>
+    <path d="M453.5 66.5h.01M397.5 79.5h.01M552.5 75.5h.01M829.5 24.5h.01M758.5 11.5h.01M635.5 62.5h.01M808.5 7.5h.01M190.5 60.5h.01M145.5 56.5h.01M227.5 10.5h.01M1198.5 15.5h.01M1587.5 29.5h.01M607.5 79.5h.01M766.5 30.5h.01M445.5 56.5h.01M19.5 35.5h.01M394.5 67.5h.01M645.5 10.5h.01M874.5 6.5h.01M1382.5 6.5h.01M1341.5 75.5h.01M152.5 71.5h.01M1348.5 34.5h.01M253.5 64.5h.01M378.5 19.5h.01M541.5 71.5h.01M989.5 25.5h.01M144.5 6.5h.01M634.5 75.5h.01M1196.5 30.5h.01M1018.5 14.5h.01M1566.5 70.5h.01M1568.5 19.5h.01M1448.5 37.5h.01M54.5 11.5h.01M1067.5 12.5h.01M9.5 69.5h.01M140.5 68.5h.01M381.5 36.5h.01M1163.5 27.5h.01M593.5 76.5h.01M816.5 73.5h.01M858.5 13.5h.01M1219.5 6.5h.01M585.5 68.5h.01M841.5 56.5h.01M1396.5 61.5h.01M938.5 74.5h.01M8.5 23.5h.01M1388.5 70.5h.01M571.5 14.5h.01M337.5 13.5h.01M975.5 28.5h.01M212.5 25.5h.01M1018.5 63.5h.01M24.5 58.5h.01M547.5 11.5h.01M1021.5 76.5h.01M1210.5 27.5h.01M436.5 65.5h.01M1053.5 15.5h.01M1009.5 20.5h.01M999.5 68.5h.01M1040.5 36.5h.01M1545.5 71.5h.01M30.5 31.5h.01M587.5 9.5h.01M1174.5 28.5h.01M444.5 24.5h.01M1377.5 15.5h.01M1542.5 15.5h.01M372.5 70.5h.01M630.5 11.5h.01M137.5 15.5h.01M601.5 69.5h.01" stroke="#c3dbff" stroke-width="1.2" stroke-linecap="round" opacity="0.53"/>
+    <path d="M258.5 12.5h.01M396.5 22.5h.01M54.5 76.5h.01M413.5 80.5h.01M1408.5 33.5h.01M554.5 57.5h.01M990.5 80.5h.01M634.5 27.5h.01M941.5 62.5h.01M1248.5 12.5h.01M67.5 17.5h.01M1432.5 8.5h.01M1442.5 29.5h.01M1553.5 25.5h.01M1434.5 70.5h.01M648.5 27.5h.01M609.5 7.5h.01M384.5 77.5h.01M1192.5 68.5h.01M852.5 24.5h.01M16.5 78.5h.01M779.5 8.5h.01M425.5 65.5h.01M174.5 16.5h.01M246.5 13.5h.01" stroke="#b1d7ff" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path d="M1563.5 80.5h.01M1036.5 74.5h.01M1261.5 72.5h.01M658.5 62.5h.01M1365.5 10.5h.01M598.5 35.5h.01M1367.5 36.5h.01M1047.5 26.5h.01M823.5 9.5h.01" stroke="#ffdb98" stroke-width="2.3" stroke-linecap="round" opacity="0.72"/>
+    <g transform="translate(0 47.5)">
+      <ellipse cx="800" rx="112" ry="64" fill="url(#dy-pole)"/>
+      <path d="M22 0H63M137 0H263M337 0H463M537 0H663M737 0H863M937 0H1063M1137 0H1263M1337 0H1463M1537 0H1578" fill="none" stroke="url(#dy-meridian)"/>
+      <path d="M30.5 -2V2M40.5 -4.8V4.8M50.5 -2V2M150.5 -2V2M160.5 -4.8V4.8M170.5 -2V2M180.5 -3V3M190.5 -2V2M210.5 -2V2M220.5 -3V3M230.5 -2V2M240.5 -4.8V4.8M250.5 -2V2M350.5 -2V2M360.5 -4.8V4.8M370.5 -2V2M380.5 -3V3M390.5 -2V2M410.5 -2V2M420.5 -3V3M430.5 -2V2M440.5 -4.8V4.8M450.5 -2V2M550.5 -2V2M560.5 -4.8V4.8M570.5 -2V2M580.5 -3V3M590.5 -2V2M610.5 -2V2M620.5 -3V3M630.5 -2V2M640.5 -4.8V4.8M650.5 -2V2M750.5 -2V2M760.5 -4.8V4.8M770.5 -2V2M780.5 -3V3M820.5 -3V3M830.5 -2V2M840.5 -4.8V4.8M850.5 -2V2M950.5 -2V2M960.5 -4.8V4.8M970.5 -2V2M980.5 -3V3M990.5 -2V2M1010.5 -2V2M1020.5 -3V3M1030.5 -2V2M1040.5 -4.8V4.8M1050.5 -2V2M1150.5 -2V2M1160.5 -4.8V4.8M1170.5 -2V2M1180.5 -3V3M1190.5 -2V2M1210.5 -2V2M1220.5 -3V3M1230.5 -2V2M1240.5 -4.8V4.8M1250.5 -2V2M1350.5 -2V2M1360.5 -4.8V4.8M1370.5 -2V2M1380.5 -3V3M1390.5 -2V2M1410.5 -2V2M1420.5 -3V3M1430.5 -2V2M1440.5 -4.8V4.8M1450.5 -2V2M1550.5 -2V2M1560.5 -4.8V4.8M1570.5 -2V2" fill="none" stroke="#b8ccea" opacity=".59"/>
+      <path d="M194.5 0l5.5-5.5l5.5 5.5L200 5.5ZM394.5 0l5.5-5.5l5.5 5.5L400 5.5ZM594.5 0l5.5-5.5l5.5 5.5L600 5.5ZM994.5 0l5.5-5.5l5.5 5.5L1000 5.5ZM1194.5 0l5.5-5.5l5.5 5.5L1200 5.5ZM1394.5 0l5.5-5.5l5.5 5.5L1400 5.5Z" fill="#101a2e" stroke="#c6d4eb" opacity=".75"/>
+      <path d="M200 0h.01M400 0h.01M600 0h.01M1000 0h.01M1200 0h.01M1400 0h.01" stroke="#ffe1aa" stroke-linecap="round" stroke-width="3.3"/>
+      <path d="M12 0L17-5L22 0L17 5ZM1578 0L1583-5L1588 0L1583 5Z" fill="#0a162b" stroke="#a6bad7" opacity=".92"/>
+      <g transform="translate(800)" fill="#ffd58a">
+        <path d="M-9-9L0-4L9-9L4 0L9 9L0 4L-9 9L-4 0Z" opacity=".64"/>
+        <path d="M0-17L3.2-3.2L17 0L3.2 3.2L0 17L-3.2 3.2L-17 0L-3.2-3.2Z"/>
+        <path d="M0-10L2-2L10 0L2 2L0 10L-2 2L-10 0L-2-2Z" fill="#fff7da"/>
+      </g>
+    </g>
+  </g>
+  <g font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="600" text-anchor="middle">
+    <g id="dy-first-runs">
+      <g transform="translate(100 47.5)" stroke="#61e0f3" fill="none" aria-hidden="true">
+        <circle r="29.5" fill="#0b1426" stroke="none"/>
+        <circle r="48" fill="url(#dy-halo-01)" stroke="none"/>
+        <use xlink:href="#dy-bezel"/>
+        <g stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-16 5H16M-10 10H10M-4 15H4"/>
+          <path d="M-9 5A9 9 0 0 1 9 5" fill="#61e0f3" fill-opacity=".24"/>
+          <path d="M-5 3A5.4 5.4 0 0 1 5 3Z" fill="#fff5dd" stroke="none"/>
+          <path d="M0-10V-16M-7.5-8l-2.5-4M7.5-8l2.5-4M-13-2.5l-4-2.5M13-2.5l4-2.5"/>
+        </g>
+      </g>
+      <text x="100" y="112" fill="#61e0f3">First runs</text>
+    </g>
+    <g id="dy-accelerator">
+      <g transform="translate(300 47.5)" stroke="#a697ff" fill="none" aria-hidden="true">
+        <circle r="29.5" fill="#0b1426" stroke="none"/>
+        <circle r="48" fill="url(#dy-halo-02)" stroke="none"/>
+        <use xlink:href="#dy-bezel"/>
+        <g stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-16 8L-.5-6M-11 14L2 3M-2 14l8-7" stroke-width="2.4"/>
+          <path d="M-15 0l7-6" opacity=".68"/>
+          <path d="M7-17Q8.4-7.4 18-6Q8.4-4.6 7 5Q5.6-4.6-4-6Q5.6-7.4 7-17Z" fill="#a697ff" stroke-width="1.15"/>
+          <path d="M7-11L8.6-7.6L12-6L8.6-4.4L7-1L5.4-4.4L2-6L5.4-7.6Z" fill="#fff9f2" stroke="none"/>
+        </g>
+      </g>
+      <text x="300" y="112" fill="#a697ff">Accelerator</text>
+    </g>
+    <g id="dy-reuse-and-edits">
+      <g transform="translate(500 47.5)" stroke="#fcaa77" fill="none" aria-hidden="true">
+        <circle r="29.5" fill="#0b1426" stroke="none"/>
+        <circle r="48" fill="url(#dy-halo-03)" stroke="none"/>
+        <use xlink:href="#dy-bezel"/>
+        <g stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-14-1A14 14 0 0 1 10.5-9L13-6M14 1A14 14 0 0 1-10.5 9L-13 6" stroke-width="2.25"/>
+          <path d="M13-13V-6H6M-13 13V6H-6" stroke-width="2.25"/>
+          <path d="M-6 0L0-6L6 0L0 6Z" fill="#fcaa77" fill-opacity=".34" stroke-width="1.65"/>
+          <path d="M-6 0L0-6V6Z" fill="#fff2dd" stroke="none"/>
+        </g>
+      </g>
+      <text x="500" y="112" fill="#fcaa77">Reuse and edits</text>
+    </g>
+    <g id="dy-experiments">
+      <g transform="translate(700 47.5)" stroke="#f7d571" fill="none" aria-hidden="true">
+        <circle r="29.5" fill="#0b1426" stroke="none"/>
+        <circle r="48" fill="url(#dy-halo-04)" stroke="none"/>
+        <use xlink:href="#dy-bezel"/>
+        <g stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-10 6C-4 1 2 9 10 5L13.5 11Q15 14 11 14H-11Q-15 14-13.5 11Z" stroke="none" fill="#f7d571" fill-opacity=".34"/>
+          <path d="M-7-15H7M-4-15V-5L-13.5 10Q-16 14-11 14H11Q16 14 13.5 10L4-5V-15M-10.5 5.5C-4 1 2 9 10.5 5"/>
+          <path d="M0-5L1-2L4-1L1 0L0 3L-1 0L-4-1L-1-2Z" fill="#fff6da" stroke="none"/>
+          <path d="M-4 9h.1M3 10h.1" stroke-width="2.8"/>
+        </g>
+      </g>
+      <text x="700" y="112" fill="#f7d571">Experiments</text>
+    </g>
+    <g id="dy-99-ideas">
+      <g transform="translate(900 47.5)" stroke="#73b7ff" fill="none" aria-hidden="true">
+        <circle r="29.5" fill="#0b1426" stroke="none"/>
+        <circle r="48" fill="url(#dy-halo-05)" stroke="none"/>
+        <use xlink:href="#dy-bezel"/>
+        <g stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-5.5 7C-5.5 3-11 2.5-11-4A11 11 0 1 1 11-4C11 2.5 5.5 3 5.5 7Z" fill="#73b7ff" fill-opacity=".12"/>
+          <path d="M-5 11.5H5M-2.5 15.5H2.5M-15-3H-18M15-3H18M-13-11l-2.5-2M13-11l2.5-2"/>
+          <path d="M0-11Q1.3-5.2 7-4Q1.3-2.8 0 3Q-1.3-2.8-7-4Q-1.3-5.2 0-11Z" fill="#eef8ff" stroke="none"/>
+        </g>
+      </g>
+      <text x="900" y="112" fill="#73b7ff">99 ideas</text>
+    </g>
+    <g id="dy-teams">
+      <g transform="translate(1100 47.5)" stroke="#9df1c5" fill="none" aria-hidden="true">
+        <circle r="29.5" fill="#0b1426" stroke="none"/>
+        <circle r="48" fill="url(#dy-halo-06)" stroke="none"/>
+        <use xlink:href="#dy-bezel"/>
+        <g stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M0-12L-13 9H13L0-12V1L13 9M0 1L-13 9" stroke-width="1.75"/>
+          <g fill="#112531" stroke-width="2.1">
+            <circle cy="-12" r="4.3"/>
+            <circle cx="-13" cy="9" r="4.3"/>
+            <circle cx="13" cy="9" r="4.3"/>
+          </g>
+          <path d="M0-4.5L1.6-.6L5.5 1L1.6 2.6L0 6.5L-1.6 2.6L-5.5 1L-1.6-.6Z" fill="#effff7" stroke="none"/>
+        </g>
+      </g>
+      <text x="1100" y="112" fill="#9df1c5">Teams</text>
+    </g>
+    <g id="dy-evidence">
+      <g transform="translate(1300 47.5)" stroke="#f293cc" fill="none" aria-hidden="true">
+        <circle r="29.5" fill="#0b1426" stroke="none"/>
+        <circle r="48" fill="url(#dy-halo-07)" stroke="none"/>
+        <use xlink:href="#dy-bezel"/>
+        <g stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="-3.5" cy="-3.5" r="11.5" fill="#f293cc" fill-opacity=".13"/>
+          <path d="M5 5L14.5 14.5" stroke-width="3.8"/>
+          <path d="M-10-3L-6 1L2.5-7.5" stroke="#fff2f9" stroke-width="2.45"/>
+        </g>
+      </g>
+      <text x="1300" y="112" fill="#f293cc">Evidence</text>
+    </g>
+    <g id="dy-next-tests">
+      <g transform="translate(1500 47.5)" stroke="#cedf8f" fill="none" aria-hidden="true">
+        <circle r="29.5" fill="#0b1426" stroke="none"/>
+        <circle r="48" fill="url(#dy-halo-08)" stroke="none"/>
+        <use xlink:href="#dy-bezel"/>
+        <g stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-14-6A15 15 0 0 1-5.5-14M14 6A15 15 0 0 1 5.5 14" stroke-width="1.4" opacity=".8"/>
+          <path d="M-17 0H-13M13 0H17M0-17V-13M0 13V17" stroke-width="1.65"/>
+          <path d="M12-15L5 4L-12 15L-5-4Z" fill="#cedf8f" fill-opacity=".18" stroke-width="1.7"/>
+          <path d="M12-15L5 4L-5-4Z" fill="#cedf8f" stroke="none"/>
+          <circle r="3.1" fill="#fafff0" stroke="#172735" stroke-width="1.65"/>
+        </g>
+      </g>
+      <text x="1500" y="112" fill="#cedf8f">Next tests</text>
+    </g>
+  </g>
+</svg>

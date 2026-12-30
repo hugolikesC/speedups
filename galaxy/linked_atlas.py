@@ -4,6 +4,8 @@ import json
 import math
 from pathlib import Path
 import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from render_maps import canvas_box
 from urllib.parse import parse_qs, quote, urlparse
 from xml.etree import ElementTree as ET
 
@@ -39,10 +41,10 @@ def build(vault, output):
     groups = json.loads(vault.with_name(vault.name+'.index.json').read_text())
     assert len(stars)==sum(map(len,groups))==len({(x,y) for x,y,_ in stars.values()})
     assert set(stars)=={p.relative_to(vault).as_posix() for p in vault.rglob('*.md')}
-    svg=(proof/'Atlas.svg').read_text().split('</svg>')[0]
+    svg=(proof/'Atlas.svg').read_text().rsplit('</svg>',1)[0]
     svg=svg.replace('width="1600" height="1000" viewBox', 'width="100%" height="100%" viewBox',1)
     svg=svg.replace('Each colored point represents one note.', 'Select a star or topic to open its note in Obsidian.')
-    svg=svg.replace('RESEARCH ATLAS','OPEN IN OBSIDIAN')
+    svg=svg.replace('aria-label="RESEARCH ATLAS / IV"','aria-label="Research desk"')
     parts=[svg,'<style>a{cursor:pointer}.hit{fill:transparent;stroke:transparent;stroke-width:1.5}.tip{display:none;pointer-events:none}a:hover .hit,a:focus .hit{fill:#fff;fill-opacity:.32;stroke:#fff}a:hover .tip,a:focus-visible .tip{display:inline}.tip text{font-size:21px;text-anchor:middle;fill:white}</style>']
     def add(path,shape,tip=True):
         assert (vault/path).is_file()
@@ -51,13 +53,12 @@ def build(vault, output):
         if tip:
             parts.append(f'<g class="tip"><rect x="54" y="917" width="1492" height="65" rx="8" fill="#0b1024"/><text x="800" y="957">{name}</text></g>')
         parts.append('</a>')
-    add('Start Here.md','<rect class="hit" x="47" y="38" width="530" height="94" rx="13"/>')
-    add('Research desk.base','<rect class="hit" x="1210" y="41" width="347" height="95" rx="13"/>')
+    add('Start Here.md','<rect class="hit" x="46" y="20" width="705" height="102" rx="13"/>')
+    add('Research desk.base','<rect class="hit" x="1114" y="35" width="448" height="88" rx="13"/>')
     add('The Galaxy.canvas','<circle class="hit" cx="800" cy="511" r="38"/>')
     for j,group in enumerate(groups):
-        x=50 if j<4 else 1190
-        y=247+(j%4)*171-65
-        add(group[0],f'<rect class="hit" x="{x}" y="{y}" width="352" height="140" rx="11"/>')
+        x,y,w,h=canvas_box(j)
+        add(group[0],f'<rect class="hit" x="{x}" y="{y}" width="{w}" height="{h}" rx="11"/>')
     coords=list(stars.values())
     for group in groups:
         for f in group:

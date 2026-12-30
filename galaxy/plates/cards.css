@@ -1,0 +1,88 @@
+/* Galaxy home cards. Light inks also work on paper. */
+.markdown-preview-view.sky-note .callout[data-callout="sky-route"] {
+  --callout-icon: lucide-compass;
+  --callout-color: 19, 96, 108;
+  --sky-card-paper: #eff8f8;
+}
+
+.markdown-preview-view.sky-note .callout[data-callout="sky-result"] {
+  --callout-icon: lucide-timer;
+  --callout-color: 131, 81, 12;
+  --sky-card-paper: #fdf7ed;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.markdown-preview-view.sky-note .callout[data-callout="sky-note"] {
+  --callout-icon: lucide-flask-conical;
+  --callout-color: 96, 79, 144;
+  --sky-card-paper: #f6f4fd;
+}
+
+@media screen {
+  .theme-dark .markdown-preview-view.sky-note .callout[data-callout="sky-route"] {
+    --callout-color: 138, 217, 221;
+    --sky-card-paper: #10232f;
+  }
+
+  .theme-dark .markdown-preview-view.sky-note .callout[data-callout="sky-result"] {
+    --callout-color: 241, 199, 127;
+    --sky-card-paper: #211f24;
+  }
+
+  .theme-dark .markdown-preview-view.sky-note .callout[data-callout="sky-note"] {
+    --callout-color: 202, 185, 252;
+    --sky-card-paper: #1c1b32;
+  }
+
+  .theme-dark .markdown-preview-view.sky-note .callout:is([data-callout="sky-route"], [data-callout="sky-result"], [data-callout="sky-note"]) {
+    --sky-card-ink: #dbe6f5;
+  }
+}
+
+.markdown-preview-view.sky-note .callout:is([data-callout="sky-route"], [data-callout="sky-result"], [data-callout="sky-note"]) {
+  --callout-title-color: rgb(var(--callout-color));
+  color: var(--sky-card-ink, #27384e);
+  background: var(--sky-card-paper);
+  mix-blend-mode: normal;
+  border: 1px solid rgba(var(--callout-color), .26);
+  border-inline-start: .2em solid rgb(var(--callout-color));
+  border-radius: .65em;
+  margin-block: .8em;
+  padding: .7em clamp(.45em, 2vw, 1em) .4em;
+  overflow-wrap: anywhere;
+}
+
+.markdown-preview-view.sky-note .callout:is([data-callout="sky-route"], [data-callout="sky-result"], [data-callout="sky-note"]) > .callout-title {
+  color: var(--callout-title-color);
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+  padding-inline: 5px;
+  gap: .55em;
+}
+
+/* Keep the keyboard outline inside the native content box, even at line breaks. */
+.markdown-preview-view.sky-note .callout:is([data-callout="sky-route"], [data-callout="sky-result"], [data-callout="sky-note"]) > .callout-content {
+  padding: 5px;
+  line-height: 1.6;
+}
+
+.markdown-preview-view.sky-note .callout:is([data-callout="sky-route"], [data-callout="sky-result"], [data-callout="sky-note"]) > .callout-content p:only-child {
+  margin-block: 0;
+}
+
+.markdown-preview-view.sky-note .callout:is([data-callout="sky-route"], [data-callout="sky-result"], [data-callout="sky-note"]) > .callout-content a.internal-link {
+  color: rgb(var(--callout-color));
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  text-decoration-thickness: .08em;
+}
+
+.markdown-preview-view.sky-note .callout:is([data-callout="sky-route"], [data-callout="sky-result"], [data-callout="sky-note"]) > .callout-content a.internal-link:hover {
+  text-decoration-thickness: .14em;
+}
+
+.markdown-preview-view.sky-note .callout:is([data-callout="sky-route"], [data-callout="sky-result"], [data-callout="sky-note"]) > .callout-content a.internal-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

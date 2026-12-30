@@ -1,4 +1,4 @@
-"""Build the 540-note edition in a fresh directory using the locked Git tree."""
+"""Build the 650-note edition in a fresh directory using the locked Git tree."""
 from pathlib import Path
 from hashlib import sha256
 from tempfile import TemporaryDirectory
@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tarfile
 
-REVISION='2a47e8026cb75a6084d18a41557dd2f7ebdb2070'
+REVISION='85dda17b886960de6e816f0f2a438b8874b79295'
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent
 PYTHON=[sys.executable,'-I','-B','-S']
@@ -18,7 +18,7 @@ PYTHON=[sys.executable,'-I','-B','-S']
 def validate_notes(vault):
     markdown=list(vault.rglob('*.md'))
     all_files=list(vault.rglob('*'))
-    assert len(markdown)==540
+    assert len(markdown)==650, len(markdown)
     filenames={p.name for p in all_files if p.is_file()}
     stems={p.stem for p in markdown}
     assert len(stems)==len(markdown)
@@ -45,14 +45,25 @@ def validate_notes(vault):
                 seen.add(s)
         assert seen==stems,sorted(stems-seen)
     print('All notes link to and from the home note by one or more steps.')
-    canvas=json.loads((vault/'The Galaxy.canvas').read_text())
-    assert len(canvas['nodes'])==11
-    for node in canvas['nodes']:
-        if node['type']=='group':
-            assert (vault/node['background']).is_file()
-        else:
-            name,=re.findall(r'\[\[([^\]\n]+)\]\]',node['text'])
-            assert name.split('|')[0] in stems|filenames
+    plates=sorted(vault.glob('*.canvas'))
+    assert len(plates)==9
+    seen=set()
+    for page in plates:
+        canvas=json.loads(page.read_text())
+        assert len(canvas['nodes'])>=8
+        for node in canvas['nodes']:
+            if node['type']=='group':
+                assert (vault/node['background']).is_file()
+            else:
+                names=re.findall(r'\[\[([^\]\n]+)\]\]',node['text'])
+                assert names
+                for name in names:
+                    key=name.split('|')[0]
+                    assert key in stems|filenames,(page.name,key)
+                    seen.add(key)
+    assert {q.name for q in plates if q.name!='The Galaxy.canvas'}<=seen
+    assert all(f.stem in seen for f in vault.glob('*/Topics/*.md'))
+    print('Verified all nine canvases, region links and subgroup cards.')
 
 def run(target):
     assert __debug__
@@ -74,19 +85,19 @@ def run(target):
         with tarfile.open(temp/'source.tar','r') as t:
             t.extractall(src,filter='data')
         gen.mkdir()
-        files=['build.py','ranking.py','regions.json','guides.json','sky.js','render_maps.py',
+        files=['build.py','ranking.py','topics.py','regions.json','guides.json','render_maps.py',
                'galaxy.css','linked_atlas.py','releases.json','teams.py','package_vault.py','board.base.txt']
         for f in files:
             shutil.copyfile(HERE/f,gen/f)
         shutil.copytree(HERE/'input',gen/'input')
         subprocess.run([*PYTHON,gen/'teams.py',src,gen/'teams.json'],check=True)
-        subprocess.run(['node',gen/'sky.js'],check=True)
+        shutil.copytree(HERE/'plates',gen/'plates')
         vault=out/'Speedups Galaxy'
         subprocess.run([*PYTHON,gen/'build.py',src,vault,REVISION],check=True)
         validate_notes(vault)
         subprocess.run([*PYTHON,gen/'linked_atlas.py',vault,out/'Speedups-Galaxy.svg'],check=True)
         subprocess.run([*PYTHON,gen/'package_vault.py',vault,out/'Speedups-Galaxy.zip'],check=True)
-        shutil.copyfile(vault/'Artwork/Atlas.png',out/'Galaxy-Atlas.png')
+        shutil.copyfile(out/'Speedups Galaxy proof/Atlas.png',out/'Galaxy-Atlas.png')
         files=sorted(['Galaxy-Atlas.png','Speedups-Galaxy.zip','Speedups-Galaxy.svg'])
         (out/'SHA256SUMS').write_text(''.join(sha256((out/p).read_bytes()).hexdigest()+'  '+p+'\n' for p in files))
         if target.exists():

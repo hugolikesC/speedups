@@ -37,6 +37,22 @@ properties:
     displayName: 3.13 ×
   note.ratio_315:
     displayName: 3.15 ×
+  note.region:
+    displayName: Region
+  note.purpose:
+    displayName: What to explore
+  note.size:
+    displayName: Notes
+  note.slot:
+    displayName: Code
+  note.subgroup:
+    displayName: Topic
+  note.method:
+    displayName: Approach
+  note.question:
+    displayName: Reader question
+  note.vary:
+    displayName: Vary
 views:
   - type: table
     name: Teams
@@ -168,3 +184,45 @@ views:
       note.tie_rows: 107
       note.ratio_313: 106
       note.ratio_315: 106
+  - type: table
+    name: Subgroups
+    filters:
+      and:
+        - 'kind == "Subgroup"'
+    order:
+      - file.name
+      - note.region
+      - note.size
+      - note.purpose
+      - note.slot
+    sort:
+      - property: note.slot
+        direction: ASC
+    columnSize:
+      file.name: 245
+      note.region: 152
+      note.size: 82
+      note.purpose: 430
+      note.slot: 84
+  - type: table
+    name: Questions
+    filters:
+      and:
+        - 'kind == "Report"'
+    order:
+      - file.name
+      - note.method
+      - note.question
+      - note.vary
+      - note.subgroup
+    sort:
+      - property: note.method
+        direction: ASC
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 288
+      note.method: 115
+      note.question: 460
+      note.vary: 145
+      note.subgroup: 212

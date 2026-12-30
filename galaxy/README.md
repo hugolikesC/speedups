@@ -1,36 +1,48 @@
 # Speedups Galaxy
 
-[Download the vault](https://github.com/hugolikesC/speedups/releases/download/galaxy-v1.2.0/Speedups-Galaxy.zip) · [Preview the map](https://github.com/hugolikesC/speedups/releases/download/galaxy-v1.2.0/Galaxy-Atlas.png) · [All files and checksums](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v1.2.0)
+[Download the vault](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.0.0/Speedups-Galaxy.zip) · [Open the full chart](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.0.0/Galaxy-Atlas.png) · [All files and checksums](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v2.0.0)
 
-A local Obsidian vault for reading the speed studies and recording new tests. Its 540 linked notes cover the research through [revision 2a47e80](https://github.com/hugolikesC/speedups/tree/2a47e8026cb75a6084d18a41557dd2f7ebdb2070). There are 247 reports, 42 study records, 47 manual pages, 20 short guides and a directory of 120 research roles. The remaining notes connect topics, compare findings and keep the next tests in view.
+An offline Obsidian field guide to faster software. Its **650 linked notes** include 250 reports, 45 study records, 47 manual pages and 151 research roles. This fourth edition covers research through [revision 85dda17b](https://github.com/hugolikesC/speedups/tree/85dda17b886960de6e816f0f2a438b8874b79295).
 
-## What changed in the third edition
-
-Open **The cost of breaking a tie** for seven studies on stable ranking. A [standalone command](../docs/sortfile.md) accelerated 15 file jobs. An [automatic Python choice](../docs/columns.md) cut total time while losing most individual comparisons. **Team BM** and **Team BP** show why both statements can hold for the Python study. Each application page gives its own medians, the work needed to break ties and a link to the input generator.
-
-In **Research desk → Ranking**, sort by either Python version. Divide the time for the fastest fixed method across the 99 jobs by the automatic method’s time on the same job. Above one favors Automatic. [The sensitivity check](../benchmarks/accelerator/rank-route/MIX.md) shows how the outcome depends on the requests. The five worked examples and follow-ups connect each question to its timing boundary.
-
-Open **Since the first edition** to compare the [complete command](../benchmarks/accelerator/one-shot/SUMMARY.md) with its [repeat](../benchmarks/accelerator/one-shot/REPEAT.md) and read five curator notes. The [original 500-note edition](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v1.0.0) remains the input for these tests. Keep your earlier vault separate if you edited it.
+![Eight labeled regions surrounding a spiral galaxy. The 650 colored points stand for the notes in the vault.](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.0.0/Galaxy-Atlas.png)
 
 ## Open the vault
 
-1. Extract the ZIP into a new location. Keep the hidden `.obsidian` folder with the notes.
+1. Extract the ZIP into a new location. Keep the hidden `.obsidian` folder with the notes. Keep your previous vault separate if you edited it.
 2. In Obsidian, choose [Open folder as vault](https://obsidian.md/help/manage-vaults) and select **Speedups Galaxy**.
-3. Open **Start Here**. Follow **Findings** for the measured results, **Explore the galaxy** for the linked canvas or **Research desk** to edit and sort records.
+3. Open **Start Here**. Choose **Explore the galaxy** for the large map, **Choose a tool** for a recommendation or **Try a comparison** for a short worked example.
 
-Each colored point on the illustration stands for a Markdown note. The drawn lines group topics. Obsidian’s Graph view shows the actual links. For a second way to navigate, download [the linked SVG](https://github.com/hugolikesC/speedups/releases/download/galaxy-v1.2.0/Speedups-Galaxy.svg) and open it directly in a browser after registering the vault. Hover over a star to see the note title. Select a star to open that note. The center opens the canvas. The links use [Obsidian’s open action](https://obsidian.md/help/uri) and assume the folder is named **Speedups Galaxy**. Some image viewers disable links.
+## Find the right question
 
-The eight tables cover teams, reviews, comparisons, studies, the reading list, reports, updates and ranking. Change a review’s status or priority in the Reviews table. To record a new experiment, follow **Next tests → Update checklist**. The map is a dated snapshot. The graph and tables reflect edits within Obsidian. Editing a role changes the note only. The vault has no chat access, community plugins, remote fonts or background jobs.
+| What you want to do | Start here |
+| --- | --- |
+| Explore by subject | Select any of eight regions on **The Galaxy**, then open a subgroup on its regional map. **All topics** lists all 58 subgroups as text. Each subgroup gives you a first note and a reason to read it. |
+| Find a technique to try | Open **Find a shortcut**. Six lists group practical questions by the work you can skip, share, prepare, reorder, move or check. Every report ends with a proposed experiment. |
+| Follow a measured result | **Guided reading** links related examples. **Compare two requests** follows a method through a win and a loss. |
+| Find a role | **Team directory** follows the order LEADER, A through Z, AA through ET. Use the numeric order when sorting the team table. Roles record the research assignments. |
+| Record your own evidence | Open **Record a tiny test** for a worked example. **Update checklist** and **New experiment** help you record the best comparison, timing boundary and failures. |
 
-## Interpret the results
+The ten table views in **Research desk** cover teams, reviews, comparisons, studies, the reading list, reports, updates, ranking, subgroups and questions. Change a review’s status or priority in the Reviews table. Local edits update the graph and tables in Obsidian. The illustrated sky is a fixed snapshot. The vault has no chat access, community plugins, remote fonts or background jobs.
 
-Start with a [comparison that included process launch](../benchmarks/accelerator/lean/RESULTS.md) and a [document study that began with inputs in memory](../benchmarks/accelerator/real-docs/RESULTS.md). A [winning first scan](../benchmarks/accelerator/headings/RESULTS.md) later [lost on many prepared inputs](../benchmarks/accelerator/heading-cases/RESULTS.md). Every result needs its starting conditions and its strongest rival.
+## Another way to navigate
 
-The original reports each have 4,000 characters including the final newline. The local versions include navigation, properties and updated links. Timings, code and larger tables remain in the repository, so following those source links requires network access. The release does not bundle a Python environment or change the Speedups wheel.
+Download [the linked star chart](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.0.0/Speedups-Galaxy.svg) and open it directly in a browser after registering the vault. Hover over a point to see a title. Select one to open the note. The center opens the main canvas. There are 661 links to 652 distinct local files. The links use [Obsidian’s open action](https://obsidian.md/help/uri) and assume the folder is named **Speedups Galaxy**. Some image viewers disable links.
+
+The colored curves group related work. Obsidian’s Graph view shows the actual links. **Start Here** embeds a small cover illustration. Larger maps open on demand. The ZIP and opening image are both smaller than in the [third edition](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v1.2.0). File sizes alone cannot tell you how long Obsidian takes to start.
+
+## Read the evidence
+
+The [worker comparison](../benchmarks/accelerator/work-queues/RESULTS.md) follows 734 short assignments from setup through validation. Twenty-four active workers led single batches. Twenty led refilled queues across two sizes. Find the study from **Team directory**. The [Prefix extension](../benchmarks/accelerator/rank-prefix/README.md) used short label prefixes to order records. It saved time on the combined test and lost on a reverse-ordered rail archive.
+
+The [twelve-limit comparison](../benchmarks/accelerator/rank-width/RESULTS.md) shows how asking for one more ranked row changed the method the package used. **The cost of breaking a tie** connects that result to the earlier trials. In **Research desk → Ranking**, sort the 99 earlier applications by either Python version. A value above one favors the automatic choice over the fastest fixed control for the set. Compare **Team BM** with **Team BP** to see why [the mix of requests](../benchmarks/accelerator/rank-route/MIX.md) matters.
+
+**Since the first edition** compares a [complete launch](../benchmarks/accelerator/one-shot/SUMMARY.md) with its [repeat](../benchmarks/accelerator/one-shot/REPEAT.md). The [original 500-note edition](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v1.0.0) remains the input for these tests. A [winning first scan](../benchmarks/accelerator/headings/RESULTS.md) later [lost on many prepared inputs](../benchmarks/accelerator/heading-cases/RESULTS.md).
+
+Each source report has 4,000 Unicode characters, counting any trailing newline. Local versions add navigation, properties and updated links. The proposed variations are questions for future testing. Code, large tables and raw timings remain on GitHub. Opening those links requires a connection.
 
 ## Rebuild this edition
 
-Use a clone that includes the pinned Git revision. The builder needs Python 3.12 or later, Node, Git and the macOS Firefox application at its standard path. Node draws the background. An isolated headless Firefox profile renders the two illustrations. Reading the completed vault needs none of these build tools.
+Use a clone that includes the pinned Git revision. Building needs Python 3.12 or later, Git, Node, macOS `sips` and the macOS Firefox application at its standard path. Node draws the sky. A separate offline Firefox profile renders the twelve illustrations. Reading the vault needs none of these tools.
 
 ```sh
 python3 -IBS galaxy/make.py ../galaxy-output
@@ -38,6 +50,6 @@ cd ../galaxy-output
 shasum -a 256 -c SHA256SUMS
 ```
 
-The destination must be new. The script exports the pinned tree, verifies the team data, generates notes and artwork, checks paths from home and back, validates the 551 map links, and tests a ZIP round trip. It also leaves the chart source and per-note coordinates in a separate proof folder. Rendered fonts, compression and pixels can vary across systems. On the build host the rebuild reproduced all three download files byte for byte.
+Choose a new destination. The [builder](make.py) exports the pinned tree. It verifies the team data, renders all notes, checks paths from home and back, validates links in nine canvases and the star chart, and tests a ZIP round trip. Chart sources and per-note coordinates go in a separate proof folder. Fonts, pixels and compression can vary across systems.
 
-The source consists of [the builder](build.py), [team evidence](teams.py), [ranking calculations](ranking.py), [the table layout](board.base.txt), [local styles](galaxy.css), [original star field](sky.js), [chart renderer](render_maps.py), [linked map](linked_atlas.py), [guide and review data](input/) and [archive checks](package_vault.py). The [release list](releases.json) and source revision stay fixed so newer results cannot silently change this edition.
+Browse the [note assembly](build.py), [topic index](topics.py), [questions and routes](input/edition4/), [team evidence](teams.py), [ranking analysis](ranking.py), [table layout](board.base.txt), [illustrations and styles](plates/), [renderer](render_maps.py), [linked map](linked_atlas.py) and [archive checks](package_vault.py). The [release list](releases.json) and source revision stay fixed so newer results cannot silently change this edition.

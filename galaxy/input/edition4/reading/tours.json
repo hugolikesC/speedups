@@ -1,0 +1,86 @@
+[
+  {
+    "title": "Three rows, two labels",
+    "audience": "Beginner",
+    "introduction": "A shop needs a clean label for every sale. Find the work it can do once, then try the same trick on a page of links.",
+    "steps": [
+      {
+        "note": "Choose a first step",
+        "action": "Remove the numbers from the three sample rows. Which two rows can share a lowercase label?"
+      },
+      {
+        "note": "When the plain dictionary wins",
+        "action": "Why does the dictionary win with 128 distinct labels and lose when every label appears just once?"
+      },
+      {
+        "note": "When 4,224 links point to 1,633 pages",
+        "action": "Why can 18 links with two different spellings share one scan? How many answers must the checker return?"
+      }
+    ]
+  },
+  {
+    "title": "Choose a command for 500 notes",
+    "audience": "Busy engineer",
+    "introduction": "You need one heading index. Decide what to run if the standalone command is ready and what to run if you must build it first.",
+    "steps": [
+      {
+        "note": "What a four-millisecond scan leaves out",
+        "action": "Which parts of a folder run are missing from the four-millisecond scan?"
+      },
+      {
+        "note": "How long does it take to index 500 notes",
+        "action": "Subtract Go’s median from Lean’s in the first Python 3.13 folder test. How many milliseconds did Go save?"
+      },
+      {
+        "note": "Since the first edition",
+        "action": "Compare that saving with the reported build time. Which command would you pick in each case?"
+      }
+    ]
+  },
+  {
+    "title": "Can one swap expose a repeat?",
+    "audience": "Researcher",
+    "introduction": "A batch of 577 items contains one costly duplicate. Design a test that keeps the same items and changes only their order.",
+    "steps": [
+      {
+        "note": "Manual · Should a batch reuse repeated work",
+        "action": "Count the first 64 positions and all eight sample blocks. How many of the 577 positions escape inspection?"
+      },
+      {
+        "note": "Limits of the stratified AdaptiveMap policy",
+        "action": "Find the skipped index. Why does swapping positions 511 and 512 make the duplicate visible?"
+      },
+      {
+        "note": "A guarded alternative to fixed sampling",
+        "action": "Compare the last two rows of the timing table. Which median shifts less after the swap, Public or Guard?"
+      },
+      {
+        "note": "New experiment",
+        "action": "On a copy, reserve new pairs of positions. Set a limit on how much Guard’s median time may change after a swap."
+      }
+    ]
+  },
+  {
+    "title": "Can one win pay for 83 losses?",
+    "audience": "Reviewer",
+    "introduction": "Trace one gain and one loss. Did Automatic save about 27% across all 99 ranking jobs? Use Python 3.15 throughout.",
+    "steps": [
+      {
+        "note": "The cost of breaking a tie",
+        "action": "Did the 27% include reading records from disk? Identify the comparison behind that figure."
+      },
+      {
+        "note": "Team BM",
+        "action": "Use the print studio table to calculate how many microseconds Automatic saved over Columns."
+      },
+      {
+        "note": "Team BP",
+        "action": "How many walking trail jobs at the measured extra cost would erase the print studio saving?"
+      },
+      {
+        "note": "How 16 wins paid for 83 losses",
+        "action": "Convert the studio saving to milliseconds. Does it cover all 83 losses? What percentage did the full set save?"
+      }
+    ]
+  }
+]

@@ -1,0 +1,105 @@
+[
+  {
+    "title": "Reading benchmark results",
+    "purpose": "Trace a reported gain to its study and see what the timer covered.",
+    "why": "Before quoting a four-millisecond scan, check whether the pages were already in memory.",
+    "pick": "Reading the evidence",
+    "members": [
+      "Reading the evidence",
+      "The strongest results",
+      "Which speedups would we use again",
+      "Which shortcuts are worth trying",
+      "Study index",
+      "Reading list",
+      "How the atlas works"
+    ]
+  },
+  {
+    "title": "Limits of speedup claims",
+    "purpose": "See whether a shortcut still wins against a stronger alternative.",
+    "why": "Check whether the report used one loop for every batch or picked each batch’s fastest loop after timing.",
+    "pick": "Why there is no universal win",
+    "members": [
+      "Why there is no universal win",
+      "What would a universal speedup require",
+      "What can a universal speedup promise",
+      "What specialists know about a workload",
+      "Choosing when to share work on unfamiliar batches",
+      "How to read a selector that wins half the time",
+      "How close can one automatic method get to the best loop for each batch"
+    ]
+  },
+  {
+    "title": "When lookups pay off",
+    "purpose": "Decide whether a saved answer is cheaper to find than to recompute.",
+    "why": "Compare the cost of hashing a whole thumbnail with the cost of reading just its dimensions.",
+    "pick": "Similar repeat rates, opposite results",
+    "members": [
+      "Similar repeat rates, opposite results",
+      "How much repeated work is hiding in an import",
+      "Three ways to map a pure function over a batch",
+      "When does a repeated calculation pay for its lookup",
+      "When a file is cheaper to inspect than to hash",
+      "Where a cheap lookup stops being cheap",
+      "When saving calls makes a batch slower",
+      "Which result would you evict"
+    ]
+  },
+  {
+    "title": "Sampling for repeats",
+    "purpose": "Find out what an early sample misses when a batch changes halfway through.",
+    "why": "Keep the first 64 items fixed and shuffle the rest to see whether the sample picks up more repeats.",
+    "pick": "Detecting repetition after the first block",
+    "members": [
+      "Detecting repetition after the first block",
+      "Study · Can portable code notice later repeats",
+      "Manual · Should a batch reuse repeated work",
+      "One decision across unrelated kinds of work",
+      "Limits of the stratified AdaptiveMap policy",
+      "How many keys should you check before reusing results"
+    ]
+  },
+  {
+    "title": "Reuse across two stages",
+    "purpose": "Find work that different rows can share after the first step.",
+    "why": "Time a batch of distinct addresses with shared postal codes, then repeat with a different code for each address.",
+    "pick": "How to read the independent confirmation",
+    "members": [
+      "How to read the independent confirmation",
+      "A cheaper guess about which work to share",
+      "Study · Can the two-stage portable method avoid expensive misses",
+      "When does a first call pay for its own lookup table",
+      "Study · What if every callback succeeds and each stage has one key type"
+    ]
+  },
+  {
+    "title": "Recovering setup costs",
+    "purpose": "Estimate how many runs will repay the cost of building, loading or training a tool.",
+    "why": "If your usual mix of jobs runs faster, divide setup time by the time saved per run.",
+    "pick": "What if the fastest method is the one you already use",
+    "members": [
+      "What if the fastest method is the one you already use",
+      "Study · What changes when you offer your own function to the planner",
+      "When can a faster choice repay its training",
+      "Study · Can the library choose between complete implementations",
+      "Since the first edition",
+      "When a first scan wins and prepared scans lose",
+      "Study · How can the scanner win a first call and lose once loaded"
+    ]
+  },
+  {
+    "title": "Search order and early exits",
+    "purpose": "Choose what to check first and when it is safe to stop.",
+    "why": "Test a missing marker as well as a late one, since two independent scans may each read the whole log.",
+    "pick": "Which check should run first",
+    "members": [
+      "Which check should run first",
+      "The cost of breaking a tie",
+      "When the faster algorithm depends on the input",
+      "What happens when two algorithms share the same request",
+      "Cap the extra work of trying another search order",
+      "When a 10 search guarantee breaks",
+      "A faster way to plan an exact search"
+    ]
+  }
+]

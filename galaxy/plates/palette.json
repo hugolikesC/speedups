@@ -1,0 +1,74 @@
+[
+  {
+    "name": "First runs",
+    "bright": "#5af6ff",
+    "ink": "#02282e",
+    "wash": "#dffbfe",
+    "line": "#0092a5",
+    "darkText": "#06121f",
+    "lightText": "#f3fdf8"
+  },
+  {
+    "name": "Accelerator",
+    "bright": "#c3a5ff",
+    "ink": "#291c44",
+    "wash": "#f6f3ff",
+    "line": "#926bd4",
+    "darkText": "#0e1022",
+    "lightText": "#fbf7f8"
+  },
+  {
+    "name": "Reuse and edits",
+    "bright": "#ff9b68",
+    "ink": "#3d1808",
+    "wash": "#fff2ec",
+    "line": "#d36440",
+    "darkText": "#120f19",
+    "lightText": "#fff6ee"
+  },
+  {
+    "name": "Experiments",
+    "bright": "#ffc64a",
+    "ink": "#2d2106",
+    "wash": "#fef4df",
+    "line": "#ad7500",
+    "darkText": "#101016",
+    "lightText": "#fff9ec"
+  },
+  {
+    "name": "99 ideas",
+    "bright": "#98cfff",
+    "ink": "#022544",
+    "wash": "#edf6ff",
+    "line": "#0086ef",
+    "darkText": "#061123",
+    "lightText": "#f8faf8"
+  },
+  {
+    "name": "Teams",
+    "bright": "#5ed59c",
+    "ink": "#022a1c",
+    "wash": "#e4fbee",
+    "line": "#009064",
+    "darkText": "#06121b",
+    "lightText": "#f4faf2"
+  },
+  {
+    "name": "Evidence",
+    "bright": "#ffa1cd",
+    "ink": "#3b152d",
+    "wash": "#fff0f6",
+    "line": "#c55b96",
+    "darkText": "#110f1e",
+    "lightText": "#fff7f5"
+  },
+  {
+    "name": "Next tests",
+    "bright": "#c8f67a",
+    "ink": "#1e2606",
+    "wash": "#f1f8e2",
+    "line": "#758b35",
+    "darkText": "#0c1119",
+    "lightText": "#fbfdef"
+  }
+]

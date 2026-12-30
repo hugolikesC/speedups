@@ -2,7 +2,7 @@
 
 Reusable algorithms for ordinary software, with differential tests and measured baselines. The examples run locally on generated data and earlier versions of this project's public source tree. The core package uses only the Python standard library.
 
-[Speedups Galaxy · 540 linked notes](galaxy/README.md) · [Latest release and wheel](https://github.com/hugolikesC/speedups/releases/latest) · [Row demo](examples/rows/README.md) · [Query demo](examples/queries/README.md) · [Best results and tradeoffs](reports/best.md) · [Highlights](reports/highlights.md) · [Performance reports](reports/README.md) · [Experiment catalog](labs/README.md) · [Benchmarks](benchmarks/README.md) · [Independent tests](labs/CHALLENGES.md)
+[Speedups Galaxy · 650 notes and 58 subgroups](galaxy/README.md) · [Latest release and wheel](https://github.com/hugolikesC/speedups/releases/latest) · [Row demo](examples/rows/README.md) · [Query demo](examples/queries/README.md) · [Best results and tradeoffs](reports/best.md) · [Highlights](reports/highlights.md) · [Performance reports](reports/README.md) · [Experiment catalog](labs/README.md) · [Benchmarks](benchmarks/README.md) · [Independent tests](labs/CHALLENGES.md)
 
 [Speedindex for Markdown](benchmarks/accelerator/one-shot/README.md) · [Results from two sessions](benchmarks/accelerator/one-shot/SUMMARY.md) · [Scanner wheels](benchmarks/accelerator/native-headings/WHEELS.md)
 
@@ -104,6 +104,10 @@ The examples are in the source checkout. For an installed wheel see [nested quer
 One [shared interval engine](benchmarks/intervals/RESULTS.md) beat direct recomputation on 56 of 66 streams on both tested interpreters. The three methods chosen for their individual tasks beat the shared engine on every stream. The [cross-application collection](benchmarks/general/README.md) follows 99 proposals, including adverse inputs and independently written comparisons.
 
 ## Recent experiments
+
+[How many workers should run at once?](benchmarks/accelerator/work-queues/README.md) Across 734 short editorial assignments, 24 workers led single batches and 20 led refilled queues in aggregate. Service delays were large enough to change some winners between passes. The [individual runs](benchmarks/accelerator/work-queues/RESULTS.md) include those delays.
+
+[Speedups Prefix](benchmarks/accelerator/rank-prefix/README.md) ranks records in memory. It beat the fastest fixed alternative in total by 1.1385× and 1.1706× on 24 new synthetic applications. It lost every comparison on a reverse-ordered rail archive. The [optional native wheels](https://github.com/hugolikesC/speedups/releases/tag/prefix-v1.0.0) leave the existing package unchanged.
 
 - When edits are provided, [a state table can automate local reprocessing](benchmarks/automata/SUMMARY.md). On 22 synthetic streams the geometric mean speedup was 11.01× to 12.17× over a direct C scan, and 1.13× to 1.18× over a previous incremental editor. Specialists won most comparisons.
 - When only entire files arrive, [a snapshot experiment](benchmarks/revisions/SUMMARY.md) found that searching for shifted blocks helped expensive scans and hurt cheap scans over unrelated data. The [package implementation](docs/revisions.md) adds a direct path for low reuse.

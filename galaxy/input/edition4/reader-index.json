@@ -1,0 +1,1752 @@
+{
+  "benchmarks/accelerator/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Each saved call still leaves work such as checking keys, recording reads, maintaining tables and gathering ordered results. Cheap functions can cost less than that machinery.",
+    "question": "How did the shared accelerator perform across 99 applications when ordinary traffic gave way to high turnover?",
+    "vary": "Size",
+    "test": "How would varying cache capacity around 4,096 affect ranking time and score calls on the same adverse request stream?"
+  },
+  "benchmarks/accelerator/baseline/SUMMARY.md": {
+    "action": "Check",
+    "evidence": "The planner checks other methods against its answers on training examples and uses its time to decide which alternatives deserve a try on later jobs.",
+    "question": "When does training a stream planner against an existing Python function pay off compared with calling it directly?",
+    "vary": "Control",
+    "test": "On identical shipping, restocking and dashboard jobs, how does planner runtime compare with the native engine on and off?"
+  },
+  "benchmarks/accelerator/domains/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "If a pure function always returns another byte, a program can call it 256 times, store the answers and translate whole blocks in one library call.",
+    "question": "When does a full 256-entry lookup table beat an on-demand dictionary for transforming blocks of bytes?",
+    "vary": "Repetition",
+    "test": "For 4,096 quote requests per frame, how would table and dictionary times compare as distinct IDs rise from 16 to 4,096?"
+  },
+  "benchmarks/accelerator/dual/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "It checks a sample for repeated original items. After the first transformation it also watches for repeated intermediate values.",
+    "question": "When is it worth caching results for repeated product names after stripping unique catalogue IDs?",
+    "vary": "Repetition",
+    "test": "How many catalogue entries must share a product name before caching the second transformation saves time?"
+  },
+  "benchmarks/accelerator/edits/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Each internal node carries the combined summary of its two children. An explicit edit can change a single block and the path back to the root.",
+    "question": "How can a robot reuse route calculations after one turn changes while preserving the order of instructions?",
+    "vary": "Representation",
+    "test": "How would invoice recalculation time change if we supplied the same three corrections as explicit edits or full snapshots?"
+  },
+  "benchmarks/accelerator/first-bundled/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "A block can also inherit a decision to reuse when at least a quarter of positions in the previous one were hits.",
+    "question": "Can a native map reuse results when repeated values appear only in the second half of a batch?",
+    "vary": "Order",
+    "test": "Would moving the same run of repeats across a 1,024-item block boundary change how many callbacks the native map makes?"
+  },
+  "benchmarks/accelerator/first-maps/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "After passing the test, the adapter checks that it can safely reuse values and builds a table in blocks.",
+    "question": "Why can a batch converter miss opportunities to reuse results when distinct values arrive before repeated keys?",
+    "vary": "Order",
+    "test": "How many conversions would the adapter make if the same new and repeated product descriptions alternated instead of forming blocks?"
+  },
+  "benchmarks/accelerator/first-native/SUMMARY.md": {
+    "action": "Prepare",
+    "evidence": "One native call can run this sequence without creating a continuing program in Python or converting each frame's replacement pairs to a dictionary.",
+    "question": "Can a short Python script save enough time on its first integer scoring frame to cover loading the native extension?",
+    "vary": "Setup",
+    "test": "In fresh Python processes, how long does the first complete scored frame take with the installed wheel versus the file loader?"
+  },
+  "benchmarks/accelerator/first/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "The earliest such change is the deadline for reusing that result. A change to an unrelated field can pass without another calculation.",
+    "question": "How long can I reuse a price calculation across frames if I know when the selector and price fields change?",
+    "vary": "Repetition",
+    "test": "How does CL compare with direct price lookups as the interval between selector changes grows from one frame to ten?"
+  },
+  "benchmarks/accelerator/frontier/SUMMARY.md": {
+    "action": "Order",
+    "evidence": "keeps enough rows to fill the order and remembers every extra tie at the cutoff. It can drop the extras when that cutoff moves earlier.",
+    "question": "How can a stage crew rank the first 24 cases by setup time and delivery stop without losing ties at the cutoff?",
+    "vary": "Size",
+    "test": "How would Columns and Getters compare when ranking the same 4,096 stage cases for 1,023, 1,024 and 1,025 labels?"
+  },
+  "benchmarks/accelerator/heading-cases/SUMMARY.md": {
+    "action": "Check",
+    "evidence": "When the reference had to import the regular expression module, DL won all 30 comparisons. When the module was already loaded, DL won two.",
+    "question": "Does a Markdown heading scanner that wins on a cold start still win when an editor has already loaded both scanners?",
+    "vary": "Setup",
+    "test": "On the same Markdown pages, which heading scanner would finish first with and without the regex library preloaded?"
+  },
+  "benchmarks/accelerator/headings/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "It can skip a block full of apparent headings without collecting them.",
+    "question": "How can a Markdown scanner skip fenced code blocks while indexing headings on the first pass?",
+    "vary": "Representation",
+    "test": "Would DL match the reference heading list for each version of a fenced Markdown page saved with LF or CRLF line endings?"
+  },
+  "benchmarks/accelerator/imports/SUMMARY.md": {
+    "action": "Prepare",
+    "evidence": "A successful call can hold its counts in a small ordinary tuple. The first read of the statistics constructs the named record and publishes the class for later use.",
+    "question": "How much import time can a short Python script save by delaying creation of the accelerator's statistics record?",
+    "vary": "Setup",
+    "test": "How would preloading Python's typing module affect import-to-result time for mapping absolute value over three integers?"
+  },
+  "benchmarks/accelerator/installed/SUMMARY.md": {
+    "action": "Prepare",
+    "evidence": "building the extension, loading it and producing the reply took 346.81 and 354.98 milliseconds from launch. The prebuilt route took 38.00 and 38.39.",
+    "question": "For a single shipping report, how does using a prebuilt wheel compare with compiling the extension at launch?",
+    "vary": "Repetition",
+    "test": "With rate edits fixed, how would direct and bundled shipping report times compare as parcel repetition varies?"
+  },
+  "benchmarks/accelerator/integers/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "check just the field values the calculation actually read and share a later transformation by raw score.",
+    "question": "How can an integer scoring pipeline reuse answers for recurring IDs when only some input fields change?",
+    "vary": "Repetition",
+    "test": "How would native and direct leaderboard ranking times compare as more integer IDs recur between batches of fixed size?"
+  },
+  "benchmarks/accelerator/kernels/SUMMARY.md": {
+    "action": "Prepare",
+    "evidence": "It saved an ordered prefix of keys and answers, waited for signs of overlap and could turn that prefix into an index if the relevant state had stayed fixed.",
+    "question": "Should a service build a cache index on the first request or wait until it sees repeated keys?",
+    "vary": "Control",
+    "test": "After switching between equal-valued fields, does delayed indexing match direct ranking when the newly selected field changes?"
+  },
+  "benchmarks/accelerator/lean/SUMMARY.md": {
+    "action": "Prepare",
+    "evidence": "Measured from launch, Blocks had the full result in 93.29 ms. LeanNative needed 126.32 ms. The extra setup and cleanup cost more than the calculation saved.",
+    "question": "Why did Blocks finish cleaning repeated catalogue labels before LeanNative despite taking longer to compute them?",
+    "vary": "Order",
+    "test": "How many labels would Blocks normalize if the same 4,096 rows had their first repeat at position 129 versus 130?"
+  },
+  "benchmarks/accelerator/native-headings/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "Reference and DL call a Python function per page. Native handles the whole batch in one C call.",
+    "question": "How does one native batch call compare with per-page Python scans when indexing headings across 2,003 Markdown pages?",
+    "vary": "Control",
+    "test": "How would calling the same native heading scanner once per page compare with one call for all 2,003 Markdown pages?"
+  },
+  "benchmarks/accelerator/native-ties/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "It can discard whole groups for short requests. Only tied groups that reach the output need second keys.",
+    "question": "When can an editor find the first warning by file name and line number without decoding every JSON report?",
+    "vary": "Order",
+    "test": "How do Chains and DC compare when selecting the first 64 road inspection tickets from district-grouped versus shuffled rows?"
+  },
+  "benchmarks/accelerator/new-install/SUMMARY.md": {
+    "action": "Check",
+    "evidence": "neither of the two accelerated methods beat the direct expression in any of 80 paired comparisons",
+    "question": "Can reusing normalized catalogue labels save enough time on a single run to cover installing a Python wheel?",
+    "vary": "Setup",
+    "test": "Would a cold disk change the first-launch time gap between native and direct catalogue normalization after installation?"
+  },
+  "benchmarks/accelerator/no-install/SUMMARY.md": {
+    "action": "Prepare",
+    "evidence": "Its setup alone took 55.58 and 58.44. The single file took 31.97 and 27.77 to compute and just 1.88 and 1.75 to set up.",
+    "question": "For one run on a catalogue with repeated labels, how does importing a single Python file compare with loading a native wheel?",
+    "vary": "Repetition",
+    "test": "With 131,072 rows, how would varying the number of distinct labels affect first-run times for single-file versus direct cleanup?"
+  },
+  "benchmarks/accelerator/on-demand/SUMMARY.md": {
+    "action": "Prepare",
+    "evidence": "On CPython 3.13.18 the handwritten functions took 3.54 ms across the 20 portable cases. The first-use path took 3.39 ms, while tuning separately for each case took 690.27 ms.",
+    "question": "For a single report, how does sampling the input compare with tuning on examples or calling the existing function directly?",
+    "vary": "Setup",
+    "test": "Would first-use label reporting still beat direct calls if each report started a fresh interpreter and paid for imports?"
+  },
+  "benchmarks/accelerator/one-shot/SUMMARY.md": {
+    "action": "Prepare",
+    "evidence": "For the 500-note Speedups Galaxy folder, its median wait ranged from 24.911 to 49.640 milliseconds.",
+    "question": "How long does a fresh launch of the prebuilt Go command take to index 500 notes compared with Python?",
+    "vary": "Setup",
+    "test": "How would Go and Lean compare when indexing the same 500 notes with cold versus warm filesystem caches?"
+  },
+  "benchmarks/accelerator/portable-map/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Once it finds reuse, a dictionary retains up to 4,096 keys for the call. When a block starts with a known value, it can try to gather the whole block from the table.",
+    "question": "How can a Python map reuse results when the first half of a tuple is unique and only the second half repeats?",
+    "vary": "Order",
+    "test": "How do CF and the original map compare when the same repeated keys move from the first half of a batch to the second?"
+  },
+  "benchmarks/accelerator/profiles/SUMMARY.md": {
+    "action": "Prepare",
+    "evidence": "With ready examples, fitting and saving once cost about ten milliseconds. The projected payback point was four complete cycles on both builds.",
+    "question": "How many cycles of short and long sensor packets would cover the cost of fitting and saving a conversion plan?",
+    "vary": "Setup",
+    "test": "How would total time to convert 100 short sensor packets compare if a worker loaded the saved plan once or before each packet?"
+  },
+  "benchmarks/accelerator/rank-launch/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "Sortfile keeps all rows tied at the cutoff, converts labels only for ties that matter and can select just the winners in the last group.",
+    "question": "How can a print shop find the next job without converting every label in its 32,768-row queue?",
+    "vary": "Setup",
+    "test": "How do Sortfile and EagerCLI compare when selecting the next print job from the same queue with a cold versus warm file cache?"
+  },
+  "benchmarks/accelerator/rank-prefix/SUMMARY.md": {
+    "action": "Order",
+    "evidence": "A fibre crew wants a list of splices in order of exchange, cabinet, tray and strand. Those first three pieces of information fit into a few bytes. We packed a short descriptio",
+    "question": "Can a short prefix of each text or byte key help rank the first few hundred records?",
+    "vary": "Representation",
+    "test": "How does the time to rank 512 of 4,096 labels change as more labels share the same seven leading characters?"
+  },
+  "benchmarks/accelerator/rank-route/SUMMARY.md": {
+    "action": "Order",
+    "evidence": "For inputs of at least 256 rows, Automatic chooses grouping for a full list or a request above one quarter of the input. Otherwise it uses the column engine.",
+    "question": "How did Automatic reduce total time for two-key ranking when Columns won 83 of 99 jobs on CPython 3.15.3?",
+    "vary": "Size",
+    "test": "On the same 4,096 rows, how would ranking times for Automatic and Columns compare at limits of 1,023, 1,024 and 1,025?"
+  },
+  "benchmarks/accelerator/rank-width/SUMMARY.md": {
+    "action": "Order",
+    "evidence": "A request for 1,025 rows finished sooner than a request for 1,024. That happened on the same input with the automatic method in Speedups 0.23.0. Across 18 new examples, its ti",
+    "question": "How does the number of requested rows change which ranking method wins on the same input?",
+    "vary": "Size",
+    "test": "With the input fixed, what happens to ranking time as the result limit increases from 64 rows to 65?"
+  },
+  "benchmarks/accelerator/real-docs/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "It remembers literal destinations while reading one source, shares scans by resolved path and handles simple filenames directly.",
+    "question": "How can a Markdown link checker scan headings once when different relative paths lead to the same page?",
+    "vary": "Order",
+    "test": "How would the specialized index and dictionary compare on Markdown heading lookup if we shuffled the same 4,224 links?"
+  },
+  "benchmarks/accelerator/selection/SUMMARY.md": {
+    "action": "Check",
+    "evidence": "At the measured rates, the combined workload would need 258 and 331 cycles respectively to repay training.",
+    "question": "How many job cycles would it take to recover the cost of training a selector across 99 Python applications?",
+    "vary": "Setup",
+    "test": "For identical jobs, how does total runtime compare when each process loads a saved selector profile or retrains at launch?"
+  },
+  "benchmarks/accelerator/stages/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Each can share a whole answer for a repeated item or share just the last step when different items lead to the same intermediate value.",
+    "question": "How can I reuse a product family description when every order has a unique identifier?",
+    "vary": "Repetition",
+    "test": "How would native and dictionary mapping times compare if each product family appeared in two, four or eight unique orders?"
+  },
+  "benchmarks/accelerator/startup/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "It computes a table on demand, gathers answers in order and discards its state. At most 4,096 answers at a time are indexed by input.",
+    "question": "Does reusing normalized product labels speed up a one-off catalog import when Python startup is included?",
+    "vary": "Order",
+    "test": "How would moving duplicate labels from the start to the end of the same catalog affect first-call normalization time?"
+  },
+  "benchmarks/accelerator/streams/SUMMARY.md": {
+    "action": "Check",
+    "evidence": "The original function won every first cycle after charging for setup.",
+    "question": "How does a trained stream planner compare with handwritten Python once setup costs are included?",
+    "vary": "Control",
+    "test": "How does including the handwritten shipping fee calculator as a baseline affect total time on the same held-out jobs?"
+  },
+  "benchmarks/accelerator/tie-boundaries/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "Select the first 408 lamps and Native checks 408 arm lengths. Ask for 409 and it checks 412. Ask for 412 and the count stays at 412.",
+    "question": "When ranking lamps by colour and arm length, why does selecting 409 lamps require 412 length checks?",
+    "vary": "Order",
+    "test": "If the two 320 mm lamps in colour 103 swap catalogue positions, does Native select the newly earlier lamp for place 409?"
+  },
+  "benchmarks/accelerator/tie-specialists/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "As soon as it sees sixteen awards from round one, the answer is final. No later entry can precede them.",
+    "question": "When can a game gallery stop scanning 2,048 bronze awards and still select the earliest 16 in stable round order?",
+    "vary": "Order",
+    "test": "How would moving the same round-one awards to the end of the log affect the time to select the first 16 bronze awards?"
+  },
+  "benchmarks/accelerator/ties/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "Room A101 alone fills all 409 places. Buckets groups the talks by room and reads the 512 booking records for A101.",
+    "question": "When ranking 4,096 conference talks by room and demand, which booking records can I skip to select the first 409?",
+    "vary": "Size",
+    "test": "How many booking records would DC and Buckets read when selecting 64 versus 65 talks from the same 4,096-talk schedule?"
+  },
+  "benchmarks/accelerator/total/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "It can skip converting the same measurement again, then share a label across different measurements.",
+    "question": "When is it worth building a lookup table for different roll measurements that share a label in the first batch?",
+    "vary": "Order",
+    "test": "How many labels would AU format if the same repeated roll lengths were moved from sampled to unsampled positions?"
+  },
+  "benchmarks/accelerator/vault-launch/SUMMARY.md": {
+    "action": "Check",
+    "evidence": "The full command showed no consistent advantage for Native on the extracted folder.",
+    "question": "Does a native Markdown heading scanner still beat Python when the command reads 500 files and prints the JSON index?",
+    "vary": "Setup",
+    "test": "How would Markdown heading indexing times compare across scanners in a persistent Python process versus a fresh one per request?"
+  },
+  "benchmarks/accelerator/work-queues/SUMMARY.md": {
+    "action": "Prepare",
+    "evidence": "Twenty workers took 32.28 seconds across two queues of 30 jobs each. With 24 workers the same volume took 59.68 seconds. Every answer in those queues passed the delivery check",
+    "question": "How many workers should handle a queue of short reviews when starting more conversations takes time?",
+    "vary": "Size",
+    "test": "How would accepted reviews per minute change with 16, 20 or 24 workers processing the same number of articles?"
+  },
+  "benchmarks/automata/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Once the window has been scanned, its exit state serves as the key to the result for the unchanged suffix. A hit finishes the answer immediately.",
+    "question": "When can a finite-state scanner reuse the result for the unchanged suffix of a document after a local edit?",
+    "vary": "Size",
+    "test": "How would incremental and full scans compare as we replace progressively larger sections of a fixed-size capture?"
+  },
+  "benchmarks/batched-cache/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "When the batch ends, it discards everything except the last sixteen distinct IDs. That gives exactly the next starting state ordinary LRU would have left.",
+    "question": "When does deferring LRU eviction until the end of a batch help with repeated line highlighting?",
+    "vary": "Size",
+    "test": "How do runtimes for deferred eviction and 16-entry LRU compare on the same highlighting requests in batches of 8, 16 or 32?"
+  },
+  "benchmarks/batched-cache/cycle/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Putting the short group of sixteen first, then submitting 64 groups of 64, required just 80 evaluations.",
+    "question": "How can batching help a 16-entry LRU cache handle repeated passes over 17 JSON documents?",
+    "vary": "Order",
+    "test": "How many JSON documents would a 16-slot LRU cache parse if every other pass over the same 17 documents ran in reverse?"
+  },
+  "benchmarks/batched-cache/native/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "They call the evaluator once for each distinct ID missing when a list arrives. The answers remain available until the list ends.",
+    "question": "When does a compiled cache that delays eviction until each list ends beat Python's built-in LRU cache?",
+    "vary": "Size",
+    "test": "How would splitting each search list in two affect highlight evaluations with chain and LRU at 16 entries?"
+  },
+  "benchmarks/batched-cache/native/confirmation/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "The 46,318 requests produced 32,439 calls with 16-slot LRU and 28,368 with chain. Giving LRU the largest temporary capacity used by chain cut that to 24,736.",
+    "question": "When does a larger LRU cache beat delaying eviction until the end of each batch?",
+    "vary": "Setup",
+    "test": "Would LRU still beat delayed eviction on gallery labels if timing included a pass to determine the peak cache size?"
+  },
+  "benchmarks/batched-cache/native/stress/SUMMARY.md": {
+    "action": "Move",
+    "evidence": "The repair scans forward and moves a key into the hole only if its own search crosses that position.",
+    "question": "How can a 1,024-entry cache handle a cycle of 1,025 IDs without rebuilding its table on every eviction?",
+    "vary": "Size",
+    "test": "How would cached and direct ID conversion compare as list size grows from one to 1,025 while request order stays fixed?"
+  },
+  "benchmarks/changes/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Save the answer and register the request under each name. When a value changes, retire every saved answer registered there.",
+    "question": "When does tracking the fields each dashboard panel reads cost less than recalculating every panel after an edit?",
+    "vary": "Order",
+    "test": "After a missing tile becomes 5, does reversing the order of detail and full-panel requests change either cached answer?"
+  },
+  "benchmarks/changes/retest/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Each request stores the pairs of field names and values it used. If those pairs are all still present in the latest snapshot, it can reuse its answer.",
+    "question": "How can a dashboard reuse cached answers without showing stale values when previously missing fields appear?",
+    "vary": "Order",
+    "test": "Would cached dashboard tiles match fresh results if the detail page opens before versus after a missing tile gains a value?"
+  },
+  "benchmarks/changes/validated/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Keep the last answer for each request. Record which fields contributed to it, including missing fields. If those observations still hold, the answer remains valid.",
+    "question": "How can an editor tell whether a saved article outline is still valid after files are added or changed?",
+    "vary": "Setup",
+    "test": "How does article outline validation compare with rebuilding when timing includes deriving edits from repository snapshots?"
+  },
+  "benchmarks/confirmation/G/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Three spellings of each of 16 paths give 48 keys. The sample includes all 48 raw spellings. One evaluation per key could skip 1,232 calls.",
+    "question": "When can a catalogue importer reuse a department result across records with different product codes?",
+    "vary": "Repetition",
+    "test": "How do cached and direct carton parsing times compare as distinct designs rise from 96 to 1,536 in a fixed 1,536-row batch?"
+  },
+  "benchmarks/confirmation/H/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Reversing directions or swapping axes gives the same answer. Sorting those two distances gives 12 keys, each used eight times.",
+    "question": "How can a dictionary reuse shortest-path counts when every pair of grid endpoints is distinct?",
+    "vary": "Representation",
+    "test": "Would caching signal excursion scores beat a direct scan if the same windows arrived as tuples instead of lists?"
+  },
+  "benchmarks/confirmation/N/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Using the complete image as a key requires hashing the bytes of each fresh buffer. Even an exact repeat needs that first hash.",
+    "question": "Why did dictionary reuse speed up palette matching but slow down reading thumbnail dimensions?",
+    "vary": "Representation",
+    "test": "How does thumbnail dimension lookup time change when the cache key is just the header line instead of the full image?"
+  },
+  "benchmarks/confirmation/O/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "A full byte key forces a first hash across each new report. That adds a scan of over two megabytes without saving a single call.",
+    "question": "When does hashing Markdown reports to reuse line-ending checks cost more than inspecting each report directly?",
+    "vary": "Size",
+    "test": "How would direct and cached line-ending checks compare if we varied only the body length of unique Markdown reports?"
+  },
+  "benchmarks/confirmation/R/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "The final pass follows the integer positions, avoiding a second lookup by projected key.",
+    "question": "How can I compute a label once per distinct product code while preserving the original order of all records?",
+    "vary": "Size",
+    "test": "If you test bulk mapping on 511, 512 and 513 product records, does each tuple label stay intact and in order?"
+  },
+  "benchmarks/confirmation/SUMMARY.md": {
+    "action": "Check",
+    "evidence": "Now suppose someone can tell us the best of seven fixed methods separately for every batch, at no cost. That reduces the total to 17.426 ms. K lost every such comparison.",
+    "question": "How close does an automatic batch evaluator come to the fastest fixed loop for each new batch?",
+    "vary": "Repetition",
+    "test": "For 2,048 grayscale tiles, how does varying the number of distinct tiles affect contrast calculation time with K and bulk lookup?"
+  },
+  "benchmarks/filter-order/SUMMARY.md": {
+    "action": "Order",
+    "evidence": "In a search for Python function signatures, checking length and looking for an arrow before attempting a regular expression cut the median time from 20.02 ms to 4.83 ms.",
+    "question": "When looking for long Python signatures with return annotations, should length and arrow checks come before a regex?",
+    "vary": "Control",
+    "test": "How would A compare with the best fixed check order for Python signature searches if both used nested filters?"
+  },
+  "benchmarks/flight-transfer/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Estimate the cost of the reads that would disappear, then subtract the extra cost of coordinating callers. Count only repeats that overlap in time.",
+    "question": "When does sharing overlapping SQLite queries for the same site's sales totals beat a two-worker pool?",
+    "vary": "Size",
+    "test": "How would Batch and Pool compare on total sales report time at H24 with 1,024, 2,048 or 4,096 receipts per large site?"
+  },
+  "benchmarks/general/histories/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Identical reductions in callback input produced opposite timing results. The value of the work avoided determined whether reuse paid.",
+    "question": "Why did reusing unchanged parts of saved source files help count keywords but slow down linefeed counting?",
+    "vary": "Representation",
+    "test": "How would end-to-end TopK time for the eight most frequent names change if the editor sent text edits instead of full files?"
+  },
+  "benchmarks/general/ideas/A/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Each accepted write keeps the saved answer exact, so the next test can rely on it. If all pass, return it. On rejection, apply the rest and recompute once.",
+    "question": "How can I check whether edited rows change the five nearest points to the origin when row numbers break ties?",
+    "vary": "Order",
+    "test": "How many distances would a top-five query compute with the same cutoff-crossing edit first versus last in a batch?"
+  },
+  "benchmarks/general/ideas/AA/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "For each earlier row covering this key, subtract the smallest possible addition. A requirement of zero or less proves the result for every initial count.",
+    "question": "How can I find the final inventory of a capacity-limited bin without replaying every delivery and removal?",
+    "vary": "Size",
+    "test": "How many bin update evaluations would backward searches of 32, 64 and 100 rows avoid on the same 100 positive updates?"
+  },
+  "benchmarks/general/ideas/AB/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "By saving row numbers for frequently used layers, it can skip searching the entire drawing on each repaint.",
+    "question": "How can a drawing editor reuse row positions to repaint a sparse layer in drawing order while object values change?",
+    "vary": "Order",
+    "test": "How many label comparisons does repainting five layers take when the same requests are grouped by layer versus interleaved?"
+  },
+  "benchmarks/general/ideas/AC/SUMMARY.md": {
+    "action": "Move",
+    "evidence": "A small admission table lets the cache sample first, copy the full key when the sample recurs, and check every byte before returning a saved result.",
+    "question": "How can a cache avoid copying one-off 128-byte inventory records while still verifying every hit?",
+    "vary": "Repetition",
+    "test": "How many evaluations would each cache need for 2,048 grayscale requests grouped into runs of two, four or eight identical rows?"
+  },
+  "benchmarks/general/ideas/AD/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "A temporary column can rule out rows using one byte of each identifier.",
+    "question": "When can a one-byte filter skip full ID comparisons in a batch of packed parcel scans?",
+    "vary": "Order",
+    "test": "Would parcel filtering match a direct scan if rows sharing the watched byte were clustered just after the 256-row sample?"
+  },
+  "benchmarks/general/ideas/AE/SUMMARY.md": {
+    "action": "Order",
+    "evidence": "On rejection at the eighth check or later, save the position relative to both ends. If the next qualifying rejection agrees on one position, use that offset.",
+    "question": "Which numeric field should a file importer check first when failures recur near the end of variable-length rows?",
+    "vary": "Size",
+    "test": "How do bytes read by predictive and direct row validation compare as the probed field grows from 4 to 4,096 bytes?"
+  },
+  "benchmarks/general/ideas/AF/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Saving that region lets a later request skip the search even if its coordinates and identifier have changed.",
+    "question": "How can a drawing app reuse a negative hit test when the pointer moves to a different pixel?",
+    "vary": "Order",
+    "test": "How many canvas hit-test calls would the cache make if the same pointer positions were shuffled within progressively larger blocks?"
+  },
+  "benchmarks/general/ideas/AG/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "For each application, direct execution built 48 answers from scratch. Reuse built six, including the first, and returned all 48 answers in order.",
+    "question": "How can a layout engine reuse line breaks when a paragraph moves or unrelated text changes?",
+    "vary": "Order",
+    "test": "How many candidate line breaks would the cached layout engine test if the same 48 jobs were grouped by line width?"
+  },
+  "benchmarks/general/ideas/AH/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "A write checks its bucket before updating the cell. A matching token invalidates the entry, even if the new value equals the old one.",
+    "question": "How can a billing screen reuse a department’s subtotal after invoice edits without rescanning every cell?",
+    "vary": "Size",
+    "test": "Would changing from 256 to 512 buckets reduce needless invalidations when replaying the same billing subtotal edits?"
+  },
+  "benchmarks/general/ideas/AI/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "During a pause, each request checks just the last inserted ID. A match reuses its value and resumes normal lookups at zero credits.",
+    "question": "How can a layout engine detect when label widths become reusable again after a run of unique labels?",
+    "vary": "Order",
+    "test": "Does the label cache resume lookups sooner when repeated labels appear immediately after a pause begins?"
+  },
+  "benchmarks/general/ideas/AJ/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Multiply the counter change since the checkpoint by the number of extra copies, add it to the running total and repeat the saved output suffix in order.",
+    "question": "How can a parser reuse field counts and output from repeated rows while handling commas inside quoted fields?",
+    "vary": "Repetition",
+    "test": "How many parser transitions would replay skip if identical rows appeared in runs of two, four or eight in a fixed-size log?"
+  },
+  "benchmarks/general/ideas/AK/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "In the audio example, the direct loop made 8,176 joins across the 16 cuts. Sharing made 555 joins and visited 542 samples. All answers matched.",
+    "question": "How can an audio editor compute peak amplitude and energy for overlapping cuts without scanning each cut separately?",
+    "vary": "Order",
+    "test": "How many samples do batched peak and energy scans visit when two groups of overlapping audio cuts are interleaved or kept together?"
+  },
+  "benchmarks/general/ideas/AL/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "A probe that fails to exclude spends one credit. Failure at zero sends the next 15 candidates straight to full scoring.",
+    "question": "When should a label corrector stop checking word lengths and compute edit distances directly?",
+    "vary": "Order",
+    "test": "How many full patch scores would the selector compute if weak bounds appeared every 16 positions versus at random?"
+  },
+  "benchmarks/general/ideas/AM/SUMMARY.md": {
+    "action": "Prepare",
+    "evidence": "A rival must cancel that credit unit for unit before accumulating its own. Until the candidate reaches its build cost, answer directly.",
+    "question": "When should a service replace its only prefix sum table as interval queries shift between signal versions?",
+    "vary": "Order",
+    "test": "How would the slot count for the same interval sums change if we grouped requests by meter instead of alternating meters?"
+  },
+  "benchmarks/general/ideas/AN/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "For any interval containing B eligible bytes, failed comparisons cover at most B/8 plus 1,916 byte pairs.",
+    "question": "How can a cache reuse filtered image rows while limiting failed byte comparisons when unrelated rows arrive?",
+    "vary": "Size",
+    "test": "How many smoothing calls would repeated image rows require at widths of 63, 64, 1,023 and 1,024 bytes?"
+  },
+  "benchmarks/general/ideas/AO/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "If the next page repeats the first, it can return the previous output and skip every lookup and copy in that join.",
+    "question": "How can a byte exporter reuse repeated pages while limiting comparisons of nearly identical pages?",
+    "vary": "Order",
+    "test": "With q fixed at eight, how many RGB page joins would the bounded cache make if the same stream were rotated by one page?"
+  },
+  "benchmarks/general/ideas/AP/SUMMARY.md": {
+    "action": "Order",
+    "evidence": "With a confirmed prediction and sufficient credit, the validator probes one later field immediately after the guard.",
+    "question": "How can a 64-field validator reorder checks as failures rotate while limiting extra calls when the pattern breaks?",
+    "vary": "Order",
+    "test": "How would shuffling the same 192 cyclic records change the predictive validator's field checks versus a direct scan?"
+  },
+  "benchmarks/general/ideas/AQ/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Equal counts at the two endpoints force every set in between to be identical.",
+    "question": "When can a graph search reuse its sorted list of reachable vertices for an untested edge cost limit?",
+    "vary": "Order",
+    "test": "How many graph searches would interval reuse need for limits 64 through 95 in ascending order versus endpoints first?"
+  },
+  "benchmarks/general/ideas/AR/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Direct computation made 3,072 page calls per program. Exhaustive checking and stride 16 each made 1,088. They used 2,112 and 1,280 page identity tests respectively.",
+    "question": "When should a calendar view check every day for reusable merged appointments instead of probing at intervals after an edit?",
+    "vary": "Representation",
+    "test": "How many daily appointment merges would run if unchanged days were copied into new tuples instead of reusing the originals?"
+  },
+  "benchmarks/general/ideas/AS/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Before advancing the cursor, it marks all affected rows dirty, including those outside the requested range.",
+    "question": "How can a waveform viewer safely reuse cached rows after a sample edit affects both visible and hidden rows?",
+    "vary": "Size",
+    "test": "How many waveform rows does the tile cache recompute after 32 versus 33 unrelated edits between identical range requests?"
+  },
+  "benchmarks/general/ideas/AT/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "A checkpoint can store the quote flag, escape flag and field count together. Different windows can then share the same scan up to that point.",
+    "question": "How can a text viewer reuse scanner state across overlapping windows without misreading commas inside quotes?",
+    "vary": "Order",
+    "test": "After cache admission, how many scanner steps would the same text windows need if the farthest window came first versus last?"
+  },
+  "benchmarks/general/ideas/AU/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Clients starting partway through a block can use the same cycle index.",
+    "question": "How can a scanner reuse one cycle index to count overlapping matches of aba across requests of different lengths?",
+    "vary": "Setup",
+    "test": "How would total scanner time change if the cycle index were built at four, eight or sixteen times the state count in steps?"
+  },
+  "benchmarks/general/ideas/AV/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "If the result changes, store it and mark the next cached transition. If it matches, jump to the next independent mark.",
+    "question": "When can a scheduler reuse cached completion times for later jobs after an earlier job changes?",
+    "vary": "Control",
+    "test": "How many word-wrapping transitions would run if the guard's fixed allowance rose from 32 to 64 on the same edit trace?"
+  },
+  "benchmarks/general/ideas/AW/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "When a limit reaches the lower bound but falls short of the upper bound, compute the exact cost once and reuse it for every remaining group.",
+    "question": "How can one scan find the first CSV fields that fit each client's byte limit and quota?",
+    "vary": "Order",
+    "test": "Would moving quote-heavy CSV fields from first to last change exact cost calls in the grouped scan with fixed limits and quotas?"
+  },
+  "benchmarks/general/ideas/AX/SUMMARY.md": {
+    "action": "Prepare",
+    "evidence": "Charge only the excess cost of direct work over indexed work. If it reaches the remaining budget, build before serving the request.",
+    "question": "When do row height queries across multiple views justify building a shared prefix sum index?",
+    "vary": "Order",
+    "test": "How would serving the shortest row-height queries first affect when the shared prefix index is built and total accesses?"
+  },
+  "benchmarks/general/ideas/AY/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "While one input stays resident, eligible requests require one preparation and as many steps as the greatest requested length.",
+    "question": "Can a 32-day stock projection reuse the first eight days computed for a dashboard from the same inventory snapshot?",
+    "vary": "Representation",
+    "test": "How does prefix cache time for stock projections change as more requests use fresh equal copies of the same snapshot?"
+  },
+  "benchmarks/general/ideas/AZ/SUMMARY.md": {
+    "action": "Move",
+    "evidence": "The renderer can expand the text for events 1 through 47 once and give each panel a read-only view of its range.",
+    "question": "How can dashboard panels display overlapping event ranges without copying the shared text into separate buffers?",
+    "vary": "Representation",
+    "test": "How would peak memory change if the same overlapping palette crops were returned as byte strings instead of read-only views?"
+  },
+  "benchmarks/general/ideas/B/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Compute the value for the smallest pending key once. Advance every job waiting for it, including consecutive requests for the same key.",
+    "question": "How can dispatch plans share shortest-path searches for overlapping depot lists without caching every distance vector?",
+    "vary": "Repetition",
+    "test": "With 48 depot visits, how much site overlap would make merged shortest-path searches faster than direct loops?"
+  },
+  "benchmarks/general/ideas/BA/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "A rule can remember a failed check even when another rule discovered it.",
+    "question": "How can delivery subscriptions share a failed address check to skip unnecessary route and carrier checks?",
+    "vary": "Repetition",
+    "test": "How do subscription check counts compare with and without probes as the same fields stay missing for one to eight shipments?"
+  },
+  "benchmarks/general/ideas/BB/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "When a request ends inside a run, retain its original end so the unrequested tail keeps its key.",
+    "question": "How can an invoice preview reuse cached amounts when its length and regional discounts change?",
+    "vary": "Size",
+    "test": "With a fixed number of orders, how would increasing the number of regions affect key checks in both invoice preview caches?"
+  },
+  "benchmarks/general/ideas/BC/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "The export can reuse the total after item 20 once it verifies the first 20 items.",
+    "question": "How can a receipt export safely reuse running totals after edits when previews show only the first four items?",
+    "vary": "Size",
+    "test": "How many row steps would repeated full receipt exports need for 63, 64 and 65 items if only the last price changed?"
+  },
+  "benchmarks/general/ideas/BD/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "The deletion must stay within the skipped part of that entry, and every inserted tag must miss its mask.",
+    "question": "Which edits to a job log let a reader reuse cached start and finish pairs without rescanning the log?",
+    "vary": "Order",
+    "test": "How many job log rows would the cache reread if the same invalidating edits came in pairs versus evenly spaced?"
+  },
+  "benchmarks/general/ideas/BE/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "While executing a block, record the first value read from each state slot before the block writes to it. These values form an input guard.",
+    "question": "When can a vector editor reuse snap calculations after an insertion shifts later commands?",
+    "vary": "Size",
+    "test": "How many vector editor blocks would replay reuse after inserting 31, 32 or 33 commands at the same position?"
+  },
+  "benchmarks/general/ideas/BF/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "If the scanner reaches an unchanged block with the same quote and escape flags, it can reuse the separator decisions for that block.",
+    "question": "How can a parser reuse field separator decisions after edits shift character positions without misreading quoted fields?",
+    "vary": "Order",
+    "test": "How many field parsing steps would replay need if quoted and unquoted prefixes alternated instead of occurring in runs?"
+  },
+  "benchmarks/general/ideas/BG/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Save the piece's final state under the missed keys for later replies. A hit skips the rest of that piece.",
+    "question": "How can a warehouse avoid replaying the same transactions for every correction to its inventory log?",
+    "vary": "Size",
+    "test": "How do shared and incremental inventory replay times compare as edits per batch increase at a fixed reply count?"
+  },
+  "benchmarks/general/ideas/BH/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "The planner kept all 253 quote stages and evaluated 514 of the baseline’s 1,012 column formulas.",
+    "question": "How can a quote sheet skip overwritten tax and freight calculations while preserving the lowest price and final values?",
+    "vary": "Order",
+    "test": "How many calls would backward slicing retain with seven, eight or nine dense update stages after a reset?"
+  },
+  "benchmarks/general/ideas/BI/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "A 48-item scan earns 92 units, enough to index a later 47-item selection at the same split. Build only as far as requested.",
+    "question": "When should a drawing editor index overlapping selections to reuse preview calculations without changing command order?",
+    "vary": "Repetition",
+    "test": "How many overlapping drawing previews per edit would make indexing faster than scanning when rebuild costs are included?"
+  },
+  "benchmarks/general/ideas/BJ/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "When the label, page offset and incoming state match, a deterministic scan must give the same result.",
+    "question": "How can a line counter safely reuse cached page scans after an edit separates a carriage return from a line feed?",
+    "vary": "Order",
+    "test": "How do inventory scan cache hits change when the same two starting stock levels alternate versus occur in consecutive runs?"
+  },
+  "benchmarks/general/ideas/BK/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "An editor can reuse every remaining lexical state if it keeps each one aligned with the input byte that produced it.",
+    "question": "How can an editor reuse saved lexer states after inserting or deleting bytes near the start of a file?",
+    "vary": "Order",
+    "test": "How many bytes would the lexer move if we applied the same insertions in line order or alternated between document ends?"
+  },
+  "benchmarks/general/ideas/BL/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "When a test fails on this record, clear every live bit in its mask. Each cleared rule requires that test, so none could run.",
+    "question": "How can one failed test skip several parcel tariff rules without changing the order of fees and discounts?",
+    "vary": "Repetition",
+    "test": "How would test calls compare for group clearing and caching as we vary how many parcel fee rules require express service?"
+  },
+  "benchmarks/general/ideas/BM/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "For each block of records, a cache stores a certificate describing which incoming states would reproduce the observed decisions, writes and outputs.",
+    "question": "When can an invoice engine reuse cached pricing results after a charge is inserted or a customer changes tiers?",
+    "vary": "Size",
+    "test": "How would reducing leaf size from 32 to 16 records affect invoice pricing callbacks and node visits for the same edits?"
+  },
+  "benchmarks/general/ideas/BN/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Accept a candidate only if it is the same page object and its incoming state equals the current state. On a hit, copy the row reference and take the saved outgoing state.",
+    "question": "After inserting or deleting a page of sensor readings, when can a jump detector reuse the rest of its scan?",
+    "vary": "Representation",
+    "test": "After an insertion, how many sensor pages would be rescanned if unchanged pages were copied instead of reused by reference?"
+  },
+  "benchmarks/general/ideas/BO/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "If the previous match starts before that point, the entire prefix through the match survives. Return its index without searching.",
+    "question": "After an insertion or deletion, which parts of the text must an editor rescan to find the first match?",
+    "vary": "Order",
+    "test": "How many readings does first-alarm search inspect when two pressure alarms are cleared in arrival order versus reverse order?"
+  },
+  "benchmarks/general/ideas/BP/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "For three outputs, the plan combines the shared table with each color table once the count exceeds 768 bytes. It then drops the common stage.",
+    "question": "When should a camera pipeline fold its shared byte lookup table into the three color tables to eliminate an image pass?",
+    "vary": "Order",
+    "test": "How many bytes would the four-output event translation plan process if the one-byte buffer came before the 1,024-byte buffer?"
+  },
+  "benchmarks/general/ideas/BQ/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "Across q copies, the starting balances form an arithmetic progression. Their sum is q × x + D × q × (q − 1)/2.",
+    "question": "How can I sum daily warehouse balances without recalculating every week when deliveries repeat but stock levels drift?",
+    "vary": "Size",
+    "test": "As the final partial week grows from zero to six days, do computed stock-days match a day-by-day sum?"
+  },
+  "benchmarks/general/ideas/BR/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Rows 33 through 224 belong to every band. Combine one count for that region with counts from the outer rows to recover every answer in order.",
+    "question": "How can an image editor count background pixels in overlapping 224-row bands without rescanning their shared rows?",
+    "vary": "Size",
+    "test": "How do shared and direct background pixel counts compare in runtime as band height varies on the same grayscale image?"
+  },
+  "benchmarks/general/ideas/BS/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "Take the bitwise XOR of the two candidates and intersect it with the edit mask using AND. A zero result proves the current page can be returned unchanged.",
+    "question": "How can a scheduler use an edit mask to tell when it can skip checking six calendars?",
+    "vary": "Order",
+    "test": "How many selector calls would the sampling policy make if the same eight pages needing decisions moved off the probe positions?"
+  },
+  "benchmarks/general/ideas/BT/SUMMARY.md": {
+    "action": "Prepare",
+    "evidence": "It serves whole batches with the built-in count until the next batch would exceed the remaining budget. It builds the table before answering that batch.",
+    "question": "When should a text inspector switch from counting individual bytes on each refresh to building a full histogram?",
+    "vary": "Order",
+    "test": "How many scans would byte counting need if the 33rd distinct value first appeared at position 66 versus 67 in one batch?"
+  },
+  "benchmarks/general/ideas/BU/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Subtract the line feeds in the seven departing bytes and add those in the seven arriving bytes. The update scans 14 bytes in two calls.",
+    "question": "How can a text editor reuse its line feed count when the visible window scrolls forward seven bytes?",
+    "vary": "Size",
+    "test": "At a fixed seven-byte scroll, how does window width affect the time to count line feeds by edge updates versus full scans?"
+  },
+  "benchmarks/general/ideas/BV/SUMMARY.md": {
+    "action": "Move",
+    "evidence": "Applying that table to each record preserves the order of operations without constructing a copy of every field after every stage.",
+    "question": "When should a catalog importer combine byte lookup tables to avoid copying product codes after each normalization step?",
+    "vary": "Size",
+    "test": "How would direct and composed two-stage byte translation times compare for 255, 256 and 257 one-byte records, including setup?"
+  },
+  "benchmarks/general/ideas/BW/SUMMARY.md": {
+    "action": "Order",
+    "evidence": "The scheduler sorts blocks by decreasing wins per rule, keeping ties in their original order.",
+    "question": "How should a form validator order its checks when several required fields often go missing together?",
+    "vary": "Order",
+    "test": "How many rules would the validator visit if we shuffled the same forms or grouped them by first missing field?"
+  },
+  "benchmarks/general/ideas/BX/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "Across 256 subsequent writes that created no jumps, the baseline tested 1,048,320 pairs. The repair loop tested 511 pairs in 256 bounded searches.",
+    "question": "After one reading changes, how can a monitor find the first adjacent pair differing by more than eight units?",
+    "vary": "Order",
+    "test": "How many pairs does first-jump repair check if the edit that removes the jump at index zero comes first versus last?"
+  },
+  "benchmarks/general/ideas/BY/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "On the first uniform batch, the runner computes one answer and retains it with the revision.",
+    "question": "How can a service share one ledger total across a batch without missing a corrected revision in the middle?",
+    "vary": "Size",
+    "test": "With revisions changing every 16 requests, how many sums would 512 ledger requests need in batches of 8, 16, 32 or 64?"
+  },
+  "benchmarks/general/ideas/BZ/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "With caching, 28 requests reused the result and five evaluations made 1,280 cell reads.",
+    "question": "How can alternating between recent writes and prior reads tell me when to reuse a cached invoice total?",
+    "vary": "Order",
+    "test": "How many validation probes would the cached report need if each batch changed its last input after the 128 unrelated writes?"
+  },
+  "benchmarks/general/ideas/C/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "When Monday returns, the loop can skip whole weeks while preserving the final state, accumulated score and any ordered output.",
+    "question": "How can I skip repeated weekly stock updates while calculating inventory unit-days correctly as balances change?",
+    "vary": "Control",
+    "test": "For the 65-action cycle, how many rule calls would 4,096 steps need with search budgets of 64, 65 and 66 actions?"
+  },
+  "benchmarks/general/ideas/CA/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Move evicted values to a temporary dictionary so later rows in the same window can still use them.",
+    "question": "How can an image viewer reuse tile histograms when it refreshes 33 tiles with only 32 cache slots?",
+    "vary": "Order",
+    "test": "How many histograms would LRU and deferral rebuild if every other refresh visited the same 33 tiles in reverse order?"
+  },
+  "benchmarks/general/ideas/CB/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "For the remaining whole cycles, multiply the increment by the cycle count, add it to the total and append that many copies of the bytes.",
+    "question": "How can a rasterizer skip repeated state transitions while preserving every pixel, the final error and the dot count?",
+    "vary": "Size",
+    "test": "For 513 repeated frames, how many step calls would replay skip with 1,024-byte versus 1,025-byte frames?"
+  },
+  "benchmarks/general/ideas/CC/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Packing successive states into the bits of an integer lets one evaluation of a rule produce both answers.",
+    "question": "How can I batch queued Boolean edits while preserving every requested gate value after each edit?",
+    "vary": "Size",
+    "test": "Would packing the same 64 transit edits into blocks of 8, 16 or 32 change gate evaluations while preserving every reply?"
+  },
+  "benchmarks/general/ideas/CD/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "Once a backward scan reaches all eight counts, it can discard the first 116 transfers without inspecting them.",
+    "question": "Which warehouse transfers can I skip when physical counts overwrite bin balances and I need only the final balances?",
+    "vary": "Order",
+    "test": "How many blends would replay execute with an opaque redraw in the 16th versus 17th position from the end of a 128-step block?"
+  },
+  "benchmarks/general/ideas/CE/SUMMARY.md": {
+    "action": "Prepare",
+    "evidence": "On the second it examines 127 names and records the first position of each one in a dictionary. The remaining 62 requests all hit that dictionary.",
+    "question": "How can a table importer index only the column names it scans twice while preserving the first match?",
+    "vary": "Repetition",
+    "test": "How would answer caching and prefix indexing compare for 32 failed event lookups spread over 1, 4 or 32 distinct codes?"
+  },
+  "benchmarks/general/ideas/CF/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "The identity cache runs the line counter 104 times for 200 requests.",
+    "question": "How can a document viewer reuse line-break counts after a preview scan without hashing page contents?",
+    "vary": "Representation",
+    "test": "How often would the line counter run if the viewer recreated four of the eight page views on each return instead of keeping all eight?"
+  },
+  "benchmarks/general/ideas/CG/SUMMARY.md": {
+    "action": "Move",
+    "evidence": "Staging the surviving codes took 45,056. Using green as the key took 36,864, saving the write and one read of the 4,096-byte intermediate.",
+    "question": "When can an indexed image exporter use the green stream to look up red and blue without storing the visible palette codes?",
+    "vary": "Representation",
+    "test": "Does RGB export match direct lookup if two codes share green but differ in red and the second code first appears in batch two?"
+  },
+  "benchmarks/general/ideas/CH/SUMMARY.md": {
+    "action": "Order",
+    "evidence": "Keep the first check in place. If it passes, try up to two stored checks early, subject to a budget.",
+    "question": "How can a catalog filter use past failures to reorder Boolean checks while bounding the extra work on any prefix of the stream?",
+    "vary": "Order",
+    "test": "How would guarded and direct filter call counts compare if the same rows were grouped by failing check instead of rotated?"
+  },
+  "benchmarks/general/ideas/CI/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "Return true if the lower bound reaches the threshold and false if the upper bound falls below it. Otherwise, score one unknown row, tighten the interval and repeat.",
+    "question": "After stock updates, can I tell whether three warehouses can each supply a complete kit without rechecking every row?",
+    "vary": "Order",
+    "test": "How many score calls would the kit threshold check make with frequently edited warehouses listed first versus last?"
+  },
+  "benchmarks/general/ideas/CJ/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "The engine therefore trusts a mask only when its parent token matches the saved page's token.",
+    "question": "How can a drawing editor safely reuse bounding boxes after an undo or a branch in the edit history?",
+    "vary": "Order",
+    "test": "Do cached drawing bounds match full recomputation when two edits branch from the same page and are replayed in either order?"
+  },
+  "benchmarks/general/ideas/CK/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "The first write to a watched index discards the set, even if the value stays the same. If the set survives, no row test runs.",
+    "question": "After stock changes, when can an order system reuse the answer to whether any warehouse can fill an order?",
+    "vary": "Size",
+    "test": "How many stock reads does the warehouse query need for batches of 7, 8 or 9 writes outside the qualifying row?"
+  },
+  "benchmarks/general/ideas/CL/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "The panel calculation ran 16 times with learned keys and 512 times with a 64-entry cache keyed by every field except the ID.",
+    "question": "How can a monitoring panel reuse a threshold calculation when only the inactive stream ID changes?",
+    "vary": "Order",
+    "test": "How many panel calculations would run if a burst of repeated stream requests began after 31 versus 32 consecutive misses?"
+  },
+  "benchmarks/general/ideas/CM/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "The baseline made 16,385 calls. The second loop made 41 calls and replayed 2,724 of 2,730 output bytes.",
+    "question": "When can a carton packer skip repeated kits while preserving the waste total and the order of recorded fills?",
+    "vary": "Repetition",
+    "test": "Would carton replay match direct packing on fills and waste if every 8th, 32nd or 128th kit had a heavier last item?"
+  },
+  "benchmarks/general/ideas/CN/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "The implementation places the immutable result in every matching slot. It still applies every edit in order, including edits whose replies are already known.",
+    "question": "How can an editor reuse an earlier page preview when queued edits change only other pages?",
+    "vary": "Order",
+    "test": "How many layout calls does grouping make if identical page previews fall in the same block versus adjacent blocks?"
+  },
+  "benchmarks/general/ideas/CO/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "At each node, keep the combinations consistent with answers so far. If their labels agree, return that label.",
+    "question": "How can a decision tree tell when a dispatch service can skip both depot checks for an express order?",
+    "vary": "Order",
+    "test": "For the same dispatch rows, how many payload tests run when the busiest context appears first versus after 16 other contexts?"
+  },
+  "benchmarks/general/ideas/CP/SUMMARY.md": {
+    "action": "Prepare",
+    "evidence": "A row enters the index on the second search whose depth includes it. All later searches can skip that row.",
+    "question": "When should a configuration reader index rows if one missing key triggers a full scan but later lookups stop early?",
+    "vary": "Repetition",
+    "test": "How many configuration rows would the adaptive index retain if the initial missing-key lookup ran twice before early lookups?"
+  },
+  "benchmarks/general/ideas/CQ/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "In every other case, the wrapper checks the stored bytes against the range in place. Only an exact match permits reuse.",
+    "question": "How can a renderer reuse line counts for paragraphs that move without slicing the document on each lookup?",
+    "vary": "Order",
+    "test": "Would the renderer wrap fewer paragraphs if we placed a burst of repeats before 16 cache misses instead of after them?"
+  },
+  "benchmarks/general/ideas/CR/SUMMARY.md": {
+    "action": "Move",
+    "evidence": "The reader takes a memoryview from the lowest start through the highest end, reshapes it into rows of W bytes and selects rows with step D divided by W.",
+    "question": "How can I extract a two-byte channel from every eight-byte sensor frame without copying each slice separately?",
+    "vary": "Size",
+    "test": "How do strided views and direct slices compare when gathering 1,024 two-byte sensor fields at increasing even byte strides?"
+  },
+  "benchmarks/general/ideas/CS/SUMMARY.md": {
+    "action": "Order",
+    "evidence": "Sweep the list once from right to left. Swap adjacent checks when the one on the right stopped more rows.",
+    "question": "How can a meeting scheduler reorder calendar checks to find conflicts with at most one extra check per slot?",
+    "vary": "Order",
+    "test": "If you shuffle the same meeting slots, how do calendar query counts change for adaptive and fixed-order filtering?"
+  },
+  "benchmarks/general/ideas/CT/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Intersect them and a single layout pass can certify the page count at widths the formatter has never seen.",
+    "question": "How can a formatter safely reuse a cached page count when the page width or height changes?",
+    "vary": "Order",
+    "test": "How does grouping the same 256 binary searches into runs of 2, 4 or 16 per key affect interval cache hits?"
+  },
+  "benchmarks/general/ideas/CU/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "The engine copies unchanged results by reference into a fresh tuple, preserving order and duplicates.",
+    "question": "How can a document indexer safely reuse results when a draft appears or disappears?",
+    "vary": "Representation",
+    "test": "How many documents would be reindexed if each job supplied fresh but equal text strings instead of the original objects?"
+  },
+  "benchmarks/general/ideas/D/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "It scans each piece on first use, caches the summary if another request needs it and joins summaries from left to right.",
+    "question": "How can I reuse scans to find the longest outage in overlapping windows of sensor readings after edits?",
+    "vary": "Order",
+    "test": "How many items would shared and direct range searches visit if the first hit moved from the start to the end of each window?"
+  },
+  "benchmarks/general/ideas/E/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "Walk backward through a stable, indexable list of jobs. Intersect each job’s possible writes with the live set. An empty intersection proves the job can be skipped.",
+    "question": "How can a compositor skip pixel calculations that later opaque layers will overwrite?",
+    "vary": "Size",
+    "test": "How many route cells would the planner evaluate for 2, 4, 8 or 16 adjacent destinations near the center of the grid?"
+  },
+  "benchmarks/general/ideas/F/SUMMARY.md": {
+    "action": "Prepare",
+    "evidence": "Index each row only when a second search reaches it. Setup reads the length and stores a few references and counters.",
+    "question": "How can I delay indexing JSON configuration rules while preserving the first definition of each setting?",
+    "vary": "Order",
+    "test": "Would moving the missing setting from first to last change the total JSON rows parsed with second-visit indexing?"
+  },
+  "benchmarks/general/ideas/G/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Comparing endpoints identifies 48 waveform points it can reuse, even if all samples differ.",
+    "question": "How can an audio editor reuse waveform calculations when scrolling between overlapping 64-frame views with only 96 cache slots?",
+    "vary": "Size",
+    "test": "How many waveform points must be recomputed as the scroll distance increases from one frame to a full view?"
+  },
+  "benchmarks/general/ideas/H/SUMMARY.md": {
+    "action": "Move",
+    "evidence": "Joining the views writes the final bytes without first copying each piece.",
+    "question": "How can an inventory export filter several packed columns with one row mask while avoiding temporary copies?",
+    "vary": "Size",
+    "test": "How does packed inventory filtering time change for runs of seven, eight or nine rows with the same total rows selected?"
+  },
+  "benchmarks/general/ideas/I/SUMMARY.md": {
+    "action": "Order",
+    "evidence": "On the next preview, it adds that distance to the new paste position, wraps if needed and tests that line first.",
+    "question": "When a pasted block moves in a conference program, which line should I check first for a 54-column overflow?",
+    "vary": "Control",
+    "test": "How many bytes would line-width validation read with the size guard on and off for the same sequence of pasted notices?"
+  },
+  "benchmarks/general/ideas/J/SUMMARY.md": {
+    "action": "Check",
+    "evidence": "If the conditions determine a unique answer, passing the checks proves that the previous result is still exact.",
+    "question": "How can a journey planner verify that minimum travel times are still correct after several timetable changes?",
+    "vary": "Control",
+    "test": "Would the planner match a fresh shortest-path solve after removing the only cheap exit from a zero-cost cycle?"
+  },
+  "benchmarks/general/ideas/K/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Reuse the saved output only if the position is in range and the old input is the same object or equal byte for byte.",
+    "question": "How can an export script reuse compressed files after a batch is sorted or edited?",
+    "vary": "Representation",
+    "test": "How would positional reuse affect batch compression time if unchanged files arrived as fresh copies of the same bytes?"
+  },
+  "benchmarks/general/ideas/L/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "Tracking which inputs were read and stopping at equal outputs takes 14,174 calls. Testing intervals takes 412 calls with either a linear search or heaps.",
+    "question": "How can a layout engine skip recalculating card heights when resizing leaves title line counts unchanged?",
+    "vary": "Order",
+    "test": "Would grouping the same card widths by line count instead of alternating across 312 pixels reduce layout stage calls?"
+  },
+  "benchmarks/general/ideas/M/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Regions share a cache key if their entry values match and they have identical internal operation IDs, ordered connections and required outputs.",
+    "question": "When can warehouse shelves with different stock levels share calculations for remaining cartons and shortfall costs?",
+    "vary": "Repetition",
+    "test": "For a fixed set of shelves, how do region and step cache calls change as the number of distinct carton counts grows?"
+  },
+  "benchmarks/general/ideas/N/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "Advance the state by the first change times the accepted length. Sum the charges as an arithmetic series and pass the output progression downstream.",
+    "question": "When can a dispatch simulation skip ticks while preserving every backlog reading and the exact total charge?",
+    "vary": "Order",
+    "test": "How would grouping versus alternating the same dispatch arrivals affect jump counts and runtime against a direct loop?"
+  },
+  "benchmarks/general/ideas/O/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "The third bay has a fixed width, so only its depth affects shelf dimensions. Two shelf calculations cover all 256 designs.",
+    "question": "How can a cabinet planner reuse shelf calculations when all 256 designs are distinct?",
+    "vary": "Repetition",
+    "test": "How many shelf calculations are needed if all four width and depth pairs occur in the third bay across 256 designs?"
+  },
+  "benchmarks/general/ideas/P/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "This proves that every source value in the interval follows the same path to the same answer.",
+    "question": "How can a dashboard reuse report rows when its width changes by one pixel to a value it has never seen?",
+    "vary": "Size",
+    "test": "How many dashboard rows does the interval index reevaluate over 35 width changes of one pixel versus 80 pixels?"
+  },
+  "benchmarks/general/ideas/Q/SUMMARY.md": {
+    "action": "Prepare",
+    "evidence": "Build when past missed savings plus E − k, the largest possible saving on this batch, reach the index cost.",
+    "question": "When should a service outage simulator build a reverse index instead of scanning every link after each change?",
+    "vary": "Order",
+    "test": "How would reverse index build timing and routing cost change if the same high-fanout edits came first versus last?"
+  },
+  "benchmarks/general/ideas/R/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "When the cache has no room for an image, the requesting row still holds it. A directory can map the compact key to that row. Another row can then borrow the same image.",
+    "question": "How can a dashboard safely reuse a gauge image held by another row when its cache is full?",
+    "vary": "Order",
+    "test": "When two linked gauges swap levels in one batch, do both row update orders produce the same images as full recomputation?"
+  },
+  "benchmarks/general/ideas/S/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "For each changed byte, combine the ID's page mask with the pending mask for that field using bitwise OR.",
+    "question": "How can a print preview identify which pages and ink plates need rebuilding after a swatch edit?",
+    "vary": "Order",
+    "test": "For a one-ink swatch edit, how many bytes are rebuilt when 32 matching pixels are grouped on one page or spread across 32?"
+  },
+  "benchmarks/general/ideas/T/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Stop testing a row at the first failure and put the row ID in that check's bucket.",
+    "question": "Which catalog items need rechecking when a shopper changes the shipping region and then raises the budget?",
+    "vary": "Order",
+    "test": "How many predicate calls would filter prediction make if we grouped rows by failing check or shuffled the same rows?"
+  },
+  "benchmarks/general/ideas/U/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "An edit inside the shared interval skips the reader list. Outside it, check individual intervals and rebuild the shared interval from readers that still pass.",
+    "question": "When can one interval check replace testing every pipeline that reads an edited input?",
+    "vary": "Order",
+    "test": "How many interval intersections would widget layout need if the same widths were sorted or alternated across a breakpoint?"
+  },
+  "benchmarks/general/ideas/V/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "A scheduler must check the task again, but every later step that depends only on its finish time can keep the old answer.",
+    "question": "If a delivery slips but the task's finish time stays the same, which later steps can a scheduler skip recalculating?",
+    "vary": "Control",
+    "test": "After every invoice line changes, would checking for unchanged rounded totals save work over recomputing all later layers?"
+  },
+  "benchmarks/general/ideas/W/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Recording all three lookups lets the cache check writes as they arrive and reuse the report without walking the chain again.",
+    "question": "How can a cache reuse a balance report after unrelated writes but invalidate it when a missing record is inserted?",
+    "vary": "Size",
+    "test": "How often does the mask cache invalidate reports as you lengthen parent chains while replaying the same unrelated writes?"
+  },
+  "benchmarks/general/ideas/X/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "A later row with the same selector and three values can reuse the count even if every other field changed.",
+    "question": "How can a renderer reuse a circle's pixel coverage count across rows with different serial numbers?",
+    "vary": "Repetition",
+    "test": "How many coverage calculations would the cache skip if familiar circles returned after 11, 12 or 13 unfamiliar active rows?"
+  },
+  "benchmarks/general/ideas/Y/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "Keep one key with the earliest exact threshold and a lower bound on the thresholds of all other keys. If the counter stays below the bound, only the named key can be due.",
+    "question": "How can an archive reader identify completed range requests without scanning every pending request after each block?",
+    "vary": "Repetition",
+    "test": "How often would the two-threshold tracker scan all keys if we alternated keys and replaced one every row or every tenth row?"
+  },
+  "benchmarks/general/ideas/Z/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Replay the intervals forward together. Advance through overlapping portions once, applying each row only to its active slot.",
+    "question": "How can I reconstruct warehouse bin counts at several shipment times without replaying each adjustment for every request?",
+    "vary": "Size",
+    "test": "How many log rows would shared replay visit if the same 32 historical bin reads were batched in groups of 4, 8 or 32?"
+  },
+  "benchmarks/general/replication/SUMMARY.md": {
+    "action": "Check",
+    "evidence": "Against just the two old controls, 54 proposals qualified there. Adding the new rival to those very same recordings took that count from 54 to zero.",
+    "question": "Did the proposed Python speedups hold up when a new competitor ran on the same recorded workloads?",
+    "vary": "Size",
+    "test": "How would local search and integer bitmaps compare for chart badge placement after single-bar edits as badge widths increase?"
+  },
+  "benchmarks/general/wordcounts/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "The remaining gaps contain whole words. Remove counts from old gaps and add counts from new ones.",
+    "question": "How can a tool track the eight most frequent names across file revisions without recounting unchanged words?",
+    "vary": "Size",
+    "test": "How would longer unbroken tokens affect incremental and full word-count times for equal-sized files with one edit?"
+  },
+  "benchmarks/graph-edits/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "A result identical in type and value to its previous result can stop the change there.",
+    "question": "When can an edit stop propagating through a calculation graph without leaving stale answers?",
+    "vary": "Size",
+    "test": "How do incremental and full help centre recalculations compare as edits grow from one to all 48 linked articles?"
+  },
+  "benchmarks/imports/SUMMARY.md": {
+    "action": "Prepare",
+    "evidence": "When the caller first asks for a name, Python imports the relevant module and stores its exports. Later calls use the cached bindings.",
+    "question": "How much does deferring Python imports change the total runtime of a one-pass JSON dashboard export?",
+    "vary": "Setup",
+    "test": "How does cached package bytecode affect the launch-to-exit time gap between eager and deferred imports for one dashboard export?"
+  },
+  "benchmarks/independent-races/SUMMARY.md": {
+    "action": "Order",
+    "evidence": "The remaining four shared a single thread between two resumable methods, switching after a fixed number of steps or according to elapsed time.",
+    "question": "When is it worth alternating two algorithms on one thread if I cannot predict which will finish first?",
+    "vary": "Order",
+    "test": "How would shuffling neighbor order on the same graph affect contradiction detection times for queue, stack and shared traversal?"
+  },
+  "benchmarks/interval-transfer/SUMMARY.md": {
+    "action": "Prepare",
+    "evidence": "When those savings cover setup, the planner builds it. Later windows can use that index whenever the omitted pairs all lie outside the window.",
+    "question": "When should a charging-session dashboard build a local index for time-window queries instead of scanning sorted columns?",
+    "vary": "Order",
+    "test": "How does grouping the same charging session queries by day versus interleaving days affect the three-request indexing rule?"
+  },
+  "benchmarks/intervals/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "The engine can divide a long interval into aligned blocks and remember what each one did for a given incoming state.",
+    "question": "How does reusing block summaries compare with specialized algorithms for rankings, simulations and range minima?",
+    "vary": "Control",
+    "test": "How would range minimum query times compare for overlapping and disjoint blocks on the same weather data?"
+  },
+  "benchmarks/lookups/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "If the resulting first minimum is inside the requested interval, the calculation is already exact.",
+    "question": "How can I find the first minimum temperature in each overlapping time window without rescanning every reading?",
+    "vary": "Repetition",
+    "test": "How do CC and a drop-only index compare on first-minimum query time as runs of identical temperatures get longer?"
+  },
+  "benchmarks/map-guard/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "A slow wave or failed preflight sends remaining positions to direct map.",
+    "question": "How can an adaptive map avoid costly hashing when a batch contains very large integers?",
+    "vary": "Size",
+    "test": "How would guarded and direct bit-length mapping compare as 64 distinct integers grow from 1,024 to 262,144 bits each?"
+  },
+  "benchmarks/map-limits/REPORT.md": {
+    "action": "Check",
+    "evidence": "The fixed sample can miss arbitrarily many duplicate calls.",
+    "question": "When can AdaptiveMap’s fixed sample miss repeated integer jobs or recommend caching keys that are expensive to hash?",
+    "vary": "Order",
+    "test": "How would AdaptiveMap's square root call count change if the same batch tail were rotated one position at a time?"
+  },
+  "benchmarks/map-stress/SUMMARY.md": {
+    "action": "Check",
+    "evidence": "In a batch where the first few calls are unusually expensive, an automatic policy can commit to a dictionary just as the remaining calls get cheap.",
+    "question": "How can adaptive caching slow a Python batch when expensive early calls give way to cheap checks on colliding keys?",
+    "vary": "Order",
+    "test": "How would batch times for E and F change if the 16 repeated square-root requests came after the cheap rejections?"
+  },
+  "benchmarks/objects/SUMMARY.md": {
+    "action": "Check",
+    "evidence": "Give each encoder an untimed pass over the same objects first and the median ratio moved to 0.994. The new writer then lost 14 of 16.",
+    "question": "Does a stateless JSON writer still beat orjson after both encoders have seen the same Python dictionaries?",
+    "vary": "Setup",
+    "test": "Would priming only CPython's UTF-8 cache change how the stateless writer and orjson compare on subtitle dictionaries?"
+  },
+  "benchmarks/objects/next/SUMMARY.md": {
+    "action": "Move",
+    "evidence": "The peak was 262,355 traced bytes. Moving those newlines to the start raised it to 524,863 bytes for exactly the same output length.",
+    "question": "How does placing a newline at the start or end of a long JSON field affect peak memory during encoding?",
+    "vary": "Order",
+    "test": "How does peak memory during JSON encoding change as a single newline moves through a fixed-length text field?"
+  },
+  "benchmarks/paths/SUMMARY.md": {
+    "action": "Order",
+    "evidence": "Its original regular expression checked the exclusion first. A marker-first expression gives the engine a literal string to find.",
+    "question": "Can a regex find the Markdown link marker first and still exclude matches preceded by an exclamation mark?",
+    "vary": "Repetition",
+    "test": "How would the two Markdown link patterns compare as more markers follow an exclamation mark, keeping marker count fixed?"
+  },
+  "benchmarks/pipeline/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Reuse the last document on equality. Otherwise encode only changed values, then join all the pieces.",
+    "question": "How can a status board return a complete JSON document after each update without re-encoding unchanged fields?",
+    "vary": "Repetition",
+    "test": "How many status board updates would it take for JSON fragment reuse to beat full encoding, including the first reply?"
+  },
+  "benchmarks/pipeline/accelerated/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "It checks their types and sizes, formats the replacements, then copies the runs of unchanged bytes between them from the previous document.",
+    "question": "When can a checked C writer reuse unchanged JSON fields to beat a hand-written dashboard serializer?",
+    "vary": "Setup",
+    "test": "How would total JSON serialization time compare if the checked C writer were recreated for each update versus reused?"
+  },
+  "benchmarks/pipeline/accelerated/next/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "The new writer checks a machine word at a time and copies the content between quotes directly into the reply.",
+    "question": "How can a JSON writer skip unnecessary escaping for printable ASCII while still checking every string?",
+    "vary": "Representation",
+    "test": "Does the JSON writer match a fresh export when two integers swap widths across an escaped string without changing total size?"
+  },
+  "benchmarks/queries/SENSITIVITY.md": {
+    "action": "Prepare",
+    "evidence": "Changing only the setup quote to half or double its measured value moved construction on the mixed stream to requests 82 and 289.",
+    "question": "When should a parcel dashboard build a delivery log index if query window sizes vary and future demand is unknown?",
+    "vary": "Order",
+    "test": "Does sorting the same parcel status queries by increasing or decreasing window size change when the online index is built?"
+  },
+  "benchmarks/record-output/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "F saves the order of the names and remembers escaped pieces of the latest answer. On a light update it can replace just the affected fragments.",
+    "question": "When can version IDs help a build dashboard reuse encoded job data while returning a complete JSON document after each update?",
+    "vary": "Setup",
+    "test": "Does cached dashboard JSON beat direct encoding when timing includes generating version IDs for changed jobs?"
+  },
+  "benchmarks/requests/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "F records reads in a bit mask, propagates the dependencies of children to parents and groups previous answers by their validation time.",
+    "question": "How can I safely reuse nested Python calculations after an input changes without declaring a dependency graph?",
+    "vary": "Setup",
+    "test": "Would depth checking reject a 25-question path both with a cached child answer and with an empty cache?"
+  },
+  "benchmarks/requests/native/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "It remembers which inputs each answer used. When a parent asks for a child already in memory, the parent's record must include those reads too.",
+    "question": "How can I safely reuse nested query results when an edit changes their dependencies but leaves the answer unchanged?",
+    "vary": "Setup",
+    "test": "How would first-batch latency for identical nested price queries change if timing included the native extension load?"
+  },
+  "benchmarks/requests/native/wide/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "The released Masked engine remembers which inputs an answer read, including reads made by its children.",
+    "question": "Which cached delivery quotes can I reuse after a rate changes, and how much memory should I reserve?",
+    "vary": "Size",
+    "test": "How would first-batch resident memory for D and Masked compare on 3.13 with 16,384, 32,768 or 49,152 distinct quote requests?"
+  },
+  "benchmarks/revisions/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "A matching block certifies its old summary. An entire part of the previous reduction tree can survive when one uninterrupted run of matches covers it in order.",
+    "question": "How can a stock dashboard reuse counts when each poll brings a full inventory file and insertions shift the data?",
+    "vary": "Order",
+    "test": "How much of an inventory reduction tree can be reused after a single insertion at the start, middle or end of a file?"
+  },
+  "benchmarks/revisions/package/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "The reducer can reuse summaries when bytes move.",
+    "question": "When is it worth finding edits in complete file snapshots to reuse summaries of unchanged or moved bytes?",
+    "vary": "Representation",
+    "test": "How would file summary update times compare for the same edits supplied as full snapshots or as patches with offsets?"
+  },
+  "benchmarks/runs/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "With the table unchanged, every cached path still ends in the same state and has the same cost, regardless of earlier requests.",
+    "question": "How can a finite-state machine reuse cycles across requests while preserving the final state and total signed cost?",
+    "vary": "Order",
+    "test": "Would grouping the same single-action requests by action reduce cycle index evictions compared with interleaving them?"
+  },
+  "benchmarks/sampling/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Checking 64 initial keys and three random tail keys, then grouping on a match, cuts expected callbacks from 4,160 to under 583.",
+    "question": "How many job keys should I sample to decide whether reusing results justifies the cost of building a table?",
+    "vary": "Order",
+    "test": "How would clustering versus interleaving four pairs of jobs affect the cost of grouping on a match in the first three keys?"
+  },
+  "benchmarks/sets/SUMMARY.md": {
+    "action": "Order",
+    "evidence": "An updated key enters or leaves the retained list by comparison with one fixed threshold. A small change uses binary searches and list shifts.",
+    "question": "How can a retailer keep its top 64 restocking priorities in order when a batch knocks leaders below the cutoff?",
+    "vary": "Repetition",
+    "test": "How does total time for ranking the top 64 restocking items compare between reserve and heap as refreshes increase from one to 100?"
+  },
+  "benchmarks/sets/package/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "If the count falls below k, hidden IDs may matter and a new selection is necessary. If it remains high enough, sorting or repairing a small reserve suffices.",
+    "question": "When can a dashboard update its top eight IDs after a batch of score changes without ranking the whole table again?",
+    "vary": "Size",
+    "test": "How would top-eight update latency change when a batch edits 249, 250 or 251 low scores in a 1,000-ID table?"
+  },
+  "benchmarks/shared/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Keep an ordinary list and cache the complete decoded value of each row by its exact bytes.",
+    "question": "When an invoice quantity changes, should I rescan cached rows or update a tree of partial totals?",
+    "vary": "Size",
+    "test": "With one edit per revision, how do row cache and tree times for invoice totals compare as the row count grows?"
+  },
+  "benchmarks/splices/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "The editor also keeps a small region open around the cursor. Repeated typing inside that region can reuse the answers for the text on both sides.",
+    "question": "How can a text editor update a manuscript's word count after a small edit without rescanning the whole file?",
+    "vary": "Setup",
+    "test": "How would incremental word counting compare with full scans if timing included finding each edit from two complete files?"
+  },
+  "benchmarks/splices/repeat/SUMMARY.md": {
+    "action": "Check",
+    "evidence": "Against fixed blocks, one history won in all six workers while the other lost in all six.",
+    "question": "Does reusing unchanged text beat a fixed-block cache consistently across file histories and repeated runs?",
+    "vary": "Setup",
+    "test": "Does H still beat whole-file scans when the cost of finding edit offsets from successive file versions is included?"
+  },
+  "benchmarks/universal/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Its initial calls do useful work. Their cost helps determine whether to try a dictionary. An apparently expensive lookup can send the remaining items to direct execution.",
+    "question": "How can a batch processor use its first few calls to decide whether to cache results for repeated keys?",
+    "vary": "Setup",
+    "test": "How does E compare with direct mapping for splitting Python identifiers when extraction and tokenization are timed too?"
+  },
+  "benchmarks/weighted-search/SUMMARY.md": {
+    "action": "Order",
+    "evidence": "For one deterministic schedule we can sort by the earlier deadline. If the total size due at some point already exceeds that deadline, no order can succeed.",
+    "question": "How can I change the order of a file search while limiting the extra bytes read compared with path order?",
+    "vary": "Setup",
+    "test": "How would file search times compare for path order and the deterministic schedule with cold versus warm file caches?"
+  },
+  "labs/aggregates/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "The opportunity here is to save exact answers for consecutive groups and reuse them wherever the input stayed the same.",
+    "question": "How can I reuse block summaries to update an ordered pipeline after a batch of adjacent edits?",
+    "vary": "Repetition",
+    "test": "How many full refreshes would blocked affine updates trigger as the same eight positions are overwritten more often and restored?"
+  },
+  "labs/arithmetic/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "If the caller just needs to know whether that distance reaches a tolerance, a short multiplication can often settle the question.",
+    "question": "When can I test a fixed-point product's rounding error against a tolerance using only the low 64 bits of each factor?",
+    "vary": "Size",
+    "test": "At fixed operand width, how often does the 64-bit rounding check need a fallback as the tolerance increases?"
+  },
+  "labs/arithmetic/TRANSFER_SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "With the same threshold at 64 bits, a 63-bit probe settled every pair yet cost 293 ns against 132 ns for direct arithmetic.",
+    "question": "When does checking low bits beat direct multiplication for testing a product's distance from a multiple of a power of two?",
+    "vary": "Size",
+    "test": "At what operand widths does filtering on low bits cost less than multiplying every candidate directly?"
+  },
+  "labs/bulk/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "It works in blocks of up to 64 words of 64 bits, reusing each filter result across groups.",
+    "question": "How can I reuse each filter's matches to count records and sum their weights across overlapping groups?",
+    "vary": "Setup",
+    "test": "How many filter batches would native counting on 4,096 unit-weight rows need to beat Python if library loading were included?"
+  },
+  "labs/byte_scan/SUMMARY.md": {
+    "action": "Prepare",
+    "evidence": "The map stores one cumulative delimiter count per 4,096 bytes.",
+    "question": "How can I index a large log for occasional range reads without storing an offset for every line?",
+    "vary": "Repetition",
+    "test": "How would total build and range lookup times for dense and compact indexes compare as batch count rises on the same file?"
+  },
+  "labs/cascade/SUMMARY.md": {
+    "action": "Prepare",
+    "evidence": "Charging the entire build to this workload gives an estimated break-even point of 22 counts.",
+    "question": "When does building bitmap indexes pay off for dashboard counts by time window, status and excluded regions?",
+    "vary": "Setup",
+    "test": "How would Cascade compare with direct scans if it rebuilt its event indexes every 10, 22 or 50 dashboard counts?"
+  },
+  "labs/certificates/SUMMARY.md": {
+    "action": "Check",
+    "evidence": "Try a bounded proof, accept only a definite answer and send everything else to the complete method.",
+    "question": "When can a quick proof establish matrix invertibility or the floor of a rational sum without full arithmetic?",
+    "vary": "Control",
+    "test": "How often would matrix invertibility tests need full elimination with prime 32749 versus 65537 at the same lift limit?"
+  },
+  "labs/clock/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "A repeating update can instead be composed with itself, doubling the duration each time.",
+    "question": "How can I compute the exact values of wrapping counters after a trillion simulation ticks without replaying every tick?",
+    "vary": "Setup",
+    "test": "How would building a fresh C++ engine affect total time for the same four 256-bit tick counts on 64-bit registers?"
+  },
+  "labs/concurrency/SUMMARY.md": {
+    "action": "Order",
+    "evidence": "At four slots, four successes earn a fifth. Five more earn a sixth. The first refusal halves the slot count, rounded down with a minimum of one.",
+    "question": "How should a worker pool adjust concurrent reads when a device refuses excess requests and its capacity is unknown?",
+    "vary": "Setup",
+    "test": "How would reusing an open adaptive pool instead of creating one per batch affect elapsed time for batches of 96 checksums?"
+  },
+  "labs/connectivity/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "The first index remembers which group absorbed each smaller group and the cost at that moment.",
+    "question": "How can one road map index answer whether vehicles with different flood depth limits can reach their destinations?",
+    "vary": "Size",
+    "test": "How does packet size affect total time for a group history index versus a union-find sweep on the same route queries?"
+  },
+  "labs/delta/SUMMARY.md": {
+    "action": "Move",
+    "evidence": "BDL1 looks for unchanged stretches inside that middle. It checks near the position the last match predicts.",
+    "question": "How can I send only the changes to a stock list when the receiver has the previous file and edits are far apart?",
+    "vary": "Size",
+    "test": "How do BDL1 and splice patch sizes compare as the gap between two fixed-length inventory edits grows?"
+  },
+  "labs/dependencies/SUMMARY.md": {
+    "action": "Order",
+    "evidence": "A ready queue removes that extra wait. As soon as a worker slot opens, any job with all its inputs available can start.",
+    "question": "How can an asyncio pipeline start jobs as soon as their inputs are ready without exceeding its worker limit?",
+    "vary": "Setup",
+    "test": "How do the two-thread pool and critical-path scheduler compare on 12 compression chunks when setup and warmup are timed?"
+  },
+  "labs/documents/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "The index retains unchanged slices in order and classifies only the insertion. Here the worker saw 98,450 bytes initially and 422 more across all edits.",
+    "question": "How can an editor use UTF-8 byte offsets to update a Unicode category index without reclassifying unchanged text?",
+    "vary": "Size",
+    "test": "How does increasing insertion size affect Unicode category indexing time for a piece index versus a full rebuild?"
+  },
+  "labs/edit_search/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "one piece must appear unchanged in any acceptable query.",
+    "question": "How can a catalog search skip comparisons and still find every product label within two edits of a misspelled query?",
+    "vary": "Repetition",
+    "test": "How would indexed two-edit catalog search compare with a filtered scan as more labels share the same prefix?"
+  },
+  "labs/evaluation/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "Only 95 vertices remained on the upper convex hull. A point below a segment cannot beat both endpoints for a linear payoff.",
+    "question": "How can a warehouse find the best inspection cutoff without testing every priority level as rewards and penalties change?",
+    "vary": "Order",
+    "test": "How would inspection threshold lookup times compare for the index and sweep as we add swaps to a ratio-sorted batch?"
+  },
+  "labs/gate/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "Checking the band first can save a full scan or add work before an early answer. The selector learns which route to take from earlier requests on the same device.",
+    "question": "When should a sensor alarm use a band check before scanning a frame for jumps of 32 or more?",
+    "vary": "Order",
+    "test": "How does sensor jump detection time change if quiet and early-jump frames alternate every batch versus every ten batches?"
+  },
+  "labs/grammar/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "A match ending inside an edge belongs to every record below it, so the search adds the number of those records.",
+    "question": "How can a log search scan recurring headers once and still count matches that extend into variable fields?",
+    "vary": "Repetition",
+    "test": "Across 256 log records, how do first-search times for prefix grouping and a radix tree change as distinct headers increase?"
+  },
+  "labs/history/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Reading every file at every revision requested 49,480,977 bytes from Git. Remembering results by blob ID cut that to 3,192,533 bytes.",
+    "question": "How can a code browser use Git blob IDs to reuse Python outlines across revisions and file renames?",
+    "vary": "Setup",
+    "test": "How would including content ID discovery change the time to build Python outlines across the same ten generated snapshots?"
+  },
+  "labs/image_windows/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Its block scan precomputes extrema from each end of a block. A crossing window needs one suffix and one prefix.",
+    "question": "How can I reuse partial minima and maxima across overlapping 63×63 windows in a grayscale image?",
+    "vary": "Setup",
+    "test": "How long does one 63×63 min/max filter take on a 384×640 buffer with a fresh native build versus a preloaded C backend?"
+  },
+  "labs/image_windows/TRANSFER_SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Each horizontal pass merges adjacent or overlapping intervals. Their union doubles in length until the last pass reaches the requested width.",
+    "question": "How can I find the darkest and brightest pixels in each 63×63 image window without rescanning all 3,969 pixels?",
+    "vary": "Size",
+    "test": "At what window width, if any, do blocks overtake doubling for 9-row minimum and maximum filters on 128×512 images?"
+  },
+  "labs/means/SUMMARY.md": {
+    "action": "Move",
+    "evidence": "The main result here is a measured reduction in that working memory.",
+    "question": "How can I compute a high-precision arithmetic–geometric mean when the full product uses too much memory?",
+    "vary": "Setup",
+    "test": "On an idle machine, how would nine and ten products compare for the full arithmetic–geometric mean at 196,608 bits?"
+  },
+  "labs/native_batch/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "At the measured warm saving per title batch, a process would need about 12,473 such batches to cover setup.",
+    "question": "When does a C extension for repeated page titles save enough over functools.cache to cover its build cost?",
+    "vary": "Repetition",
+    "test": "How would C reuse and Python caching compare when generating 4,096 page links from 64, 512 or 2,048 distinct titles?"
+  },
+  "labs/orbits/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "The code splits the work in half recursively, calculates the lower parts first and restores the contribution of the higher bits in a single multiplication.",
+    "question": "How can I jump ahead in an integer recurrence that rounds down at every step while preserving the exact final value?",
+    "vary": "Setup",
+    "test": "How would 8-bit and 16-bit recurrence jumps compare on a single run with table construction included versus excluded?"
+  },
+  "labs/portfolio/SUMMARY.md": {
+    "action": "Check",
+    "evidence": "The selector keeps a moving estimate of that method’s duration and occasionally gives another method a fresh request.",
+    "question": "How can a service use live timings to choose between a heap and sorting as the number of smallest values requested changes?",
+    "vary": "Order",
+    "test": "How would shared and grouped histories compare if requests for the smallest 8 or 384 values switched every 2, 8 or 32 calls?"
+  },
+  "labs/range_native/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "This experiment builds a read-only index once and answers each query by looking up a few short tables.",
+    "question": "When is it worth building an index for exact response-time percentiles across overlapping windows?",
+    "vary": "Size",
+    "test": "Do indexed 99th percentiles match sorted slices when a window starting at sample zero spans 63, 64 or 65 samples?"
+  },
+  "labs/ranked_search/SUMMARY.md": {
+    "action": "Order",
+    "evidence": "Give each block the earliest position it occupies in any order.",
+    "question": "How should I order page checks for a changed byte when several priority lists disagree?",
+    "vary": "Setup",
+    "test": "How would total time to detect a byte change on page 128 vary if we rebuilt the schedule every 1, 8 or 32 scans?"
+  },
+  "labs/records/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "With one possible split, it checks the left part once and tests each tail for the required beginning.",
+    "question": "How can I search a shared catalog header once and still find matches that cross into an event record?",
+    "vary": "Size",
+    "test": "How would native search and PrefixBatch compare as we vary header length while keeping the tails and query fixed?"
+  },
+  "labs/replay/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Changing one batch ran five handlers, including one compressor. Reverting that edit used five records with zero executions.",
+    "question": "Can a telemetry pipeline reuse saved compression results when a batch edit is reversed?",
+    "vary": "Size",
+    "test": "How would full-graph update time compare with a direct telemetry rerun when replacing 1, 4, 8 or all 16 shards?"
+  },
+  "labs/replay/TRANSFER_SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "For each origin, the local method checks whether any revised link offers a faster arrival than the saved time.",
+    "question": "Which origins need a new shortest-path search after a shuttle service is delayed or rerouted?",
+    "vary": "Size",
+    "test": "As the number of revised shuttle links grows, when does a local check take longer than recomputing all the routes?"
+  },
+  "labs/retrieval/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "If five lower bounds reach a score, fifth place must reach it too. The filter keeps every document whose upper bound reaches that score, plus all hits on unpacked terms.",
+    "question": "How can I skip scoring documents for common BM25 terms while preserving the exact top five results and tie order?",
+    "vary": "Setup",
+    "test": "Would the Python BM25 index still beat a full scan on the same 48 notice queries if both timings included setup?"
+  },
+  "labs/retrieval/TRANSFER_SUMMARY.md": {
+    "action": "Check",
+    "evidence": "Asking for seven results instead of six disabled one of the BM25 score filters.",
+    "question": "On 387 Python files, does adaptive BM25 still beat a dense score vector when the result limit rises from six to seven?",
+    "vary": "Size",
+    "test": "How would adaptive and dense BM25 search times compare for seven results on corpora of 447, 448 and 449 files?"
+  },
+  "labs/scheduling/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "A heap releases batches as they become eligible on that axis. A tree records how much size is available in each eligible batch and finds the earliest one that fits.",
+    "question": "How can I preserve first-fit batch assignments under work and size limits without scanning every open batch?",
+    "vary": "Order",
+    "test": "How would first-fit packing time change if equal-priority jobs with demands (8, 2) and (2, 8) were grouped or alternated?"
+  },
+  "labs/shared_search/SUMMARY.md": {
+    "action": "Order",
+    "evidence": "read the same bytes near a boundary, but they never own the same start.",
+    "question": "How can I search a log from both ends without checking the same marker position twice or missing a hit across blocks?",
+    "vary": "Size",
+    "test": "As marker length varies, does a two-ended log search still match native containment for markers spanning a block boundary?"
+  },
+  "labs/streaming/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "The extension scans bytes directly, buffers incomplete lines and allocates a list of data values only when a second data line arrives.",
+    "question": "How can a streaming parser extract alarms from a Server-Sent Events feed while avoiding unnecessary allocations?",
+    "vary": "Size",
+    "test": "How would changing only the chunk size from 17 to 4,096 bytes affect SSE alarm filtering time on the same feed?"
+  },
+  "labs/structured/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "The algorithm adds the running totals at matching boundaries across all cycles in one calculation.",
+    "question": "How can I total meter readings by station when labels and readings repeat at different intervals without expanding every row?",
+    "vary": "Control",
+    "test": "For repeated station totals on unchanged meter readings, how does caching one answer compare with querying the index each time?"
+  },
+  "labs/tape/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "The two irregular scans instead repeated complete configurations, so the engine could skip whole round trips even though their data varied from block to block.",
+    "question": "When can a binary tape simulator skip entire round trips of the read/write head without changing the final tape?",
+    "vary": "Setup",
+    "test": "How would clearing cached exits between queries affect simulation time for the same four binary counter runs?"
+  },
+  "labs/threadmap/SUMMARY.md": {
+    "action": "Check",
+    "evidence": "This experiment uses the jobs themselves to test whether threads help, keeps every answer and never runs a job twice to time it.",
+    "question": "How can a Python batch test whether threads help without running any job twice or losing input order?",
+    "vary": "Order",
+    "test": "Would ThreadMap choose threads more often if 48 cheap calls and 48 zlib jobs alternated instead of running cheap calls first?"
+  },
+  "labs/tools/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Reads can share a result until a reservation changes the count. Then the next read must run again.",
+    "question": "How can a dispatcher share repeated stock-count requests without returning stale results after a reservation?",
+    "vary": "Order",
+    "test": "How would running the longest or shortest simulated stock reads first affect batch time for 80 distinct requests on four workers?"
+  },
+  "labs/validation/SUMMARY.md": {
+    "action": "Share",
+    "evidence": "Later inputs must match the saved keys, punctuation and unchanged values exactly. The validator checks each changed value under its original schema and depth.",
+    "question": "How can I reuse JSON validation work when a different bin changes in each inventory snapshot?",
+    "vary": "Size",
+    "test": "How do adaptive and full JSON validation times compare when 12 versus 13 slots change in each inventory snapshot?"
+  },
+  "labs/vectors/SUMMARY.md": {
+    "action": "Skip",
+    "evidence": "Once ten rows are in hand, skip a group only if its conservative upper bound falls strictly below the lower bound on the tenth score.",
+    "question": "When can an exact top-ten dot product search skip groups of vectors without changing which row IDs win ties?",
+    "vary": "Order",
+    "test": "How would swapping one row between each pair of compact groups affect the number of rows skipped in top-ten dot product search?"
+  },
+  "reports/adaptive.md": {
+    "action": "Share",
+    "evidence": "When the first group is very repetitive and the estimate is uncertain, it examines keys at three later locations.",
+    "question": "Should a mapper cache absolute values when 64 identical numbers are followed by 100,000 distinct ones?",
+    "vary": "Order",
+    "test": "Does AdaptiveMap still choose direct mapping for absolute values if the 64 repeated numbers move from the start to the middle?"
+  },
+  "reports/best.md": {
+    "action": "Share",
+    "evidence": "Asking Git for all the changes together and updating the previous result map took 0.548 seconds. Every path and revision matched the fresh scan.",
+    "question": "When scanning Git history for Python outlines, does applying file changes beat caching each distinct blob?",
+    "vary": "Size",
+    "test": "How would JSON lookup time change as LRU capacity rises from 15 to 18 slots for the same 17-ID cycle?"
+  },
+  "reports/bytes.md": {
+    "action": "Move",
+    "evidence": "For a large file, we can load each block once and tally both symbols in parallel.",
+    "question": "When is counting newlines and tabs in a single pass worthwhile for a file checker or Git history worker?",
+    "vary": "Size",
+    "test": "How do native and built-in newline and tab counts compare as log buffers grow from 512 bytes to 64 KiB?"
+  },
+  "reports/combined.md": {
+    "action": "Share",
+    "evidence": "The two orders for A have distinct positions in the ranking but share a calculation. When only C changes, the shop needs one new lookup.",
+    "question": "How can I rank orders separately while sharing stock lookups for the same product across repeated scans?",
+    "vary": "Setup",
+    "test": "How would stock ranking time compare if we rebuilt the accelerator for each report or reused it across the same updates?"
+  },
+  "reports/flight.md": {
+    "action": "Share",
+    "evidence": "With eight different blocks, the independent worker pool did 256 reads. The shared versions did eight.",
+    "question": "How can concurrent requests for the same compressed block share one decompression and SHA-256 calculation?",
+    "vary": "Repetition",
+    "test": "How many block reads are shared when the same number of concurrent readers request one, eight or all distinct blocks?"
+  },
+  "reports/highlights.md": {
+    "action": "Check",
+    "evidence": "Include setup when you pay for it, measure a case that defeats the shortcut, then check unfamiliar inputs before adopting the change.",
+    "question": "How can I tell which search or validation shortcuts are worth trying once setup costs and unfamiliar inputs are included?",
+    "vary": "Setup",
+    "test": "How would including native build time affect the comparison of the two C filters on one image with 63 by 63 windows?"
+  },
+  "reports/intervals.md": {
+    "action": "Prepare",
+    "evidence": "The blocked maximum index needed 4,107 extra entries while the full table needed 196,624.",
+    "question": "When is it worth building a blocked index to find peak simultaneous jobs across multiple time windows?",
+    "vary": "Size",
+    "test": "How would blocks of 16, 32 or 64 endpoints affect build and query times for peak bookings over the same windows?"
+  },
+  "reports/live-next.md": {
+    "action": "Move",
+    "evidence": "Counting bytes, lines and tabs from a reusable buffer brought that to 20.73 MiB.",
+    "question": "How can I count bytes, lines and tabs in large Git blobs without keeping whole files in memory?",
+    "vary": "Size",
+    "test": "Would chunked line and tab counts match a full scan at file sizes of 65,535, 65,536 and 65,537 bytes?"
+  },
+  "reports/live.md": {
+    "action": "Prepare",
+    "evidence": "The new worker reduced 110 Git launches to four.",
+    "question": "How much does keeping Git open help a code browser update Python outlines one commit at a time?",
+    "vary": "Order",
+    "test": "How many files would the Git outline worker recheck if we replayed the same commits in chronological and shuffled order?"
+  },
+  "reports/lookahead.md": {
+    "action": "Share",
+    "evidence": "On a full miss it removes the oldest resident with no use left in the list. If every resident will be needed again, it removes the one whose next use is farthest away.",
+    "question": "How should a dashboard choose which tray result to evict when it shows 18 trays in order but can cache only 16?",
+    "vary": "Size",
+    "test": "How do LRU and full-list lookahead compare on the same 18-tray dashboard as cache capacity rises from 15 to 18 slots?"
+  },
+  "reports/planning.md": {
+    "action": "Prepare",
+    "evidence": "Improving the arithmetic and the feasibility checks brought the complete call to 1.620 ms. That is 7.67× faster with both requested outputs.",
+    "question": "How can I reduce file search planning time while keeping both a fixed order and exact probabilities over alternative orders?",
+    "vary": "Repetition",
+    "test": "How does the number of file searches per plan affect total time versus using the usual order, including planning costs?"
+  },
+  "reports/queries.md": {
+    "action": "Prepare",
+    "evidence": "Keep a running total of those positive savings. When the next saving would bring the total up to the construction cost, prepare before answering that request.",
+    "question": "When should I build a prefix table for range sums if I don't know how many queries each file will receive?",
+    "vary": "Setup",
+    "test": "How does doubling the estimated prefix table build cost affect total range sum time on the same eight-file query stream?"
+  },
+  "reports/race.md": {
+    "action": "Order",
+    "evidence": "It works for a short interval, then either returns the answer or yields control. When the first answer arrives, the scheduler closes the unfinished tasks.",
+    "question": "When should a log search alternate between scanning forward and backward for a marker that may be absent?",
+    "vary": "Size",
+    "test": "How does varying the bytes scanned per turn affect two-way log search time when the marker is missing?"
+  },
+  "reports/ranges.md": {
+    "action": "Order",
+    "evidence": "Start by sorting the distinct input values once and replacing each observation with its position in that table.",
+    "question": "When does a wavelet matrix beat sorting each overlapping window of request durations for exact percentiles?",
+    "vary": "Size",
+    "test": "For 256 exact percentile queries, how would varying window length affect sorting time versus building and querying the index?"
+  },
+  "reports/release-windows.md": {
+    "action": "Share",
+    "evidence": "The scanner remembers each answer by the ID of the stored file. A different name for the same bytes can share the result.",
+    "question": "When does saving Python file outlines between Git commits pay off if the scanner restarts for every revision?",
+    "vary": "Setup",
+    "test": "Would reusing Python outlines still beat fresh scans of Requests if the saved file crossed a network between commits?"
+  },
+  "reports/replacements.md": {
+    "action": "Prepare",
+    "evidence": "The other keeps one Git process alive and remembers directory objects between requests.",
+    "question": "Does keeping a Git reader running between commits still help when all 32 source files change every time?",
+    "vary": "Repetition",
+    "test": "How would less repetitive comments in fixed-size files affect byte-count times for persistent versus per-commit Git readers?"
+  },
+  "reports/restarts.md": {
+    "action": "Share",
+    "evidence": "A returning worker looks up the saved answers and asks Git for the missing bytes.",
+    "question": "Can a code browser reuse Python file outlines by Git blob ID when it restarts for each new commit?",
+    "vary": "Repetition",
+    "test": "How many Python files would the outline checker reparse after a deletion and restore, with and without a surviving copy?"
+  },
+  "reports/tracked.md": {
+    "action": "Share",
+    "evidence": "The smaller cache made 76,628 evaluations and evicted 55,538 answers. Its summed median time was 222.25 ms against 112.30 ms at the default limits.",
+    "question": "How did limiting TrackedMap to 64 cached answers and 256 dependency links affect evictions and runtime?",
+    "vary": "Size",
+    "test": "How would varying only the cache's link limit affect evictions and time to resolve imports across the same edits?"
+  },
+  "reports/uncertainty.md": {
+    "action": "Order",
+    "evidence": "Suppose each file can now cost anywhere from its original size to twice that amount. The old order can spend 18.28% more.",
+    "question": "How can I reorder a first-match file search while staying close to path order if individual file costs can double?",
+    "vary": "Setup",
+    "test": "How would a fixed file search plan compare to path order as the shared cost per file opened rises from 0 to 4,096?"
+  },
+  "reports/universal.md": {
+    "action": "Check",
+    "evidence": "Include a case that defeats the shortcut and rerun the winner on inputs its designer has never seen.",
+    "question": "How can I check whether a general-purpose optimizer beats simpler alternatives on unfamiliar workloads?",
+    "vary": "Repetition",
+    "test": "How would HTML batch selection time change if we shifted a fixed number of repeats from cheap to costly records?"
+  }
+}

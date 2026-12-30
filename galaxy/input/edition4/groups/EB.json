@@ -1,0 +1,110 @@
+[
+  {
+    "title": "Spot recurring patterns",
+    "purpose": "Decide when a pattern in earlier requests can guide the next batch.",
+    "why": "Sample later rows too. In 648 test batches, all the repeats fell in the second half.",
+    "pick": "How a late repeat can fool sampling",
+    "members": [
+      "How a late repeat can fool sampling",
+      "A guarded alternative to fixed sampling",
+      "When an old choice still helps",
+      "When a saved decision is worth loading",
+      "Study · Can a saved choice skip training",
+      "Reusing cycles across repeated actions"
+    ]
+  },
+  {
+    "title": "Serve repeated requests",
+    "purpose": "Choose a cache size, group requests or let callers share a read in progress.",
+    "why": "Test one more slot before rewriting a cache. In a loop of 17 keys, a 16-slot cache missed every time.",
+    "pick": "When one more cache slot matters",
+    "members": [
+      "When one more cache slot matters",
+      "Before changing the algorithm, check the seventeenth key",
+      "Manual · Reuse a result across complete request lists",
+      "When saving 1,151 calls makes the program slower",
+      "When a compiled cache beats the built-in one",
+      "When the bigger cache wins",
+      "Fixing a 37× slowdown on a cache stress test",
+      "Let simultaneous readers share the same work",
+      "Which duplicate reads are worth sharing",
+      "Manual · Sharing simultaneous reads"
+    ]
+  },
+  {
+    "title": "Trace an edit’s effects",
+    "purpose": "Find out which saved answers still hold after an input changes.",
+    "why": "Track failed lookups too. In one test, nine answers changed only because a missing file appeared.",
+    "pick": "What must stay true after an edit",
+    "members": [
+      "What must stay true after an edit",
+      "When keeping the previous answer pays",
+      "Manual · Reuse a result when every input it read is unchanged",
+      "Can a program learn which results an edit invalidates",
+      "Which edits justify checking previous work",
+      "How much reuse fits in a bounded cache",
+      "Manual · Reuse an answer until one of its inputs changes",
+      "How far should an edit travel",
+      "Manual · Update a calculation graph",
+      "Manual · Reuse answers to nested questions"
+    ]
+  },
+  {
+    "title": "Summarize edited documents",
+    "purpose": "Update a summary from a known edit or a complete replacement file.",
+    "why": "Test a split inside a word. Adding the two word counts would count that word twice.",
+    "pick": "Updating a complete answer after a small edit",
+    "members": [
+      "Updating a complete answer after a small edit",
+      "How stable is the gain from reusing edited text",
+      "Manual · Finding an exact replacement window",
+      "Reusing a computation when the only input is a fresh file",
+      "When reusing a file summary pays for finding the edits",
+      "Manual · Reduce complete byte snapshots",
+      "Manual · Reuse work across complete document edits"
+    ]
+  },
+  {
+    "title": "Update totals and rankings",
+    "purpose": "Keep totals and ranked lists accurate as records move or scores change.",
+    "why": "Try caching decoded rows first. A simple row cache beat an incremental tree on all eight test streams.",
+    "pick": "How a simple row cache beat an incremental tree",
+    "members": [
+      "How a simple row cache beat an incremental tree",
+      "Reusing an ordered calculation after an edit",
+      "Study · Are fewer calls enough to win",
+      "Study · Which editing changes earned their place",
+      "Keeping a live ranking exact after batches of changes",
+      "Keeping the best k items after scores change"
+    ]
+  },
+  {
+    "title": "Write JSON replies",
+    "purpose": "Choose a writer for flat dictionaries or sorted records with version IDs.",
+    "why": "For sorted replies, give a record a new version ID even if you only reordered its fields.",
+    "pick": "What happens when the input is already a dictionary",
+    "members": [
+      "What happens when the input is already a dictionary",
+      "Manual · Encode flat dictionaries as UTF-8 JSON",
+      "When a fast JSON writer really helps",
+      "Manual · Send a complete sorted JSON reply after a change"
+    ]
+  },
+  {
+    "title": "Check files and links",
+    "purpose": "Reuse file outlines across Git commits and directory checks within a single link scan.",
+    "why": "Include the first cache write in your timings. It slowed the first outline scan on Requests, Flask and pytest.",
+    "pick": "Carrying work across restarts",
+    "members": [
+      "Carrying work across restarts",
+      "Can a file check stay fast after Python exits",
+      "Does the Git shortcut work on other projects",
+      "Can the next commit be a surprise",
+      "When every file changes",
+      "A one-GiB job in a much smaller worker",
+      "Spending less time checking Markdown links",
+      "Manual · Find a literal marker unless it follows another literal",
+      "Manual · Reuse path checks within a stable tree"
+    ]
+  }
+]

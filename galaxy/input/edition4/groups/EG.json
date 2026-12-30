@@ -1,0 +1,59 @@
+[
+  {
+    "title": "Plan a fair test",
+    "purpose": "Turn a question into a dated experiment that another reader can repeat.",
+    "why": "Copy New experiment and set the copy’s kind to Review so it appears in the Reviews table.",
+    "pick": "Update checklist",
+    "members": [
+      "Update checklist",
+      "New experiment"
+    ]
+  },
+  {
+    "title": "Time the first batch",
+    "purpose": "Measure how long a fresh command takes to return every cleaned catalogue label in order.",
+    "why": "Count paired wins alongside median times because Blocks had the lower median on Python 3.15 but lost four of seven launches to File.",
+    "pick": "Bringing startup into the first-run measurement",
+    "members": [
+      "Bringing startup into the first-run measurement",
+      "Making the first result easy to reproduce"
+    ]
+  },
+  {
+    "title": "Measure what reuse saves",
+    "purpose": "Check whether reusing more work beats a simple cache on repeated inputs.",
+    "why": "Keep eight uses per key and try one, two, four and eight distinct inputs to see when the cache pulls ahead.",
+    "pick": "Checking whether useful work survives stronger controls",
+    "members": [
+      "Checking whether useful work survives stronger controls",
+      "Choosing one strategy before opening the confirmation results"
+    ]
+  },
+  {
+    "title": "Compare heading scanners",
+    "purpose": "Choose a scanner for your own files and measure how long the full index takes to build.",
+    "why": "Time the scan and the full command on the same notes so a change in the collection cannot skew the comparison.",
+    "pick": "When to use a prebuilt heading scanner",
+    "members": [
+      "When to use a prebuilt heading scanner",
+      "Which heading scanner was timed",
+      "What a four-millisecond scan leaves out",
+      "A faster scan can still mean a longer wait",
+      "Keeping strong alternatives and novel inputs in each test",
+      "A fair test for the standalone indexer"
+    ]
+  },
+  {
+    "title": "Test sorting shortcuts",
+    "purpose": "Choose a sorting method when ties cross the cutoff for a ranked list.",
+    "why": "Ask Buckets for 408, 409 and 412 lamps to see why one extra place can trigger four more length checks.",
+    "pick": "Why 409 lamps can need 412 arm length checks",
+    "members": [
+      "Why 409 lamps can need 412 arm length checks",
+      "Why Chains wins by less against Buckets",
+      "When every cabinet rail has the same length",
+      "Why winning more sorts can still take longer",
+      "Why choosing a sort before testing matters"
+    ]
+  }
+]

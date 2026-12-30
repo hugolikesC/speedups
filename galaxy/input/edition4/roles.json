@@ -1,0 +1,281 @@
+[
+  {
+    "code": "DP",
+    "lane": "Design",
+    "idx": 120,
+    "name": "Atlas layout",
+    "link": "How the atlas works",
+    "goal": "Place names and jump targets on the same grid. Keep enough empty space around the glowing core for a pointer and a focus ring.",
+    "task": "Select a region on the chart, then find the same region in the text directory."
+  },
+  {
+    "code": "DQ",
+    "lane": "Design",
+    "idx": 121,
+    "name": "Spiral galaxy",
+    "link": "The Galaxy.canvas",
+    "goal": "Use an off-centre dust lane, violet edges and an amber centre to give the arms depth. The background stays fixed while you navigate.",
+    "task": "Compare the faint background stars with the colored stars. Only the colored marks represent notes."
+  },
+  {
+    "code": "DR",
+    "lane": "Design",
+    "idx": 122,
+    "name": "Region colors",
+    "link": "How the atlas works",
+    "goal": "Give each region its own light and dark inks. A written label and a number carry the same information as the color.",
+    "task": "Switch theme in a spare copy. Check a link on a plain page and inside a callout."
+  },
+  {
+    "code": "DS",
+    "lane": "Design",
+    "idx": 123,
+    "name": "Eight symbols",
+    "link": "All topics",
+    "goal": "Eight line drawings distinguish the regions at small sizes. An orbit, three joined points or a magnifying glass can identify a destination even when hues look alike.",
+    "task": "Find the symbol for Evidence. Follow it to the note that explains what a timing ratio means."
+  },
+  {
+    "code": "DT",
+    "lane": "Design",
+    "idx": 124,
+    "name": "Cover illustration",
+    "link": "Start Here",
+    "goal": "The opening horizon reserves its left half for the title. The orbital arc and light on the right lead the eye back to the page.",
+    "task": "Narrow the reading pane. Check that the first link remains visible without opening a chart."
+  },
+  {
+    "code": "DU",
+    "lane": "Design",
+    "idx": 125,
+    "name": "Reading view",
+    "link": "Reading the evidence",
+    "goal": "Keep prose in a readable column and let long tables scroll locally. Focused links need a visible outline in both themes.",
+    "task": "Open a long results table in a narrow pane and verify that ordinary paragraphs still fit."
+  },
+  {
+    "code": "DV",
+    "lane": "Design",
+    "idx": 126,
+    "name": "Chart lettering",
+    "link": "How the atlas works",
+    "goal": "Use outline lettering on the chart so its title keeps the same width across systems. The Markdown heading stays available to text search.",
+    "task": "Compare a thumbnail and a full-size chart. Use the text directory to find a topic when labels are too small."
+  },
+  {
+    "code": "DW",
+    "lane": "Design",
+    "idx": 127,
+    "name": "Star positions",
+    "link": "All topics",
+    "goal": "Space each group along several curved branches. Keep every point distinct so a touch on one star cannot select its neighbor at that point.",
+    "task": "Choose a dense group in Teams. Try two adjacent stars in the standalone map."
+  },
+  {
+    "code": "DX",
+    "lane": "Design",
+    "idx": 128,
+    "name": "Reading cues",
+    "link": "Try a comparison",
+    "goal": "Three styles separate a route through the material, a measured result and a new test. Text explains the purpose of each.",
+    "task": "Switch to light mode and follow a result link without relying on the color of its panel."
+  },
+  {
+    "code": "DY",
+    "lane": "Design",
+    "idx": 129,
+    "name": "Compass",
+    "link": "All topics",
+    "goal": "The eight symbols run in the same order as the numbered folders. The list below the illustration gives each symbol a readable destination.",
+    "task": "Choose a region by number and reach its first subgroup from the keyboard."
+  },
+  {
+    "code": "DZ",
+    "lane": "Subgroups",
+    "idx": 130,
+    "name": "First runs topics",
+    "link": "First runs",
+    "goal": "Separate complete launches from calls on data already in memory. Setup costs answer a different question from computation time.",
+    "task": "Open the topic map, choose one subgroup and use its highlighted starting note. Return through the subgroup link."
+  },
+  {
+    "code": "EA",
+    "lane": "Subgroups",
+    "idx": 131,
+    "name": "Accelerator topics",
+    "link": "Accelerator",
+    "goal": "Separate field projection, ranking, range queries and output conversion so the reader can find a method by the shape of the input.",
+    "task": "Open the topic map, choose one subgroup and use its highlighted starting note. Return through the subgroup link."
+  },
+  {
+    "code": "EB",
+    "lane": "Subgroups",
+    "idx": 132,
+    "name": "Reuse and edits topics",
+    "link": "Reuse and edits",
+    "goal": "Group the notes by what changed. An edit near the start of a file can invalidate work that an append leaves intact.",
+    "task": "Open the topic map, choose one subgroup and use its highlighted starting note. Return through the subgroup link."
+  },
+  {
+    "code": "EC",
+    "lane": "Subgroups",
+    "idx": 133,
+    "name": "Experiments topics",
+    "link": "Experiments",
+    "goal": "Start with the operation a reader wants to improve. Then check the input that made the original strategy lose.",
+    "task": "Open the topic map, choose one subgroup and use its highlighted starting note. Return through the subgroup link."
+  },
+  {
+    "code": "ED",
+    "lane": "Subgroups",
+    "idx": 134,
+    "name": "99 ideas topics",
+    "link": "99 ideas",
+    "goal": "Preserve the original letter codes alongside a second path by mechanism. A letter in the idea list need not identify the later application.",
+    "task": "Open the topic map, choose one subgroup and use its highlighted starting note. Return through the subgroup link."
+  },
+  {
+    "code": "EE",
+    "lane": "Subgroups",
+    "idx": 135,
+    "name": "Teams topics",
+    "link": "Teams",
+    "goal": "Give the alphabetical directory and the topical directory a place on the same map. Keep the roles and their outputs distinct.",
+    "task": "Open the topic map, choose one subgroup and use its highlighted starting note. Return through the subgroup link."
+  },
+  {
+    "code": "EF",
+    "lane": "Subgroups",
+    "idx": 136,
+    "name": "Evidence topics",
+    "link": "Evidence",
+    "goal": "Group the studies by the question their controls can answer. A comparison against a weak baseline needs its own warning.",
+    "task": "Open the topic map, choose one subgroup and use its highlighted starting note. Return through the subgroup link."
+  },
+  {
+    "code": "EG",
+    "lane": "Subgroups",
+    "idx": 137,
+    "name": "Next tests topics",
+    "link": "Next tests",
+    "goal": "Keep open questions close to the evidence that motivates them. A proposed test must have a condition that could reverse the conclusion.",
+    "task": "Open the topic map, choose one subgroup and use its highlighted starting note. Return through the subgroup link."
+  },
+  {
+    "code": "EH",
+    "lane": "Navigation",
+    "idx": 138,
+    "name": "First visit",
+    "link": "Try a comparison",
+    "goal": "Begin with two real ranking requests. A reader can see one win and one loss with no installation or arithmetic beyond comparing two numbers.",
+    "task": "Find the faster method on the walking trail, then check the print studio."
+  },
+  {
+    "code": "EI",
+    "lane": "Navigation",
+    "idx": 139,
+    "name": "Tool choice",
+    "link": "Choose a tool",
+    "goal": "The first decision is what is already available. A file on disk and a tuple in Python call for different tests.",
+    "task": "Choose a route for a Markdown folder and another for an in-memory ranking problem."
+  },
+  {
+    "code": "EJ",
+    "lane": "Navigation",
+    "idx": 140,
+    "name": "Reading paths",
+    "link": "Guided reading",
+    "goal": "Build short reading sequences that end with a question the reader can answer. Keep each stop useful on its own.",
+    "task": "Take one path and identify a condition that would reverse a result."
+  },
+  {
+    "code": "EK",
+    "lane": "Navigation",
+    "idx": 141,
+    "name": "Problem lookup",
+    "link": "Find a topic",
+    "goal": "Describe an operation in the user’s words first. Put the name of a method behind the link so the question remains searchable.",
+    "task": "Find an entry about setup without knowing the name of a package."
+  },
+  {
+    "code": "EL",
+    "lane": "Navigation",
+    "idx": 142,
+    "name": "Comparing results",
+    "link": "Compare two requests",
+    "goal": "Measure the size of gains and losses. A small number of large wins can outweigh a long list of smaller losses.",
+    "task": "Use the displayed times to find how many trail queues would cancel the saving on a studio job."
+  },
+  {
+    "code": "EM",
+    "lane": "Navigation",
+    "idx": 143,
+    "name": "Recording a test",
+    "link": "Record a tiny test",
+    "goal": "Keep a template unchanged and make each claim testable on a separate page. Include an input, baseline, decision and result.",
+    "task": "Create a copy in Current work. Check it appears under Reviews, then keep or remove only your copy."
+  },
+  {
+    "code": "EN",
+    "lane": "Organization",
+    "idx": 144,
+    "name": "Alphabetical lookup",
+    "link": "Team directory",
+    "goal": "Use spreadsheet-style lettering in a numeric order field. Sorting labels as plain text would place AA before B.",
+    "task": "Find Z, AA, AZ and BA. Confirm that each adjacent pair appears in the intended order."
+  },
+  {
+    "code": "EO",
+    "lane": "Organization",
+    "idx": 145,
+    "name": "Research desk",
+    "link": "Research desk.base",
+    "goal": "Save views for common questions. Opening a subgroup, checking a review and comparing two methods need different columns.",
+    "task": "Choose Subgroups and then Ranking. Sort by a Python version and open one application."
+  },
+  {
+    "code": "EP",
+    "lane": "Organization",
+    "idx": 146,
+    "name": "Link audit",
+    "link": "How the atlas works",
+    "goal": "Check ambiguous names, missing note targets, external links mistaken for internal ones, and paths that lead away from home with no way back.",
+    "task": "Open a note from an alias. Return to the subgroup and then to Start Here."
+  },
+  {
+    "code": "EQ",
+    "lane": "Organization",
+    "idx": 147,
+    "name": "Reader journeys",
+    "link": "Find a topic",
+    "goal": "Pair a plausible wrong turn with each navigation test. One such trap is mistaking an original proposal code for a later team application.",
+    "task": "Find BP in both directories. Confirm that the subjects differ."
+  },
+  {
+    "code": "ER",
+    "lane": "Organization",
+    "idx": 148,
+    "name": "Accessibility",
+    "link": "All topics",
+    "goal": "Pair artwork with a text equivalent. Use a visible focus outline, readable labels, strong contrast and links that do not depend on the illustration.",
+    "task": "Narrow the window or enlarge the text. Follow a complete path using only the text links."
+  },
+  {
+    "code": "ES",
+    "lane": "Organization",
+    "idx": 149,
+    "name": "Opening cost",
+    "link": "Start Here",
+    "goal": "Keep the large charts out of the opening note. Each detailed picture is requested separately when a reader chooses a map.",
+    "task": "Compare the size of the opening image with the full atlas. File size alone cannot establish launch time."
+  },
+  {
+    "code": "ET",
+    "lane": "Ranking",
+    "idx": 150,
+    "name": "Cinema reel ties",
+    "link": "Team A",
+    "goal": "Nine reels have the same return day and crate number. Only eight fit on the cart. The ranking must keep the earliest eight and preserve their original order.",
+    "task": "Move the last reel to the first position without changing its keys. It must now appear on the cart. The former eighth reel drops off."
+  }
+]
