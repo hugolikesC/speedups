@@ -1,0 +1,7 @@
+{
+  "title": "Why a sorting shortcut needs two comparisons",
+  "question": "What could a win over Python’s built-in sort leave unanswered?",
+  "explanation": "A print shop receives orders A through D in sequence. It picks two by earliest pickup day, then fewest pages. A is one page due Tuesday. Monday’s jobs are B with 12 pages, C with 5 and D with 12. C goes first. B wins the tie with D because it arrived earlier.\nPython’s built-in sort looks up both details for every order when sorting by the pair. Comparing a new method with it asks whether switching saves time. A handwritten alternative groups orders by pickup day and sorts the days. Monday fills both spots, so it can skip A’s page count. The second comparison asks whether the new method saves time beyond that shortcut.",
+  "caveat": "A dictionary of orders grouped by pickup day needs extra memory. If every date differs, it holds a separate list for every order, even when the shop needs just two results.",
+  "next_test": "Check that all three methods return the original orders C then B and that grouping skips the page count for A."
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Why a winning sort needs a fresh test",
+  "question": "Why can testing more sorting methods make the winning time harder to trust?",
+  "explanation": "A bakery wants the first two orders by pickup hour, then by customer name. The slips arrive for Bea at 11, Zoe at 9 and Ana at 10. Since the hours differ, a method can return Zoe and Ana without reading any names.\nEven equally good methods can vary in speed from run to run. The more methods you try, the more chances one has to get an unusually quick run. Choosing the fastest and quoting that same time as typical can exaggerate the savings.",
+  "caveat": "Even fresh bakery orders may favor the shortcut if pickups rarely coincide. Move all three pickups to 9 and Ana and Bea come first. Checking for tied hours now adds work without saving a single name lookup.",
+  "next_test": "Set aside whole applications before selecting a winner. Fix that choice and compare first calls against a full stable sort on the reserved applications. Require the same objects in the same order. If the winner takes longer in total, report the loss and keep the original sort."
+}

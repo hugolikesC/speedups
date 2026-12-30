@@ -1,0 +1,7 @@
+{
+  "title": "When a tie crosses the cutoff",
+  "question": "A printer ranks jobs by priority number, then by page count, both lowest first. Which page counts matter for the first four places?",
+  "explanation": "Group the jobs by priority number and start with the lowest. A lone job needs no page count. In larger groups, count every job’s pages even if only one place remains. Sort from shortest to longest, keeping arrival order on ties. Take as many as fit and stop when full.\nAt priority 1, A and B have 8 and 3 pages. C alone has priority 2. At priority 3, D, E and F arrive in that order with 9, 2 and 2 pages. G and H have priority 4. The printer takes B, A, C and E. E arrived before F, so it wins their tie.",
+  "caveat": "Counting only the first four jobs in priority order would put D fourth. G and H can never qualify, regardless of length.",
+  "next_test": "Give F just one page and verify that the printer takes B, A, C and F, counting pages exactly once for A, B, D, E and F only."
+}

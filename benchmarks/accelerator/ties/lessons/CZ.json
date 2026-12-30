@@ -1,0 +1,7 @@
+{
+  "title": "Checking a ranking when tickets look identical",
+  "question": "How can we compare two sorting methods fairly on their first call?",
+  "explanation": "Sort bakery tickets by pickup hour, then box count, lowest first. Separate tickets A and B each say two boxes at nine. C says one at nine and D says three at eight. The input B, A, C, B, D lists the same B twice. Sorting gives D, C, B, A, B. With three places, B takes the last one because it arrived before A.\nGive both methods the same tickets, rules and limit. Start with no saved work. Time each call from setup through key calculations to the finished tuple. Afterwards, sort the full input, keeping ties in their original order, then apply the limit. Check for a plain tuple of matching length and compare corresponding tickets by identity.",
+  "caveat": "A copy can match every value and still be the wrong ticket. Keep every pair of times, count wins, ties and losses, and report the largest delay. List failures separately.",
+  "next_test": "Swap the first two entries and check that a limit of three now returns D, C, A."
+}

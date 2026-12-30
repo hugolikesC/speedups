@@ -1,0 +1,7 @@
+{
+  "title": "Sorting books without reading every title",
+  "question": "Which titles must a librarian check to pick the first two books by shelf number, then by title?",
+  "explanation": "Four books arrive in order. Moss belongs on shelf 2, Elm on shelf 1, Fern on shelf 2 and Oak on shelf 3. The shelf numbers alone put Elm first. Stopping at the first book on shelf 2 would give Moss the last spot. Comparing both titles gives it to Fern.\nSort by shelf number first, preserving arrival order within each shelf. Skip title checks for single books and for shelves beyond the requested two places. On a tied shelf, check every title even if only one place remains. If titles also match, keep the original copies in arrival order.",
+  "caveat": "This only works when skipping title lookups is safe. Sorting by shelf and finding ties can cost more than the work saved, especially when titles are cheap to read or every book shares one shelf.",
+  "next_test": "Time both approaches from the same unsorted cart to the first two books, comparing all four title lookups with just the two needed to break the tie."
+}

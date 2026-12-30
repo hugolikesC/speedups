@@ -1,0 +1,10177 @@
+{
+ "stage": "development",
+ "sources": {
+  "PLAN.md": "af5a34d55041190771dc19dff7df890d7daa7c238642b4f050c212f6029e7ecc",
+  "driver.py": "dea350c17bfc705071bd8222aa370487b2e705138cb585f350c8d723a33065e3",
+  "controls.py": "b86fafaf0c1a36822885ce9c49b42d7aad180573f61d227e61f4ead5003b2f57",
+  "qualify.py": "398302a8a69d85040784c03e05fb3fca64721f6a193a36ba7feaeda5314d09df",
+  "oracle.py": "fb27bad2ed4c8680b6f413b0c680000c705a3f9f203d19b331ef7b9eaec15b3c",
+  "eligible.json": "2c4f42bbf04278ab5d3baeb27cd4bde373f8ab6c039b642c11e2a67422669a6c",
+  "entries/DA/candidate.py": "af173e31f053c3847691b214fced29defa8ec8035cea3a0403c3abd2ae139eee",
+  "entries/DB/candidate.py": "cd46cde5846b723f230e22f688b24b8daf09988be6d578132124626b7088715f",
+  "entries/DC/candidate.py": "c7960088c160ac1898c4a5e094bc7ef121ffaea66aa8426ad0798aba3cf0a68e",
+  "entries/DD/candidate.py": "fcc4d97e57a0b2ce48365254b1c04cba43e761cfabdb442f3323f2d00359fa5a",
+  "entries/DE/candidate.py": "d6c657abc4bd73f64de920b40d4dfb7df0d7f1d013a373230f18b17f6f72a2e8",
+  "entries/DF/candidate.py": "788f0564a1077a5bb99f4f96ff58546c38303f9cd60f23bfd542321424ac1979",
+  "entries/DG/candidate.py": "3e382dd70002d1d305f78a546bbc9bc97edd848a9e476a4d941ca1652cbcb8ad",
+  "entries/DH/candidate.py": "9fc0972b28da8a37a2ea29f719e7505aac7e48df7a982ae495225b93a0c23907",
+  "entries/DI/candidate.py": "038931a736210f0530f3ccabcd7c85356323f520334f4710a7a975fda06e4be2",
+  "entries/DJ/candidate.py": "e142083704fb15c20cf3c34c05e02f358dd033a4bc5acc3c7f836670259fa634",
+  "entries/DK/candidate.py": "1273d5354810b4ccdc6cd029a758e2a8ee3880d02e95ecc58a98b5b3f090b84c",
+  "entries/DL/candidate.py": "ca2e6a74dc23cac1cdc503278359532d110c6c061fe549e63c9ec4214607faeb",
+  "entries/DM/candidate.py": "2b0b6e8429f5463752793705185c1fe6734010243909d0baadc1fa956793a023",
+  "entries/DN/candidate.py": "13dc46df957805c10715fcee7dc119970d556a03e36affe1c28c675409de335f",
+  "entries/DO/candidate.py": "bb6a485f8ae0d649d0326aced8a37fc1a8a5a6fc8a624237b739d17ec5bae887",
+  "cases/development/A.py": "e41b68892dc2c338797fc0529cf6cf03611f089be877b0e69acfbf975fb4578d",
+  "cases/development/E.py": "f954f3e7dd656cc736038d8ee8e5bb306098754c10f467d86d5d419110d0d5bc",
+  "cases/development/I.py": "a45e4efa529e9259a5915a83fe3f96797f3c5fe314b6fba735f75b79689558b8",
+  "cases/development/M.py": "e8666ab4e8cb6780d9c87fc4b86ee6d44ce47faa7dfee714c01cc3110d67b97e",
+  "cases/development/P.py": "a6685bb67800f1388b7eabbb2332387dda1309f00d0aa7d1851c5ed05f6b71d3",
+  "cases/development/T.py": "911aff0efe88bb0c1488eb4aa73c649a09bc7dfc5674f7ab905ba3d318f95841",
+  "cases/development/X.py": "59f2bf5f8fb1da8575f600481989c4df2d1a8da4c4f3b0b9f2442a25efb4bd7c",
+  "cases/development/AB.py": "3fd5d1ee8e3933f863d1869a8fdd9d5e02cfb71def87fae59b6bdeeda8a73256",
+  "cases/development/AE.py": "3f9ef11ff63772b5cbb334c8c8206dbec90c493d7efe11a7b51c5ca9361389a2",
+  "cases/development/AI.py": "d703f2a4d6384c48f7d1b5c2081e46ec3facdd145e8b68055aa1285717ec4aa6",
+  "cases/development/AM.py": "10a8987e7803bedfaad8cef1b35f1bfcbbaf1f7807f15da35dc04479ce1dba70",
+  "cases/development/AQ.py": "38965ebaf3e197d35add931832acd2ddcab7d3fdb774f62fd14b46ab80ba4b1d",
+  "cases/development/AU.py": "14453567cb00fbd141a2f8c32b1242b53e5c94a6a0901dcabf6c9b3899e87812",
+  "cases/development/AX.py": "4e0983b89eb6f737bce6e47c5fbc8edd42c4167a299ecf235b6bffe52315d87c",
+  "cases/development/BB.py": "bbee0401d5af04a3477cb01a9b614e2ad1e362c7b6b6f3e109d6dabcbd29afdf",
+  "cases/development/BF.py": "ceb9e27110d3ca5ed9d117f14b9d519b64e9fc8c1209aa971108141268c9fb3a",
+  "cases/development/BJ.py": "c58e19a9bcf979f41aed4afa45f309b136a8f8c5b9ebd3c47dc93a3acccd3dc6",
+  "cases/development/BM.py": "5f17513cac311fbfd614a8a8b49228261c8a385ac5626433fa2f70050161167a",
+  "cases/development/BQ.py": "947f7169060bb731341d21988ac1cfa4d8bc26e8b06eadb0359360d9d751ffb6",
+  "cases/development/BU.py": "fb49561e8a37bb2bb3efb6ca98c84edc0543f6a937dbd6a18ee200c870031a4d",
+  "cases/development/BY.py": "92a80775667a18e3b89817ea8226f487e38a4da4d452ef8ff829c75b5e10e301",
+  "cases/development/CC.py": "f34cfc458725d8f588743e2b00338bccda8d93b69f9b845449aba74fa44a2258",
+  "cases/development/CF.py": "905c97898c855691275e523ccb73786926f639a4e96f3c8225808bcfd290706e",
+  "cases/development/CJ.py": "66f6b9c4b8350ffd20d7f20c2e1bc3d29008c4169fb679000f0fc2c21e88ce40",
+  "cases/development/CN.py": "c188ed5fb236fbb863b16421cf397b7b93b43ebfba0b93c0d14a5704f69a3c61",
+  "cases/development/CR.py": "6cc014f255a3a2f152089485bdedd73b446fb4344e6c331c8b1f52c2f74cb92e",
+  "cases/development/CU.py": "6ddef5d591a66f7b416c69cda1007feb035c2b52d774693f26a277741df4d7ef"
+ },
+ "methods": [
+  "Pairs",
+  "Passes",
+  "Heap",
+  "Buckets",
+  "Runs",
+  "DA",
+  "DB",
+  "DC",
+  "DD",
+  "DE",
+  "DF",
+  "DG",
+  "DH",
+  "DI",
+  "DJ",
+  "DK",
+  "DL",
+  "DM",
+  "DN",
+  "DO"
+ ],
+ "cases": {
+  "A": [
+   "Depot parcel dispatch by consignment and loading tier",
+   "The depot dispatches parcels by ascending consignment code and then by loading tier from bottom to top, keeping scan order when both match."
+  ],
+  "E": [
+   "Machine part offers by stock code and dispatch time",
+   "A shuffled machine parts catalogue ranks offers by ascending stock code and then by the shortest dispatch time recorded in each supplier's JSON data."
+  ],
+  "I": [
+   "Sound effect filenames by catalogue code and take",
+   "A shuffled WAV catalogue sorts by effect code and take number, preserving import order for different microphones on the same take."
+  ],
+  "M": [
+   "Commuter arrivals on paired station platforms",
+   "Shuffled train records from two commuter lines at one station sort by scheduled arrival minute across service days, then by signed delay in seconds from each JSON report."
+  ],
+  "P": [
+   "Cafe menu by price band and recent preparation time",
+   "Discounted cafe offers are ordered by ascending ten-won price band, then by shorter preparation time with more weight on the latest of three orders."
+  ],
+  "T": [
+   "Flower varieties by delivery day",
+   "A wholesale flower market sorts shuffled lots by variety code and then by delivery day within the week, preserving intake order when both match."
+  ],
+  "X": [
+   "Sailing regatta standings with one discarded race",
+   "The sheet lists boats alphabetically by fleet, then by the sum of their five best places in six races, with lower totals first and ties in entry order."
+  ],
+  "AB": [
+   "Next pick for flatpack cabinet cartons",
+   "A flatpack cabinet line picks from the lowest packing layer first, then the lowest numbered bin, with scan order breaking ties across cartons."
+  ],
+  "AE": [
+   "Exhibition display panel installation queue",
+   "A crew splits the display panels into two loads by installation window and then printed wall code, keeping check-in order on ties."
+  ],
+  "AI": [
+   "Craft shop pick list by order number and aisle",
+   "A craft shop exports order lines newest first, mostly one per order, and prints them by increasing order number and then by stock aisle."
+  ],
+  "AM": [
+   "Low lake levels during seasonal drawdown",
+   "Shuffled half-hourly lake readings are ranked from lowest to highest in millimetres above gauge zero, with earlier readings first on ties."
+  ],
+  "AQ": [
+   "Library returns by shelf mark and spine label",
+   "Shuffled books have mostly distinct shelf marks and sort by mark, then by numeric volume and part on the spine, with identical copies kept in cart order."
+  ],
+  "AU": [
+   "Model railway car arrivals by platform and time",
+   "A model railway timetable lists cars by platform number and then by arrival minute, with most cars at one interchange and one or two at each outlying platform."
+  ],
+  "AX": [
+   "Rug colour swatches by dye request and lightness",
+   "The catalogue sorts rug swatches by increasing dye request number (zero for stock), then by lightness grade from dark to light, preserving the newest-first export order on ties."
+  ],
+  "BB": [
+   "Meal planner recipes by last menu and cooking time",
+   "The planner lists unused cookbook recipes first, then those used least recently, breaking ties by shorter cooking time."
+  ],
+  "BF": [
+   "Stereo render queue by batch and frame",
+   "Shuffled stereo render jobs are sorted by increasing batch and frame numbers, keeping arrival order when both views of a frame are queued."
+  ],
+  "BJ": [
+   "Construction cost review by trade and building",
+   "An estimator sorts line items alphabetically by trade, then by building number and decreasing cost in cents, keeping input order on ties."
+  ],
+  "BM": [
+   "Nursery pot inventory by aisle and available stock",
+   "A nursery exports bins of empty pots in descending aisle order and lists them by ascending aisle, with the lowest available stock first after subtracting reservations from packed and loose pots."
+  ],
+  "BQ": [
+   "Ceramic glaze batches by remaining mass",
+   "The studio sorts batches by glaze recipe and then by increasing net glaze mass from scale records, with one recipe in each shuffled inventory."
+  ],
+  "BU": [
+   "Quarter-hour building meter loads",
+   "Buildings share one interval start and are sorted by that time, then by average watts derived from two pipe-delimited watt-hour readings."
+  ],
+  "BY": [
+   "Household recycling guide for paper and cardboard",
+   "A recycling guide lists district entries by material stream and item name, with only paper and cardboard selected and matching names kept in submission order."
+  ],
+  "CC": [
+   "Industrial paint panel colour matching",
+   "Paint test panels are ordered by colour code and then by squared distance from the master colour using three signed CIELAB offsets recorded in tenths."
+  ],
+  "CF": [
+   "Flexible plumbing connectors by size and end fitting",
+   "Stock lots sort by a fixed-width bore and length code in millimetres, then by fitting name with case, outer spaces and hyphens normalized."
+  ],
+  "CJ": [
+   "Telescope targets by survey field and follow-up deadline",
+   "Sort the shuffled telescope catalogue by survey field number, then by follow-up deadline after converting local observatory times to UTC."
+  ],
+  "CN": [
+   "Hardware store tool rack restock tickets",
+   "A hardware store collects restock tickets from the highest rack down and prints them by ascending rack number and then by supplier code, ignoring case, spaces and hyphens."
+  ],
+  "CR": [
+   "Daily two-way traffic totals by counter district",
+   "Daily traffic reports sort by district name and then by increasing total vehicle count across both directions in each JSON record, preserving arrival order on ties."
+  ],
+  "CU": [
+   "Garden watering plan by due day and bed name",
+   "Shuffled valve runs, mostly due today, are ordered by days until watering and then by case-folded bed name with whitespace collapsed."
+  ]
+ },
+ "jobs": [
+  {
+   "letter": "A",
+   "seed": 604501,
+   "n": 4096,
+   "limit": null,
+   "returned": 4096,
+   "distinct": 3933,
+   "largest": 2,
+   "tied": 326,
+   "input_digest": "a964aabfe874ee240b97b0ca4f76b6931240efa3b5c5c13353b3ed950e263c9b",
+   "keys_digest": "8b3b0bde63c154ab3f6b3b4c9b1166a9839d17c5cba9420d9325cdf23128a3f0",
+   "positions_digest": "0f872c480d274033ba04db5c70644704076f66b4adf05fe8d762c029e957d81e",
+   "calls": {
+    "Pairs": [
+     4096,
+     4096
+    ],
+    "Passes": [
+     4096,
+     4096
+    ],
+    "Heap": [
+     4096,
+     4096
+    ],
+    "Buckets": [
+     4096,
+     326
+    ],
+    "Runs": [
+     4096,
+     326
+    ],
+    "DA": [
+     4096,
+     326
+    ],
+    "DB": [
+     4096,
+     326
+    ],
+    "DC": [
+     4096,
+     4096
+    ],
+    "DD": [
+     4096,
+     326
+    ],
+    "DE": [
+     4096,
+     326
+    ],
+    "DF": [
+     4096,
+     326
+    ],
+    "DG": [
+     4096,
+     326
+    ],
+    "DH": [
+     4096,
+     326
+    ],
+    "DI": [
+     4096,
+     326
+    ],
+    "DJ": [
+     4096,
+     4096
+    ],
+    "DK": [
+     4096,
+     326
+    ],
+    "DL": [
+     4096,
+     326
+    ],
+    "DM": [
+     4096,
+     326
+    ],
+    "DN": [
+     4096,
+     4096
+    ],
+    "DO": [
+     4096,
+     326
+    ]
+   },
+   "rounds": [
+    [
+     "DD",
+     "DJ",
+     "Heap",
+     "DA",
+     "DE",
+     "DL",
+     "Passes",
+     "DK",
+     "DC",
+     "Pairs",
+     "DN",
+     "DO",
+     "DF",
+     "Buckets",
+     "DH",
+     "Runs",
+     "DI",
+     "DB",
+     "DG",
+     "DM"
+    ],
+    [
+     "DH",
+     "DM",
+     "Pairs",
+     "DF",
+     "DJ",
+     "Runs",
+     "DB",
+     "DA",
+     "DI",
+     "DC",
+     "DO",
+     "Passes",
+     "DD",
+     "Buckets",
+     "DK",
+     "DG",
+     "DN",
+     "Heap",
+     "DE",
+     "DL"
+    ],
+    [
+     "DD",
+     "DE",
+     "DC",
+     "DI",
+     "Heap",
+     "DK",
+     "DM",
+     "DF",
+     "Passes",
+     "DB",
+     "DN",
+     "Buckets",
+     "Runs",
+     "DH",
+     "DJ",
+     "DO",
+     "DA",
+     "DG",
+     "Pairs",
+     "DL"
+    ],
+    [
+     "Passes",
+     "DN",
+     "DO",
+     "Runs",
+     "DC",
+     "DF",
+     "DM",
+     "DA",
+     "DG",
+     "Pairs",
+     "DD",
+     "DK",
+     "DI",
+     "Heap",
+     "DE",
+     "DH",
+     "Buckets",
+     "DB",
+     "DL",
+     "DJ"
+    ]
+   ]
+  },
+  {
+   "letter": "A",
+   "seed": 604501,
+   "n": 64,
+   "limit": null,
+   "returned": 64,
+   "distinct": 62,
+   "largest": 2,
+   "tied": 4,
+   "input_digest": "e09399e6fb93d93733b507abfcb4dce7289e85168cc86c3d5abd41ae88fcd4a1",
+   "keys_digest": "65a28e6e84ff824f65bbe018b4ffd124bf8777b3cd786251af77007e6473eaac",
+   "positions_digest": "68538da69b4babe001d0ee5e241ee6bfcc12353384d93918514cb428ce4f6597",
+   "calls": {
+    "Pairs": [
+     64,
+     64
+    ],
+    "Passes": [
+     64,
+     64
+    ],
+    "Heap": [
+     64,
+     64
+    ],
+    "Buckets": [
+     64,
+     4
+    ],
+    "Runs": [
+     64,
+     4
+    ],
+    "DA": [
+     64,
+     4
+    ],
+    "DB": [
+     64,
+     4
+    ],
+    "DC": [
+     64,
+     64
+    ],
+    "DD": [
+     64,
+     4
+    ],
+    "DE": [
+     64,
+     4
+    ],
+    "DF": [
+     64,
+     4
+    ],
+    "DG": [
+     64,
+     4
+    ],
+    "DH": [
+     64,
+     4
+    ],
+    "DI": [
+     64,
+     4
+    ],
+    "DJ": [
+     64,
+     64
+    ],
+    "DK": [
+     64,
+     4
+    ],
+    "DL": [
+     64,
+     4
+    ],
+    "DM": [
+     64,
+     4
+    ],
+    "DN": [
+     64,
+     64
+    ],
+    "DO": [
+     64,
+     4
+    ]
+   },
+   "rounds": [
+    [
+     "DG",
+     "Passes",
+     "DE",
+     "DN",
+     "DH",
+     "Buckets",
+     "DF",
+     "DB",
+     "DA",
+     "DD",
+     "Heap",
+     "Runs",
+     "DM",
+     "DL",
+     "DC",
+     "Pairs",
+     "DK",
+     "DI",
+     "DJ",
+     "DO"
+    ],
+    [
+     "DK",
+     "DI",
+     "DE",
+     "Buckets",
+     "DL",
+     "DH",
+     "Heap",
+     "Pairs",
+     "Passes",
+     "DM",
+     "DA",
+     "DO",
+     "DC",
+     "DB",
+     "DD",
+     "DG",
+     "Runs",
+     "DF",
+     "DJ",
+     "DN"
+    ],
+    [
+     "DF",
+     "DG",
+     "DM",
+     "Pairs",
+     "DD",
+     "DB",
+     "DC",
+     "Buckets",
+     "Runs",
+     "DE",
+     "DN",
+     "DK",
+     "DI",
+     "DO",
+     "DJ",
+     "Heap",
+     "DL",
+     "DA",
+     "Passes",
+     "DH"
+    ],
+    [
+     "DM",
+     "DK",
+     "Pairs",
+     "Passes",
+     "Heap",
+     "DO",
+     "Runs",
+     "DA",
+     "DJ",
+     "DB",
+     "Buckets",
+     "DI",
+     "DD",
+     "DE",
+     "DC",
+     "DN",
+     "DF",
+     "DG",
+     "DH",
+     "DL"
+    ]
+   ]
+  },
+  {
+   "letter": "E",
+   "seed": 604505,
+   "n": 4096,
+   "limit": 1,
+   "returned": 1,
+   "distinct": 3994,
+   "largest": 2,
+   "tied": 0,
+   "input_digest": "ebed8a8def83afeb6fdbdd06888c733d6e6e6fab98846b27b010d3c6692bb3e9",
+   "keys_digest": "bb5759e5919d0a8912c321647b8144e63a9acdb47d68566a94daed40c8ed5e45",
+   "positions_digest": "9d5908054ccf0dd46bbc05726fab65212ea67497a267dbcf370b677c947286a5",
+   "calls": {
+    "Pairs": [
+     4096,
+     4096
+    ],
+    "Passes": [
+     4096,
+     4096
+    ],
+    "Heap": [
+     4096,
+     4096
+    ],
+    "Buckets": [
+     4096,
+     0
+    ],
+    "Runs": [
+     4096,
+     0
+    ],
+    "DA": [
+     4096,
+     0
+    ],
+    "DB": [
+     4096,
+     0
+    ],
+    "DC": [
+     4096,
+     0
+    ],
+    "DD": [
+     4096,
+     0
+    ],
+    "DE": [
+     4096,
+     0
+    ],
+    "DF": [
+     4096,
+     0
+    ],
+    "DG": [
+     4096,
+     2
+    ],
+    "DH": [
+     4096,
+     0
+    ],
+    "DI": [
+     4096,
+     0
+    ],
+    "DJ": [
+     4096,
+     2
+    ],
+    "DK": [
+     4096,
+     0
+    ],
+    "DL": [
+     4096,
+     2
+    ],
+    "DM": [
+     4096,
+     0
+    ],
+    "DN": [
+     4096,
+     2
+    ],
+    "DO": [
+     4096,
+     0
+    ]
+   },
+   "rounds": [
+    [
+     "DL",
+     "DM",
+     "Passes",
+     "DN",
+     "DE",
+     "DB",
+     "DG",
+     "DI",
+     "DD",
+     "DA",
+     "Pairs",
+     "DF",
+     "Buckets",
+     "DC",
+     "DK",
+     "Heap",
+     "DJ",
+     "Runs",
+     "DH",
+     "DO"
+    ],
+    [
+     "DA",
+     "Pairs",
+     "DC",
+     "DH",
+     "DE",
+     "DF",
+     "DK",
+     "DJ",
+     "Heap",
+     "DL",
+     "Runs",
+     "DO",
+     "Passes",
+     "DI",
+     "DG",
+     "Buckets",
+     "DB",
+     "DD",
+     "DN",
+     "DM"
+    ],
+    [
+     "Pairs",
+     "DN",
+     "DG",
+     "DA",
+     "Buckets",
+     "DM",
+     "DI",
+     "DC",
+     "DD",
+     "DB",
+     "Heap",
+     "DF",
+     "DL",
+     "DK",
+     "DJ",
+     "DO",
+     "Runs",
+     "DH",
+     "DE",
+     "Passes"
+    ],
+    [
+     "DI",
+     "DB",
+     "Passes",
+     "DE",
+     "DA",
+     "DD",
+     "Pairs",
+     "DL",
+     "DN",
+     "DK",
+     "Runs",
+     "DH",
+     "Buckets",
+     "DM",
+     "DJ",
+     "Heap",
+     "DF",
+     "DC",
+     "DG",
+     "DO"
+    ]
+   ]
+  },
+  {
+   "letter": "E",
+   "seed": 604505,
+   "n": 64,
+   "limit": 1,
+   "returned": 1,
+   "distinct": 63,
+   "largest": 2,
+   "tied": 0,
+   "input_digest": "05b190103cacba3eb9be3096a04256e8ab310458422c9c1ff0330327f3b75918",
+   "keys_digest": "a773ce5d3f1ae09b28f2f7630192fe7d441c7eae63c5d949f12c2d8298f79d87",
+   "positions_digest": "16390873ae6b6a173fc894a873bab02283debbd320b5f0758849d01afa6ee8b6",
+   "calls": {
+    "Pairs": [
+     64,
+     64
+    ],
+    "Passes": [
+     64,
+     64
+    ],
+    "Heap": [
+     64,
+     64
+    ],
+    "Buckets": [
+     64,
+     0
+    ],
+    "Runs": [
+     64,
+     0
+    ],
+    "DA": [
+     64,
+     0
+    ],
+    "DB": [
+     64,
+     0
+    ],
+    "DC": [
+     64,
+     0
+    ],
+    "DD": [
+     64,
+     0
+    ],
+    "DE": [
+     64,
+     0
+    ],
+    "DF": [
+     64,
+     0
+    ],
+    "DG": [
+     64,
+     0
+    ],
+    "DH": [
+     64,
+     0
+    ],
+    "DI": [
+     64,
+     0
+    ],
+    "DJ": [
+     64,
+     0
+    ],
+    "DK": [
+     64,
+     0
+    ],
+    "DL": [
+     64,
+     0
+    ],
+    "DM": [
+     64,
+     0
+    ],
+    "DN": [
+     64,
+     0
+    ],
+    "DO": [
+     64,
+     0
+    ]
+   },
+   "rounds": [
+    [
+     "DJ",
+     "DE",
+     "DN",
+     "DH",
+     "DK",
+     "DF",
+     "DI",
+     "Passes",
+     "DG",
+     "DA",
+     "Buckets",
+     "Pairs",
+     "DO",
+     "DM",
+     "DC",
+     "Heap",
+     "Runs",
+     "DD",
+     "DB",
+     "DL"
+    ],
+    [
+     "DG",
+     "DN",
+     "Pairs",
+     "DA",
+     "Passes",
+     "DE",
+     "DM",
+     "Buckets",
+     "DC",
+     "DL",
+     "DD",
+     "DK",
+     "Runs",
+     "DB",
+     "DO",
+     "DH",
+     "DJ",
+     "DI",
+     "Heap",
+     "DF"
+    ],
+    [
+     "Pairs",
+     "DK",
+     "DG",
+     "DC",
+     "DB",
+     "DH",
+     "Runs",
+     "DO",
+     "DA",
+     "DL",
+     "DJ",
+     "DI",
+     "Buckets",
+     "DM",
+     "DF",
+     "Heap",
+     "DN",
+     "DE",
+     "DD",
+     "Passes"
+    ],
+    [
+     "DB",
+     "DE",
+     "DI",
+     "DH",
+     "DN",
+     "DK",
+     "Passes",
+     "DG",
+     "Pairs",
+     "DL",
+     "DA",
+     "DM",
+     "Heap",
+     "Runs",
+     "DC",
+     "DO",
+     "Buckets",
+     "DF",
+     "DD",
+     "DJ"
+    ]
+   ]
+  },
+  {
+   "letter": "I",
+   "seed": 604509,
+   "n": 4096,
+   "limit": null,
+   "returned": 4096,
+   "distinct": 3994,
+   "largest": 2,
+   "tied": 204,
+   "input_digest": "78f0b4e00a03991eb37de5b1874b44b3308498707c74599d390512e9e578cd87",
+   "keys_digest": "ab61de6c01435c8bf9723fa59f61043c157c6d4bf904a02162589ee3db80c9d0",
+   "positions_digest": "ed329e7772a1edb4b9a35ffc780afa901ef192f1453f64053281aea6d8765ab0",
+   "calls": {
+    "Pairs": [
+     4096,
+     4096
+    ],
+    "Passes": [
+     4096,
+     4096
+    ],
+    "Heap": [
+     4096,
+     4096
+    ],
+    "Buckets": [
+     4096,
+     204
+    ],
+    "Runs": [
+     4096,
+     204
+    ],
+    "DA": [
+     4096,
+     204
+    ],
+    "DB": [
+     4096,
+     204
+    ],
+    "DC": [
+     4096,
+     4096
+    ],
+    "DD": [
+     4096,
+     204
+    ],
+    "DE": [
+     4096,
+     204
+    ],
+    "DF": [
+     4096,
+     204
+    ],
+    "DG": [
+     4096,
+     204
+    ],
+    "DH": [
+     4096,
+     204
+    ],
+    "DI": [
+     4096,
+     204
+    ],
+    "DJ": [
+     4096,
+     4096
+    ],
+    "DK": [
+     4096,
+     204
+    ],
+    "DL": [
+     4096,
+     204
+    ],
+    "DM": [
+     4096,
+     204
+    ],
+    "DN": [
+     4096,
+     4096
+    ],
+    "DO": [
+     4096,
+     204
+    ]
+   },
+   "rounds": [
+    [
+     "Runs",
+     "DM",
+     "DI",
+     "DH",
+     "Passes",
+     "DC",
+     "DA",
+     "DF",
+     "Buckets",
+     "Pairs",
+     "DO",
+     "DJ",
+     "DK",
+     "DD",
+     "DB",
+     "DE",
+     "DG",
+     "DL",
+     "Heap",
+     "DN"
+    ],
+    [
+     "DB",
+     "Pairs",
+     "DL",
+     "DC",
+     "DO",
+     "DD",
+     "DH",
+     "DJ",
+     "Heap",
+     "DN",
+     "DF",
+     "Buckets",
+     "DA",
+     "DI",
+     "Runs",
+     "DG",
+     "DE",
+     "DM",
+     "Passes",
+     "DK"
+    ],
+    [
+     "DK",
+     "DB",
+     "DN",
+     "DC",
+     "DI",
+     "DF",
+     "DO",
+     "DD",
+     "Runs",
+     "DH",
+     "DJ",
+     "Pairs",
+     "DE",
+     "Heap",
+     "DL",
+     "Buckets",
+     "DA",
+     "Passes",
+     "DG",
+     "DM"
+    ],
+    [
+     "DL",
+     "Pairs",
+     "DD",
+     "DJ",
+     "DE",
+     "DO",
+     "Runs",
+     "DC",
+     "DF",
+     "Heap",
+     "DI",
+     "DA",
+     "DM",
+     "DN",
+     "Buckets",
+     "DK",
+     "DH",
+     "DG",
+     "Passes",
+     "DB"
+    ]
+   ]
+  },
+  {
+   "letter": "I",
+   "seed": 604509,
+   "n": 64,
+   "limit": null,
+   "returned": 64,
+   "distinct": 63,
+   "largest": 2,
+   "tied": 2,
+   "input_digest": "c2570df25acaf904154d739d7530da7eea1401f111ef0d12d34742600d6dee59",
+   "keys_digest": "bccd3248ea5a3bb28af16d5672946f973d6f995cecc4d4e5e3dfb6edd99744e2",
+   "positions_digest": "9047880798e83328dc10f02f4118f6504e3cd8a78a361fe48c3704fdef004bf4",
+   "calls": {
+    "Pairs": [
+     64,
+     64
+    ],
+    "Passes": [
+     64,
+     64
+    ],
+    "Heap": [
+     64,
+     64
+    ],
+    "Buckets": [
+     64,
+     2
+    ],
+    "Runs": [
+     64,
+     2
+    ],
+    "DA": [
+     64,
+     2
+    ],
+    "DB": [
+     64,
+     2
+    ],
+    "DC": [
+     64,
+     64
+    ],
+    "DD": [
+     64,
+     2
+    ],
+    "DE": [
+     64,
+     2
+    ],
+    "DF": [
+     64,
+     2
+    ],
+    "DG": [
+     64,
+     2
+    ],
+    "DH": [
+     64,
+     2
+    ],
+    "DI": [
+     64,
+     2
+    ],
+    "DJ": [
+     64,
+     64
+    ],
+    "DK": [
+     64,
+     2
+    ],
+    "DL": [
+     64,
+     2
+    ],
+    "DM": [
+     64,
+     2
+    ],
+    "DN": [
+     64,
+     64
+    ],
+    "DO": [
+     64,
+     2
+    ]
+   },
+   "rounds": [
+    [
+     "Passes",
+     "Runs",
+     "Buckets",
+     "DK",
+     "DE",
+     "Heap",
+     "DB",
+     "Pairs",
+     "DO",
+     "DH",
+     "DD",
+     "DA",
+     "DG",
+     "DF",
+     "DJ",
+     "DL",
+     "DI",
+     "DM",
+     "DN",
+     "DC"
+    ],
+    [
+     "DD",
+     "DO",
+     "Buckets",
+     "DN",
+     "DM",
+     "Pairs",
+     "DH",
+     "Passes",
+     "DC",
+     "DJ",
+     "DA",
+     "DI",
+     "DB",
+     "DG",
+     "DE",
+     "DK",
+     "Runs",
+     "Heap",
+     "DL",
+     "DF"
+    ],
+    [
+     "DF",
+     "Heap",
+     "DD",
+     "DH",
+     "DM",
+     "DJ",
+     "DL",
+     "DG",
+     "DO",
+     "Passes",
+     "Pairs",
+     "DC",
+     "Buckets",
+     "DN",
+     "DI",
+     "DB",
+     "Runs",
+     "DA",
+     "DE",
+     "DK"
+    ],
+    [
+     "Passes",
+     "DK",
+     "DL",
+     "DB",
+     "DF",
+     "DH",
+     "DC",
+     "DJ",
+     "DN",
+     "DM",
+     "DA",
+     "DG",
+     "Buckets",
+     "DD",
+     "DE",
+     "Pairs",
+     "Heap",
+     "DO",
+     "DI",
+     "Runs"
+    ]
+   ]
+  },
+  {
+   "letter": "M",
+   "seed": 604513,
+   "n": 4096,
+   "limit": 64,
+   "returned": 64,
+   "distinct": 2048,
+   "largest": 2,
+   "tied": 64,
+   "input_digest": "da32ee2f6e5d6d617e182f345992973228b99e1a86698c2659770f61399b9a7f",
+   "keys_digest": "e96079a846f802ead64e2e66ea509eb0e9a3d2762d6828b6001f608672205a06",
+   "positions_digest": "fba3ea7b454acc5837ce7bc933423507c8887eb9161435227d6a347b06346b0c",
+   "calls": {
+    "Pairs": [
+     4096,
+     4096
+    ],
+    "Passes": [
+     4096,
+     4096
+    ],
+    "Heap": [
+     4096,
+     4096
+    ],
+    "Buckets": [
+     4096,
+     64
+    ],
+    "Runs": [
+     4096,
+     64
+    ],
+    "DA": [
+     4096,
+     64
+    ],
+    "DB": [
+     4096,
+     64
+    ],
+    "DC": [
+     4096,
+     64
+    ],
+    "DD": [
+     4096,
+     64
+    ],
+    "DE": [
+     4096,
+     64
+    ],
+    "DF": [
+     4096,
+     64
+    ],
+    "DG": [
+     4096,
+     64
+    ],
+    "DH": [
+     4096,
+     64
+    ],
+    "DI": [
+     4096,
+     64
+    ],
+    "DJ": [
+     4096,
+     4096
+    ],
+    "DK": [
+     4096,
+     64
+    ],
+    "DL": [
+     4096,
+     198
+    ],
+    "DM": [
+     4096,
+     64
+    ],
+    "DN": [
+     4096,
+     324
+    ],
+    "DO": [
+     4096,
+     64
+    ]
+   },
+   "rounds": [
+    [
+     "DG",
+     "Buckets",
+     "Heap",
+     "DD",
+     "DK",
+     "DB",
+     "DF",
+     "DC",
+     "DI",
+     "Passes",
+     "DJ",
+     "DL",
+     "DM",
+     "DE",
+     "Pairs",
+     "DO",
+     "DN",
+     "Runs",
+     "DA",
+     "DH"
+    ],
+    [
+     "Passes",
+     "DN",
+     "DL",
+     "Buckets",
+     "DK",
+     "DB",
+     "DG",
+     "DA",
+     "DD",
+     "Pairs",
+     "DF",
+     "Heap",
+     "DC",
+     "DH",
+     "Runs",
+     "DI",
+     "DO",
+     "DM",
+     "DJ",
+     "DE"
+    ],
+    [
+     "DK",
+     "DH",
+     "DF",
+     "DC",
+     "Runs",
+     "Pairs",
+     "Buckets",
+     "DG",
+     "DJ",
+     "DI",
+     "DB",
+     "Passes",
+     "DM",
+     "DL",
+     "DA",
+     "DD",
+     "DN",
+     "DO",
+     "Heap",
+     "DE"
+    ],
+    [
+     "DK",
+     "DD",
+     "DI",
+     "DG",
+     "DL",
+     "DJ",
+     "DM",
+     "DN",
+     "Runs",
+     "DA",
+     "DE",
+     "DO",
+     "DH",
+     "DB",
+     "DC",
+     "Heap",
+     "Passes",
+     "Buckets",
+     "DF",
+     "Pairs"
+    ]
+   ]
+  },
+  {
+   "letter": "M",
+   "seed": 604513,
+   "n": 64,
+   "limit": 64,
+   "returned": 64,
+   "distinct": 32,
+   "largest": 2,
+   "tied": 64,
+   "input_digest": "089369044f96aef3e47f26407b609ef2877aeb1c7c7ed0e133f55762c64aed5a",
+   "keys_digest": "f1d75cbf2559f01acb5e2c4cdd367bb6c03919365a6446bd0ddd222be44efa23",
+   "positions_digest": "47a652337e0d1aace1ade889132776804c21caaa92ec754be24486c82fb478b9",
+   "calls": {
+    "Pairs": [
+     64,
+     64
+    ],
+    "Passes": [
+     64,
+     64
+    ],
+    "Heap": [
+     64,
+     64
+    ],
+    "Buckets": [
+     64,
+     64
+    ],
+    "Runs": [
+     64,
+     64
+    ],
+    "DA": [
+     64,
+     64
+    ],
+    "DB": [
+     64,
+     64
+    ],
+    "DC": [
+     64,
+     64
+    ],
+    "DD": [
+     64,
+     64
+    ],
+    "DE": [
+     64,
+     64
+    ],
+    "DF": [
+     64,
+     64
+    ],
+    "DG": [
+     64,
+     64
+    ],
+    "DH": [
+     64,
+     64
+    ],
+    "DI": [
+     64,
+     64
+    ],
+    "DJ": [
+     64,
+     64
+    ],
+    "DK": [
+     64,
+     64
+    ],
+    "DL": [
+     64,
+     64
+    ],
+    "DM": [
+     64,
+     64
+    ],
+    "DN": [
+     64,
+     64
+    ],
+    "DO": [
+     64,
+     64
+    ]
+   },
+   "rounds": [
+    [
+     "Runs",
+     "DB",
+     "DM",
+     "Buckets",
+     "DG",
+     "DF",
+     "DN",
+     "Pairs",
+     "DL",
+     "DC",
+     "DO",
+     "DA",
+     "DD",
+     "DK",
+     "DH",
+     "Heap",
+     "Passes",
+     "DI",
+     "DE",
+     "DJ"
+    ],
+    [
+     "DO",
+     "Runs",
+     "DA",
+     "Heap",
+     "DB",
+     "DH",
+     "Buckets",
+     "DG",
+     "DF",
+     "Pairs",
+     "DL",
+     "Passes",
+     "DI",
+     "DD",
+     "DM",
+     "DC",
+     "DJ",
+     "DN",
+     "DE",
+     "DK"
+    ],
+    [
+     "DL",
+     "DG",
+     "DA",
+     "Heap",
+     "DD",
+     "DF",
+     "DI",
+     "Runs",
+     "DN",
+     "DC",
+     "DE",
+     "DK",
+     "Pairs",
+     "Buckets",
+     "DM",
+     "DB",
+     "DH",
+     "DO",
+     "DJ",
+     "Passes"
+    ],
+    [
+     "DM",
+     "DO",
+     "DA",
+     "DL",
+     "DI",
+     "Heap",
+     "Buckets",
+     "DH",
+     "Pairs",
+     "DC",
+     "DB",
+     "DK",
+     "DG",
+     "Passes",
+     "DN",
+     "DD",
+     "DJ",
+     "Runs",
+     "DF",
+     "DE"
+    ]
+   ]
+  },
+  {
+   "letter": "P",
+   "seed": 604516,
+   "n": 4096,
+   "limit": 40,
+   "returned": 40,
+   "distinct": 2048,
+   "largest": 2,
+   "tied": 40,
+   "input_digest": "294430d3e763c522f9cb0a4ec5e7296549c5b28ad3999a6f482664deb233ebec",
+   "keys_digest": "7c54ffe9094056875b0e8bb61484507c0abc90b7c0d5660a48c6ba97de5ef399",
+   "positions_digest": "e99b9a7d8401b18fee501f1077c80551f40cb8e8f69aa975a5d40010d3ba16ea",
+   "calls": {
+    "Pairs": [
+     4096,
+     4096
+    ],
+    "Passes": [
+     4096,
+     4096
+    ],
+    "Heap": [
+     4096,
+     4096
+    ],
+    "Buckets": [
+     4096,
+     40
+    ],
+    "Runs": [
+     4096,
+     40
+    ],
+    "DA": [
+     4096,
+     40
+    ],
+    "DB": [
+     4096,
+     40
+    ],
+    "DC": [
+     4096,
+     40
+    ],
+    "DD": [
+     4096,
+     40
+    ],
+    "DE": [
+     4096,
+     40
+    ],
+    "DF": [
+     4096,
+     40
+    ],
+    "DG": [
+     4096,
+     40
+    ],
+    "DH": [
+     4096,
+     40
+    ],
+    "DI": [
+     4096,
+     40
+    ],
+    "DJ": [
+     4096,
+     4096
+    ],
+    "DK": [
+     4096,
+     40
+    ],
+    "DL": [
+     4096,
+     104
+    ],
+    "DM": [
+     4096,
+     40
+    ],
+    "DN": [
+     4096,
+     230
+    ],
+    "DO": [
+     4096,
+     40
+    ]
+   },
+   "rounds": [
+    [
+     "DK",
+     "DE",
+     "DF",
+     "DD",
+     "DO",
+     "DH",
+     "Runs",
+     "DA",
+     "DB",
+     "DI",
+     "DN",
+     "DL",
+     "DM",
+     "Heap",
+     "Pairs",
+     "DG",
+     "DJ",
+     "DC",
+     "Passes",
+     "Buckets"
+    ],
+    [
+     "DE",
+     "DO",
+     "Passes",
+     "DM",
+     "DC",
+     "DB",
+     "DN",
+     "DG",
+     "Buckets",
+     "DJ",
+     "DH",
+     "DI",
+     "DA",
+     "DF",
+     "Runs",
+     "Pairs",
+     "DD",
+     "Heap",
+     "DK",
+     "DL"
+    ],
+    [
+     "DG",
+     "Buckets",
+     "DA",
+     "DO",
+     "DE",
+     "DN",
+     "DD",
+     "Heap",
+     "DM",
+     "DI",
+     "Runs",
+     "DK",
+     "Passes",
+     "DB",
+     "DC",
+     "DH",
+     "DJ",
+     "DF",
+     "DL",
+     "Pairs"
+    ],
+    [
+     "DF",
+     "Passes",
+     "Runs",
+     "DN",
+     "DM",
+     "DG",
+     "DL",
+     "DA",
+     "DE",
+     "Buckets",
+     "DJ",
+     "DC",
+     "DB",
+     "Heap",
+     "DK",
+     "DO",
+     "Pairs",
+     "DD",
+     "DI",
+     "DH"
+    ]
+   ]
+  },
+  {
+   "letter": "P",
+   "seed": 604516,
+   "n": 64,
+   "limit": 1,
+   "returned": 1,
+   "distinct": 32,
+   "largest": 2,
+   "tied": 2,
+   "input_digest": "7fe5e4f80c73cf344068fc67f7d0e88f31eb6e51979df443d24b1f117fd61fb2",
+   "keys_digest": "56c5d08e955fa16423540c6dcfaff1cfdaeea10d1ca9dc630f7590380b88e3e3",
+   "positions_digest": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+   "calls": {
+    "Pairs": [
+     64,
+     64
+    ],
+    "Passes": [
+     64,
+     64
+    ],
+    "Heap": [
+     64,
+     64
+    ],
+    "Buckets": [
+     64,
+     2
+    ],
+    "Runs": [
+     64,
+     2
+    ],
+    "DA": [
+     64,
+     2
+    ],
+    "DB": [
+     64,
+     2
+    ],
+    "DC": [
+     64,
+     2
+    ],
+    "DD": [
+     64,
+     2
+    ],
+    "DE": [
+     64,
+     2
+    ],
+    "DF": [
+     64,
+     2
+    ],
+    "DG": [
+     64,
+     2
+    ],
+    "DH": [
+     64,
+     2
+    ],
+    "DI": [
+     64,
+     2
+    ],
+    "DJ": [
+     64,
+     2
+    ],
+    "DK": [
+     64,
+     2
+    ],
+    "DL": [
+     64,
+     2
+    ],
+    "DM": [
+     64,
+     2
+    ],
+    "DN": [
+     64,
+     2
+    ],
+    "DO": [
+     64,
+     2
+    ]
+   },
+   "rounds": [
+    [
+     "DN",
+     "DB",
+     "DC",
+     "DE",
+     "DI",
+     "Pairs",
+     "Heap",
+     "Passes",
+     "DO",
+     "DJ",
+     "DD",
+     "DH",
+     "Buckets",
+     "DL",
+     "DF",
+     "Runs",
+     "DK",
+     "DG",
+     "DM",
+     "DA"
+    ],
+    [
+     "Runs",
+     "DH",
+     "DD",
+     "DF",
+     "Passes",
+     "Buckets",
+     "DJ",
+     "DN",
+     "DL",
+     "DG",
+     "DE",
+     "DM",
+     "DB",
+     "Pairs",
+     "DI",
+     "DA",
+     "DC",
+     "Heap",
+     "DK",
+     "DO"
+    ],
+    [
+     "DO",
+     "Heap",
+     "DK",
+     "DN",
+     "Runs",
+     "DI",
+     "Passes",
+     "DD",
+     "DG",
+     "DC",
+     "DF",
+     "DB",
+     "DA",
+     "DJ",
+     "DH",
+     "DL",
+     "DM",
+     "Buckets",
+     "DE",
+     "Pairs"
+    ],
+    [
+     "DL",
+     "DA",
+     "DO",
+     "DK",
+     "Pairs",
+     "DI",
+     "DM",
+     "DG",
+     "DH",
+     "DB",
+     "Heap",
+     "DE",
+     "DC",
+     "Buckets",
+     "Runs",
+     "DD",
+     "DN",
+     "Passes",
+     "DF",
+     "DJ"
+    ]
+   ]
+  },
+  {
+   "letter": "T",
+   "seed": 604520,
+   "n": 4096,
+   "limit": 409,
+   "returned": 409,
+   "distinct": 2048,
+   "largest": 2,
+   "tied": 410,
+   "input_digest": "ea87e1829bafc5a5fb170e9916e641ab925f83ec83a8d92d825ea158c87bda17",
+   "keys_digest": "aae64fe02495228d8ea23e84a36ab1838ba7ba53dbbb72c5e627f3292ae8c69a",
+   "positions_digest": "754c4da593d0520beac810e2ba41711083cf7959fb6e46080cfab950a0e1ebcb",
+   "calls": {
+    "Pairs": [
+     4096,
+     4096
+    ],
+    "Passes": [
+     4096,
+     4096
+    ],
+    "Heap": [
+     4096,
+     4096
+    ],
+    "Buckets": [
+     4096,
+     410
+    ],
+    "Runs": [
+     4096,
+     410
+    ],
+    "DA": [
+     4096,
+     410
+    ],
+    "DB": [
+     4096,
+     410
+    ],
+    "DC": [
+     4096,
+     4096
+    ],
+    "DD": [
+     4096,
+     410
+    ],
+    "DE": [
+     4096,
+     410
+    ],
+    "DF": [
+     4096,
+     410
+    ],
+    "DG": [
+     4096,
+     410
+    ],
+    "DH": [
+     4096,
+     410
+    ],
+    "DI": [
+     4096,
+     410
+    ],
+    "DJ": [
+     4096,
+     4096
+    ],
+    "DK": [
+     4096,
+     410
+    ],
+    "DL": [
+     4096,
+     1138
+    ],
+    "DM": [
+     4096,
+     410
+    ],
+    "DN": [
+     4096,
+     1411
+    ],
+    "DO": [
+     4096,
+     410
+    ]
+   },
+   "rounds": [
+    [
+     "DF",
+     "Heap",
+     "DG",
+     "DD",
+     "Runs",
+     "DM",
+     "DJ",
+     "DB",
+     "DN",
+     "Passes",
+     "DA",
+     "DO",
+     "DC",
+     "Pairs",
+     "DE",
+     "DL",
+     "DK",
+     "DI",
+     "Buckets",
+     "DH"
+    ],
+    [
+     "DH",
+     "DE",
+     "DB",
+     "DI",
+     "DC",
+     "DG",
+     "Runs",
+     "DM",
+     "Passes",
+     "DK",
+     "Heap",
+     "Buckets",
+     "DO",
+     "Pairs",
+     "DA",
+     "DJ",
+     "DD",
+     "DL",
+     "DF",
+     "DN"
+    ],
+    [
+     "DM",
+     "DL",
+     "DN",
+     "DB",
+     "DG",
+     "DI",
+     "DD",
+     "Runs",
+     "DJ",
+     "DK",
+     "DC",
+     "Passes",
+     "DH",
+     "Heap",
+     "DE",
+     "DF",
+     "Pairs",
+     "DO",
+     "DA",
+     "Buckets"
+    ],
+    [
+     "DB",
+     "Runs",
+     "Passes",
+     "DJ",
+     "DH",
+     "Pairs",
+     "DD",
+     "DG",
+     "DA",
+     "DM",
+     "DE",
+     "DC",
+     "DI",
+     "DN",
+     "DF",
+     "DO",
+     "DL",
+     "Buckets",
+     "DK",
+     "Heap"
+    ]
+   ]
+  },
+  {
+   "letter": "T",
+   "seed": 604520,
+   "n": 64,
+   "limit": 6,
+   "returned": 6,
+   "distinct": 32,
+   "largest": 2,
+   "tied": 6,
+   "input_digest": "05b7449c782542ed4b21096cded44b4187a1132076324103cc1866c761169af4",
+   "keys_digest": "175822eb334b3471f459bf24499ab3797e281e83169b01bdba03c583dcf21e67",
+   "positions_digest": "00f3a8ffe6ce2f2e6e62bb8bb46e3eca73b3ee55af251782ad33dd8362f28051",
+   "calls": {
+    "Pairs": [
+     64,
+     64
+    ],
+    "Passes": [
+     64,
+     64
+    ],
+    "Heap": [
+     64,
+     64
+    ],
+    "Buckets": [
+     64,
+     6
+    ],
+    "Runs": [
+     64,
+     6
+    ],
+    "DA": [
+     64,
+     6
+    ],
+    "DB": [
+     64,
+     6
+    ],
+    "DC": [
+     64,
+     6
+    ],
+    "DD": [
+     64,
+     6
+    ],
+    "DE": [
+     64,
+     6
+    ],
+    "DF": [
+     64,
+     6
+    ],
+    "DG": [
+     64,
+     6
+    ],
+    "DH": [
+     64,
+     6
+    ],
+    "DI": [
+     64,
+     6
+    ],
+    "DJ": [
+     64,
+     64
+    ],
+    "DK": [
+     64,
+     6
+    ],
+    "DL": [
+     64,
+     18
+    ],
+    "DM": [
+     64,
+     6
+    ],
+    "DN": [
+     64,
+     18
+    ],
+    "DO": [
+     64,
+     6
+    ]
+   },
+   "rounds": [
+    [
+     "DE",
+     "Buckets",
+     "Passes",
+     "DN",
+     "DK",
+     "DB",
+     "DO",
+     "DA",
+     "DI",
+     "DM",
+     "Pairs",
+     "DL",
+     "DF",
+     "DJ",
+     "Heap",
+     "DH",
+     "DD",
+     "DG",
+     "DC",
+     "Runs"
+    ],
+    [
+     "DK",
+     "Heap",
+     "DF",
+     "DM",
+     "DN",
+     "Runs",
+     "DC",
+     "DA",
+     "DE",
+     "Buckets",
+     "DG",
+     "DI",
+     "DJ",
+     "Pairs",
+     "Passes",
+     "DD",
+     "DO",
+     "DB",
+     "DL",
+     "DH"
+    ],
+    [
+     "Pairs",
+     "Runs",
+     "DA",
+     "Heap",
+     "DG",
+     "DC",
+     "DM",
+     "Passes",
+     "DD",
+     "Buckets",
+     "DB",
+     "DO",
+     "DJ",
+     "DH",
+     "DE",
+     "DK",
+     "DI",
+     "DL",
+     "DN",
+     "DF"
+    ],
+    [
+     "DN",
+     "DL",
+     "DG",
+     "DM",
+     "DK",
+     "DE",
+     "Heap",
+     "DB",
+     "DF",
+     "DC",
+     "Passes",
+     "Pairs",
+     "Runs",
+     "Buckets",
+     "DH",
+     "DA",
+     "DJ",
+     "DI",
+     "DO",
+     "DD"
+    ]
+   ]
+  },
+  {
+   "letter": "X",
+   "seed": 604524,
+   "n": 4096,
+   "limit": null,
+   "returned": 4096,
+   "distinct": 6,
+   "largest": 683,
+   "tied": 4096,
+   "input_digest": "a43f45098ace2158957757875ab99fc4a8a5eeafb765a9bba07ebf63424b8fa4",
+   "keys_digest": "9b704b58b6e5f508bbabd0fe202d5bd4260c28b56541ffadb10a9c5b6d2ac4cc",
+   "positions_digest": "429159ffc52f7f0f1f5cb057686c788b519a04dc52245150860ff769ba8fc82e",
+   "calls": {
+    "Pairs": [
+     4096,
+     4096
+    ],
+    "Passes": [
+     4096,
+     4096
+    ],
+    "Heap": [
+     4096,
+     4096
+    ],
+    "Buckets": [
+     4096,
+     4096
+    ],
+    "Runs": [
+     4096,
+     4096
+    ],
+    "DA": [
+     4096,
+     4096
+    ],
+    "DB": [
+     4096,
+     4096
+    ],
+    "DC": [
+     4096,
+     4096
+    ],
+    "DD": [
+     4096,
+     4096
+    ],
+    "DE": [
+     4096,
+     4096
+    ],
+    "DF": [
+     4096,
+     4096
+    ],
+    "DG": [
+     4096,
+     4096
+    ],
+    "DH": [
+     4096,
+     4096
+    ],
+    "DI": [
+     4096,
+     4096
+    ],
+    "DJ": [
+     4096,
+     4096
+    ],
+    "DK": [
+     4096,
+     4096
+    ],
+    "DL": [
+     4096,
+     4096
+    ],
+    "DM": [
+     4096,
+     4096
+    ],
+    "DN": [
+     4096,
+     4096
+    ],
+    "DO": [
+     4096,
+     4096
+    ]
+   },
+   "rounds": [
+    [
+     "DM",
+     "DH",
+     "DK",
+     "DN",
+     "Buckets",
+     "DG",
+     "DO",
+     "Runs",
+     "DJ",
+     "DB",
+     "DE",
+     "DA",
+     "DD",
+     "Pairs",
+     "DC",
+     "Heap",
+     "Passes",
+     "DF",
+     "DL",
+     "DI"
+    ],
+    [
+     "DO",
+     "DF",
+     "DI",
+     "DD",
+     "DJ",
+     "DH",
+     "DL",
+     "DB",
+     "Passes",
+     "DG",
+     "DC",
+     "Heap",
+     "Runs",
+     "DE",
+     "Pairs",
+     "DA",
+     "Buckets",
+     "DN",
+     "DK",
+     "DM"
+    ],
+    [
+     "DL",
+     "DB",
+     "DG",
+     "DA",
+     "DO",
+     "DN",
+     "DC",
+     "Pairs",
+     "DF",
+     "DM",
+     "DE",
+     "Passes",
+     "DK",
+     "Heap",
+     "DI",
+     "DH",
+     "DJ",
+     "Runs",
+     "DD",
+     "Buckets"
+    ],
+    [
+     "Heap",
+     "Runs",
+     "DH",
+     "DL",
+     "DF",
+     "DE",
+     "DI",
+     "DC",
+     "DJ",
+     "DN",
+     "DK",
+     "Passes",
+     "DM",
+     "DA",
+     "DO",
+     "DB",
+     "Buckets",
+     "Pairs",
+     "DG",
+     "DD"
+    ]
+   ]
+  },
+  {
+   "letter": "X",
+   "seed": 604524,
+   "n": 64,
+   "limit": null,
+   "returned": 64,
+   "distinct": 6,
+   "largest": 11,
+   "tied": 64,
+   "input_digest": "166258efbd5b5a1a115ebfbe21cf141ddb14fc72cb8e1f3b3a717738f7bd1aa9",
+   "keys_digest": "f42f28dea716851c6498872e92463be238a6593218cef8924ed18e49f990e14b",
+   "positions_digest": "9f33ac0d9ee872e70d9392e7f5cde3f6b604111451c3e122f369648a0e39828a",
+   "calls": {
+    "Pairs": [
+     64,
+     64
+    ],
+    "Passes": [
+     64,
+     64
+    ],
+    "Heap": [
+     64,
+     64
+    ],
+    "Buckets": [
+     64,
+     64
+    ],
+    "Runs": [
+     64,
+     64
+    ],
+    "DA": [
+     64,
+     64
+    ],
+    "DB": [
+     64,
+     64
+    ],
+    "DC": [
+     64,
+     64
+    ],
+    "DD": [
+     64,
+     64
+    ],
+    "DE": [
+     64,
+     64
+    ],
+    "DF": [
+     64,
+     64
+    ],
+    "DG": [
+     64,
+     64
+    ],
+    "DH": [
+     64,
+     64
+    ],
+    "DI": [
+     64,
+     64
+    ],
+    "DJ": [
+     64,
+     64
+    ],
+    "DK": [
+     64,
+     64
+    ],
+    "DL": [
+     64,
+     64
+    ],
+    "DM": [
+     64,
+     64
+    ],
+    "DN": [
+     64,
+     64
+    ],
+    "DO": [
+     64,
+     64
+    ]
+   },
+   "rounds": [
+    [
+     "Pairs",
+     "DA",
+     "DL",
+     "DK",
+     "DB",
+     "Passes",
+     "DE",
+     "DH",
+     "DI",
+     "Heap",
+     "DM",
+     "DC",
+     "DD",
+     "DG",
+     "Runs",
+     "Buckets",
+     "DO",
+     "DF",
+     "DN",
+     "DJ"
+    ],
+    [
+     "DD",
+     "Pairs",
+     "DO",
+     "DK",
+     "Heap",
+     "Passes",
+     "DN",
+     "DE",
+     "DB",
+     "DJ",
+     "DM",
+     "Runs",
+     "DL",
+     "DA",
+     "Buckets",
+     "DC",
+     "DI",
+     "DG",
+     "DH",
+     "DF"
+    ],
+    [
+     "DL",
+     "DA",
+     "DG",
+     "DH",
+     "DF",
+     "DE",
+     "DD",
+     "DN",
+     "Passes",
+     "Buckets",
+     "DM",
+     "DJ",
+     "DB",
+     "DC",
+     "DO",
+     "Runs",
+     "Pairs",
+     "DI",
+     "Heap",
+     "DK"
+    ],
+    [
+     "DN",
+     "Passes",
+     "Heap",
+     "DK",
+     "DI",
+     "DA",
+     "DH",
+     "DE",
+     "Buckets",
+     "DM",
+     "DG",
+     "DB",
+     "Pairs",
+     "DF",
+     "DJ",
+     "DL",
+     "DC",
+     "Runs",
+     "DO",
+     "DD"
+    ]
+   ]
+  },
+  {
+   "letter": "AB",
+   "seed": 604528,
+   "n": 4096,
+   "limit": 1,
+   "returned": 1,
+   "distinct": 5,
+   "largest": 1117,
+   "tied": 744,
+   "input_digest": "e6a729fe6659c85a0dc3cea92a122b20c64c15f05c7569639eba0c748705b781",
+   "keys_digest": "2124e8a0f845af8f00c8e87c76bc12b2f94fefb830b73d03d89838b555220497",
+   "positions_digest": "55af6715da1da7b6cb47950290e9ac169ae5bb0ce063733be4bf809492e051ac",
+   "calls": {
+    "Pairs": [
+     4096,
+     4096
+    ],
+    "Passes": [
+     4096,
+     4096
+    ],
+    "Heap": [
+     4096,
+     4096
+    ],
+    "Buckets": [
+     4096,
+     744
+    ],
+    "Runs": [
+     4096,
+     744
+    ],
+    "DA": [
+     4096,
+     744
+    ],
+    "DB": [
+     4096,
+     744
+    ],
+    "DC": [
+     4096,
+     744
+    ],
+    "DD": [
+     4096,
+     744
+    ],
+    "DE": [
+     4096,
+     744
+    ],
+    "DF": [
+     4096,
+     744
+    ],
+    "DG": [
+     4096,
+     753
+    ],
+    "DH": [
+     4096,
+     744
+    ],
+    "DI": [
+     4096,
+     744
+    ],
+    "DJ": [
+     4096,
+     753
+    ],
+    "DK": [
+     4096,
+     744
+    ],
+    "DL": [
+     4096,
+     753
+    ],
+    "DM": [
+     4096,
+     744
+    ],
+    "DN": [
+     4096,
+     753
+    ],
+    "DO": [
+     4096,
+     744
+    ]
+   },
+   "rounds": [
+    [
+     "DM",
+     "DC",
+     "DH",
+     "Heap",
+     "DO",
+     "Passes",
+     "Buckets",
+     "Runs",
+     "DL",
+     "DD",
+     "DK",
+     "DI",
+     "DA",
+     "DJ",
+     "DF",
+     "DG",
+     "DB",
+     "DN",
+     "DE",
+     "Pairs"
+    ],
+    [
+     "DH",
+     "DE",
+     "Runs",
+     "DO",
+     "DJ",
+     "DA",
+     "DK",
+     "Pairs",
+     "Passes",
+     "DM",
+     "DC",
+     "DL",
+     "DB",
+     "DD",
+     "DI",
+     "Buckets",
+     "Heap",
+     "DG",
+     "DN",
+     "DF"
+    ],
+    [
+     "Buckets",
+     "DC",
+     "DG",
+     "DH",
+     "DD",
+     "Pairs",
+     "DL",
+     "DO",
+     "Passes",
+     "DF",
+     "Runs",
+     "DI",
+     "DA",
+     "DN",
+     "DE",
+     "Heap",
+     "DB",
+     "DJ",
+     "DK",
+     "DM"
+    ],
+    [
+     "Runs",
+     "DE",
+     "DA",
+     "DG",
+     "Buckets",
+     "Pairs",
+     "DH",
+     "DL",
+     "DD",
+     "DN",
+     "Heap",
+     "DI",
+     "DJ",
+     "Passes",
+     "DB",
+     "DF",
+     "DC",
+     "DM",
+     "DK",
+     "DO"
+    ]
+   ]
+  },
+  {
+   "letter": "AB",
+   "seed": 604528,
+   "n": 64,
+   "limit": 1,
+   "returned": 1,
+   "distinct": 5,
+   "largest": 17,
+   "tied": 12,
+   "input_digest": "64fa65a6355c15bc0c7ed7e56b97771a9faf7ede555f84e673fedad67e7fc9d4",
+   "keys_digest": "ca4c15dcf3a5afb80e4d5cc25ac6cb82078af869f172560dcdd11a8460860a86",
+   "positions_digest": "46b1884167c4edd308bcf0c04163dd02d05c9742b35e86b57b5f7ed1b82f3850",
+   "calls": {
+    "Pairs": [
+     64,
+     64
+    ],
+    "Passes": [
+     64,
+     64
+    ],
+    "Heap": [
+     64,
+     64
+    ],
+    "Buckets": [
+     64,
+     12
+    ],
+    "Runs": [
+     64,
+     12
+    ],
+    "DA": [
+     64,
+     12
+    ],
+    "DB": [
+     64,
+     12
+    ],
+    "DC": [
+     64,
+     12
+    ],
+    "DD": [
+     64,
+     12
+    ],
+    "DE": [
+     64,
+     12
+    ],
+    "DF": [
+     64,
+     12
+    ],
+    "DG": [
+     64,
+     14
+    ],
+    "DH": [
+     64,
+     12
+    ],
+    "DI": [
+     64,
+     12
+    ],
+    "DJ": [
+     64,
+     14
+    ],
+    "DK": [
+     64,
+     12
+    ],
+    "DL": [
+     64,
+     14
+    ],
+    "DM": [
+     64,
+     12
+    ],
+    "DN": [
+     64,
+     14
+    ],
+    "DO": [
+     64,
+     12
+    ]
+   },
+   "rounds": [
+    [
+     "Passes",
+     "DE",
+     "DH",
+     "DM",
+     "DA",
+     "DI",
+     "Pairs",
+     "DB",
+     "Runs",
+     "DC",
+     "DJ",
+     "DO",
+     "DD",
+     "DL",
+     "DN",
+     "DK",
+     "Buckets",
+     "DG",
+     "Heap",
+     "DF"
+    ],
+    [
+     "DC",
+     "DD",
+     "Passes",
+     "DK",
+     "DI",
+     "DE",
+     "DL",
+     "DO",
+     "DJ",
+     "Pairs",
+     "Buckets",
+     "DM",
+     "DH",
+     "Runs",
+     "DG",
+     "DF",
+     "DA",
+     "DB",
+     "Heap",
+     "DN"
+    ],
+    [
+     "DE",
+     "DO",
+     "Heap",
+     "DG",
+     "DC",
+     "DM",
+     "DN",
+     "DK",
+     "DL",
+     "DA",
+     "DJ",
+     "DF",
+     "Runs",
+     "Pairs",
+     "DI",
+     "DD",
+     "Buckets",
+     "DB",
+     "DH",
+     "Passes"
+    ],
+    [
+     "DD",
+     "DF",
+     "DO",
+     "DE",
+     "DK",
+     "Pairs",
+     "DN",
+     "DM",
+     "DG",
+     "DI",
+     "DC",
+     "DA",
+     "Heap",
+     "Passes",
+     "DL",
+     "DB",
+     "DH",
+     "Runs",
+     "DJ",
+     "Buckets"
+    ]
+   ]
+  },
+  {
+   "letter": "AE",
+   "seed": 604531,
+   "n": 4096,
+   "limit": 2048,
+   "returned": 2048,
+   "distinct": 6,
+   "largest": 706,
+   "tied": 2057,
+   "input_digest": "88b130b3a81c5c5a93ce80b704a1657c67619febca23d42f76c53aff51b2e591",
+   "keys_digest": "9748b062d9696c9ca1eb75e064d37b4bf80f885933968e63c131e36b0bfb28a5",
+   "positions_digest": "863e1341cd0ef30e51056bebefe03cf392c5f88c5b80952c79221e1d17180a62",
+   "calls": {
+    "Pairs": [
+     4096,
+     4096
+    ],
+    "Passes": [
+     4096,
+     4096
+    ],
+    "Heap": [
+     4096,
+     4096
+    ],
+    "Buckets": [
+     4096,
+     2057
+    ],
+    "Runs": [
+     4096,
+     2057
+    ],
+    "DA": [
+     4096,
+     2057
+    ],
+    "DB": [
+     4096,
+     2057
+    ],
+    "DC": [
+     4096,
+     4096
+    ],
+    "DD": [
+     4096,
+     2057
+    ],
+    "DE": [
+     4096,
+     2057
+    ],
+    "DF": [
+     4096,
+     2057
+    ],
+    "DG": [
+     4096,
+     2057
+    ],
+    "DH": [
+     4096,
+     2057
+    ],
+    "DI": [
+     4096,
+     2057
+    ],
+    "DJ": [
+     4096,
+     4096
+    ],
+    "DK": [
+     4096,
+     2057
+    ],
+    "DL": [
+     4096,
+     4096
+    ],
+    "DM": [
+     4096,
+     2057
+    ],
+    "DN": [
+     4096,
+     4096
+    ],
+    "DO": [
+     4096,
+     2057
+    ]
+   },
+   "rounds": [
+    [
+     "Runs",
+     "DD",
+     "DM",
+     "DI",
+     "DB",
+     "Pairs",
+     "DF",
+     "DG",
+     "DH",
+     "Heap",
+     "Buckets",
+     "DJ",
+     "DO",
+     "DN",
+     "Passes",
+     "DA",
+     "DK",
+     "DC",
+     "DL",
+     "DE"
+    ],
+    [
+     "DM",
+     "DC",
+     "DJ",
+     "DK",
+     "DL",
+     "DH",
+     "DF",
+     "DO",
+     "Buckets",
+     "Passes",
+     "DE",
+     "Runs",
+     "DA",
+     "DB",
+     "DG",
+     "DD",
+     "DN",
+     "Heap",
+     "DI",
+     "Pairs"
+    ],
+    [
+     "DB",
+     "DL",
+     "Buckets",
+     "DI",
+     "DM",
+     "DA",
+     "DF",
+     "DC",
+     "DE",
+     "Heap",
+     "DO",
+     "Runs",
+     "DH",
+     "Passes",
+     "DJ",
+     "DD",
+     "DN",
+     "Pairs",
+     "DK",
+     "DG"
+    ],
+    [
+     "DE",
+     "DI",
+     "Runs",
+     "DD",
+     "Heap",
+     "DH",
+     "Buckets",
+     "Passes",
+     "DL",
+     "DK",
+     "DC",
+     "DM",
+     "DF",
+     "DN",
+     "DJ",
+     "Pairs",
+     "DO",
+     "DG",
+     "DA",
+     "DB"
+    ]
+   ]
+  },
+  {
+   "letter": "AE",
+   "seed": 604531,
+   "n": 64,
+   "limit": 32,
+   "returned": 32,
+   "distinct": 6,
+   "largest": 13,
+   "tied": 38,
+   "input_digest": "f4c06283c0ba89a18b2ec613fb2e3290acc7a04d0db28eced8ae72ec5e4b97bb",
+   "keys_digest": "b98cfd603cc7e0053f309b3aac61dac5d0137cc8640e16e3c66428b56d19a147",
+   "positions_digest": "3891915abd3798485ee1a4925a642b326268aacd32d2cf22bdee2679aaf1d56b",
+   "calls": {
+    "Pairs": [
+     64,
+     64
+    ],
+    "Passes": [
+     64,
+     64
+    ],
+    "Heap": [
+     64,
+     64
+    ],
+    "Buckets": [
+     64,
+     38
+    ],
+    "Runs": [
+     64,
+     38
+    ],
+    "DA": [
+     64,
+     38
+    ],
+    "DB": [
+     64,
+     38
+    ],
+    "DC": [
+     64,
+     64
+    ],
+    "DD": [
+     64,
+     38
+    ],
+    "DE": [
+     64,
+     38
+    ],
+    "DF": [
+     64,
+     38
+    ],
+    "DG": [
+     64,
+     38
+    ],
+    "DH": [
+     64,
+     38
+    ],
+    "DI": [
+     64,
+     38
+    ],
+    "DJ": [
+     64,
+     64
+    ],
+    "DK": [
+     64,
+     38
+    ],
+    "DL": [
+     64,
+     64
+    ],
+    "DM": [
+     64,
+     38
+    ],
+    "DN": [
+     64,
+     64
+    ],
+    "DO": [
+     64,
+     38
+    ]
+   },
+   "rounds": [
+    [
+     "DD",
+     "DB",
+     "DO",
+     "Buckets",
+     "DG",
+     "Passes",
+     "DH",
+     "DJ",
+     "DE",
+     "DM",
+     "DN",
+     "DC",
+     "DK",
+     "Heap",
+     "DA",
+     "Runs",
+     "DF",
+     "Pairs",
+     "DI",
+     "DL"
+    ],
+    [
+     "DN",
+     "Passes",
+     "DE",
+     "DI",
+     "DK",
+     "DD",
+     "DF",
+     "DB",
+     "Runs",
+     "DL",
+     "Heap",
+     "DM",
+     "DA",
+     "DO",
+     "DC",
+     "DJ",
+     "Pairs",
+     "DH",
+     "Buckets",
+     "DG"
+    ],
+    [
+     "DJ",
+     "DD",
+     "DB",
+     "DC",
+     "DL",
+     "DN",
+     "Buckets",
+     "Pairs",
+     "DO",
+     "DK",
+     "DH",
+     "DG",
+     "DI",
+     "Runs",
+     "DF",
+     "Passes",
+     "DM",
+     "Heap",
+     "DA",
+     "DE"
+    ],
+    [
+     "DG",
+     "DO",
+     "DN",
+     "DM",
+     "Runs",
+     "DH",
+     "DC",
+     "DE",
+     "Heap",
+     "DA",
+     "Pairs",
+     "DB",
+     "DJ",
+     "Passes",
+     "Buckets",
+     "DF",
+     "DD",
+     "DI",
+     "DL",
+     "DK"
+    ]
+   ]
+  },
+  {
+   "letter": "AI",
+   "seed": 604535,
+   "n": 4096,
+   "limit": null,
+   "returned": 4096,
+   "distinct": 3840,
+   "largest": 2,
+   "tied": 512,
+   "input_digest": "6042dfb1eeeace5b66e0469b0d85cc206116a951d18a047d3a172e9ccfb5614c",
+   "keys_digest": "2b8864830b20a9f92818fc85fbee434cda21e0c3640a77e044ff8812e881c48c",
+   "positions_digest": "9cff60261bcc4a50a453d025cff31d9acf2f88c8d5ec76595670d5f87383a6ce",
+   "calls": {
+    "Pairs": [
+     4096,
+     4096
+    ],
+    "Passes": [
+     4096,
+     4096
+    ],
+    "Heap": [
+     4096,
+     4096
+    ],
+    "Buckets": [
+     4096,
+     512
+    ],
+    "Runs": [
+     4096,
+     512
+    ],
+    "DA": [
+     4096,
+     512
+    ],
+    "DB": [
+     4096,
+     512
+    ],
+    "DC": [
+     4096,
+     4096
+    ],
+    "DD": [
+     4096,
+     512
+    ],
+    "DE": [
+     4096,
+     512
+    ],
+    "DF": [
+     4096,
+     512
+    ],
+    "DG": [
+     4096,
+     512
+    ],
+    "DH": [
+     4096,
+     512
+    ],
+    "DI": [
+     4096,
+     512
+    ],
+    "DJ": [
+     4096,
+     4096
+    ],
+    "DK": [
+     4096,
+     512
+    ],
+    "DL": [
+     4096,
+     512
+    ],
+    "DM": [
+     4096,
+     512
+    ],
+    "DN": [
+     4096,
+     4096
+    ],
+    "DO": [
+     4096,
+     512
+    ]
+   },
+   "rounds": [
+    [
+     "DF",
+     "Runs",
+     "DM",
+     "Passes",
+     "DB",
+     "DC",
+     "DK",
+     "DO",
+     "DD",
+     "DA",
+     "DL",
+     "DE",
+     "DI",
+     "DG",
+     "DN",
+     "DH",
+     "DJ",
+     "Heap",
+     "Pairs",
+     "Buckets"
+    ],
+    [
+     "DN",
+     "DI",
+     "DK",
+     "Runs",
+     "DC",
+     "Pairs",
+     "Passes",
+     "DB",
+     "DA",
+     "Buckets",
+     "DD",
+     "Heap",
+     "DH",
+     "DO",
+     "DJ",
+     "DE",
+     "DF",
+     "DL",
+     "DM",
+     "DG"
+    ],
+    [
+     "DG",
+     "DJ",
+     "Heap",
+     "DA",
+     "DM",
+     "DI",
+     "Pairs",
+     "DN",
+     "DB",
+     "DD",
+     "DL",
+     "DF",
+     "Buckets",
+     "Runs",
+     "DC",
+     "DH",
+     "Passes",
+     "DE",
+     "DO",
+     "DK"
+    ],
+    [
+     "DM",
+     "DH",
+     "Passes",
+     "DL",
+     "DE",
+     "DG",
+     "Runs",
+     "DN",
+     "DF",
+     "Buckets",
+     "DD",
+     "DO",
+     "Pairs",
+     "Heap",
+     "DI",
+     "DJ",
+     "DC",
+     "DB",
+     "DK",
+     "DA"
+    ]
+   ]
+  },
+  {
+   "letter": "AI",
+   "seed": 604535,
+   "n": 64,
+   "limit": null,
+   "returned": 64,
+   "distinct": 60,
+   "largest": 2,
+   "tied": 8,
+   "input_digest": "7b9c3b5b1c223e232c9f47b17225e064e6c3ba617ccb80b57b9a9908c7e6a0ee",
+   "keys_digest": "f3dd72ba9b77e7796deb3202e97f4b343afe30667406620aafff91c16728cddf",
+   "positions_digest": "09c540fa530eb16c4d7a3eb623310e5490b1333fa1b9eeafbcc84a35ca465091",
+   "calls": {
+    "Pairs": [
+     64,
+     64
+    ],
+    "Passes": [
+     64,
+     64
+    ],
+    "Heap": [
+     64,
+     64
+    ],
+    "Buckets": [
+     64,
+     8
+    ],
+    "Runs": [
+     64,
+     8
+    ],
+    "DA": [
+     64,
+     8
+    ],
+    "DB": [
+     64,
+     8
+    ],
+    "DC": [
+     64,
+     64
+    ],
+    "DD": [
+     64,
+     8
+    ],
+    "DE": [
+     64,
+     8
+    ],
+    "DF": [
+     64,
+     8
+    ],
+    "DG": [
+     64,
+     8
+    ],
+    "DH": [
+     64,
+     8
+    ],
+    "DI": [
+     64,
+     8
+    ],
+    "DJ": [
+     64,
+     64
+    ],
+    "DK": [
+     64,
+     8
+    ],
+    "DL": [
+     64,
+     8
+    ],
+    "DM": [
+     64,
+     8
+    ],
+    "DN": [
+     64,
+     64
+    ],
+    "DO": [
+     64,
+     8
+    ]
+   },
+   "rounds": [
+    [
+     "DK",
+     "DH",
+     "DM",
+     "DL",
+     "DE",
+     "Runs",
+     "DC",
+     "DB",
+     "DA",
+     "DD",
+     "Passes",
+     "Pairs",
+     "DN",
+     "DO",
+     "Heap",
+     "DI",
+     "DF",
+     "Buckets",
+     "DJ",
+     "DG"
+    ],
+    [
+     "DH",
+     "DI",
+     "Runs",
+     "DA",
+     "DE",
+     "DO",
+     "DM",
+     "DJ",
+     "Heap",
+     "Pairs",
+     "DL",
+     "DC",
+     "Buckets",
+     "DF",
+     "DK",
+     "DG",
+     "DN",
+     "DB",
+     "DD",
+     "Passes"
+    ],
+    [
+     "DE",
+     "DG",
+     "Heap",
+     "DK",
+     "DA",
+     "DL",
+     "DJ",
+     "Passes",
+     "Buckets",
+     "DO",
+     "Runs",
+     "DI",
+     "DC",
+     "Pairs",
+     "DB",
+     "DM",
+     "DN",
+     "DF",
+     "DD",
+     "DH"
+    ],
+    [
+     "DI",
+     "DF",
+     "DO",
+     "DL",
+     "DD",
+     "Pairs",
+     "Buckets",
+     "DN",
+     "DM",
+     "Runs",
+     "DJ",
+     "DC",
+     "Passes",
+     "DB",
+     "DA",
+     "DG",
+     "Heap",
+     "DK",
+     "DE",
+     "DH"
+    ]
+   ]
+  },
+  {
+   "letter": "AM",
+   "seed": 604539,
+   "n": 4096,
+   "limit": 40,
+   "returned": 40,
+   "distinct": 3840,
+   "largest": 4,
+   "tied": 7,
+   "input_digest": "2a866d58368980eb29fc0851ff852c716a11a0a0ef982229c88045289742e256",
+   "keys_digest": "7e99b8de245b58bb5ab5ca888bf3c6db5335f89b231f311302424c58c2a90e6e",
+   "positions_digest": "c21c5f901e87fc5596c3b3fbb00842ed89ad60915343177bbf8e9ff47d71b978",
+   "calls": {
+    "Pairs": [
+     4096,
+     4096
+    ],
+    "Passes": [
+     4096,
+     4096
+    ],
+    "Heap": [
+     4096,
+     4096
+    ],
+    "Buckets": [
+     4096,
+     7
+    ],
+    "Runs": [
+     4096,
+     7
+    ],
+    "DA": [
+     4096,
+     7
+    ],
+    "DB": [
+     4096,
+     7
+    ],
+    "DC": [
+     4096,
+     7
+    ],
+    "DD": [
+     4096,
+     7
+    ],
+    "DE": [
+     4096,
+     7
+    ],
+    "DF": [
+     4096,
+     7
+    ],
+    "DG": [
+     4096,
+     7
+    ],
+    "DH": [
+     4096,
+     7
+    ],
+    "DI": [
+     4096,
+     7
+    ],
+    "DJ": [
+     4096,
+     4096
+    ],
+    "DK": [
+     4096,
+     7
+    ],
+    "DL": [
+     4096,
+     15
+    ],
+    "DM": [
+     4096,
+     7
+    ],
+    "DN": [
+     4096,
+     235
+    ],
+    "DO": [
+     4096,
+     7
+    ]
+   },
+   "rounds": [
+    [
+     "Buckets",
+     "DF",
+     "DC",
+     "DO",
+     "DB",
+     "DM",
+     "Pairs",
+     "DI",
+     "DN",
+     "Runs",
+     "Passes",
+     "DK",
+     "DD",
+     "DL",
+     "Heap",
+     "DH",
+     "DJ",
+     "DG",
+     "DA",
+     "DE"
+    ],
+    [
+     "DJ",
+     "DF",
+     "DA",
+     "Heap",
+     "Pairs",
+     "DO",
+     "DC",
+     "DN",
+     "DD",
+     "DM",
+     "DL",
+     "DG",
+     "Runs",
+     "Buckets",
+     "Passes",
+     "DH",
+     "DI",
+     "DB",
+     "DK",
+     "DE"
+    ],
+    [
+     "DL",
+     "DE",
+     "DG",
+     "DM",
+     "DN",
+     "Pairs",
+     "DB",
+     "DC",
+     "DH",
+     "DO",
+     "DJ",
+     "DK",
+     "DF",
+     "Runs",
+     "DA",
+     "DD",
+     "Passes",
+     "Buckets",
+     "DI",
+     "Heap"
+    ],
+    [
+     "Pairs",
+     "DF",
+     "Passes",
+     "DK",
+     "Heap",
+     "DJ",
+     "DG",
+     "DE",
+     "DC",
+     "DD",
+     "DO",
+     "Buckets",
+     "DL",
+     "Runs",
+     "DA",
+     "DI",
+     "DH",
+     "DM",
+     "DN",
+     "DB"
+    ]
+   ]
+  },
+  {
+   "letter": "AM",
+   "seed": 604539,
+   "n": 64,
+   "limit": 1,
+   "returned": 1,
+   "distinct": 60,
+   "largest": 2,
+   "tied": 0,
+   "input_digest": "76c23a345722666f9c3a9fec4fd391dd851c3de463c26774337c60d4847d5a93",
+   "keys_digest": "7d923775cdb151fa2d4059924ca2242724d5381ed973439fd0de9376c3d2a62d",
+   "positions_digest": "691f362eb14915823efa2d8ac4afde3c22b30cedf95389e4d6c70ae8db9636a3",
+   "calls": {
+    "Pairs": [
+     64,
+     64
+    ],
+    "Passes": [
+     64,
+     64
+    ],
+    "Heap": [
+     64,
+     64
+    ],
+    "Buckets": [
+     64,
+     0
+    ],
+    "Runs": [
+     64,
+     0
+    ],
+    "DA": [
+     64,
+     0
+    ],
+    "DB": [
+     64,
+     0
+    ],
+    "DC": [
+     64,
+     0
+    ],
+    "DD": [
+     64,
+     0
+    ],
+    "DE": [
+     64,
+     0
+    ],
+    "DF": [
+     64,
+     0
+    ],
+    "DG": [
+     64,
+     0
+    ],
+    "DH": [
+     64,
+     0
+    ],
+    "DI": [
+     64,
+     0
+    ],
+    "DJ": [
+     64,
+     0
+    ],
+    "DK": [
+     64,
+     0
+    ],
+    "DL": [
+     64,
+     0
+    ],
+    "DM": [
+     64,
+     0
+    ],
+    "DN": [
+     64,
+     0
+    ],
+    "DO": [
+     64,
+     0
+    ]
+   },
+   "rounds": [
+    [
+     "DJ",
+     "DE",
+     "DK",
+     "DC",
+     "Buckets",
+     "DO",
+     "DH",
+     "DA",
+     "Heap",
+     "Runs",
+     "Passes",
+     "DB",
+     "DI",
+     "Pairs",
+     "DG",
+     "DN",
+     "DD",
+     "DM",
+     "DF",
+     "DL"
+    ],
+    [
+     "DL",
+     "DN",
+     "Pairs",
+     "DK",
+     "DE",
+     "DD",
+     "DH",
+     "DO",
+     "DI",
+     "Runs",
+     "Buckets",
+     "Heap",
+     "DC",
+     "DM",
+     "DF",
+     "DG",
+     "DB",
+     "DJ",
+     "Passes",
+     "DA"
+    ],
+    [
+     "DF",
+     "DG",
+     "DB",
+     "DM",
+     "DJ",
+     "DC",
+     "DH",
+     "DK",
+     "DD",
+     "DI",
+     "DL",
+     "Pairs",
+     "Buckets",
+     "Runs",
+     "DO",
+     "DN",
+     "Passes",
+     "DA",
+     "Heap",
+     "DE"
+    ],
+    [
+     "DK",
+     "DO",
+     "DC",
+     "DJ",
+     "DN",
+     "DG",
+     "DD",
+     "DA",
+     "DF",
+     "DB",
+     "Buckets",
+     "DE",
+     "DH",
+     "Pairs",
+     "Heap",
+     "Passes",
+     "DI",
+     "DM",
+     "Runs",
+     "DL"
+    ]
+   ]
+  },
+  {
+   "letter": "AQ",
+   "seed": 604543,
+   "n": 4096,
+   "limit": 409,
+   "returned": 409,
+   "distinct": 3840,
+   "largest": 2,
+   "tied": 62,
+   "input_digest": "aefe4c72654cab483ddd8396ade17905694ee3c990a7b3fe070cda03364d3110",
+   "keys_digest": "57613e0aaf8661a074e336dddcbc942a5be5b37dea62291f7e1a0c96f9a83dc9",
+   "positions_digest": "7565d47cae719e865e882d297c4a3a6f49777f8cf63db9c873b6a333af52bf03",
+   "calls": {
+    "Pairs": [
+     4096,
+     4096
+    ],
+    "Passes": [
+     4096,
+     4096
+    ],
+    "Heap": [
+     4096,
+     4096
+    ],
+    "Buckets": [
+     4096,
+     62
+    ],
+    "Runs": [
+     4096,
+     62
+    ],
+    "DA": [
+     4096,
+     62
+    ],
+    "DB": [
+     4096,
+     62
+    ],
+    "DC": [
+     4096,
+     4096
+    ],
+    "DD": [
+     4096,
+     62
+    ],
+    "DE": [
+     4096,
+     62
+    ],
+    "DF": [
+     4096,
+     62
+    ],
+    "DG": [
+     4096,
+     62
+    ],
+    "DH": [
+     4096,
+     62
+    ],
+    "DI": [
+     4096,
+     62
+    ],
+    "DJ": [
+     4096,
+     4096
+    ],
+    "DK": [
+     4096,
+     62
+    ],
+    "DL": [
+     4096,
+     142
+    ],
+    "DM": [
+     4096,
+     62
+    ],
+    "DN": [
+     4096,
+     1350
+    ],
+    "DO": [
+     4096,
+     62
+    ]
+   },
+   "rounds": [
+    [
+     "Passes",
+     "DO",
+     "Runs",
+     "DA",
+     "DB",
+     "DK",
+     "DM",
+     "Buckets",
+     "DI",
+     "DD",
+     "DJ",
+     "DH",
+     "DE",
+     "DN",
+     "DG",
+     "DC",
+     "Pairs",
+     "Heap",
+     "DL",
+     "DF"
+    ],
+    [
+     "DM",
+     "DD",
+     "DJ",
+     "DA",
+     "DN",
+     "DF",
+     "DI",
+     "DG",
+     "DB",
+     "DL",
+     "DE",
+     "Buckets",
+     "Heap",
+     "Passes",
+     "Runs",
+     "DC",
+     "DO",
+     "DH",
+     "Pairs",
+     "DK"
+    ],
+    [
+     "DC",
+     "DB",
+     "DK",
+     "DG",
+     "Runs",
+     "DF",
+     "DO",
+     "DL",
+     "DN",
+     "DE",
+     "DH",
+     "DM",
+     "Pairs",
+     "Buckets",
+     "DI",
+     "Passes",
+     "DD",
+     "DJ",
+     "DA",
+     "Heap"
+    ],
+    [
+     "Heap",
+     "DC",
+     "DG",
+     "Runs",
+     "DH",
+     "DI",
+     "DO",
+     "Passes",
+     "DA",
+     "Pairs",
+     "DE",
+     "DN",
+     "DF",
+     "DL",
+     "DJ",
+     "DM",
+     "DB",
+     "Buckets",
+     "DD",
+     "DK"
+    ]
+   ]
+  },
+  {
+   "letter": "AQ",
+   "seed": 604543,
+   "n": 64,
+   "limit": 6,
+   "returned": 6,
+   "distinct": 60,
+   "largest": 2,
+   "tied": 2,
+   "input_digest": "0f321a653791b3bdbfc28172967b469d68bde50be63d6ffada183bdbd19cf099",
+   "keys_digest": "d961946d7e6e254e8c408a50dc557f6db94139441d1ebba0e42aa723115a2fd4",
+   "positions_digest": "3d73160e1b3e18c03a00f775b1e47da1345e47f72dea203ab7ae40a35233ad4f",
+   "calls": {
+    "Pairs": [
+     64,
+     64
+    ],
+    "Passes": [
+     64,
+     64
+    ],
+    "Heap": [
+     64,
+     64
+    ],
+    "Buckets": [
+     64,
+     2
+    ],
+    "Runs": [
+     64,
+     2
+    ],
+    "DA": [
+     64,
+     2
+    ],
+    "DB": [
+     64,
+     2
+    ],
+    "DC": [
+     64,
+     2
+    ],
+    "DD": [
+     64,
+     2
+    ],
+    "DE": [
+     64,
+     2
+    ],
+    "DF": [
+     64,
+     2
+    ],
+    "DG": [
+     64,
+     2
+    ],
+    "DH": [
+     64,
+     2
+    ],
+    "DI": [
+     64,
+     2
+    ],
+    "DJ": [
+     64,
+     64
+    ],
+    "DK": [
+     64,
+     2
+    ],
+    "DL": [
+     64,
+     2
+    ],
+    "DM": [
+     64,
+     2
+    ],
+    "DN": [
+     64,
+     19
+    ],
+    "DO": [
+     64,
+     2
+    ]
+   },
+   "rounds": [
+    [
+     "DM",
+     "DE",
+     "Pairs",
+     "DA",
+     "DJ",
+     "Passes",
+     "DH",
+     "DK",
+     "DF",
+     "DL",
+     "Heap",
+     "Runs",
+     "DI",
+     "DC",
+     "DD",
+     "DG",
+     "DB",
+     "Buckets",
+     "DN",
+     "DO"
+    ],
+    [
+     "Passes",
+     "DG",
+     "DO",
+     "DK",
+     "Runs",
+     "DE",
+     "Heap",
+     "Buckets",
+     "DA",
+     "DJ",
+     "DC",
+     "DN",
+     "DL",
+     "DB",
+     "DI",
+     "DD",
+     "DM",
+     "DF",
+     "Pairs",
+     "DH"
+    ],
+    [
+     "DI",
+     "DC",
+     "DO",
+     "DD",
+     "DM",
+     "Passes",
+     "DE",
+     "DA",
+     "DK",
+     "DL",
+     "DN",
+     "Pairs",
+     "DH",
+     "DG",
+     "DF",
+     "Runs",
+     "DJ",
+     "Buckets",
+     "DB",
+     "Heap"
+    ],
+    [
+     "DE",
+     "Runs",
+     "DK",
+     "DB",
+     "Passes",
+     "DI",
+     "DG",
+     "DM",
+     "DF",
+     "DJ",
+     "DD",
+     "Buckets",
+     "Pairs",
+     "DO",
+     "DH",
+     "Heap",
+     "DA",
+     "DC",
+     "DL",
+     "DN"
+    ]
+   ]
+  },
+  {
+   "letter": "AU",
+   "seed": 604547,
+   "n": 4096,
+   "limit": null,
+   "returned": 4096,
+   "distinct": 1196,
+   "largest": 2731,
+   "tied": 3071,
+   "input_digest": "ef7528a1673dd92681ef76609ac2ca0567c855d121766362f1e46c60332842ab",
+   "keys_digest": "8a093b0aadd914ecdc64d5089827780d32110974d69eab614901666323532621",
+   "positions_digest": "268509862976a0d66a4100891a4e4c3cfa7f0f3bb37a9c0b2756b08cddb9c621",
+   "calls": {
+    "Pairs": [
+     4096,
+     4096
+    ],
+    "Passes": [
+     4096,
+     4096
+    ],
+    "Heap": [
+     4096,
+     4096
+    ],
+    "Buckets": [
+     4096,
+     3071
+    ],
+    "Runs": [
+     4096,
+     3071
+    ],
+    "DA": [
+     4096,
+     3071
+    ],
+    "DB": [
+     4096,
+     3071
+    ],
+    "DC": [
+     4096,
+     4096
+    ],
+    "DD": [
+     4096,
+     3071
+    ],
+    "DE": [
+     4096,
+     3071
+    ],
+    "DF": [
+     4096,
+     3071
+    ],
+    "DG": [
+     4096,
+     3071
+    ],
+    "DH": [
+     4096,
+     3071
+    ],
+    "DI": [
+     4096,
+     3071
+    ],
+    "DJ": [
+     4096,
+     4096
+    ],
+    "DK": [
+     4096,
+     3071
+    ],
+    "DL": [
+     4096,
+     3071
+    ],
+    "DM": [
+     4096,
+     3071
+    ],
+    "DN": [
+     4096,
+     4096
+    ],
+    "DO": [
+     4096,
+     3071
+    ]
+   },
+   "rounds": [
+    [
+     "DG",
+     "DL",
+     "DB",
+     "DK",
+     "DN",
+     "Heap",
+     "DI",
+     "DJ",
+     "DM",
+     "DE",
+     "DC",
+     "DA",
+     "Buckets",
+     "DF",
+     "Pairs",
+     "DD",
+     "DH",
+     "Passes",
+     "Runs",
+     "DO"
+    ],
+    [
+     "DA",
+     "DI",
+     "DN",
+     "DK",
+     "Passes",
+     "DF",
+     "DE",
+     "DD",
+     "Pairs",
+     "Heap",
+     "DO",
+     "DL",
+     "DC",
+     "DB",
+     "DG",
+     "DJ",
+     "DH",
+     "Buckets",
+     "DM",
+     "Runs"
+    ],
+    [
+     "DK",
+     "Pairs",
+     "DA",
+     "DH",
+     "DO",
+     "DJ",
+     "DG",
+     "Heap",
+     "DI",
+     "Runs",
+     "DC",
+     "DD",
+     "DF",
+     "DM",
+     "Buckets",
+     "DL",
+     "DB",
+     "Passes",
+     "DE",
+     "DN"
+    ],
+    [
+     "DH",
+     "Pairs",
+     "DO",
+     "DF",
+     "Runs",
+     "Passes",
+     "Buckets",
+     "DG",
+     "DM",
+     "DI",
+     "DN",
+     "DJ",
+     "Heap",
+     "DE",
+     "DL",
+     "DC",
+     "DK",
+     "DB",
+     "DA",
+     "DD"
+    ]
+   ]
+  },
+  {
+   "letter": "AU",
+   "seed": 604547,
+   "n": 64,
+   "limit": null,
+   "returned": 64,
+   "distinct": 20,
+   "largest": 43,
+   "tied": 47,
+   "input_digest": "841e5a724a459b573faf49fe8f26c80716874cb422b9541b9a2fb891e6d3b10c",
+   "keys_digest": "6e88bf3abfdab001c265f3192475e802e45fd717db70b6fb1e2b754e04129741",
+   "positions_digest": "ba2654d5e5879738aa97ee29ad9e4b5debdee3b7a9fdc0bd6e7e3dfe04c69f04",
+   "calls": {
+    "Pairs": [
+     64,
+     64
+    ],
+    "Passes": [
+     64,
+     64
+    ],
+    "Heap": [
+     64,
+     64
+    ],
+    "Buckets": [
+     64,
+     47
+    ],
+    "Runs": [
+     64,
+     47
+    ],
+    "DA": [
+     64,
+     47
+    ],
+    "DB": [
+     64,
+     47
+    ],
+    "DC": [
+     64,
+     64
+    ],
+    "DD": [
+     64,
+     47
+    ],
+    "DE": [
+     64,
+     47
+    ],
+    "DF": [
+     64,
+     47
+    ],
+    "DG": [
+     64,
+     47
+    ],
+    "DH": [
+     64,
+     47
+    ],
+    "DI": [
+     64,
+     47
+    ],
+    "DJ": [
+     64,
+     64
+    ],
+    "DK": [
+     64,
+     47
+    ],
+    "DL": [
+     64,
+     47
+    ],
+    "DM": [
+     64,
+     47
+    ],
+    "DN": [
+     64,
+     64
+    ],
+    "DO": [
+     64,
+     47
+    ]
+   },
+   "rounds": [
+    [
+     "DG",
+     "DH",
+     "DI",
+     "DJ",
+     "DM",
+     "DB",
+     "DN",
+     "Buckets",
+     "DO",
+     "DD",
+     "DC",
+     "Heap",
+     "Pairs",
+     "DL",
+     "Passes",
+     "DE",
+     "DF",
+     "DA",
+     "DK",
+     "Runs"
+    ],
+    [
+     "Passes",
+     "DK",
+     "DB",
+     "DA",
+     "DM",
+     "DG",
+     "DF",
+     "DI",
+     "DJ",
+     "DC",
+     "Heap",
+     "DH",
+     "DE",
+     "DN",
+     "Buckets",
+     "DL",
+     "Runs",
+     "DO",
+     "DD",
+     "Pairs"
+    ],
+    [
+     "Buckets",
+     "DL",
+     "DM",
+     "DD",
+     "DA",
+     "DI",
+     "DG",
+     "DJ",
+     "DF",
+     "DN",
+     "Pairs",
+     "Passes",
+     "DC",
+     "DB",
+     "DE",
+     "DH",
+     "Runs",
+     "Heap",
+     "DO",
+     "DK"
+    ],
+    [
+     "DH",
+     "DB",
+     "DJ",
+     "DD",
+     "Runs",
+     "DL",
+     "DG",
+     "Heap",
+     "Pairs",
+     "DI",
+     "DM",
+     "DC",
+     "DA",
+     "DO",
+     "DF",
+     "DN",
+     "Buckets",
+     "DE",
+     "DK",
+     "Passes"
+    ]
+   ]
+  },
+  {
+   "letter": "AX",
+   "seed": 604550,
+   "n": 4096,
+   "limit": null,
+   "returned": 4096,
+   "distinct": 1421,
+   "largest": 2458,
+   "tied": 2894,
+   "input_digest": "aa79823b49aa2132061c848a98969e3fac50683abb1c2806bd6e122b468f8169",
+   "keys_digest": "6358a7274d6ab877ab0680ead8c3b2d202668855e9db82b0034d2e9f713c3f9b",
+   "positions_digest": "f7d5d1e6cf6b43b5aa5202a2f31c4af11df5a07238e0653550d5e4b211b0c902",
+   "calls": {
+    "Pairs": [
+     4096,
+     4096
+    ],
+    "Passes": [
+     4096,
+     4096
+    ],
+    "Heap": [
+     4096,
+     4096
+    ],
+    "Buckets": [
+     4096,
+     2894
+    ],
+    "Runs": [
+     4096,
+     2894
+    ],
+    "DA": [
+     4096,
+     2894
+    ],
+    "DB": [
+     4096,
+     2894
+    ],
+    "DC": [
+     4096,
+     4096
+    ],
+    "DD": [
+     4096,
+     2894
+    ],
+    "DE": [
+     4096,
+     2894
+    ],
+    "DF": [
+     4096,
+     2894
+    ],
+    "DG": [
+     4096,
+     2894
+    ],
+    "DH": [
+     4096,
+     2894
+    ],
+    "DI": [
+     4096,
+     2894
+    ],
+    "DJ": [
+     4096,
+     4096
+    ],
+    "DK": [
+     4096,
+     2894
+    ],
+    "DL": [
+     4096,
+     2894
+    ],
+    "DM": [
+     4096,
+     2894
+    ],
+    "DN": [
+     4096,
+     4096
+    ],
+    "DO": [
+     4096,
+     2894
+    ]
+   },
+   "rounds": [
+    [
+     "Buckets",
+     "Heap",
+     "DL",
+     "DN",
+     "DO",
+     "DF",
+     "DK",
+     "Pairs",
+     "DB",
+     "DH",
+     "DA",
+     "Runs",
+     "DC",
+     "DE",
+     "DI",
+     "DM",
+     "Passes",
+     "DJ",
+     "DD",
+     "DG"
+    ],
+    [
+     "DC",
+     "DM",
+     "DI",
+     "DK",
+     "DB",
+     "DA",
+     "DJ",
+     "Passes",
+     "DH",
+     "DE",
+     "DG",
+     "Pairs",
+     "Heap",
+     "DN",
+     "DD",
+     "DO",
+     "DL",
+     "DF",
+     "Runs",
+     "Buckets"
+    ],
+    [
+     "Buckets",
+     "DN",
+     "DB",
+     "Heap",
+     "DM",
+     "DJ",
+     "DK",
+     "DC",
+     "DA",
+     "DD",
+     "Runs",
+     "DL",
+     "DO",
+     "DH",
+     "DG",
+     "DF",
+     "DE",
+     "Passes",
+     "DI",
+     "Pairs"
+    ],
+    [
+     "DO",
+     "DF",
+     "DD",
+     "DM",
+     "DI",
+     "DB",
+     "DK",
+     "Passes",
+     "Runs",
+     "Heap",
+     "DN",
+     "DC",
+     "Buckets",
+     "DE",
+     "DJ",
+     "DG",
+     "DL",
+     "DA",
+     "Pairs",
+     "DH"
+    ]
+   ]
+  },
+  {
+   "letter": "AX",
+   "seed": 604550,
+   "n": 64,
+   "limit": null,
+   "returned": 64,
+   "distinct": 24,
+   "largest": 39,
+   "tied": 43,
+   "input_digest": "82c5d87bf9122745995e6385f19bcec4c41dd553b79d994c20fde98b272ee8dd",
+   "keys_digest": "53cb64c4c8b2f67cb7a170799627baa497e0a5bf7a59a7ed1fd8f437dc5a27d4",
+   "positions_digest": "d0977bb03761f2d9b699cad3f6c4a71d54ea09d448aa4d26050dad1ba09a51a9",
+   "calls": {
+    "Pairs": [
+     64,
+     64
+    ],
+    "Passes": [
+     64,
+     64
+    ],
+    "Heap": [
+     64,
+     64
+    ],
+    "Buckets": [
+     64,
+     43
+    ],
+    "Runs": [
+     64,
+     43
+    ],
+    "DA": [
+     64,
+     43
+    ],
+    "DB": [
+     64,
+     43
+    ],
+    "DC": [
+     64,
+     64
+    ],
+    "DD": [
+     64,
+     43
+    ],
+    "DE": [
+     64,
+     43
+    ],
+    "DF": [
+     64,
+     43
+    ],
+    "DG": [
+     64,
+     43
+    ],
+    "DH": [
+     64,
+     43
+    ],
+    "DI": [
+     64,
+     43
+    ],
+    "DJ": [
+     64,
+     64
+    ],
+    "DK": [
+     64,
+     43
+    ],
+    "DL": [
+     64,
+     43
+    ],
+    "DM": [
+     64,
+     43
+    ],
+    "DN": [
+     64,
+     64
+    ],
+    "DO": [
+     64,
+     43
+    ]
+   },
+   "rounds": [
+    [
+     "DC",
+     "DM",
+     "Passes",
+     "DF",
+     "DK",
+     "Heap",
+     "DE",
+     "Pairs",
+     "DA",
+     "DO",
+     "DB",
+     "DD",
+     "DG",
+     "DN",
+     "DI",
+     "DH",
+     "DL",
+     "DJ",
+     "Buckets",
+     "Runs"
+    ],
+    [
+     "DJ",
+     "DI",
+     "Runs",
+     "DH",
+     "DA",
+     "Buckets",
+     "Passes",
+     "DC",
+     "DK",
+     "DB",
+     "DD",
+     "DN",
+     "Heap",
+     "DG",
+     "DE",
+     "DO",
+     "Pairs",
+     "DM",
+     "DF",
+     "DL"
+    ],
+    [
+     "DA",
+     "DN",
+     "DH",
+     "DL",
+     "DF",
+     "Runs",
+     "Heap",
+     "Buckets",
+     "DO",
+     "Passes",
+     "DC",
+     "DM",
+     "DB",
+     "DE",
+     "DG",
+     "DD",
+     "DI",
+     "Pairs",
+     "DJ",
+     "DK"
+    ],
+    [
+     "DC",
+     "DL",
+     "DH",
+     "DB",
+     "DO",
+     "DA",
+     "DG",
+     "Runs",
+     "DK",
+     "DE",
+     "Pairs",
+     "DD",
+     "DF",
+     "Heap",
+     "Buckets",
+     "Passes",
+     "DJ",
+     "DN",
+     "DM",
+     "DI"
+    ]
+   ]
+  },
+  {
+   "letter": "BB",
+   "seed": 604554,
+   "n": 4096,
+   "limit": 2048,
+   "returned": 2048,
+   "distinct": 1345,
+   "largest": 2560,
+   "tied": 2560,
+   "input_digest": "8dc5c25be13c976c5800d3358652a89e1751e887441932f1e8e68d1c93dbcc82",
+   "keys_digest": "dbd53cd82ba25c4f10ca3c9f1bcb28c280e2b4b2c963cb161b877352ce4a6ba8",
+   "positions_digest": "7609dc8f054a400fefb58740d32ded933f824318253e2bca151497498a5a9e11",
+   "calls": {
+    "Pairs": [
+     4096,
+     4096
+    ],
+    "Passes": [
+     4096,
+     4096
+    ],
+    "Heap": [
+     4096,
+     4096
+    ],
+    "Buckets": [
+     4096,
+     2560
+    ],
+    "Runs": [
+     4096,
+     2560
+    ],
+    "DA": [
+     4096,
+     2560
+    ],
+    "DB": [
+     4096,
+     2560
+    ],
+    "DC": [
+     4096,
+     4096
+    ],
+    "DD": [
+     4096,
+     2560
+    ],
+    "DE": [
+     4096,
+     2560
+    ],
+    "DF": [
+     4096,
+     2560
+    ],
+    "DG": [
+     4096,
+     2560
+    ],
+    "DH": [
+     4096,
+     2560
+    ],
+    "DI": [
+     4096,
+     2560
+    ],
+    "DJ": [
+     4096,
+     4096
+    ],
+    "DK": [
+     4096,
+     2560
+    ],
+    "DL": [
+     4096,
+     2944
+    ],
+    "DM": [
+     4096,
+     2560
+    ],
+    "DN": [
+     4096,
+     4096
+    ],
+    "DO": [
+     4096,
+     2560
+    ]
+   },
+   "rounds": [
+    [
+     "DO",
+     "DC",
+     "DF",
+     "DD",
+     "DG",
+     "DA",
+     "Pairs",
+     "Passes",
+     "DN",
+     "DL",
+     "DM",
+     "DK",
+     "DE",
+     "DI",
+     "Heap",
+     "Buckets",
+     "DJ",
+     "Runs",
+     "DB",
+     "DH"
+    ],
+    [
+     "DL",
+     "DD",
+     "Passes",
+     "DK",
+     "DH",
+     "DN",
+     "DI",
+     "Pairs",
+     "Runs",
+     "DA",
+     "DF",
+     "DM",
+     "DG",
+     "DB",
+     "DC",
+     "DO",
+     "DE",
+     "Buckets",
+     "Heap",
+     "DJ"
+    ],
+    [
+     "Buckets",
+     "DA",
+     "DI",
+     "DO",
+     "DF",
+     "DH",
+     "DE",
+     "DK",
+     "DL",
+     "DM",
+     "DJ",
+     "DG",
+     "DC",
+     "Heap",
+     "Pairs",
+     "DD",
+     "Runs",
+     "Passes",
+     "DN",
+     "DB"
+    ],
+    [
+     "Heap",
+     "DN",
+     "DG",
+     "Runs",
+     "Pairs",
+     "DM",
+     "DJ",
+     "DL",
+     "DB",
+     "DA",
+     "DI",
+     "DC",
+     "DD",
+     "Passes",
+     "DE",
+     "DH",
+     "DO",
+     "Buckets",
+     "DF",
+     "DK"
+    ]
+   ]
+  },
+  {
+   "letter": "BB",
+   "seed": 604554,
+   "n": 64,
+   "limit": 32,
+   "returned": 32,
+   "distinct": 22,
+   "largest": 40,
+   "tied": 40,
+   "input_digest": "8330a769055dd87f244873c5e655b18b54c89fa297684e036515691997b95c45",
+   "keys_digest": "e30dda1506e7ed05e2e06ce7b468b3470a6caa1582d9de16b57e86a590617684",
+   "positions_digest": "23a204c2155594ec21a56b6006af1d7692038b6061696c5d7f6adc3c5e07a461",
+   "calls": {
+    "Pairs": [
+     64,
+     64
+    ],
+    "Passes": [
+     64,
+     64
+    ],
+    "Heap": [
+     64,
+     64
+    ],
+    "Buckets": [
+     64,
+     40
+    ],
+    "Runs": [
+     64,
+     40
+    ],
+    "DA": [
+     64,
+     40
+    ],
+    "DB": [
+     64,
+     40
+    ],
+    "DC": [
+     64,
+     64
+    ],
+    "DD": [
+     64,
+     40
+    ],
+    "DE": [
+     64,
+     40
+    ],
+    "DF": [
+     64,
+     40
+    ],
+    "DG": [
+     64,
+     40
+    ],
+    "DH": [
+     64,
+     40
+    ],
+    "DI": [
+     64,
+     40
+    ],
+    "DJ": [
+     64,
+     64
+    ],
+    "DK": [
+     64,
+     40
+    ],
+    "DL": [
+     64,
+     46
+    ],
+    "DM": [
+     64,
+     40
+    ],
+    "DN": [
+     64,
+     64
+    ],
+    "DO": [
+     64,
+     40
+    ]
+   },
+   "rounds": [
+    [
+     "Heap",
+     "DI",
+     "DB",
+     "DG",
+     "DN",
+     "DA",
+     "DL",
+     "DE",
+     "DH",
+     "Buckets",
+     "Pairs",
+     "DO",
+     "DK",
+     "DF",
+     "DM",
+     "DD",
+     "DJ",
+     "Passes",
+     "DC",
+     "Runs"
+    ],
+    [
+     "Passes",
+     "DL",
+     "DE",
+     "DO",
+     "DJ",
+     "Heap",
+     "DI",
+     "Buckets",
+     "DM",
+     "DK",
+     "DC",
+     "DN",
+     "Pairs",
+     "DA",
+     "DG",
+     "DF",
+     "DH",
+     "DD",
+     "DB",
+     "Runs"
+    ],
+    [
+     "DA",
+     "DK",
+     "DD",
+     "Buckets",
+     "Heap",
+     "DM",
+     "DC",
+     "Runs",
+     "Pairs",
+     "DN",
+     "DJ",
+     "DI",
+     "DF",
+     "DE",
+     "DG",
+     "DL",
+     "DB",
+     "DH",
+     "Passes",
+     "DO"
+    ],
+    [
+     "Passes",
+     "DM",
+     "DJ",
+     "Buckets",
+     "Pairs",
+     "DN",
+     "DK",
+     "DB",
+     "DA",
+     "DE",
+     "DD",
+     "DC",
+     "Heap",
+     "DL",
+     "DI",
+     "DG",
+     "DH",
+     "Runs",
+     "DO",
+     "DF"
+    ]
+   ]
+  },
+  {
+   "letter": "BF",
+   "seed": 604558,
+   "n": 4096,
+   "limit": null,
+   "returned": 4096,
+   "distinct": 101,
+   "largest": 64,
+   "tied": 4096,
+   "input_digest": "de70425223a6e637c52df75a403a88e52ace23a422ce9349a1521e5990a1e60d",
+   "keys_digest": "2ffadc8c335db8a72dae8a82d571b388c57a07d356e9ea418b70d18b63eca79f",
+   "positions_digest": "9191c5b2fe5abd1c8536e97e9aa1128ce0a50098418d5711eb3cdfe81e3653d4",
+   "calls": {
+    "Pairs": [
+     4096,
+     4096
+    ],
+    "Passes": [
+     4096,
+     4096
+    ],
+    "Heap": [
+     4096,
+     4096
+    ],
+    "Buckets": [
+     4096,
+     4096
+    ],
+    "Runs": [
+     4096,
+     4096
+    ],
+    "DA": [
+     4096,
+     4096
+    ],
+    "DB": [
+     4096,
+     4096
+    ],
+    "DC": [
+     4096,
+     4096
+    ],
+    "DD": [
+     4096,
+     4096
+    ],
+    "DE": [
+     4096,
+     4096
+    ],
+    "DF": [
+     4096,
+     4096
+    ],
+    "DG": [
+     4096,
+     4096
+    ],
+    "DH": [
+     4096,
+     4096
+    ],
+    "DI": [
+     4096,
+     4096
+    ],
+    "DJ": [
+     4096,
+     4096
+    ],
+    "DK": [
+     4096,
+     4096
+    ],
+    "DL": [
+     4096,
+     4096
+    ],
+    "DM": [
+     4096,
+     4096
+    ],
+    "DN": [
+     4096,
+     4096
+    ],
+    "DO": [
+     4096,
+     4096
+    ]
+   },
+   "rounds": [
+    [
+     "DO",
+     "DJ",
+     "DH",
+     "DG",
+     "Heap",
+     "Passes",
+     "DC",
+     "DM",
+     "DB",
+     "Pairs",
+     "DL",
+     "DE",
+     "DK",
+     "DA",
+     "DF",
+     "Runs",
+     "DN",
+     "DD",
+     "Buckets",
+     "DI"
+    ],
+    [
+     "Heap",
+     "DN",
+     "DG",
+     "Pairs",
+     "Buckets",
+     "DF",
+     "DH",
+     "DE",
+     "Runs",
+     "DA",
+     "DD",
+     "DB",
+     "DM",
+     "DI",
+     "DJ",
+     "DO",
+     "DK",
+     "Passes",
+     "DC",
+     "DL"
+    ],
+    [
+     "DL",
+     "Heap",
+     "DG",
+     "DF",
+     "DJ",
+     "DD",
+     "DN",
+     "Buckets",
+     "Pairs",
+     "DI",
+     "Passes",
+     "DB",
+     "Runs",
+     "DM",
+     "DO",
+     "DE",
+     "DC",
+     "DK",
+     "DH",
+     "DA"
+    ],
+    [
+     "DD",
+     "Buckets",
+     "DE",
+     "DJ",
+     "DF",
+     "DI",
+     "DG",
+     "DA",
+     "DN",
+     "DH",
+     "DL",
+     "Passes",
+     "Runs",
+     "Pairs",
+     "DO",
+     "DB",
+     "DC",
+     "DM",
+     "DK",
+     "Heap"
+    ]
+   ]
+  },
+  {
+   "letter": "BF",
+   "seed": 604558,
+   "n": 64,
+   "limit": null,
+   "returned": 64,
+   "distinct": 1,
+   "largest": 64,
+   "tied": 64,
+   "input_digest": "af881c92ca2edf395922997a549f64bd317b16305ac9bed25ef57d559f85b621",
+   "keys_digest": "f3c7f17bd702dc6dcde25b6fc9fb6d47ada3b098e7fe1c263c347ff603090dcd",
+   "positions_digest": "7cc3e212d830f76dd4951ee93e9021026383da6f9b0e4d11aa99469888fc5092",
+   "calls": {
+    "Pairs": [
+     64,
+     64
+    ],
+    "Passes": [
+     64,
+     64
+    ],
+    "Heap": [
+     64,
+     64
+    ],
+    "Buckets": [
+     64,
+     64
+    ],
+    "Runs": [
+     64,
+     64
+    ],
+    "DA": [
+     64,
+     64
+    ],
+    "DB": [
+     64,
+     64
+    ],
+    "DC": [
+     64,
+     64
+    ],
+    "DD": [
+     64,
+     64
+    ],
+    "DE": [
+     64,
+     64
+    ],
+    "DF": [
+     64,
+     64
+    ],
+    "DG": [
+     64,
+     64
+    ],
+    "DH": [
+     64,
+     64
+    ],
+    "DI": [
+     64,
+     64
+    ],
+    "DJ": [
+     64,
+     64
+    ],
+    "DK": [
+     64,
+     64
+    ],
+    "DL": [
+     64,
+     64
+    ],
+    "DM": [
+     64,
+     64
+    ],
+    "DN": [
+     64,
+     64
+    ],
+    "DO": [
+     64,
+     64
+    ]
+   },
+   "rounds": [
+    [
+     "DM",
+     "DJ",
+     "DH",
+     "Runs",
+     "DI",
+     "DD",
+     "DO",
+     "DL",
+     "DA",
+     "DG",
+     "DF",
+     "Buckets",
+     "Heap",
+     "DC",
+     "DK",
+     "DE",
+     "Passes",
+     "DB",
+     "Pairs",
+     "DN"
+    ],
+    [
+     "DI",
+     "DD",
+     "DN",
+     "Pairs",
+     "DH",
+     "Passes",
+     "DC",
+     "DM",
+     "Runs",
+     "DO",
+     "DG",
+     "DL",
+     "DB",
+     "Heap",
+     "DJ",
+     "Buckets",
+     "DF",
+     "DK",
+     "DA",
+     "DE"
+    ],
+    [
+     "DA",
+     "Runs",
+     "DF",
+     "DC",
+     "DE",
+     "DK",
+     "DL",
+     "DJ",
+     "Buckets",
+     "Passes",
+     "Pairs",
+     "DN",
+     "DG",
+     "DH",
+     "DO",
+     "DI",
+     "DM",
+     "Heap",
+     "DB",
+     "DD"
+    ],
+    [
+     "DJ",
+     "Heap",
+     "DI",
+     "DK",
+     "DE",
+     "Runs",
+     "DO",
+     "DA",
+     "Passes",
+     "DH",
+     "Buckets",
+     "DD",
+     "DF",
+     "DN",
+     "DB",
+     "DM",
+     "DC",
+     "DL",
+     "DG",
+     "Pairs"
+    ]
+   ]
+  },
+  {
+   "letter": "BJ",
+   "seed": 604562,
+   "n": 4096,
+   "limit": 40,
+   "returned": 40,
+   "distinct": 104,
+   "largest": 64,
+   "tied": 52,
+   "input_digest": "119cad2dabc59e349c9326d8599810dbe56e09ea9172be8cc0da3f49288779d8",
+   "keys_digest": "1dc3d0fc3717d824701f3d96ab006c566c10a25c0487343deb66bead2eca0231",
+   "positions_digest": "5cd250ebc4d6e6eeea9e76c69d55eec5889035ada4a621b81e33f189cdf8d32a",
+   "calls": {
+    "Pairs": [
+     4096,
+     4096
+    ],
+    "Passes": [
+     4096,
+     4096
+    ],
+    "Heap": [
+     4096,
+     4096
+    ],
+    "Buckets": [
+     4096,
+     52
+    ],
+    "Runs": [
+     4096,
+     52
+    ],
+    "DA": [
+     4096,
+     52
+    ],
+    "DB": [
+     4096,
+     52
+    ],
+    "DC": [
+     4096,
+     52
+    ],
+    "DD": [
+     4096,
+     52
+    ],
+    "DE": [
+     4096,
+     52
+    ],
+    "DF": [
+     4096,
+     52
+    ],
+    "DG": [
+     4096,
+     177
+    ],
+    "DH": [
+     4096,
+     52
+    ],
+    "DI": [
+     4096,
+     52
+    ],
+    "DJ": [
+     4096,
+     4096
+    ],
+    "DK": [
+     4096,
+     52
+    ],
+    "DL": [
+     4096,
+     312
+    ],
+    "DM": [
+     4096,
+     52
+    ],
+    "DN": [
+     4096,
+     249
+    ],
+    "DO": [
+     4096,
+     52
+    ]
+   },
+   "rounds": [
+    [
+     "DM",
+     "DL",
+     "DI",
+     "DJ",
+     "Buckets",
+     "Runs",
+     "DO",
+     "DA",
+     "DD",
+     "DE",
+     "Pairs",
+     "DG",
+     "Passes",
+     "DC",
+     "DF",
+     "DN",
+     "DB",
+     "DH",
+     "DK",
+     "Heap"
+    ],
+    [
+     "Heap",
+     "DC",
+     "DI",
+     "Runs",
+     "DH",
+     "DJ",
+     "DO",
+     "DK",
+     "Passes",
+     "DL",
+     "DF",
+     "Pairs",
+     "DN",
+     "DM",
+     "DG",
+     "DE",
+     "Buckets",
+     "DA",
+     "DB",
+     "DD"
+    ],
+    [
+     "DB",
+     "Buckets",
+     "DJ",
+     "DA",
+     "Passes",
+     "DF",
+     "DH",
+     "DK",
+     "DD",
+     "DN",
+     "DO",
+     "DL",
+     "DI",
+     "DG",
+     "Heap",
+     "DM",
+     "DE",
+     "DC",
+     "Runs",
+     "Pairs"
+    ],
+    [
+     "DD",
+     "DO",
+     "DF",
+     "DN",
+     "DI",
+     "DC",
+     "DE",
+     "Pairs",
+     "Buckets",
+     "DK",
+     "DL",
+     "DH",
+     "DJ",
+     "DM",
+     "Passes",
+     "Runs",
+     "DB",
+     "DA",
+     "Heap",
+     "DG"
+    ]
+   ]
+  },
+  {
+   "letter": "BJ",
+   "seed": 604562,
+   "n": 64,
+   "limit": 1,
+   "returned": 1,
+   "distinct": 3,
+   "largest": 29,
+   "tied": 18,
+   "input_digest": "e9ee15dc9ad151b82fcd0393869e88893c7eb9b42dbd18759c36ccbd2a0e9c35",
+   "keys_digest": "c5aafcde1e9b1f03ef3afd1e04584b03790fa7b277e3103a8407070f8ceba003",
+   "positions_digest": "7eed4eaa7707181f17eb4109971db0589ab972985eeb1791598f86514e830dac",
+   "calls": {
+    "Pairs": [
+     64,
+     64
+    ],
+    "Passes": [
+     64,
+     64
+    ],
+    "Heap": [
+     64,
+     64
+    ],
+    "Buckets": [
+     64,
+     18
+    ],
+    "Runs": [
+     64,
+     18
+    ],
+    "DA": [
+     64,
+     18
+    ],
+    "DB": [
+     64,
+     18
+    ],
+    "DC": [
+     64,
+     18
+    ],
+    "DD": [
+     64,
+     18
+    ],
+    "DE": [
+     64,
+     18
+    ],
+    "DF": [
+     64,
+     18
+    ],
+    "DG": [
+     64,
+     20
+    ],
+    "DH": [
+     64,
+     18
+    ],
+    "DI": [
+     64,
+     18
+    ],
+    "DJ": [
+     64,
+     20
+    ],
+    "DK": [
+     64,
+     18
+    ],
+    "DL": [
+     64,
+     20
+    ],
+    "DM": [
+     64,
+     18
+    ],
+    "DN": [
+     64,
+     20
+    ],
+    "DO": [
+     64,
+     18
+    ]
+   },
+   "rounds": [
+    [
+     "DC",
+     "DN",
+     "DJ",
+     "DH",
+     "DM",
+     "Buckets",
+     "DF",
+     "DA",
+     "Passes",
+     "Runs",
+     "DE",
+     "DL",
+     "DB",
+     "Pairs",
+     "DO",
+     "DG",
+     "DK",
+     "DI",
+     "Heap",
+     "DD"
+    ],
+    [
+     "DL",
+     "Pairs",
+     "DO",
+     "DC",
+     "DI",
+     "Passes",
+     "DH",
+     "DB",
+     "Runs",
+     "Heap",
+     "DM",
+     "Buckets",
+     "DK",
+     "DN",
+     "DD",
+     "DA",
+     "DF",
+     "DJ",
+     "DE",
+     "DG"
+    ],
+    [
+     "DB",
+     "DC",
+     "DI",
+     "Pairs",
+     "Passes",
+     "DA",
+     "Buckets",
+     "DK",
+     "DD",
+     "Heap",
+     "DJ",
+     "DM",
+     "DG",
+     "DN",
+     "DH",
+     "DO",
+     "Runs",
+     "DL",
+     "DE",
+     "DF"
+    ],
+    [
+     "DL",
+     "DO",
+     "DF",
+     "Buckets",
+     "DM",
+     "Runs",
+     "DJ",
+     "DC",
+     "Passes",
+     "Heap",
+     "DE",
+     "DA",
+     "DK",
+     "DI",
+     "DH",
+     "Pairs",
+     "DB",
+     "DD",
+     "DG",
+     "DN"
+    ]
+   ]
+  },
+  {
+   "letter": "BM",
+   "seed": 604565,
+   "n": 4096,
+   "limit": 20,
+   "returned": 20,
+   "distinct": 86,
+   "largest": 48,
+   "tied": 48,
+   "input_digest": "a402ed936ba49ddc8baa1671b88f5f31cab1311ac184eea79d28da92c8248219",
+   "keys_digest": "43b6877c080dc0515ba5477e417bdd067168c98cbfc1fc8267dc4a3f48365927",
+   "positions_digest": "5a5b8f68804307e40cde0cdbdb339c59fb882fa406be9b11712af6b9db974529",
+   "calls": {
+    "Pairs": [
+     4096,
+     4096
+    ],
+    "Passes": [
+     4096,
+     4096
+    ],
+    "Heap": [
+     4096,
+     4096
+    ],
+    "Buckets": [
+     4096,
+     48
+    ],
+    "Runs": [
+     4096,
+     48
+    ],
+    "DA": [
+     4096,
+     48
+    ],
+    "DB": [
+     4096,
+     48
+    ],
+    "DC": [
+     4096,
+     48
+    ],
+    "DD": [
+     4096,
+     48
+    ],
+    "DE": [
+     4096,
+     48
+    ],
+    "DF": [
+     4096,
+     48
+    ],
+    "DG": [
+     4096,
+     4096
+    ],
+    "DH": [
+     4096,
+     48
+    ],
+    "DI": [
+     4096,
+     48
+    ],
+    "DJ": [
+     4096,
+     4096
+    ],
+    "DK": [
+     4096,
+     48
+    ],
+    "DL": [
+     4096,
+     4096
+    ],
+    "DM": [
+     4096,
+     48
+    ],
+    "DN": [
+     4096,
+     4096
+    ],
+    "DO": [
+     4096,
+     48
+    ]
+   },
+   "rounds": [
+    [
+     "DE",
+     "DG",
+     "DA",
+     "Heap",
+     "DM",
+     "DB",
+     "DN",
+     "DL",
+     "DH",
+     "DK",
+     "Runs",
+     "DF",
+     "Pairs",
+     "DD",
+     "DI",
+     "Passes",
+     "DJ",
+     "DC",
+     "Buckets",
+     "DO"
+    ],
+    [
+     "DF",
+     "DE",
+     "DL",
+     "DG",
+     "Pairs",
+     "DN",
+     "DI",
+     "DA",
+     "Buckets",
+     "Runs",
+     "DH",
+     "DJ",
+     "Passes",
+     "DD",
+     "DC",
+     "DB",
+     "DO",
+     "Heap",
+     "DM",
+     "DK"
+    ],
+    [
+     "DE",
+     "DG",
+     "DO",
+     "DF",
+     "DB",
+     "DH",
+     "DD",
+     "Buckets",
+     "DM",
+     "Heap",
+     "DJ",
+     "Passes",
+     "DI",
+     "DA",
+     "DN",
+     "DC",
+     "Pairs",
+     "DK",
+     "Runs",
+     "DL"
+    ],
+    [
+     "DK",
+     "Runs",
+     "DM",
+     "DH",
+     "DC",
+     "DJ",
+     "DB",
+     "DN",
+     "DE",
+     "DA",
+     "DD",
+     "DI",
+     "Heap",
+     "DO",
+     "Buckets",
+     "DF",
+     "Passes",
+     "DG",
+     "DL",
+     "Pairs"
+    ]
+   ]
+  },
+  {
+   "letter": "BM",
+   "seed": 604565,
+   "n": 64,
+   "limit": 20,
+   "returned": 20,
+   "distinct": 2,
+   "largest": 32,
+   "tied": 32,
+   "input_digest": "58e6e5aec5fdad008dd6eaa097c56c721a5fab15628487136f17068f8710874e",
+   "keys_digest": "a5c5484b2cd17ca8a0099b50d17e26b76b42819b58d42dc415ca56d876ade34e",
+   "positions_digest": "de2cafcc14876cec1543968009bb02c41546155d19a3d6fd1fc69dd77b792e3d",
+   "calls": {
+    "Pairs": [
+     64,
+     64
+    ],
+    "Passes": [
+     64,
+     64
+    ],
+    "Heap": [
+     64,
+     64
+    ],
+    "Buckets": [
+     64,
+     32
+    ],
+    "Runs": [
+     64,
+     32
+    ],
+    "DA": [
+     64,
+     32
+    ],
+    "DB": [
+     64,
+     32
+    ],
+    "DC": [
+     64,
+     64
+    ],
+    "DD": [
+     64,
+     32
+    ],
+    "DE": [
+     64,
+     32
+    ],
+    "DF": [
+     64,
+     32
+    ],
+    "DG": [
+     64,
+     64
+    ],
+    "DH": [
+     64,
+     32
+    ],
+    "DI": [
+     64,
+     32
+    ],
+    "DJ": [
+     64,
+     64
+    ],
+    "DK": [
+     64,
+     32
+    ],
+    "DL": [
+     64,
+     64
+    ],
+    "DM": [
+     64,
+     32
+    ],
+    "DN": [
+     64,
+     64
+    ],
+    "DO": [
+     64,
+     32
+    ]
+   },
+   "rounds": [
+    [
+     "Heap",
+     "DM",
+     "DI",
+     "DE",
+     "DK",
+     "Runs",
+     "DO",
+     "DC",
+     "DJ",
+     "DA",
+     "DB",
+     "DL",
+     "Buckets",
+     "DH",
+     "DN",
+     "DG",
+     "Passes",
+     "DF",
+     "Pairs",
+     "DD"
+    ],
+    [
+     "DK",
+     "DL",
+     "Passes",
+     "DI",
+     "Pairs",
+     "DC",
+     "DH",
+     "DF",
+     "DD",
+     "DN",
+     "Heap",
+     "DG",
+     "DJ",
+     "DM",
+     "DB",
+     "DO",
+     "DE",
+     "DA",
+     "Runs",
+     "Buckets"
+    ],
+    [
+     "DE",
+     "DM",
+     "DL",
+     "DO",
+     "DK",
+     "DD",
+     "Pairs",
+     "DB",
+     "DI",
+     "DC",
+     "Buckets",
+     "DA",
+     "DH",
+     "DN",
+     "Passes",
+     "DJ",
+     "DG",
+     "Runs",
+     "DF",
+     "Heap"
+    ],
+    [
+     "DE",
+     "DD",
+     "Runs",
+     "Passes",
+     "Pairs",
+     "DA",
+     "DG",
+     "Heap",
+     "DK",
+     "DB",
+     "DL",
+     "DC",
+     "DI",
+     "DH",
+     "DO",
+     "DM",
+     "DF",
+     "Buckets",
+     "DJ",
+     "DN"
+    ]
+   ]
+  },
+  {
+   "letter": "BQ",
+   "seed": 604569,
+   "n": 4096,
+   "limit": null,
+   "returned": 4096,
+   "distinct": 1,
+   "largest": 4096,
+   "tied": 4096,
+   "input_digest": "3b490ecd4634e0be8463864184b9e45102c9316a9defbabdd13f41e229065a73",
+   "keys_digest": "9eca904813068311c70287ece267737bb0cca416526d12215db3fc41f93d00a9",
+   "positions_digest": "f4f97ce6aef5af4252b55afa3832971e0339f2beb431a4e00ae8e455ef8757e3",
+   "calls": {
+    "Pairs": [
+     4096,
+     4096
+    ],
+    "Passes": [
+     4096,
+     4096
+    ],
+    "Heap": [
+     4096,
+     4096
+    ],
+    "Buckets": [
+     4096,
+     4096
+    ],
+    "Runs": [
+     4096,
+     4096
+    ],
+    "DA": [
+     4096,
+     4096
+    ],
+    "DB": [
+     4096,
+     4096
+    ],
+    "DC": [
+     4096,
+     4096
+    ],
+    "DD": [
+     4096,
+     4096
+    ],
+    "DE": [
+     4096,
+     4096
+    ],
+    "DF": [
+     4096,
+     4096
+    ],
+    "DG": [
+     4096,
+     4096
+    ],
+    "DH": [
+     4096,
+     4096
+    ],
+    "DI": [
+     4096,
+     4096
+    ],
+    "DJ": [
+     4096,
+     4096
+    ],
+    "DK": [
+     4096,
+     4096
+    ],
+    "DL": [
+     4096,
+     4096
+    ],
+    "DM": [
+     4096,
+     4096
+    ],
+    "DN": [
+     4096,
+     4096
+    ],
+    "DO": [
+     4096,
+     4096
+    ]
+   },
+   "rounds": [
+    [
+     "DA",
+     "Runs",
+     "DL",
+     "Buckets",
+     "DO",
+     "Pairs",
+     "DN",
+     "DD",
+     "DK",
+     "DM",
+     "DI",
+     "DC",
+     "Heap",
+     "DH",
+     "DG",
+     "DF",
+     "DJ",
+     "Passes",
+     "DE",
+     "DB"
+    ],
+    [
+     "DA",
+     "DC",
+     "DB",
+     "Runs",
+     "DF",
+     "DM",
+     "Passes",
+     "DJ",
+     "DL",
+     "DN",
+     "DD",
+     "DK",
+     "DI",
+     "DE",
+     "Buckets",
+     "DH",
+     "DG",
+     "Pairs",
+     "DO",
+     "Heap"
+    ],
+    [
+     "Runs",
+     "DB",
+     "DJ",
+     "DA",
+     "Pairs",
+     "DF",
+     "DO",
+     "Passes",
+     "DE",
+     "Buckets",
+     "DK",
+     "DN",
+     "Heap",
+     "DD",
+     "DH",
+     "DI",
+     "DC",
+     "DL",
+     "DG",
+     "DM"
+    ],
+    [
+     "DA",
+     "DH",
+     "Pairs",
+     "DI",
+     "DD",
+     "Buckets",
+     "DC",
+     "DJ",
+     "DF",
+     "DK",
+     "Runs",
+     "Heap",
+     "DB",
+     "DL",
+     "DM",
+     "DO",
+     "Passes",
+     "DE",
+     "DG",
+     "DN"
+    ]
+   ]
+  },
+  {
+   "letter": "BQ",
+   "seed": 604569,
+   "n": 64,
+   "limit": null,
+   "returned": 64,
+   "distinct": 1,
+   "largest": 64,
+   "tied": 64,
+   "input_digest": "5784a472a0a7193ed6868f557ef55d84c9d9f52ad24d0ee65be6964af2313cb9",
+   "keys_digest": "3bd02e0922fb48fff04fa284f824fd1f31c8c56977ad0f8d4506eb71f310ddad",
+   "positions_digest": "f3bfdf9bfbd8e4743764f6f81e4b2cbbda8708d5b3907a445c9884dbdbc48838",
+   "calls": {
+    "Pairs": [
+     64,
+     64
+    ],
+    "Passes": [
+     64,
+     64
+    ],
+    "Heap": [
+     64,
+     64
+    ],
+    "Buckets": [
+     64,
+     64
+    ],
+    "Runs": [
+     64,
+     64
+    ],
+    "DA": [
+     64,
+     64
+    ],
+    "DB": [
+     64,
+     64
+    ],
+    "DC": [
+     64,
+     64
+    ],
+    "DD": [
+     64,
+     64
+    ],
+    "DE": [
+     64,
+     64
+    ],
+    "DF": [
+     64,
+     64
+    ],
+    "DG": [
+     64,
+     64
+    ],
+    "DH": [
+     64,
+     64
+    ],
+    "DI": [
+     64,
+     64
+    ],
+    "DJ": [
+     64,
+     64
+    ],
+    "DK": [
+     64,
+     64
+    ],
+    "DL": [
+     64,
+     64
+    ],
+    "DM": [
+     64,
+     64
+    ],
+    "DN": [
+     64,
+     64
+    ],
+    "DO": [
+     64,
+     64
+    ]
+   },
+   "rounds": [
+    [
+     "DM",
+     "Pairs",
+     "DO",
+     "DK",
+     "DF",
+     "DA",
+     "Runs",
+     "Buckets",
+     "DL",
+     "Passes",
+     "DD",
+     "DH",
+     "DI",
+     "DG",
+     "DN",
+     "DC",
+     "DE",
+     "DB",
+     "Heap",
+     "DJ"
+    ],
+    [
+     "DH",
+     "DK",
+     "DB",
+     "DI",
+     "DA",
+     "DC",
+     "Passes",
+     "DD",
+     "DE",
+     "Heap",
+     "Pairs",
+     "DF",
+     "DM",
+     "DN",
+     "DJ",
+     "DG",
+     "DL",
+     "Buckets",
+     "DO",
+     "Runs"
+    ],
+    [
+     "DA",
+     "Passes",
+     "DD",
+     "DI",
+     "DF",
+     "DL",
+     "Runs",
+     "DG",
+     "Buckets",
+     "DM",
+     "DE",
+     "DK",
+     "DC",
+     "DH",
+     "DB",
+     "DN",
+     "DJ",
+     "DO",
+     "Heap",
+     "Pairs"
+    ],
+    [
+     "DM",
+     "Runs",
+     "DI",
+     "Heap",
+     "DL",
+     "DN",
+     "Passes",
+     "Buckets",
+     "DK",
+     "DG",
+     "Pairs",
+     "DH",
+     "DO",
+     "DE",
+     "DA",
+     "DJ",
+     "DF",
+     "DD",
+     "DC",
+     "DB"
+    ]
+   ]
+  },
+  {
+   "letter": "BU",
+   "seed": 604573,
+   "n": 4096,
+   "limit": null,
+   "returned": 4096,
+   "distinct": 1,
+   "largest": 4096,
+   "tied": 4096,
+   "input_digest": "76e051606497c91e8217c34bb513f684e5f10100aa8a045f2c8a8ed97b2b7099",
+   "keys_digest": "e3e4e8ef7ab208a7fd583a5807ff159db1358d105447c7236a7aace9d8efcd9b",
+   "positions_digest": "14e4eebfeb51cd2e8c4b6d5404034cbaa00663bdf532712a59bf648480b77aa7",
+   "calls": {
+    "Pairs": [
+     4096,
+     4096
+    ],
+    "Passes": [
+     4096,
+     4096
+    ],
+    "Heap": [
+     4096,
+     4096
+    ],
+    "Buckets": [
+     4096,
+     4096
+    ],
+    "Runs": [
+     4096,
+     4096
+    ],
+    "DA": [
+     4096,
+     4096
+    ],
+    "DB": [
+     4096,
+     4096
+    ],
+    "DC": [
+     4096,
+     4096
+    ],
+    "DD": [
+     4096,
+     4096
+    ],
+    "DE": [
+     4096,
+     4096
+    ],
+    "DF": [
+     4096,
+     4096
+    ],
+    "DG": [
+     4096,
+     4096
+    ],
+    "DH": [
+     4096,
+     4096
+    ],
+    "DI": [
+     4096,
+     4096
+    ],
+    "DJ": [
+     4096,
+     4096
+    ],
+    "DK": [
+     4096,
+     4096
+    ],
+    "DL": [
+     4096,
+     4096
+    ],
+    "DM": [
+     4096,
+     4096
+    ],
+    "DN": [
+     4096,
+     4096
+    ],
+    "DO": [
+     4096,
+     4096
+    ]
+   },
+   "rounds": [
+    [
+     "Heap",
+     "Pairs",
+     "DC",
+     "DI",
+     "DJ",
+     "DK",
+     "DF",
+     "DG",
+     "DO",
+     "DL",
+     "Runs",
+     "DB",
+     "DM",
+     "Passes",
+     "DD",
+     "DH",
+     "DA",
+     "DE",
+     "DN",
+     "Buckets"
+    ],
+    [
+     "DB",
+     "Buckets",
+     "DM",
+     "DK",
+     "DO",
+     "Runs",
+     "DD",
+     "Passes",
+     "DG",
+     "Heap",
+     "DI",
+     "DE",
+     "DN",
+     "DJ",
+     "DH",
+     "Pairs",
+     "DC",
+     "DL",
+     "DA",
+     "DF"
+    ],
+    [
+     "DH",
+     "DJ",
+     "DM",
+     "DB",
+     "Pairs",
+     "DE",
+     "DL",
+     "DI",
+     "DO",
+     "Passes",
+     "DA",
+     "DG",
+     "Buckets",
+     "DN",
+     "DK",
+     "DF",
+     "DC",
+     "DD",
+     "Heap",
+     "Runs"
+    ],
+    [
+     "DC",
+     "DF",
+     "Passes",
+     "Buckets",
+     "Pairs",
+     "DH",
+     "DO",
+     "Heap",
+     "DL",
+     "DM",
+     "DG",
+     "DA",
+     "DE",
+     "DJ",
+     "DN",
+     "DB",
+     "DI",
+     "DD",
+     "DK",
+     "Runs"
+    ]
+   ]
+  },
+  {
+   "letter": "BU",
+   "seed": 604573,
+   "n": 64,
+   "limit": null,
+   "returned": 64,
+   "distinct": 1,
+   "largest": 64,
+   "tied": 64,
+   "input_digest": "cf8d7260d78d60add2ee5099135797787d43806d3f9ffc77042df4a05c92da3f",
+   "keys_digest": "8dbeccaeab4f5dadfa49b86fa12c0853fd788c559f54b67139500c39beb4f3b3",
+   "positions_digest": "5abbaf9f8c9a1146cc79b465e15286b58f72deb89258ee442d01fe6f8e8b6bc6",
+   "calls": {
+    "Pairs": [
+     64,
+     64
+    ],
+    "Passes": [
+     64,
+     64
+    ],
+    "Heap": [
+     64,
+     64
+    ],
+    "Buckets": [
+     64,
+     64
+    ],
+    "Runs": [
+     64,
+     64
+    ],
+    "DA": [
+     64,
+     64
+    ],
+    "DB": [
+     64,
+     64
+    ],
+    "DC": [
+     64,
+     64
+    ],
+    "DD": [
+     64,
+     64
+    ],
+    "DE": [
+     64,
+     64
+    ],
+    "DF": [
+     64,
+     64
+    ],
+    "DG": [
+     64,
+     64
+    ],
+    "DH": [
+     64,
+     64
+    ],
+    "DI": [
+     64,
+     64
+    ],
+    "DJ": [
+     64,
+     64
+    ],
+    "DK": [
+     64,
+     64
+    ],
+    "DL": [
+     64,
+     64
+    ],
+    "DM": [
+     64,
+     64
+    ],
+    "DN": [
+     64,
+     64
+    ],
+    "DO": [
+     64,
+     64
+    ]
+   },
+   "rounds": [
+    [
+     "Passes",
+     "Heap",
+     "Buckets",
+     "DC",
+     "DI",
+     "DE",
+     "DJ",
+     "DN",
+     "DO",
+     "Pairs",
+     "Runs",
+     "DM",
+     "DH",
+     "DK",
+     "DD",
+     "DA",
+     "DG",
+     "DB",
+     "DF",
+     "DL"
+    ],
+    [
+     "Pairs",
+     "DI",
+     "DO",
+     "Buckets",
+     "DN",
+     "DB",
+     "Passes",
+     "DG",
+     "DD",
+     "Runs",
+     "DC",
+     "DE",
+     "DH",
+     "DJ",
+     "DL",
+     "DF",
+     "DK",
+     "DA",
+     "DM",
+     "Heap"
+    ],
+    [
+     "Pairs",
+     "DC",
+     "DF",
+     "DG",
+     "Heap",
+     "Buckets",
+     "DE",
+     "DM",
+     "DN",
+     "DK",
+     "Passes",
+     "DI",
+     "DA",
+     "DH",
+     "DB",
+     "DO",
+     "DD",
+     "DL",
+     "Runs",
+     "DJ"
+    ],
+    [
+     "DO",
+     "Passes",
+     "DJ",
+     "DL",
+     "DF",
+     "DB",
+     "DE",
+     "Pairs",
+     "Heap",
+     "DD",
+     "DI",
+     "DM",
+     "Buckets",
+     "DK",
+     "DG",
+     "DH",
+     "DC",
+     "DN",
+     "Runs",
+     "DA"
+    ]
+   ]
+  },
+  {
+   "letter": "BY",
+   "seed": 604577,
+   "n": 4096,
+   "limit": 2048,
+   "returned": 2048,
+   "distinct": 1,
+   "largest": 4096,
+   "tied": 4096,
+   "input_digest": "e61f3afb29bc97d778709c7d61dbcc6e43cf328ad479f836990714e5bb81b53e",
+   "keys_digest": "39e2603499676154bfb6ad4a6a5d2e28bf9051f43d0483bded585c93578355e6",
+   "positions_digest": "903514c016a1bc47db679dc6e28713dd517e6c2cd4ad24de6d50edcf1098cce0",
+   "calls": {
+    "Pairs": [
+     4096,
+     4096
+    ],
+    "Passes": [
+     4096,
+     4096
+    ],
+    "Heap": [
+     4096,
+     4096
+    ],
+    "Buckets": [
+     4096,
+     4096
+    ],
+    "Runs": [
+     4096,
+     4096
+    ],
+    "DA": [
+     4096,
+     4096
+    ],
+    "DB": [
+     4096,
+     4096
+    ],
+    "DC": [
+     4096,
+     4096
+    ],
+    "DD": [
+     4096,
+     4096
+    ],
+    "DE": [
+     4096,
+     4096
+    ],
+    "DF": [
+     4096,
+     4096
+    ],
+    "DG": [
+     4096,
+     4096
+    ],
+    "DH": [
+     4096,
+     4096
+    ],
+    "DI": [
+     4096,
+     4096
+    ],
+    "DJ": [
+     4096,
+     4096
+    ],
+    "DK": [
+     4096,
+     4096
+    ],
+    "DL": [
+     4096,
+     4096
+    ],
+    "DM": [
+     4096,
+     4096
+    ],
+    "DN": [
+     4096,
+     4096
+    ],
+    "DO": [
+     4096,
+     4096
+    ]
+   },
+   "rounds": [
+    [
+     "DA",
+     "DL",
+     "DC",
+     "DJ",
+     "DN",
+     "DF",
+     "Runs",
+     "Heap",
+     "DI",
+     "Passes",
+     "DD",
+     "DH",
+     "DO",
+     "Pairs",
+     "DB",
+     "DG",
+     "DE",
+     "Buckets",
+     "DM",
+     "DK"
+    ],
+    [
+     "DK",
+     "Runs",
+     "DB",
+     "DH",
+     "Heap",
+     "DL",
+     "Passes",
+     "DG",
+     "DN",
+     "DD",
+     "DI",
+     "DF",
+     "DM",
+     "DA",
+     "Buckets",
+     "DC",
+     "DE",
+     "DO",
+     "DJ",
+     "Pairs"
+    ],
+    [
+     "DN",
+     "DL",
+     "DM",
+     "DH",
+     "DE",
+     "DA",
+     "DK",
+     "DC",
+     "Pairs",
+     "DD",
+     "Passes",
+     "Buckets",
+     "Runs",
+     "DB",
+     "Heap",
+     "DJ",
+     "DF",
+     "DI",
+     "DG",
+     "DO"
+    ],
+    [
+     "DD",
+     "DC",
+     "DH",
+     "DN",
+     "DL",
+     "DM",
+     "DJ",
+     "DG",
+     "Buckets",
+     "DE",
+     "DK",
+     "Runs",
+     "DB",
+     "DA",
+     "DF",
+     "DO",
+     "DI",
+     "Passes",
+     "Pairs",
+     "Heap"
+    ]
+   ]
+  },
+  {
+   "letter": "BY",
+   "seed": 604577,
+   "n": 64,
+   "limit": 32,
+   "returned": 32,
+   "distinct": 1,
+   "largest": 64,
+   "tied": 64,
+   "input_digest": "5edfea86ca77b2209d6299162cb7f98f33781ee556226cf22ba887dcabfe3823",
+   "keys_digest": "8dd87e67f4d9287bc86da2a99a424a2e6f83fdcb19d5faf0090b2f5d7734bea1",
+   "positions_digest": "264869119d950359e798a65da2acfbd97275dbcb1deb000bfb854f4dd0da8a7d",
+   "calls": {
+    "Pairs": [
+     64,
+     64
+    ],
+    "Passes": [
+     64,
+     64
+    ],
+    "Heap": [
+     64,
+     64
+    ],
+    "Buckets": [
+     64,
+     64
+    ],
+    "Runs": [
+     64,
+     64
+    ],
+    "DA": [
+     64,
+     64
+    ],
+    "DB": [
+     64,
+     64
+    ],
+    "DC": [
+     64,
+     64
+    ],
+    "DD": [
+     64,
+     64
+    ],
+    "DE": [
+     64,
+     64
+    ],
+    "DF": [
+     64,
+     64
+    ],
+    "DG": [
+     64,
+     64
+    ],
+    "DH": [
+     64,
+     64
+    ],
+    "DI": [
+     64,
+     64
+    ],
+    "DJ": [
+     64,
+     64
+    ],
+    "DK": [
+     64,
+     64
+    ],
+    "DL": [
+     64,
+     64
+    ],
+    "DM": [
+     64,
+     64
+    ],
+    "DN": [
+     64,
+     64
+    ],
+    "DO": [
+     64,
+     64
+    ]
+   },
+   "rounds": [
+    [
+     "DC",
+     "Heap",
+     "DD",
+     "Passes",
+     "DB",
+     "DO",
+     "DL",
+     "DF",
+     "Buckets",
+     "Runs",
+     "DA",
+     "DN",
+     "DM",
+     "DG",
+     "DE",
+     "Pairs",
+     "DI",
+     "DK",
+     "DJ",
+     "DH"
+    ],
+    [
+     "DD",
+     "DJ",
+     "DC",
+     "Heap",
+     "DI",
+     "Passes",
+     "Runs",
+     "DH",
+     "Pairs",
+     "DL",
+     "Buckets",
+     "DE",
+     "DG",
+     "DF",
+     "DN",
+     "DO",
+     "DB",
+     "DA",
+     "DM",
+     "DK"
+    ],
+    [
+     "DC",
+     "DB",
+     "DN",
+     "DJ",
+     "DD",
+     "DO",
+     "DL",
+     "DI",
+     "DK",
+     "Runs",
+     "DA",
+     "DM",
+     "Buckets",
+     "DG",
+     "Pairs",
+     "DH",
+     "DE",
+     "Passes",
+     "DF",
+     "Heap"
+    ],
+    [
+     "Buckets",
+     "DK",
+     "Runs",
+     "DH",
+     "Heap",
+     "DD",
+     "DG",
+     "Passes",
+     "DA",
+     "DN",
+     "DE",
+     "DF",
+     "DM",
+     "DB",
+     "DI",
+     "Pairs",
+     "DC",
+     "DJ",
+     "DO",
+     "DL"
+    ]
+   ]
+  },
+  {
+   "letter": "CC",
+   "seed": 604581,
+   "n": 4096,
+   "limit": null,
+   "returned": 4096,
+   "distinct": 1024,
+   "largest": 4,
+   "tied": 4096,
+   "input_digest": "3086e1058a8b8a9cb5978afae9af37d9fd824cc1bfd4a13b0c84277f48c2670d",
+   "keys_digest": "fa9588fa2812077ac77bd1f7efc116ee18da13a6fef27df1e4f6aa079f43efa3",
+   "positions_digest": "987e84cb4e290d5ce78808b9ff48e26858512f2fdb31875458344bb030c55e78",
+   "calls": {
+    "Pairs": [
+     4096,
+     4096
+    ],
+    "Passes": [
+     4096,
+     4096
+    ],
+    "Heap": [
+     4096,
+     4096
+    ],
+    "Buckets": [
+     4096,
+     4096
+    ],
+    "Runs": [
+     4096,
+     4096
+    ],
+    "DA": [
+     4096,
+     4096
+    ],
+    "DB": [
+     4096,
+     4096
+    ],
+    "DC": [
+     4096,
+     4096
+    ],
+    "DD": [
+     4096,
+     4096
+    ],
+    "DE": [
+     4096,
+     4096
+    ],
+    "DF": [
+     4096,
+     4096
+    ],
+    "DG": [
+     4096,
+     4096
+    ],
+    "DH": [
+     4096,
+     4096
+    ],
+    "DI": [
+     4096,
+     4096
+    ],
+    "DJ": [
+     4096,
+     4096
+    ],
+    "DK": [
+     4096,
+     4096
+    ],
+    "DL": [
+     4096,
+     4096
+    ],
+    "DM": [
+     4096,
+     4096
+    ],
+    "DN": [
+     4096,
+     4096
+    ],
+    "DO": [
+     4096,
+     4096
+    ]
+   },
+   "rounds": [
+    [
+     "DC",
+     "DH",
+     "DB",
+     "DE",
+     "DD",
+     "DG",
+     "DK",
+     "DA",
+     "DL",
+     "DF",
+     "Passes",
+     "DN",
+     "Pairs",
+     "DI",
+     "DJ",
+     "DO",
+     "Heap",
+     "DM",
+     "Runs",
+     "Buckets"
+    ],
+    [
+     "DL",
+     "DC",
+     "Pairs",
+     "Buckets",
+     "DD",
+     "DM",
+     "DG",
+     "Passes",
+     "DI",
+     "DK",
+     "Heap",
+     "DO",
+     "DJ",
+     "DN",
+     "DB",
+     "DA",
+     "DF",
+     "DH",
+     "DE",
+     "Runs"
+    ],
+    [
+     "DD",
+     "DH",
+     "Heap",
+     "DO",
+     "DN",
+     "DM",
+     "Pairs",
+     "DI",
+     "Runs",
+     "DC",
+     "DE",
+     "Buckets",
+     "DG",
+     "Passes",
+     "DK",
+     "DL",
+     "DB",
+     "DA",
+     "DF",
+     "DJ"
+    ],
+    [
+     "DO",
+     "DA",
+     "DM",
+     "Buckets",
+     "DJ",
+     "Passes",
+     "DI",
+     "DG",
+     "DC",
+     "DN",
+     "DL",
+     "Heap",
+     "DB",
+     "DK",
+     "DF",
+     "DE",
+     "Pairs",
+     "Runs",
+     "DH",
+     "DD"
+    ]
+   ]
+  },
+  {
+   "letter": "CC",
+   "seed": 604581,
+   "n": 64,
+   "limit": null,
+   "returned": 64,
+   "distinct": 16,
+   "largest": 4,
+   "tied": 64,
+   "input_digest": "242b50a44589c9b3fb0eeb54c2f6caea4aabfe6f27705489f095cde7c693f86c",
+   "keys_digest": "3a00147e8d392b778ff1f414c754e35495caf26bc3c91164729f2bdd6c8194af",
+   "positions_digest": "97b1865eeba55c8ef15c674da2edd491169a9fd24826c44da20cb32c4532b2d3",
+   "calls": {
+    "Pairs": [
+     64,
+     64
+    ],
+    "Passes": [
+     64,
+     64
+    ],
+    "Heap": [
+     64,
+     64
+    ],
+    "Buckets": [
+     64,
+     64
+    ],
+    "Runs": [
+     64,
+     64
+    ],
+    "DA": [
+     64,
+     64
+    ],
+    "DB": [
+     64,
+     64
+    ],
+    "DC": [
+     64,
+     64
+    ],
+    "DD": [
+     64,
+     64
+    ],
+    "DE": [
+     64,
+     64
+    ],
+    "DF": [
+     64,
+     64
+    ],
+    "DG": [
+     64,
+     64
+    ],
+    "DH": [
+     64,
+     64
+    ],
+    "DI": [
+     64,
+     64
+    ],
+    "DJ": [
+     64,
+     64
+    ],
+    "DK": [
+     64,
+     64
+    ],
+    "DL": [
+     64,
+     64
+    ],
+    "DM": [
+     64,
+     64
+    ],
+    "DN": [
+     64,
+     64
+    ],
+    "DO": [
+     64,
+     64
+    ]
+   },
+   "rounds": [
+    [
+     "DL",
+     "DM",
+     "DO",
+     "DH",
+     "DJ",
+     "DG",
+     "DE",
+     "DK",
+     "Buckets",
+     "DI",
+     "DB",
+     "DC",
+     "Runs",
+     "DF",
+     "Heap",
+     "Passes",
+     "DD",
+     "Pairs",
+     "DA",
+     "DN"
+    ],
+    [
+     "Buckets",
+     "DH",
+     "DF",
+     "Passes",
+     "DI",
+     "Heap",
+     "DJ",
+     "DN",
+     "DK",
+     "DC",
+     "DB",
+     "DG",
+     "Pairs",
+     "DE",
+     "DO",
+     "DD",
+     "Runs",
+     "DA",
+     "DL",
+     "DM"
+    ],
+    [
+     "DH",
+     "DD",
+     "DE",
+     "DG",
+     "DF",
+     "Runs",
+     "Passes",
+     "DI",
+     "DM",
+     "Heap",
+     "DA",
+     "DK",
+     "Pairs",
+     "DC",
+     "DO",
+     "DB",
+     "DJ",
+     "DL",
+     "Buckets",
+     "DN"
+    ],
+    [
+     "DB",
+     "DD",
+     "DE",
+     "Passes",
+     "DA",
+     "Pairs",
+     "DK",
+     "Runs",
+     "DN",
+     "DI",
+     "Buckets",
+     "DC",
+     "DH",
+     "DL",
+     "DG",
+     "DJ",
+     "DO",
+     "Heap",
+     "DF",
+     "DM"
+    ]
+   ]
+  },
+  {
+   "letter": "CF",
+   "seed": 604584,
+   "n": 4096,
+   "limit": null,
+   "returned": 4096,
+   "distinct": 1024,
+   "largest": 4,
+   "tied": 4096,
+   "input_digest": "2d0a9a5998e5f471407b24832e73d3bd8e05e2f165390161f9c8b7082b01c82a",
+   "keys_digest": "a230f78ad8964a15af33b88f45f45d1b0bbba1e0f4ca6659d5a0f093e9e185dd",
+   "positions_digest": "93d953d986011d49d76d2b31a314c23d02f83291da7e535d2b52927644fc4455",
+   "calls": {
+    "Pairs": [
+     4096,
+     4096
+    ],
+    "Passes": [
+     4096,
+     4096
+    ],
+    "Heap": [
+     4096,
+     4096
+    ],
+    "Buckets": [
+     4096,
+     4096
+    ],
+    "Runs": [
+     4096,
+     4096
+    ],
+    "DA": [
+     4096,
+     4096
+    ],
+    "DB": [
+     4096,
+     4096
+    ],
+    "DC": [
+     4096,
+     4096
+    ],
+    "DD": [
+     4096,
+     4096
+    ],
+    "DE": [
+     4096,
+     4096
+    ],
+    "DF": [
+     4096,
+     4096
+    ],
+    "DG": [
+     4096,
+     4096
+    ],
+    "DH": [
+     4096,
+     4096
+    ],
+    "DI": [
+     4096,
+     4096
+    ],
+    "DJ": [
+     4096,
+     4096
+    ],
+    "DK": [
+     4096,
+     4096
+    ],
+    "DL": [
+     4096,
+     4096
+    ],
+    "DM": [
+     4096,
+     4096
+    ],
+    "DN": [
+     4096,
+     4096
+    ],
+    "DO": [
+     4096,
+     4096
+    ]
+   },
+   "rounds": [
+    [
+     "Buckets",
+     "Pairs",
+     "DE",
+     "DA",
+     "DK",
+     "DH",
+     "DD",
+     "DF",
+     "Runs",
+     "DN",
+     "DB",
+     "DC",
+     "Heap",
+     "DJ",
+     "DI",
+     "Passes",
+     "DM",
+     "DG",
+     "DL",
+     "DO"
+    ],
+    [
+     "DE",
+     "DC",
+     "DH",
+     "DG",
+     "DJ",
+     "DK",
+     "Pairs",
+     "Heap",
+     "DD",
+     "Passes",
+     "DB",
+     "DI",
+     "DM",
+     "Runs",
+     "DN",
+     "Buckets",
+     "DA",
+     "DF",
+     "DO",
+     "DL"
+    ],
+    [
+     "DK",
+     "Runs",
+     "Buckets",
+     "DA",
+     "DH",
+     "DC",
+     "DD",
+     "DN",
+     "Passes",
+     "DB",
+     "DM",
+     "DF",
+     "DL",
+     "DO",
+     "Heap",
+     "DI",
+     "DJ",
+     "DG",
+     "Pairs",
+     "DE"
+    ],
+    [
+     "Passes",
+     "DJ",
+     "DF",
+     "DO",
+     "DI",
+     "Runs",
+     "DE",
+     "DL",
+     "Pairs",
+     "DN",
+     "DG",
+     "DA",
+     "DD",
+     "DM",
+     "DB",
+     "Buckets",
+     "Heap",
+     "DH",
+     "DK",
+     "DC"
+    ]
+   ]
+  },
+  {
+   "letter": "CF",
+   "seed": 604584,
+   "n": 64,
+   "limit": null,
+   "returned": 64,
+   "distinct": 16,
+   "largest": 4,
+   "tied": 64,
+   "input_digest": "7d55233f88f18700e7d939a201ceecd48ed52e4e9fd2f2532e7f7e93e72bfbd1",
+   "keys_digest": "5fb7f7ebdb2592f719ffeb55b4fe9c71dc2c68e9e153b91488a0bd2b997bdcca",
+   "positions_digest": "99c16dad4b718478cda8777a19fed011875c2ffc21da2bd7d5c9ae36e6e2bb06",
+   "calls": {
+    "Pairs": [
+     64,
+     64
+    ],
+    "Passes": [
+     64,
+     64
+    ],
+    "Heap": [
+     64,
+     64
+    ],
+    "Buckets": [
+     64,
+     64
+    ],
+    "Runs": [
+     64,
+     64
+    ],
+    "DA": [
+     64,
+     64
+    ],
+    "DB": [
+     64,
+     64
+    ],
+    "DC": [
+     64,
+     64
+    ],
+    "DD": [
+     64,
+     64
+    ],
+    "DE": [
+     64,
+     64
+    ],
+    "DF": [
+     64,
+     64
+    ],
+    "DG": [
+     64,
+     64
+    ],
+    "DH": [
+     64,
+     64
+    ],
+    "DI": [
+     64,
+     64
+    ],
+    "DJ": [
+     64,
+     64
+    ],
+    "DK": [
+     64,
+     64
+    ],
+    "DL": [
+     64,
+     64
+    ],
+    "DM": [
+     64,
+     64
+    ],
+    "DN": [
+     64,
+     64
+    ],
+    "DO": [
+     64,
+     64
+    ]
+   },
+   "rounds": [
+    [
+     "DL",
+     "Passes",
+     "Heap",
+     "DN",
+     "DK",
+     "DO",
+     "DC",
+     "DA",
+     "DJ",
+     "Runs",
+     "DF",
+     "DB",
+     "DI",
+     "DG",
+     "DH",
+     "DE",
+     "Pairs",
+     "Buckets",
+     "DM",
+     "DD"
+    ],
+    [
+     "Pairs",
+     "DH",
+     "DD",
+     "DF",
+     "DK",
+     "Runs",
+     "DL",
+     "DE",
+     "DI",
+     "DJ",
+     "Passes",
+     "Heap",
+     "DB",
+     "DA",
+     "DN",
+     "DC",
+     "Buckets",
+     "DM",
+     "DG",
+     "DO"
+    ],
+    [
+     "DM",
+     "Passes",
+     "DO",
+     "DF",
+     "DI",
+     "Pairs",
+     "DN",
+     "DH",
+     "DC",
+     "DD",
+     "Buckets",
+     "DJ",
+     "Runs",
+     "DL",
+     "DK",
+     "DB",
+     "DG",
+     "DA",
+     "DE",
+     "Heap"
+    ],
+    [
+     "DN",
+     "DJ",
+     "DA",
+     "DE",
+     "DC",
+     "DG",
+     "DF",
+     "Buckets",
+     "Runs",
+     "DH",
+     "DL",
+     "DK",
+     "Heap",
+     "DO",
+     "DI",
+     "DM",
+     "Passes",
+     "Pairs",
+     "DB",
+     "DD"
+    ]
+   ]
+  },
+  {
+   "letter": "CJ",
+   "seed": 604588,
+   "n": 4096,
+   "limit": 20,
+   "returned": 20,
+   "distinct": 1024,
+   "largest": 4,
+   "tied": 20,
+   "input_digest": "fff9afa15f9160e564829fb829c3777f72e9fafd5b053cceb375994284286ccc",
+   "keys_digest": "046a5cc608fd8839b123b45e73305eb56bd6755fcceb774ba9cdd6e41cdb6e0c",
+   "positions_digest": "4a89a80b211dcfedebea38629f0aa515acfbd0562d65a519c36e84679a7d9142",
+   "calls": {
+    "Pairs": [
+     4096,
+     4096
+    ],
+    "Passes": [
+     4096,
+     4096
+    ],
+    "Heap": [
+     4096,
+     4096
+    ],
+    "Buckets": [
+     4096,
+     20
+    ],
+    "Runs": [
+     4096,
+     20
+    ],
+    "DA": [
+     4096,
+     20
+    ],
+    "DB": [
+     4096,
+     20
+    ],
+    "DC": [
+     4096,
+     20
+    ],
+    "DD": [
+     4096,
+     20
+    ],
+    "DE": [
+     4096,
+     20
+    ],
+    "DF": [
+     4096,
+     20
+    ],
+    "DG": [
+     4096,
+     30
+    ],
+    "DH": [
+     4096,
+     20
+    ],
+    "DI": [
+     4096,
+     20
+    ],
+    "DJ": [
+     4096,
+     4096
+    ],
+    "DK": [
+     4096,
+     20
+    ],
+    "DL": [
+     4096,
+     87
+    ],
+    "DM": [
+     4096,
+     20
+    ],
+    "DN": [
+     4096,
+     132
+    ],
+    "DO": [
+     4096,
+     20
+    ]
+   },
+   "rounds": [
+    [
+     "DG",
+     "DO",
+     "DD",
+     "DE",
+     "DN",
+     "Passes",
+     "DA",
+     "DC",
+     "DH",
+     "DK",
+     "Pairs",
+     "DM",
+     "Runs",
+     "DL",
+     "DF",
+     "DI",
+     "DJ",
+     "Buckets",
+     "Heap",
+     "DB"
+    ],
+    [
+     "Passes",
+     "DJ",
+     "Pairs",
+     "DN",
+     "DH",
+     "Runs",
+     "DG",
+     "DC",
+     "Heap",
+     "DD",
+     "DA",
+     "DO",
+     "DB",
+     "DK",
+     "DL",
+     "DE",
+     "DM",
+     "DI",
+     "DF",
+     "Buckets"
+    ],
+    [
+     "DB",
+     "Pairs",
+     "DM",
+     "Heap",
+     "DC",
+     "Runs",
+     "DK",
+     "DH",
+     "DA",
+     "DE",
+     "DF",
+     "DI",
+     "Passes",
+     "Buckets",
+     "DO",
+     "DJ",
+     "DL",
+     "DG",
+     "DN",
+     "DD"
+    ],
+    [
+     "Buckets",
+     "Pairs",
+     "DK",
+     "DI",
+     "DA",
+     "DM",
+     "Runs",
+     "Passes",
+     "DF",
+     "DL",
+     "Heap",
+     "DH",
+     "DD",
+     "DB",
+     "DE",
+     "DG",
+     "DO",
+     "DN",
+     "DC",
+     "DJ"
+    ]
+   ]
+  },
+  {
+   "letter": "CJ",
+   "seed": 604588,
+   "n": 64,
+   "limit": 20,
+   "returned": 20,
+   "distinct": 16,
+   "largest": 4,
+   "tied": 20,
+   "input_digest": "ad729436777158315aad0aaa88945686530059cb025c34c42f82728edae9a4de",
+   "keys_digest": "d2777509a9ad6f0a274cbf42b74abd508b26778fcc82ad348754ea9fcd213e2a",
+   "positions_digest": "a5f53d595d083dd21944da799c6054adac1e3ebe4e116d7663ac1e8869c06879",
+   "calls": {
+    "Pairs": [
+     64,
+     64
+    ],
+    "Passes": [
+     64,
+     64
+    ],
+    "Heap": [
+     64,
+     64
+    ],
+    "Buckets": [
+     64,
+     20
+    ],
+    "Runs": [
+     64,
+     20
+    ],
+    "DA": [
+     64,
+     20
+    ],
+    "DB": [
+     64,
+     20
+    ],
+    "DC": [
+     64,
+     64
+    ],
+    "DD": [
+     64,
+     20
+    ],
+    "DE": [
+     64,
+     20
+    ],
+    "DF": [
+     64,
+     20
+    ],
+    "DG": [
+     64,
+     24
+    ],
+    "DH": [
+     64,
+     20
+    ],
+    "DI": [
+     64,
+     20
+    ],
+    "DJ": [
+     64,
+     64
+    ],
+    "DK": [
+     64,
+     20
+    ],
+    "DL": [
+     64,
+     55
+    ],
+    "DM": [
+     64,
+     20
+    ],
+    "DN": [
+     64,
+     64
+    ],
+    "DO": [
+     64,
+     20
+    ]
+   },
+   "rounds": [
+    [
+     "DI",
+     "DH",
+     "Buckets",
+     "Passes",
+     "DE",
+     "DF",
+     "DK",
+     "DG",
+     "Runs",
+     "Heap",
+     "DB",
+     "Pairs",
+     "DN",
+     "DJ",
+     "DO",
+     "DA",
+     "DL",
+     "DD",
+     "DC",
+     "DM"
+    ],
+    [
+     "DE",
+     "DF",
+     "DK",
+     "Heap",
+     "DB",
+     "DG",
+     "Buckets",
+     "DL",
+     "DH",
+     "DC",
+     "DN",
+     "DJ",
+     "DM",
+     "DO",
+     "DA",
+     "Passes",
+     "DD",
+     "Pairs",
+     "Runs",
+     "DI"
+    ],
+    [
+     "DB",
+     "DA",
+     "Runs",
+     "DG",
+     "DE",
+     "DF",
+     "DC",
+     "DO",
+     "DK",
+     "DD",
+     "Heap",
+     "DL",
+     "Passes",
+     "DM",
+     "DH",
+     "DJ",
+     "Pairs",
+     "Buckets",
+     "DN",
+     "DI"
+    ],
+    [
+     "DC",
+     "DB",
+     "Buckets",
+     "DI",
+     "DO",
+     "Heap",
+     "DL",
+     "DF",
+     "Pairs",
+     "DE",
+     "DA",
+     "DN",
+     "DM",
+     "DJ",
+     "Passes",
+     "DK",
+     "Runs",
+     "DH",
+     "DD",
+     "DG"
+    ]
+   ]
+  },
+  {
+   "letter": "CN",
+   "seed": 604592,
+   "n": 4096,
+   "limit": null,
+   "returned": 4096,
+   "distinct": 6,
+   "largest": 2365,
+   "tied": 4096,
+   "input_digest": "c250f8d14c8e9c55605aba7e066f549d01465a5d0248841dc4da93b84fa73df9",
+   "keys_digest": "4d84c7e9144ed88432aaad77063bffd42a15216e49c8bde6f9fdd93ad9c7d047",
+   "positions_digest": "c83f581de49883af194eb597ed4d9ed79e4e6fdf51f46bcf3ee3d03589d6a163",
+   "calls": {
+    "Pairs": [
+     4096,
+     4096
+    ],
+    "Passes": [
+     4096,
+     4096
+    ],
+    "Heap": [
+     4096,
+     4096
+    ],
+    "Buckets": [
+     4096,
+     4096
+    ],
+    "Runs": [
+     4096,
+     4096
+    ],
+    "DA": [
+     4096,
+     4096
+    ],
+    "DB": [
+     4096,
+     4096
+    ],
+    "DC": [
+     4096,
+     4096
+    ],
+    "DD": [
+     4096,
+     4096
+    ],
+    "DE": [
+     4096,
+     4096
+    ],
+    "DF": [
+     4096,
+     4096
+    ],
+    "DG": [
+     4096,
+     4096
+    ],
+    "DH": [
+     4096,
+     4096
+    ],
+    "DI": [
+     4096,
+     4096
+    ],
+    "DJ": [
+     4096,
+     4096
+    ],
+    "DK": [
+     4096,
+     4096
+    ],
+    "DL": [
+     4096,
+     4096
+    ],
+    "DM": [
+     4096,
+     4096
+    ],
+    "DN": [
+     4096,
+     4096
+    ],
+    "DO": [
+     4096,
+     4096
+    ]
+   },
+   "rounds": [
+    [
+     "DB",
+     "Buckets",
+     "DL",
+     "Passes",
+     "DK",
+     "DM",
+     "DF",
+     "DE",
+     "DI",
+     "Pairs",
+     "Heap",
+     "DJ",
+     "DD",
+     "DN",
+     "DA",
+     "DO",
+     "Runs",
+     "DG",
+     "DH",
+     "DC"
+    ],
+    [
+     "DF",
+     "DI",
+     "DL",
+     "DO",
+     "Heap",
+     "DH",
+     "DE",
+     "DA",
+     "DG",
+     "DM",
+     "DD",
+     "DN",
+     "DB",
+     "Runs",
+     "DC",
+     "DJ",
+     "Passes",
+     "Pairs",
+     "DK",
+     "Buckets"
+    ],
+    [
+     "DO",
+     "Passes",
+     "DK",
+     "DG",
+     "Buckets",
+     "DH",
+     "Heap",
+     "DA",
+     "Runs",
+     "DN",
+     "DF",
+     "DI",
+     "DB",
+     "Pairs",
+     "DJ",
+     "DC",
+     "DM",
+     "DD",
+     "DE",
+     "DL"
+    ],
+    [
+     "Passes",
+     "DD",
+     "DF",
+     "DL",
+     "DA",
+     "DK",
+     "DC",
+     "DN",
+     "DG",
+     "DB",
+     "DO",
+     "DJ",
+     "Buckets",
+     "DI",
+     "DM",
+     "Runs",
+     "DH",
+     "Pairs",
+     "Heap",
+     "DE"
+    ]
+   ]
+  },
+  {
+   "letter": "CN",
+   "seed": 604592,
+   "n": 64,
+   "limit": null,
+   "returned": 64,
+   "distinct": 6,
+   "largest": 34,
+   "tied": 64,
+   "input_digest": "33392b50dcd20f8fc48eecd6d7bfde9ed5a2d6f11c26a5f74061b98b6ba6117a",
+   "keys_digest": "d60490ab8ffdf9ec2f5905e9a52302ff2db7769d10c618f9b023496b8f892393",
+   "positions_digest": "18ab438dc7d9b8eb774a0ff46aa4488b3729d19f8e3c7b688cd2d3c814d86f6e",
+   "calls": {
+    "Pairs": [
+     64,
+     64
+    ],
+    "Passes": [
+     64,
+     64
+    ],
+    "Heap": [
+     64,
+     64
+    ],
+    "Buckets": [
+     64,
+     64
+    ],
+    "Runs": [
+     64,
+     64
+    ],
+    "DA": [
+     64,
+     64
+    ],
+    "DB": [
+     64,
+     64
+    ],
+    "DC": [
+     64,
+     64
+    ],
+    "DD": [
+     64,
+     64
+    ],
+    "DE": [
+     64,
+     64
+    ],
+    "DF": [
+     64,
+     64
+    ],
+    "DG": [
+     64,
+     64
+    ],
+    "DH": [
+     64,
+     64
+    ],
+    "DI": [
+     64,
+     64
+    ],
+    "DJ": [
+     64,
+     64
+    ],
+    "DK": [
+     64,
+     64
+    ],
+    "DL": [
+     64,
+     64
+    ],
+    "DM": [
+     64,
+     64
+    ],
+    "DN": [
+     64,
+     64
+    ],
+    "DO": [
+     64,
+     64
+    ]
+   },
+   "rounds": [
+    [
+     "Passes",
+     "DG",
+     "DB",
+     "DH",
+     "DJ",
+     "DM",
+     "DC",
+     "DA",
+     "Heap",
+     "DN",
+     "DI",
+     "DK",
+     "Runs",
+     "Buckets",
+     "DE",
+     "DD",
+     "DO",
+     "DL",
+     "Pairs",
+     "DF"
+    ],
+    [
+     "DN",
+     "DD",
+     "Buckets",
+     "DL",
+     "DH",
+     "DC",
+     "DI",
+     "DO",
+     "DK",
+     "DJ",
+     "Runs",
+     "DE",
+     "DB",
+     "Passes",
+     "DF",
+     "Heap",
+     "DM",
+     "DA",
+     "DG",
+     "Pairs"
+    ],
+    [
+     "DF",
+     "DO",
+     "DE",
+     "DK",
+     "Pairs",
+     "DL",
+     "Runs",
+     "DA",
+     "Heap",
+     "DN",
+     "DM",
+     "DH",
+     "Buckets",
+     "DB",
+     "Passes",
+     "DI",
+     "DG",
+     "DD",
+     "DJ",
+     "DC"
+    ],
+    [
+     "DC",
+     "DO",
+     "DA",
+     "DB",
+     "Buckets",
+     "DE",
+     "DH",
+     "DF",
+     "Pairs",
+     "DN",
+     "DM",
+     "DI",
+     "Passes",
+     "DK",
+     "Runs",
+     "DL",
+     "DJ",
+     "Heap",
+     "DG",
+     "DD"
+    ]
+   ]
+  },
+  {
+   "letter": "CR",
+   "seed": 604596,
+   "n": 4096,
+   "limit": null,
+   "returned": 4096,
+   "distinct": 4,
+   "largest": 3072,
+   "tied": 4096,
+   "input_digest": "a0922cef1fbfbab65cc84290998d8d7f9ed01acdcbc8e4cbdac45a972d4fb267",
+   "keys_digest": "f38f6a8f928bcfdcc1f6de877ad0470676e4e8004830ea81c0efc287e5528303",
+   "positions_digest": "fe681d496e5aa5ce29ff4649f722ed89c40cb8ed75ede0bf598051483ecb76d0",
+   "calls": {
+    "Pairs": [
+     4096,
+     4096
+    ],
+    "Passes": [
+     4096,
+     4096
+    ],
+    "Heap": [
+     4096,
+     4096
+    ],
+    "Buckets": [
+     4096,
+     4096
+    ],
+    "Runs": [
+     4096,
+     4096
+    ],
+    "DA": [
+     4096,
+     4096
+    ],
+    "DB": [
+     4096,
+     4096
+    ],
+    "DC": [
+     4096,
+     4096
+    ],
+    "DD": [
+     4096,
+     4096
+    ],
+    "DE": [
+     4096,
+     4096
+    ],
+    "DF": [
+     4096,
+     4096
+    ],
+    "DG": [
+     4096,
+     4096
+    ],
+    "DH": [
+     4096,
+     4096
+    ],
+    "DI": [
+     4096,
+     4096
+    ],
+    "DJ": [
+     4096,
+     4096
+    ],
+    "DK": [
+     4096,
+     4096
+    ],
+    "DL": [
+     4096,
+     4096
+    ],
+    "DM": [
+     4096,
+     4096
+    ],
+    "DN": [
+     4096,
+     4096
+    ],
+    "DO": [
+     4096,
+     4096
+    ]
+   },
+   "rounds": [
+    [
+     "DK",
+     "DB",
+     "DI",
+     "Buckets",
+     "DC",
+     "DH",
+     "DE",
+     "DJ",
+     "DA",
+     "DN",
+     "DG",
+     "Passes",
+     "DD",
+     "DO",
+     "Runs",
+     "DF",
+     "DL",
+     "Pairs",
+     "Heap",
+     "DM"
+    ],
+    [
+     "Passes",
+     "DI",
+     "DB",
+     "Pairs",
+     "DO",
+     "DF",
+     "DG",
+     "DC",
+     "Heap",
+     "DL",
+     "DK",
+     "DA",
+     "DM",
+     "Buckets",
+     "DD",
+     "DH",
+     "DN",
+     "Runs",
+     "DE",
+     "DJ"
+    ],
+    [
+     "Runs",
+     "DC",
+     "DN",
+     "DG",
+     "DF",
+     "Buckets",
+     "DJ",
+     "DE",
+     "Passes",
+     "DD",
+     "Pairs",
+     "DK",
+     "DH",
+     "Heap",
+     "DI",
+     "DB",
+     "DL",
+     "DM",
+     "DO",
+     "DA"
+    ],
+    [
+     "DB",
+     "DM",
+     "Heap",
+     "DC",
+     "DN",
+     "Passes",
+     "DD",
+     "DA",
+     "Runs",
+     "Pairs",
+     "Buckets",
+     "DG",
+     "DE",
+     "DH",
+     "DF",
+     "DJ",
+     "DI",
+     "DK",
+     "DL",
+     "DO"
+    ]
+   ]
+  },
+  {
+   "letter": "CR",
+   "seed": 604596,
+   "n": 64,
+   "limit": null,
+   "returned": 64,
+   "distinct": 4,
+   "largest": 48,
+   "tied": 63,
+   "input_digest": "73a53c847ed378eab88d8cd909176039a78bd247b7b6924c30d32487e285d78c",
+   "keys_digest": "25ef793d5a5feff62817c2d5c3db276bd1a80db7ffdbb6360198aa347fb5bf55",
+   "positions_digest": "320280f91b2c403ea5226672c599bdd14ab4ca96f7c9b7cbd17fb0d0be6e6e35",
+   "calls": {
+    "Pairs": [
+     64,
+     64
+    ],
+    "Passes": [
+     64,
+     64
+    ],
+    "Heap": [
+     64,
+     64
+    ],
+    "Buckets": [
+     64,
+     63
+    ],
+    "Runs": [
+     64,
+     63
+    ],
+    "DA": [
+     64,
+     63
+    ],
+    "DB": [
+     64,
+     63
+    ],
+    "DC": [
+     64,
+     64
+    ],
+    "DD": [
+     64,
+     63
+    ],
+    "DE": [
+     64,
+     63
+    ],
+    "DF": [
+     64,
+     63
+    ],
+    "DG": [
+     64,
+     63
+    ],
+    "DH": [
+     64,
+     63
+    ],
+    "DI": [
+     64,
+     63
+    ],
+    "DJ": [
+     64,
+     64
+    ],
+    "DK": [
+     64,
+     63
+    ],
+    "DL": [
+     64,
+     63
+    ],
+    "DM": [
+     64,
+     63
+    ],
+    "DN": [
+     64,
+     64
+    ],
+    "DO": [
+     64,
+     63
+    ]
+   },
+   "rounds": [
+    [
+     "DL",
+     "DC",
+     "DB",
+     "Passes",
+     "DI",
+     "DN",
+     "DH",
+     "DM",
+     "Runs",
+     "DK",
+     "DA",
+     "Buckets",
+     "DJ",
+     "DO",
+     "Heap",
+     "DD",
+     "DE",
+     "Pairs",
+     "DF",
+     "DG"
+    ],
+    [
+     "DC",
+     "Heap",
+     "Pairs",
+     "DN",
+     "DB",
+     "DL",
+     "DO",
+     "DJ",
+     "DH",
+     "Runs",
+     "Passes",
+     "DG",
+     "DA",
+     "DI",
+     "DE",
+     "DM",
+     "DK",
+     "Buckets",
+     "DD",
+     "DF"
+    ],
+    [
+     "DK",
+     "DO",
+     "DN",
+     "Runs",
+     "DF",
+     "DB",
+     "Pairs",
+     "DL",
+     "DJ",
+     "DD",
+     "DC",
+     "Passes",
+     "DA",
+     "DI",
+     "Buckets",
+     "DM",
+     "Heap",
+     "DH",
+     "DE",
+     "DG"
+    ],
+    [
+     "DI",
+     "Pairs",
+     "DA",
+     "DK",
+     "DB",
+     "Heap",
+     "Buckets",
+     "Passes",
+     "DL",
+     "DM",
+     "DO",
+     "Runs",
+     "DC",
+     "DJ",
+     "DH",
+     "DN",
+     "DG",
+     "DE",
+     "DD",
+     "DF"
+    ]
+   ]
+  },
+  {
+   "letter": "CU",
+   "seed": 604599,
+   "n": 4096,
+   "limit": 64,
+   "returned": 64,
+   "distinct": 7,
+   "largest": 2712,
+   "tied": 2712,
+   "input_digest": "2f26796ccf2322f2ad31ba99bd07d7a01bffba394e1e3f70b1d45b56db171003",
+   "keys_digest": "07f6cd21da456904e90d0505fd9aa2c352973c82e70c5ac76a9b1b7f8c4410df",
+   "positions_digest": "ab9c48137307a38304dc60ddd90d670c2b87af73f9d9c1b50dfbca23f484969e",
+   "calls": {
+    "Pairs": [
+     4096,
+     4096
+    ],
+    "Passes": [
+     4096,
+     4096
+    ],
+    "Heap": [
+     4096,
+     4096
+    ],
+    "Buckets": [
+     4096,
+     2712
+    ],
+    "Runs": [
+     4096,
+     2712
+    ],
+    "DA": [
+     4096,
+     2712
+    ],
+    "DB": [
+     4096,
+     2712
+    ],
+    "DC": [
+     4096,
+     2712
+    ],
+    "DD": [
+     4096,
+     2712
+    ],
+    "DE": [
+     4096,
+     2712
+    ],
+    "DF": [
+     4096,
+     2712
+    ],
+    "DG": [
+     4096,
+     2712
+    ],
+    "DH": [
+     4096,
+     2712
+    ],
+    "DI": [
+     4096,
+     2712
+    ],
+    "DJ": [
+     4096,
+     4096
+    ],
+    "DK": [
+     4096,
+     2712
+    ],
+    "DL": [
+     4096,
+     2752
+    ],
+    "DM": [
+     4096,
+     2712
+    ],
+    "DN": [
+     4096,
+     2741
+    ],
+    "DO": [
+     4096,
+     2712
+    ]
+   },
+   "rounds": [
+    [
+     "DO",
+     "Heap",
+     "DA",
+     "Passes",
+     "Pairs",
+     "DJ",
+     "DL",
+     "DI",
+     "DK",
+     "DG",
+     "DD",
+     "Buckets",
+     "DE",
+     "DF",
+     "DH",
+     "DN",
+     "DC",
+     "DB",
+     "DM",
+     "Runs"
+    ],
+    [
+     "DD",
+     "DC",
+     "DO",
+     "DM",
+     "Passes",
+     "DJ",
+     "DI",
+     "Runs",
+     "Heap",
+     "DB",
+     "DL",
+     "DE",
+     "DH",
+     "Buckets",
+     "DF",
+     "DN",
+     "DG",
+     "DK",
+     "Pairs",
+     "DA"
+    ],
+    [
+     "DN",
+     "DF",
+     "DL",
+     "DG",
+     "DD",
+     "DE",
+     "DC",
+     "DM",
+     "Pairs",
+     "DA",
+     "Passes",
+     "Buckets",
+     "Heap",
+     "DH",
+     "DK",
+     "DJ",
+     "DB",
+     "DO",
+     "DI",
+     "Runs"
+    ],
+    [
+     "Heap",
+     "DM",
+     "DE",
+     "DN",
+     "DK",
+     "DL",
+     "DG",
+     "DB",
+     "DC",
+     "DD",
+     "Passes",
+     "DI",
+     "DF",
+     "Runs",
+     "Pairs",
+     "Buckets",
+     "DA",
+     "DH",
+     "DJ",
+     "DO"
+    ]
+   ]
+  },
+  {
+   "letter": "CU",
+   "seed": 604599,
+   "n": 64,
+   "limit": 64,
+   "returned": 64,
+   "distinct": 7,
+   "largest": 37,
+   "tied": 63,
+   "input_digest": "ce987c8fb66441215a37d2d6df81875f50b5e04b1794c7ea2633a78ddcc798c6",
+   "keys_digest": "3a9a3b419c32ad75340ebe17cbf2a16f21608c4906a342c96a240f841647df58",
+   "positions_digest": "de9971acb1732d4e20a97b6e9b68a26b2029d39980c916795864d7681eb4cefa",
+   "calls": {
+    "Pairs": [
+     64,
+     64
+    ],
+    "Passes": [
+     64,
+     64
+    ],
+    "Heap": [
+     64,
+     64
+    ],
+    "Buckets": [
+     64,
+     63
+    ],
+    "Runs": [
+     64,
+     63
+    ],
+    "DA": [
+     64,
+     63
+    ],
+    "DB": [
+     64,
+     63
+    ],
+    "DC": [
+     64,
+     64
+    ],
+    "DD": [
+     64,
+     63
+    ],
+    "DE": [
+     64,
+     63
+    ],
+    "DF": [
+     64,
+     63
+    ],
+    "DG": [
+     64,
+     63
+    ],
+    "DH": [
+     64,
+     63
+    ],
+    "DI": [
+     64,
+     63
+    ],
+    "DJ": [
+     64,
+     64
+    ],
+    "DK": [
+     64,
+     63
+    ],
+    "DL": [
+     64,
+     63
+    ],
+    "DM": [
+     64,
+     63
+    ],
+    "DN": [
+     64,
+     64
+    ],
+    "DO": [
+     64,
+     63
+    ]
+   },
+   "rounds": [
+    [
+     "DO",
+     "DE",
+     "Buckets",
+     "DH",
+     "DB",
+     "Heap",
+     "DL",
+     "DK",
+     "Pairs",
+     "Runs",
+     "DJ",
+     "DM",
+     "DF",
+     "DI",
+     "DA",
+     "DN",
+     "DC",
+     "DG",
+     "DD",
+     "Passes"
+    ],
+    [
+     "DK",
+     "Pairs",
+     "DG",
+     "Passes",
+     "DJ",
+     "DF",
+     "DC",
+     "DA",
+     "Runs",
+     "DO",
+     "Heap",
+     "DL",
+     "DE",
+     "DH",
+     "DB",
+     "DI",
+     "DM",
+     "Buckets",
+     "DN",
+     "DD"
+    ],
+    [
+     "DN",
+     "DA",
+     "DM",
+     "DK",
+     "DO",
+     "DD",
+     "DI",
+     "Runs",
+     "DE",
+     "DL",
+     "DB",
+     "DF",
+     "Passes",
+     "Pairs",
+     "DJ",
+     "Buckets",
+     "Heap",
+     "DG",
+     "DC",
+     "DH"
+    ],
+    [
+     "DG",
+     "Runs",
+     "DH",
+     "Pairs",
+     "DB",
+     "DD",
+     "DE",
+     "Heap",
+     "Buckets",
+     "DM",
+     "Passes",
+     "DN",
+     "DC",
+     "DK",
+     "DA",
+     "DO",
+     "DF",
+     "DJ",
+     "DL",
+     "DI"
+    ]
+   ]
+  }
+ ]
+}
