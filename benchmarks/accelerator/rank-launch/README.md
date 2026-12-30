@@ -1,6 +1,6 @@
 # Ranking a file from a fresh process
 
-[All medians](RESULTS.md) · [Test plan](PLAN.md) · [Startup repeat](REPEAT-PLAN.md) · [Standalone program](executable/README.md) · [CPython extension](scan/README.md)
+[What happened](SUMMARY.md) · [All medians](RESULTS.md) · [Lighter Python repeat](REPEAT.md) · [Test plan](PLAN.md) · [Startup repeat](REPEAT-PLAN.md) · [Standalone program](executable/README.md) · [CPython extension](scan/README.md)
 
 Each line contains an integer priority, a compact JSON pair of strings and an identifier. Lower priorities come first. Within a priority, order by the first string using Unicode case folding. Leave exact ties in original order. Return each selected line unchanged.
 

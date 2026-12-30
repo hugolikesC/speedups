@@ -56,6 +56,7 @@ STUDIES = {
     "tie-specialists": ("contest", (), "stress"),
     "tie-boundaries": ("boundary", (), "boundary"),
     "frontier": ("driver", (), "stress"),
+    "rank-launch": ("driver", (), "stress"),
     "dual": ("driver", ("probes313.json", "probes315.json", "dev313.json", "dev315.json",
                         "confirm313.json", "confirm315.json"), "check"),
     "portable-map": ("driver", ("probes313.json", "probes315.json",
@@ -96,7 +97,9 @@ def check(name, runner, files, mode):
         if name == "ties":
             execute(folder, "qualify.py", "--check")
             execute(folder, "audit.py", "..", "--self-test")
-        if name == "one-shot":
+        if name == "rank-launch":
+            execute(folder, "check.py")
+        if name in ("one-shot", "rank-launch"):
             execute(folder, "repeat.py", "verify")
         return
     if mode == "scanner":
