@@ -8,6 +8,7 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## Installable package
 
+- [A fast first page and a costly delivery list](../benchmarks/accelerator/frontier/SUMMARY.md)
 - [Why one more lamp needs four more checks](../benchmarks/accelerator/tie-boundaries/SUMMARY.md)
 - [When row 146 settles a ranking of 2,048 awards](../benchmarks/accelerator/tie-specialists/SUMMARY.md)
 - [Chains beat Radix in total and lost 51 of 72 individual jobs](../benchmarks/accelerator/native-ties/SUMMARY.md)
