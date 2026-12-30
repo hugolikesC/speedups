@@ -6,6 +6,8 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 
 [Speedindex for Markdown](benchmarks/accelerator/one-shot/README.md) · [Results from two sessions](benchmarks/accelerator/one-shot/SUMMARY.md) · [Scanner wheels](benchmarks/accelerator/native-headings/WHEELS.md)
 
+[Sortfile for labeled records](docs/sortfile.md) · [Measured from launch to exit](benchmarks/accelerator/rank-launch/SUMMARY.md) · [Lighter Python repeat](benchmarks/accelerator/rank-launch/REPEAT.md)
+
 ## One accelerator
 
 [Quick start](docs/command-line.md) · [Operations](docs/accelerator.md) · [Stream planner](docs/streams.md) · [Measured gains and losses](benchmarks/accelerator/INDEX.md) · [Download the offline explorer](https://github.com/hugolikesC/speedups/releases/download/v0.23.0/speedups-results.html)
@@ -22,7 +24,7 @@ python3 -m speedups compare
 
 ### Use column numbers and computed tie-breakers together
 
-[Rank a tuple by columns](docs/columns.md) with `Accelerator().rank_columns(rows, 0, 1, limit=16)`. In a matching Apple Silicon wheel, `Accelerator.from_bundled()` selects the compiled method from the input and request sizes. [Read the evidence](benchmarks/accelerator/frontier/RESULTS.md) for situations where the choice matters.
+[Rank a tuple by columns](docs/columns.md) with `Accelerator().rank_columns(rows, 0, 1, limit=16)`. In a matching Apple Silicon wheel, `Accelerator.from_bundled()` selects the compiled method from the input and request sizes. [The packaged method](benchmarks/accelerator/rank-route/RESULTS.md) took about 27% less time in total than the best fixed control on 99 new synthetic applications. It lost most individual comparisons with that control. When request sizes are consistent, check [the workload mix](benchmarks/accelerator/rank-route/MIX.md) before choosing.
 
 ### Skip work when the first key settles the order
 

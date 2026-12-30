@@ -8,6 +8,7 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## Installable package
 
+- [How 16 wins paid for 83 losses](../benchmarks/accelerator/rank-route/SUMMARY.md)
 - [How much faster can one command return the right rows?](../benchmarks/accelerator/rank-launch/SUMMARY.md)
 - [A fast first page and a costly delivery list](../benchmarks/accelerator/frontier/SUMMARY.md)
 - [Why one more lamp needs four more checks](../benchmarks/accelerator/tie-boundaries/SUMMARY.md)

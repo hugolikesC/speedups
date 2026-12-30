@@ -1,5 +1,7 @@
 # Sort only the ties that can affect the answer
 
+For direct tuple fields or a mixture of field numbers and functions, see [rank by columns](columns.md). For a file of priorities and JSON labels, see [Sortfile](sortfile.md).
+
 A print shop needs the first two jobs by priority number and then by page count. Each job stores its page count in a JSON ticket. The first job has priority 1. The two jobs at priority 2 compete for the second place. Only those two tickets have to be opened.
 
 ```python
