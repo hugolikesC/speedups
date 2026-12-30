@@ -170,6 +170,7 @@ def main():
         run("-m", "unittest", "tools.streamlines.test_streamlines")
     run("-I", "-S", "-bb", "benchmarks/accelerator/check.py")
     run("-I", "-S", "tools/check_accelerator.py")
+    run("-I", "-S", "-bb", "tools/check_order.py")
     run("-m", "examples.accelerator")
     run("benchmarks/flight-transfer/check.py")
     run("benchmarks/interval-transfer/check.py")

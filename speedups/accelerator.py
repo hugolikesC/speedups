@@ -559,6 +559,28 @@ class Accelerator:
         return Tuned.restore(reference, alternatives, data, revision=revision,
                              group=group, verify=self.verify)
 
+    def rank_once(self, rows, primary, secondary, limit=None):
+        """Select a stable two-key prefix of a tuple, preserving row identity.
+
+        Pure, total key callbacks return homogeneous exact ints, strings or
+        bytes. Verification runs an additional eager evaluation.
+        """
+        from .order import _direct, rank_once, rank_bundled
+        if self.strategy == "direct":
+            return _direct(rows, primary, secondary, limit)
+        fn = rank_once
+        if self._native is not None:
+            from .first import _Bundled
+            if isinstance(self._native, _Bundled):
+                fn = rank_bundled
+        result = fn(rows, primary, secondary, limit)
+        if self.verify:
+            expected = _direct(rows, primary, secondary, limit)
+            if (type(result) is not tuple or len(result) != len(expected) or
+                    any(a is not b for a, b in zip(result, expected))):
+                raise AssertionError("ranking differs from stable direct evaluation")
+        return result
+
     def first_integers(self, score, post, payload, *, k=None):
         """Compute one (initial pairs, frames) integer job without calibration.
 
@@ -612,7 +634,7 @@ class Accelerator:
 
     @classmethod
     def from_bundled(cls, **settings):
-        """Use the matching wheel's integer extension without building anything."""
+        """Use the matching wheel's prebuilt integer and ranking extensions."""
         instance = cls(**settings)
         from .first import _Bundled
         instance._native = _Bundled()

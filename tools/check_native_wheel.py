@@ -32,6 +32,8 @@ PLATFORM = "macosx_11_0_arm64"
 LIBSYSTEM = b"/usr/lib/libSystem.B.dylib"
 LOCAL_PATHS = re.compile(rb"/(?:Users|home|Library|private|opt|Applications|tmp|var|usr/local)/")
 LIMIT = 8 * 1024 * 1024
+REQUIRE_API_HELP = ("require the bundled map, stages and engine APIs plus bundled "
+                    "ranking for releases from 0.22.0 onward")
 
 
 class Target(NamedTuple):
@@ -39,14 +41,34 @@ class Target(NamedTuple):
     filename: str
 
     @property
+    def module(self):
+        return self.filename.split(".", 1)[0]
+
+    @property
+    def source(self):
+        return {"_fused": "fused.c", "_rankbuckets": "rankbuckets.c"}[self.module]
+
+    @property
     def member(self):
         return "speedups/" + self.filename
+
+    def images(self, src):
+        require(self.module == "_fused", "expected the base interpreter target")
+        if src.has_rank:
+            rank = self._replace(filename="_rankbuckets" + self.filename[len("_fused"):])
+            return self, rank
+        return (self,)
 
 
 class Portable(NamedTuple):
     name: str
     version: str
     files: dict
+
+    @property
+    def has_rank(self):
+        # Require both images by release version, irrespective of archive contents.
+        return tuple(map(int, self.version.split("."))) >= (0, 22, 0)
 
     @property
     def info(self):
@@ -120,7 +142,10 @@ def portable(path):
     names = {src.info + s for s in ("WHEEL", "METADATA", "RECORD", "top_level.txt")}
     expected = {p.relative_to(ROOT).as_posix(): p for p in (ROOT/"speedups").iterdir()
                 if p.suffix in (".py", ".c")}
-    require(set(files) == names.union(expected) and "speedups/fused.c" in expected,
+    required = {"speedups/fused.c"}
+    if src.has_rank:
+        required.update(("speedups/rankbuckets.c", "speedups/order.py"))
+    require(set(files) == names.union(expected) and required <= expected.keys(),
             "unexpected or missing files in portable wheel")
     verify_record(files, src.info + "RECORD")
     for name, local in expected.items():
@@ -152,9 +177,12 @@ def record(files, index, order):
     return buf.getvalue().encode("utf-8")
 
 
-def pack(src, target, binary):
+def pack(src, target, binaries):
+    members = {image.member for image in target.images(src)}
+    require(set(binaries) == members and not members.intersection(src.files),
+            "expected exactly the release's extension files")
     files = dict(src.files)
-    files[target.member] = binary
+    files.update(binaries)
     files[src.info+"WHEEL"] = ("Wheel-Version: 1.0\nGenerator: speedups-lab-bundle 1\n"
                                f"Root-Is-Purelib: false\nTag: {target.tag}\n\n").encode("ascii")
     index = src.info + "RECORD"
@@ -165,7 +193,7 @@ def pack(src, target, binary):
         for name in (*order, index):
             info = ZipInfo(name, (1980, 1, 1, 0, 0, 0))
             info.create_system = 3
-            mode = 0o755 if name == target.member else 0o644
+            mode = 0o755 if name in members else 0o644
             info.external_attr = (stat.S_IFREG | mode) << 16
             z.writestr(info, files[name], compress_type=ZIP_DEFLATED, compresslevel=9)
     return out.getvalue()
@@ -216,7 +244,7 @@ def inspect_binary(data, target, folder):
     require("Signature=adhoc" in signature and f"Identifier={file.name}" in signature,
             "unexpected signature or identifier")
     exported = tool(folder, "/usr/bin/nm", "-gUj", file.name)
-    require(exported == "_PyInit__fused", "unexpected exported symbols")
+    require(exported == "_PyInit_" + target.module, "unexpected exported symbols")
     references = tool(folder, "/usr/bin/nm", "-um", file.name).splitlines()
     require(references and all(row.endswith("(from libSystem)") or
                                re.search(r"external _{1,2}Py\w+ \(dynamically looked up\)$", row)
@@ -225,7 +253,9 @@ def inspect_binary(data, target, folder):
 
 def verify(src, target, raw):
     files = read_archive(raw)
-    require(set(files) == set(src.files) | {target.member}, "unexpected native wheel contents")
+    images = target.images(src)
+    require(set(files) == set(src.files) | {image.member for image in images},
+            "unexpected native wheel contents")
     verify_record(files, src.info+"RECORD")
     for name, data in src.files.items():
         if name not in (src.info+"WHEEL", src.info+"RECORD"):
@@ -234,9 +264,11 @@ def verify(src, target, raw):
     require(not wheel.defects and wheel.get_all("Wheel-Version") == ["1.0"] and
             wheel.get_all("Root-Is-Purelib") == ["false"] and wheel.get_all("Tag") == [target.tag],
             "incorrect platform metadata")
-    require(raw == pack(src, target, files[target.member]), "bundle differs from canonical repack")
+    binaries = {image.member: files[image.member] for image in images}
+    require(raw == pack(src, target, binaries), "bundle differs from canonical repack")
     with TemporaryDirectory(prefix="inspect-") as stage:
-        inspect_binary(files[target.member], target, Path(stage))
+        for image in images:
+            inspect_binary(files[image.member], image, Path(stage))
     return files
 
 
@@ -253,7 +285,7 @@ sys.setdlopenflags(os.RTLD_NOW | os.RTLD_LOCAL)
 assert not any(name == "speedups" or name.startswith("speedups.") for name in sys.modules)
 before = set(sys.modules)
 import speedups
-assert "speedups._fused" not in sys.modules
+assert not {"speedups._fused", "speedups._rankbuckets"}.intersection(sys.modules)
 items = (-3, 5, -3, 5) * 1025
 job = ((("x", 4), ("y", 8)), (((), (0, 1, 0)), ((("x", 9),), (0, 1, 0))))
 def score(item, read):
@@ -276,17 +308,43 @@ elif mode == "engine":
     from speedups.accelerator import Accelerator
     engine = Accelerator.from_bundled()
     assert engine.first_integers(score, int, job, k=2) == ((1, 0), (0, 2))
-if mode != "core":
-    assert "speedups._fused" in sys.modules, "public call did not load the bundled module"
-from speedups import _fused
-assert _fused.first(score, int, 2, job) == ((1, 0), (0, 2))
-assert _fused.first(abs, int, 0, ((), (((), (1, -7, -7)),))) == ((1, 7, 7),)
-plan = _fused.make(abs, int, None, None, 16)
-assert plan.apply((-1, -2, -1), {}) == (1, 2, 1)
-assert plan.fields() is None
-plan.clear()
-if has_map == "yes":
-    assert _fused.map_once(abs, items) == tuple(map(abs, items))
+if mode == "rank":
+    from speedups.order import rank_bundled
+    assert "speedups._rankbuckets" not in sys.modules, "eager ranking import"
+    rows = ([4, "z"], [2, "x"], [1, "o"], [2, "a"], [4, "b"], [2, "a"])
+    seen = []
+    def secondary(row):
+        seen.append(id(row))
+        return row[1]
+    answer = rank_bundled(rows=rows, primary=lambda r: r[0], secondary=secondary, limit=3)
+    expected = (rows[2], rows[3], rows[5])
+    assert type(answer) is tuple and len(answer) == len(expected)
+    assert all(a is b for a, b in zip(answer, expected)), "incorrect stable ranking"
+    assert sorted(seen) == sorted(id(rows[i]) for i in (1, 3, 5)), "unneeded or missing keys"
+    def forbidden(row):
+        raise AssertionError("ranking invoked a key with zero limit")
+    assert rank_bundled(rows, forbidden, forbidden, 0) == ()
+    assert "speedups._rankbuckets" in sys.modules, "ranking did not load its extension"
+    assert "speedups._fused" not in sys.modules, "ranking loaded the map extension"
+    added = (set(sys.modules) - before) & {"sysconfig", "subprocess", "setuptools",
+                                           "speedups._extensions", "speedups.prebuilt"}
+    assert not added, ("unexpected ranking imports", added)
+    lib = sys.modules["speedups._rankbuckets"]
+    module = "speedups._rankbuckets"
+else:
+    if mode != "core":
+        assert "speedups._fused" in sys.modules, "public call did not load the bundled module"
+    from speedups import _fused
+    assert _fused.first(score, int, 2, job) == ((1, 0), (0, 2))
+    assert _fused.first(abs, int, 0, ((), (((), (1, -7, -7)),))) == ((1, 7, 7),)
+    plan = _fused.make(abs, int, None, None, 16)
+    assert plan.apply((-1, -2, -1), {}) == (1, 2, 1)
+    assert plan.fields() is None
+    plan.clear()
+    if has_map == "yes":
+        assert _fused.map_once(abs, items) == tuple(map(abs, items))
+    assert "speedups._rankbuckets" not in sys.modules, "map extension loaded ranking"
+    lib, module = _fused, "speedups._fused"
 added = (set(sys.modules) - before) & {"typing", "pathlib", "speedups._native_build"}
 assert not added, ("unexpected first-use imports", added)
 from pathlib import Path
@@ -296,14 +354,14 @@ import sysconfig
 base = Path(stage if location == "unpacked" else sysconfig.get_path("platlib")).resolve()
 if location == "installed":
     assert base.is_relative_to(Path(stage).resolve())
-    for name in ("speedups", "speedups.accelerator", "speedups.first"):
+    for name in ("speedups", "speedups.accelerator", "speedups.first", "speedups.order"):
         if name in sys.modules:
             assert Path(sys.modules[name].__spec__.cached).is_file(), ("missing bytecode", name)
 so = base / "speedups" / filename
 assert Path(speedups.__file__).resolve() == base/"speedups"/"__init__.py"
-assert _fused.__name__ == "speedups._fused" and _fused.__spec__.name == "speedups._fused"
-assert isinstance(_fused.__loader__, machinery.ExtensionFileLoader)
-assert Path(_fused.__file__).resolve() == so and sha256(so.read_bytes()).hexdigest() == digest
+assert lib.__name__ == module and lib.__spec__.name == module
+assert isinstance(lib.__loader__, machinery.ExtensionFileLoader)
+assert Path(lib.__file__).resolve() == so and sha256(so.read_bytes()).hexdigest() == digest
 assert metadata.version("speedups-lab") == version
 print("Verified", location, mode, version, filename)
 '''
@@ -344,7 +402,10 @@ def exercise(src, target, files, raw, *, installed=False, require_api=False):
     if b"def from_bundled(" in files["speedups/accelerator.py"]:
         modes.append("engine")
     has_map = bool(re.search(rb'\{\s*"map_once"\s*,', files["speedups/fused.c"]))
-    require(not require_api or (len(modes) == 4 and has_map), "all three bundled public APIs required")
+    require(not require_api or (len(modes) == 4 and has_map),
+            "bundled map, stages and engine APIs required")
+    if src.has_rank:
+        modes.append("rank")
     with TemporaryDirectory(prefix="test-") as temporary:
         directory = Path(temporary)
         if installed:
@@ -360,10 +421,12 @@ def exercise(src, target, files, raw, *, installed=False, require_api=False):
                 path.write_bytes(data)
             python, flags = sys.executable, ["-I", "-B", "-S"]
         location = "installed" if installed else "unpacked"
-        key = sha256(files[target.member]).hexdigest()
+        images = {image.module: image for image in target.images(src)}
         for mode in modes:
+            image = images["_rankbuckets" if mode == "rank" else "_fused"]
+            key = sha256(files[image.member]).hexdigest()
             subprocess.run([str(python), *flags, "-", location, str(root), src.version,
-                            target.filename, key, mode, "yes" if has_map else "no"],
+                            image.filename, key, mode, "yes" if has_map else "no"],
                            input=SMOKE.encode("utf-8"), cwd=directory,
                            env=environment(directory), check=True)
 
@@ -375,7 +438,7 @@ def main():
     parser.add_argument("--sha256", help="expected SHA-256 of the complete native wheel")
     parser.add_argument("--rebuild", action="store_true", help="require matching local compilation")
     parser.add_argument("--install", action="store_true", help="also install offline in a clean venv")
-    parser.add_argument("--require-api", action="store_true", help="require all three public bundled APIs")
+    parser.add_argument("--require-api", action="store_true", help=REQUIRE_API_HELP)
     args = parser.parse_args()
     target, src = host(), portable(args.portable)
     require(args.native.name == src.wheel(target.tag) and args.native.stat().st_size < LIMIT,
@@ -386,7 +449,9 @@ def main():
     files = verify(src, target, raw)
     if args.rebuild:
         from build_native_wheel import compile_extension
-        require(compile_extension(src, target) == files[target.member], "rebuilt binary differs")
+        for image in target.images(src):
+            require(compile_extension(src, image) == files[image.member],
+                    "rebuilt binary differs for " + image.filename)
     exercise(src, target, files, raw, require_api=args.require_api)
     if args.install:
         exercise(src, target, files, raw, installed=True, require_api=args.require_api)

@@ -8,16 +8,28 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 
 ## One accelerator
 
-[Quick start](docs/command-line.md) · [Operations](docs/accelerator.md) · [Stream planner](docs/streams.md) · [Measured gains and losses](benchmarks/accelerator/INDEX.md) · [Download the offline explorer](https://github.com/hugolikesC/speedups/releases/download/v0.21.0/speedups-results.html)
+[Quick start](docs/command-line.md) · [Operations](docs/accelerator.md) · [Stream planner](docs/streams.md) · [Measured gains and losses](benchmarks/accelerator/INDEX.md) · [Download the offline explorer](https://github.com/hugolikesC/speedups/releases/download/v0.22.0/speedups-results.html)
 
 Install the wheel in a virtual environment with Python 3.10 or later. It has no required dependencies. The commands use local data.
 
 ~~~sh
-python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.21.0/speedups_lab-0.21.0-py3-none-any.whl
+python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.22.0/speedups_lab-0.22.0-py3-none-any.whl
 python3 -m speedups first
 python3 -m speedups demo
 python3 -m speedups plan
 python3 -m speedups compare
+~~~
+
+### Skip work when the first key settles the order
+
+To take a stable prefix of an ordered batch, [rank_once](docs/order.md) can skip the second key on singletons and later groups. The optional native method is `rank_bundled`. It beat the fastest fixed Python control by 1.41× and 1.38× in total on 72 held-back inputs of 4,096 rows. Inputs and modules were already in memory. Some individual jobs took longer.
+
+~~~python
+from speedups.order import rank_once
+
+jobs = ((2, "Moss"), (1, "Elm"), (2, "Fern"), (3, "Oak"))
+first = rank_once(jobs, lambda r: r[0], lambda r: r[1].casefold(), limit=2)
+assert first == ((1, "Elm"), (2, "Fern"))
 ~~~
 
 ### Get the first result without tuning

@@ -1,8 +1,10 @@
 # First use without a local build
 
-The [0.21.0 release](https://github.com/hugolikesC/speedups/releases/tag/v0.21.0) has a portable Python wheel and optional wheels for standard GIL-enabled CPython 3.10 through 3.15 on Apple Silicon. Each platform wheel contains the same Python package plus one compiled extension, `speedups._fused`. Use it for [one transformation or two successive steps](first.md) and [an integer program](first-integers.md). Other optional extensions still require local builds.
+The [0.22.0 release](https://github.com/hugolikesC/speedups/releases/tag/v0.22.0) has a portable Python wheel and optional wheels for standard GIL-enabled CPython 3.10 through 3.15 on Apple Silicon. Each platform wheel contains the same Python package plus two compiled extensions. Use `speedups._rankbuckets` via [rank_bundled](order.md) for stable two-key ordering. Use `speedups._fused` for [one transformation or two successive steps](first.md) and [an integer program](first-integers.md). Other optional extensions still require local builds.
 
 ## Run a job without installation
+
+For [ranking](order.md), put the [portable file](https://github.com/hugolikesC/speedups/releases/download/v0.22.0/speedups_order.py) beside your script and use `from speedups_order import rank_once`.
 
 The [single Python file](../examples/drop-in/README.md) contains the two portable map functions. Put it beside your program. It requires no wheel and performs no imports of its own. If a trusted wheel is already available locally, the [portable example](first-from-wheel.md) reads source directly from the archive and the [native example](../examples/native_from_wheel.md) loads three verified files in a temporary directory. The latter requires a matching interpreter and machine. Both examples are specific to the 0.21.0 release. Each new process pays for checking the file and loading its code.
 
@@ -14,30 +16,34 @@ Start outside the source checkout in a fresh virtual environment. These commands
 
 ~~~sh
 python3 -m venv .venv
-.venv/bin/python -m pip install --no-index --find-links https://github.com/hugolikesC/speedups/releases/expanded_assets/v0.21.0 speedups-lab==0.21.0
+.venv/bin/python -m pip install --no-index --find-links https://github.com/hugolikesC/speedups/releases/expanded_assets/v0.22.0 speedups-lab==0.22.0
 .venv/bin/python -m speedups first
 ~~~
 
-For a guaranteed portable install on any supported system use the [Python-only wheel](https://github.com/hugolikesC/speedups/releases/download/v0.21.0/speedups_lab-0.21.0-py3-none-any.whl). On Windows use `.venv\Scripts\python.exe` for the environment's interpreter. The portable and native packages have the same distribution name and version. Use a fresh environment when switching. An existing installation of that version already satisfies the requirement.
+For a guaranteed portable install on any supported system use the [Python-only wheel](https://github.com/hugolikesC/speedups/releases/download/v0.22.0/speedups_lab-0.22.0-py3-none-any.whl). On Windows use `.venv\Scripts\python.exe` for the environment's interpreter. The portable and native packages have the same distribution name and version. Use a fresh environment when switching. An existing installation of that version already satisfies the requirement.
 
 To select the binary explicitly, choose the matching minor version of **arm64** CPython. These are thin arm64 builds targeting macOS 11 or later. Availability of a matching Python installation and macOS release also matters. The binaries were tested on one Apple Silicon Mac. They have ad-hoc linker signatures and carry no Developer ID or notarization claim. Each includes the C source.
 
-- [CPython 3.10](https://github.com/hugolikesC/speedups/releases/download/v0.21.0/speedups_lab-0.21.0-cp310-cp310-macosx_11_0_arm64.whl)
-- [CPython 3.11](https://github.com/hugolikesC/speedups/releases/download/v0.21.0/speedups_lab-0.21.0-cp311-cp311-macosx_11_0_arm64.whl)
-- [CPython 3.12](https://github.com/hugolikesC/speedups/releases/download/v0.21.0/speedups_lab-0.21.0-cp312-cp312-macosx_11_0_arm64.whl)
-- [CPython 3.13](https://github.com/hugolikesC/speedups/releases/download/v0.21.0/speedups_lab-0.21.0-cp313-cp313-macosx_11_0_arm64.whl)
-- [CPython 3.14](https://github.com/hugolikesC/speedups/releases/download/v0.21.0/speedups_lab-0.21.0-cp314-cp314-macosx_11_0_arm64.whl)
-- [CPython 3.15](https://github.com/hugolikesC/speedups/releases/download/v0.21.0/speedups_lab-0.21.0-cp315-cp315-macosx_11_0_arm64.whl)
+- [CPython 3.10](https://github.com/hugolikesC/speedups/releases/download/v0.22.0/speedups_lab-0.22.0-cp310-cp310-macosx_11_0_arm64.whl)
+- [CPython 3.11](https://github.com/hugolikesC/speedups/releases/download/v0.22.0/speedups_lab-0.22.0-cp311-cp311-macosx_11_0_arm64.whl)
+- [CPython 3.12](https://github.com/hugolikesC/speedups/releases/download/v0.22.0/speedups_lab-0.22.0-cp312-cp312-macosx_11_0_arm64.whl)
+- [CPython 3.13](https://github.com/hugolikesC/speedups/releases/download/v0.22.0/speedups_lab-0.22.0-cp313-cp313-macosx_11_0_arm64.whl)
+- [CPython 3.14](https://github.com/hugolikesC/speedups/releases/download/v0.22.0/speedups_lab-0.22.0-cp314-cp314-macosx_11_0_arm64.whl)
+- [CPython 3.15](https://github.com/hugolikesC/speedups/releases/download/v0.22.0/speedups_lab-0.22.0-cp315-cp315-macosx_11_0_arm64.whl)
 
-If installing from a local download, verify the file against [SHA256SUMS](https://github.com/hugolikesC/speedups/releases/download/v0.21.0/SHA256SUMS) and install the matching filename using `python -m pip install --no-index ./FILENAME.whl`. Always use a trusted package. Importing a native extension runs machine code.
+If installing from a local download, verify the file against [SHA256SUMS](https://github.com/hugolikesC/speedups/releases/download/v0.22.0/SHA256SUMS) and install the matching filename using `python -m pip install --no-index ./FILENAME.whl`. Always use a trusted package. Importing a native extension runs machine code.
 
-## Use the installed extension
+## Use the installed extensions
 
 Run `.venv/bin/python -m speedups first --bundled` for a complete local example with no compilation, profile or training. It checks all transformed labels and the final positions. Normal calls stay portable unless you explicitly select the packaged binary. You can use the native map and a fresh integer job independently.
 
 ~~~python
 from speedups.first import map_bundled, map_stages_bundled
 from speedups.accelerator import Accelerator
+from speedups.order import rank_bundled
+
+rows = ((2, "Z"), (1, "A"), (2, "B"))
+assert rank_bundled(rows, lambda r: r[0], lambda r: r[1], 2) == (rows[1], rows[2])
 
 labels = ("  Blue", "RED ", "  Blue") * 1000
 assert map_bundled(str.strip, labels) == ("Blue", "RED", "Blue") * 1000

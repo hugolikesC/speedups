@@ -28,6 +28,7 @@ Run [the command-line demo](command-line.md) with `python3 -m speedups demo` aft
 
 | Work you have | Start here | What can be reused |
 | --- | --- | --- |
+| Stable two-key order or its first k rows | `engine.rank_once(rows, primary, secondary, limit=k)` | [Skip tie-breakers outside the answer](order.md) |
 | One batch of independent function calls | `map_once(fn, items)` | [Duplicate work within this batch](first.md) |
 | A ready job of integer batches | `engine.first_integers(score, post, payload)` | [Computed scores and field reads in one job](first-integers.md) |
 | One calculation and sample streams | `program.streams().tune(samples)` | [A choice among built-in implementations](streams.md) |

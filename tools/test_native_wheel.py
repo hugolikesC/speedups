@@ -47,22 +47,34 @@ def negative(pure, native, folder):
     target, src = c.host(), c.portable(pure)
     c.require(native.name == src.wheel(target.tag), "expected wheel for this interpreter")
     files = c.verify(src, target, native.read_bytes())
-    binary = files[target.member]
+    images = target.images(src)
+    binaries = {image.member: files[image.member] for image in images}
     with patch.dict(os.environ, {"CC": "not-a-build-tool", "SDKROOT": "no-sdk",
                                  "ARCHFLAGS": "-arch x86_64", "CFLAGS": "-missing",
                                  "MACOSX_DEPLOYMENT_TARGET": "14.0"}):
-        c.require(compile_extension(src, target) == binary, "environment affected build")
+        for image in images:
+            c.require(compile_extension(src, image) == binaries[image.member],
+                      "environment affected build of " + image.filename)
 
     key = src.info + "RECORD"
-    altered = {**src.files, "speedups/fused.c": b"/* Changed source */\n"}
     copy = folder / pure.name
-    copy.write_bytes(archive(altered, key))
-    reject(lambda: c.portable(copy), "changed source with recomputed RECORD")
-    records = dict(files)
-    records["speedups/fused.c"] += b" "
-    reject(lambda: c.verify_record(records, key), "checksum mismatch")
-    for name, value in (("speedups/other.so", binary), ("../file.py", b""),
-                        ("speedups/fused.c", b" "), (src.info+"METADATA", b"changed")):
+    sources = ["speedups/" + image.source for image in images]
+    if src.has_rank:
+        sources.append("speedups/order.py")
+    for name in sources:
+        copy.write_bytes(archive({**src.files, name: src.files[name] + b" "}, key))
+        reject(lambda: c.portable(copy), "changed source with recomputed RECORD " + name)
+        changed = archive({**files, name: files[name] + b" "}, key)
+        reject(lambda: c.verify(src, target, changed), "changed native source " + name)
+    for name in [*sources, *binaries]:
+        records = {**files, name: files[name] + b" "}
+        reject(lambda: c.verify_record(records, key), "checksum mismatch " + name)
+        missing = dict(files)
+        del missing[name]
+        bad = archive(missing, key)
+        reject(lambda: c.verify(src, target, bad), "missing file " + name)
+    for name, value in (("speedups/other.so", files[target.member]), ("../file.py", b""),
+                        (src.info+"METADATA", b"changed")):
         bad = archive({**files, name: value}, key)
         reject(lambda: c.verify(src, target, bad), name)
     for key1, value in ((b"false", b"true"), (target.tag.encode(), b"py3-none-any")):
@@ -72,8 +84,24 @@ def negative(pure, native, folder):
         bad = archive({**files, path: changed}, key)
         reject(lambda: c.verify(src, target, bad), "wrong tag or pure flag")
 
-    # Rewrite the binary, then rebuild every wheel checksum. Only static checks
+    for image in images:
+        for other in images:
+            if image != other:
+                substituted = {**binaries, image.member: files[other.member]}
+                bad = c.pack(src, target, substituted)
+                reject(lambda: c.verify(src, target, bad), "substituted image " + image.filename)
+        invalid_images(src, target, binaries, image)
+
+
+def invalid_images(src, target, binaries, image):
+    # Rewrite one binary, then rebuild every wheel checksum. Only static checks
     # and the platform signature validator see these deliberately invalid files.
+    binary = binaries[image.member]
+
+    def reject_image(data, reason):
+        altered = c.pack(src, target, {**binaries, image.member: data})
+        reject(lambda: c.verify(src, target, altered), image.filename + " " + reason)
+
     changes = [(4, 0x01000007, "x86_64"), (12, 6, "dynamic library"),
                (offset(binary, 0x32) + 8, 2, "non-macOS platform"),
                (offset(binary, 0x32) + 12, 12 << 16, "wrong deployment target"),
@@ -82,12 +110,12 @@ def negative(pure, native, folder):
     for position, value, reason in changes:
         raw = bytearray(binary)
         pack_into("<I", raw, position, value)
-        reject(lambda: c.verify(src, target, c.pack(src, target, bytes(raw))), reason)
+        reject_image(bytes(raw), reason)
     changed = binary.replace(c.LIBSYSTEM, b"@" + c.LIBSYSTEM[1:])
-    reject(lambda: c.verify(src, target, c.pack(src, target, changed)), "unexpected dependency")
+    reject_image(changed, "unexpected dependency")
     raw = bytearray(binary)
     raw[4096] ^= 1
-    reject(lambda: c.verify(src, target, c.pack(src, target, bytes(raw))), "altered signed page")
+    reject_image(bytes(raw), "altered signed page")
 
 
 def main():
