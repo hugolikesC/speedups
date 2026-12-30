@@ -1,0 +1,1346 @@
+{
+ "sources": {
+  "repeat.py": "9ffc3364531e36491d3ea19130ec5fe29cb599eeb4a0656684459946d5f67ccd",
+  "REPEAT-PLAN.md": "7b1bdc2ccf7c8a9ed8dd62f2f25a55279f6c9795dac2ab52bad2b5c2e440044e",
+  "jobs.json": "93fb905ebf601af87debb7857f7af4721db6d20f71b19d6da18c6aa002c3437a"
+ },
+ "cases": [
+  {
+   "code": "DO",
+   "title": "Column headers in multilingual design archives",
+   "kind": "labels",
+   "density": "skew",
+   "order": "random",
+   "limit": 100,
+   "count": 32768,
+   "seed": 492014,
+   "input_bytes": 2352662,
+   "input_sha": "86416574fe2691be2dc37a0f0b270c55a9f8f14896e0fb46fc45b930df21ef68",
+   "output_bytes": 7415,
+   "output_sha": "dbd9f99b216d48d29fdc8508a231ecea641384853ef7d63d3aa0d642e905c60d",
+   "rounds": [
+    [
+     "Inline",
+     "Sortfile",
+     "LeanFile",
+     "EagerCLI",
+     "File"
+    ],
+    [
+     "Sortfile",
+     "EagerCLI",
+     "Inline",
+     "File",
+     "LeanFile"
+    ],
+    [
+     "EagerCLI",
+     "File",
+     "Sortfile",
+     "LeanFile",
+     "Inline"
+    ],
+    [
+     "File",
+     "LeanFile",
+     "EagerCLI",
+     "Inline",
+     "Sortfile"
+    ],
+    [
+     "LeanFile",
+     "Inline",
+     "File",
+     "Sortfile",
+     "EagerCLI"
+    ],
+    [
+     "File",
+     "EagerCLI",
+     "LeanFile",
+     "Sortfile",
+     "Inline"
+    ],
+    [
+     "LeanFile",
+     "File",
+     "Inline",
+     "EagerCLI",
+     "Sortfile"
+    ],
+    [
+     "Inline",
+     "LeanFile",
+     "Sortfile",
+     "File",
+     "EagerCLI"
+    ],
+    [
+     "Sortfile",
+     "Inline",
+     "EagerCLI",
+     "LeanFile",
+     "File"
+    ],
+    [
+     "EagerCLI",
+     "Sortfile",
+     "File",
+     "Inline",
+     "LeanFile"
+    ]
+   ]
+  },
+  {
+   "code": "DN",
+   "title": "Construction supply orders by dispatch slot",
+   "kind": "labels",
+   "density": "unique",
+   "order": "random",
+   "limit": null,
+   "count": 32768,
+   "seed": 492013,
+   "input_bytes": 2815318,
+   "input_sha": "c1278b2a6ffac271621463a0d8cce73f2a92c8b651ad9fece27dd26c6b0fc582",
+   "output_bytes": 2815318,
+   "output_sha": "7585c69c820c0d0f8a1afa8488292e708e4a7f471c93a8879978369bac988709",
+   "rounds": [
+    [
+     "Inline",
+     "Sortfile",
+     "EagerCLI",
+     "File",
+     "LeanFile"
+    ],
+    [
+     "Sortfile",
+     "File",
+     "Inline",
+     "LeanFile",
+     "EagerCLI"
+    ],
+    [
+     "File",
+     "LeanFile",
+     "Sortfile",
+     "EagerCLI",
+     "Inline"
+    ],
+    [
+     "LeanFile",
+     "EagerCLI",
+     "File",
+     "Inline",
+     "Sortfile"
+    ],
+    [
+     "EagerCLI",
+     "Inline",
+     "LeanFile",
+     "Sortfile",
+     "File"
+    ],
+    [
+     "LeanFile",
+     "File",
+     "EagerCLI",
+     "Sortfile",
+     "Inline"
+    ],
+    [
+     "EagerCLI",
+     "LeanFile",
+     "Inline",
+     "File",
+     "Sortfile"
+    ],
+    [
+     "Inline",
+     "EagerCLI",
+     "Sortfile",
+     "LeanFile",
+     "File"
+    ],
+    [
+     "Sortfile",
+     "Inline",
+     "File",
+     "EagerCLI",
+     "LeanFile"
+    ],
+    [
+     "File",
+     "Sortfile",
+     "LeanFile",
+     "Inline",
+     "EagerCLI"
+    ]
+   ]
+  },
+  {
+   "code": "DM",
+   "title": "Miniature golf tournament standings",
+   "kind": "labels",
+   "density": "single",
+   "order": "random",
+   "limit": 20,
+   "count": 32768,
+   "seed": 492012,
+   "input_bytes": 2822253,
+   "input_sha": "d0ac6bdb07110889dddc0a8ef4da142fb1c87448057126bd1963a097b6a0d39b",
+   "output_bytes": 1686,
+   "output_sha": "5d7d9f0d7b253f39d6081e63d30deae37c1c8798b0b59b8ef6c0d0c420436142",
+   "rounds": [
+    [
+     "LeanFile",
+     "EagerCLI",
+     "Inline",
+     "Sortfile",
+     "File"
+    ],
+    [
+     "EagerCLI",
+     "Sortfile",
+     "LeanFile",
+     "File",
+     "Inline"
+    ],
+    [
+     "Sortfile",
+     "File",
+     "EagerCLI",
+     "Inline",
+     "LeanFile"
+    ],
+    [
+     "File",
+     "Inline",
+     "Sortfile",
+     "LeanFile",
+     "EagerCLI"
+    ],
+    [
+     "Inline",
+     "LeanFile",
+     "File",
+     "EagerCLI",
+     "Sortfile"
+    ],
+    [
+     "File",
+     "Sortfile",
+     "Inline",
+     "EagerCLI",
+     "LeanFile"
+    ],
+    [
+     "Inline",
+     "File",
+     "LeanFile",
+     "Sortfile",
+     "EagerCLI"
+    ],
+    [
+     "LeanFile",
+     "Inline",
+     "EagerCLI",
+     "File",
+     "Sortfile"
+    ],
+    [
+     "EagerCLI",
+     "LeanFile",
+     "Sortfile",
+     "Inline",
+     "File"
+    ],
+    [
+     "Sortfile",
+     "EagerCLI",
+     "File",
+     "LeanFile",
+     "Inline"
+    ]
+   ]
+  },
+  {
+   "code": "DL",
+   "title": "Audio production asset review queue",
+   "kind": "labels",
+   "density": "pairs",
+   "order": "random",
+   "limit": 25,
+   "count": 32768,
+   "seed": 492011,
+   "input_bytes": 2833074,
+   "input_sha": "5f7780f1d246de28e1be46f6d843bee0d0dc38c0805bb515c229d9447f218678",
+   "output_bytes": 2125,
+   "output_sha": "1da14d0fac95f0c6055c1f8e962fb243fa73da8a09a2a4e13b24b20444d1f8a8",
+   "rounds": [
+    [
+     "File",
+     "Inline",
+     "EagerCLI",
+     "LeanFile",
+     "Sortfile"
+    ],
+    [
+     "Inline",
+     "LeanFile",
+     "File",
+     "Sortfile",
+     "EagerCLI"
+    ],
+    [
+     "LeanFile",
+     "Sortfile",
+     "Inline",
+     "EagerCLI",
+     "File"
+    ],
+    [
+     "Sortfile",
+     "EagerCLI",
+     "LeanFile",
+     "File",
+     "Inline"
+    ],
+    [
+     "EagerCLI",
+     "File",
+     "Sortfile",
+     "Inline",
+     "LeanFile"
+    ],
+    [
+     "Sortfile",
+     "LeanFile",
+     "EagerCLI",
+     "Inline",
+     "File"
+    ],
+    [
+     "EagerCLI",
+     "Sortfile",
+     "File",
+     "LeanFile",
+     "Inline"
+    ],
+    [
+     "File",
+     "EagerCLI",
+     "Inline",
+     "Sortfile",
+     "LeanFile"
+    ],
+    [
+     "Inline",
+     "File",
+     "LeanFile",
+     "EagerCLI",
+     "Sortfile"
+    ],
+    [
+     "LeanFile",
+     "Inline",
+     "Sortfile",
+     "File",
+     "EagerCLI"
+    ]
+   ]
+  },
+  {
+   "code": "DK",
+   "title": "Print shop queue by pickup slot",
+   "kind": "labels",
+   "density": "few",
+   "order": "random",
+   "limit": 1,
+   "count": 32768,
+   "seed": 492010,
+   "input_bytes": 2785195,
+   "input_sha": "ecb1f8be297b2c209c0bd6311594a01a342a6e3580dbeb1e184fca3c73bf6837",
+   "output_bytes": 83,
+   "output_sha": "d92a523ea307e1dec8d0c762d0d6d2005e8ed5425bb1f66f4f49fdc335335e37",
+   "rounds": [
+    [
+     "Inline",
+     "EagerCLI",
+     "Sortfile",
+     "File",
+     "LeanFile"
+    ],
+    [
+     "EagerCLI",
+     "File",
+     "Inline",
+     "LeanFile",
+     "Sortfile"
+    ],
+    [
+     "File",
+     "LeanFile",
+     "EagerCLI",
+     "Sortfile",
+     "Inline"
+    ],
+    [
+     "LeanFile",
+     "Sortfile",
+     "File",
+     "Inline",
+     "EagerCLI"
+    ],
+    [
+     "Sortfile",
+     "Inline",
+     "LeanFile",
+     "EagerCLI",
+     "File"
+    ],
+    [
+     "LeanFile",
+     "File",
+     "Sortfile",
+     "EagerCLI",
+     "Inline"
+    ],
+    [
+     "Sortfile",
+     "LeanFile",
+     "Inline",
+     "File",
+     "EagerCLI"
+    ],
+    [
+     "Inline",
+     "Sortfile",
+     "EagerCLI",
+     "LeanFile",
+     "File"
+    ],
+    [
+     "EagerCLI",
+     "Inline",
+     "File",
+     "Sortfile",
+     "LeanFile"
+    ],
+    [
+     "File",
+     "EagerCLI",
+     "LeanFile",
+     "Inline",
+     "Sortfile"
+    ]
+   ]
+  },
+  {
+   "code": "DJ",
+   "title": "Recipe ingredient restock list",
+   "kind": "labels",
+   "density": "skew",
+   "order": "descending",
+   "limit": null,
+   "count": 32768,
+   "seed": 492009,
+   "input_bytes": 2488454,
+   "input_sha": "b4b87d12af3b05229a9fc09da6de5e135862c0834f0c30877fe3f85ff3c6be6f",
+   "output_bytes": 2488454,
+   "output_sha": "4a352e3319ba2a23f34fd668b164101b74ff19a5e8b3b00f7485d30814078815",
+   "rounds": [
+    [
+     "Sortfile",
+     "Inline",
+     "EagerCLI",
+     "File",
+     "LeanFile"
+    ],
+    [
+     "Inline",
+     "File",
+     "Sortfile",
+     "LeanFile",
+     "EagerCLI"
+    ],
+    [
+     "File",
+     "LeanFile",
+     "Inline",
+     "EagerCLI",
+     "Sortfile"
+    ],
+    [
+     "LeanFile",
+     "EagerCLI",
+     "File",
+     "Sortfile",
+     "Inline"
+    ],
+    [
+     "EagerCLI",
+     "Sortfile",
+     "LeanFile",
+     "Inline",
+     "File"
+    ],
+    [
+     "LeanFile",
+     "File",
+     "EagerCLI",
+     "Inline",
+     "Sortfile"
+    ],
+    [
+     "EagerCLI",
+     "LeanFile",
+     "Sortfile",
+     "File",
+     "Inline"
+    ],
+    [
+     "Sortfile",
+     "EagerCLI",
+     "Inline",
+     "LeanFile",
+     "File"
+    ],
+    [
+     "Inline",
+     "Sortfile",
+     "File",
+     "EagerCLI",
+     "LeanFile"
+    ],
+    [
+     "File",
+     "Inline",
+     "LeanFile",
+     "Sortfile",
+     "EagerCLI"
+    ]
+   ]
+  },
+  {
+   "code": "DI",
+   "title": "Industrial spare parts inventory",
+   "kind": "labels",
+   "density": "sparse",
+   "order": "ascending",
+   "limit": 200,
+   "count": 32768,
+   "seed": 492008,
+   "input_bytes": 2835739,
+   "input_sha": "675f70e946425991c876051f96aa691080847c750a8307ff6036228e3f23645f",
+   "output_bytes": 17530,
+   "output_sha": "c65873b19d188a95d8ffe6eb92abcc8e7ad348c0627dca447b54c0130e4b161e",
+   "rounds": [
+    [
+     "EagerCLI",
+     "LeanFile",
+     "Inline",
+     "Sortfile",
+     "File"
+    ],
+    [
+     "LeanFile",
+     "Sortfile",
+     "EagerCLI",
+     "File",
+     "Inline"
+    ],
+    [
+     "Sortfile",
+     "File",
+     "LeanFile",
+     "Inline",
+     "EagerCLI"
+    ],
+    [
+     "File",
+     "Inline",
+     "Sortfile",
+     "EagerCLI",
+     "LeanFile"
+    ],
+    [
+     "Inline",
+     "EagerCLI",
+     "File",
+     "LeanFile",
+     "Sortfile"
+    ],
+    [
+     "File",
+     "Sortfile",
+     "Inline",
+     "LeanFile",
+     "EagerCLI"
+    ],
+    [
+     "Inline",
+     "File",
+     "EagerCLI",
+     "Sortfile",
+     "LeanFile"
+    ],
+    [
+     "EagerCLI",
+     "Inline",
+     "LeanFile",
+     "File",
+     "Sortfile"
+    ],
+    [
+     "LeanFile",
+     "EagerCLI",
+     "Sortfile",
+     "Inline",
+     "File"
+    ],
+    [
+     "Sortfile",
+     "LeanFile",
+     "File",
+     "EagerCLI",
+     "Inline"
+    ]
+   ]
+  },
+  {
+   "code": "DH",
+   "title": "Book catalogue by edition number and title",
+   "kind": "labels",
+   "density": "few",
+   "order": "random",
+   "limit": 500,
+   "count": 32768,
+   "seed": 492007,
+   "input_bytes": 2917361,
+   "input_sha": "b69cc9689d57fa1d6983b933c7d12b58d476c2c0078c54be4a8e5068c2bdfb39",
+   "output_bytes": 44896,
+   "output_sha": "9e9ac413c4eecb9753b384e883027353b5350c618bc62ebb0e8c366cab541aa1",
+   "rounds": [
+    [
+     "Sortfile",
+     "File",
+     "Inline",
+     "LeanFile",
+     "EagerCLI"
+    ],
+    [
+     "File",
+     "LeanFile",
+     "Sortfile",
+     "EagerCLI",
+     "Inline"
+    ],
+    [
+     "LeanFile",
+     "EagerCLI",
+     "File",
+     "Inline",
+     "Sortfile"
+    ],
+    [
+     "EagerCLI",
+     "Inline",
+     "LeanFile",
+     "Sortfile",
+     "File"
+    ],
+    [
+     "Inline",
+     "Sortfile",
+     "EagerCLI",
+     "File",
+     "LeanFile"
+    ],
+    [
+     "EagerCLI",
+     "LeanFile",
+     "Inline",
+     "File",
+     "Sortfile"
+    ],
+    [
+     "Inline",
+     "EagerCLI",
+     "Sortfile",
+     "LeanFile",
+     "File"
+    ],
+    [
+     "Sortfile",
+     "Inline",
+     "File",
+     "EagerCLI",
+     "LeanFile"
+    ],
+    [
+     "File",
+     "Sortfile",
+     "LeanFile",
+     "Inline",
+     "EagerCLI"
+    ],
+    [
+     "LeanFile",
+     "File",
+     "EagerCLI",
+     "Sortfile",
+     "Inline"
+    ]
+   ]
+  },
+  {
+   "code": "DG",
+   "title": "Factory machine readings by sample age",
+   "kind": "labels",
+   "density": "single",
+   "order": "random",
+   "limit": null,
+   "count": 32768,
+   "seed": 492006,
+   "input_bytes": 2911722,
+   "input_sha": "d79b8db5dcf670d6c0daa3b4502bfb301476d2e69d59bc4682c725573018e505",
+   "output_bytes": 2911722,
+   "output_sha": "5ef1ce3b6c7f25cb098447abe31fe0c949fb6e9d76675b694659c23fa3560ab8",
+   "rounds": [
+    [
+     "Inline",
+     "Sortfile",
+     "LeanFile",
+     "File",
+     "EagerCLI"
+    ],
+    [
+     "Sortfile",
+     "File",
+     "Inline",
+     "EagerCLI",
+     "LeanFile"
+    ],
+    [
+     "File",
+     "EagerCLI",
+     "Sortfile",
+     "LeanFile",
+     "Inline"
+    ],
+    [
+     "EagerCLI",
+     "LeanFile",
+     "File",
+     "Inline",
+     "Sortfile"
+    ],
+    [
+     "LeanFile",
+     "Inline",
+     "EagerCLI",
+     "Sortfile",
+     "File"
+    ],
+    [
+     "EagerCLI",
+     "File",
+     "LeanFile",
+     "Sortfile",
+     "Inline"
+    ],
+    [
+     "LeanFile",
+     "EagerCLI",
+     "Inline",
+     "File",
+     "Sortfile"
+    ],
+    [
+     "Inline",
+     "LeanFile",
+     "Sortfile",
+     "EagerCLI",
+     "File"
+    ],
+    [
+     "Sortfile",
+     "Inline",
+     "File",
+     "LeanFile",
+     "EagerCLI"
+    ],
+    [
+     "File",
+     "Sortfile",
+     "EagerCLI",
+     "Inline",
+     "LeanFile"
+    ]
+   ]
+  },
+  {
+   "code": "DF",
+   "title": "Weekly plant nursery availability",
+   "kind": "labels",
+   "density": "skew",
+   "order": "random",
+   "limit": null,
+   "count": 32768,
+   "seed": 492005,
+   "input_bytes": 2851084,
+   "input_sha": "f7e5808f4781860a740992e6d7c867f523acf2362445aec324dffcd8fcf70294",
+   "output_bytes": 2851084,
+   "output_sha": "0139e2ef41a82d906c7923e1e939255e5f4f8a580aa188fd2bdc703e2f89a71b",
+   "rounds": [
+    [
+     "LeanFile",
+     "EagerCLI",
+     "Sortfile",
+     "File",
+     "Inline"
+    ],
+    [
+     "EagerCLI",
+     "File",
+     "LeanFile",
+     "Inline",
+     "Sortfile"
+    ],
+    [
+     "File",
+     "Inline",
+     "EagerCLI",
+     "Sortfile",
+     "LeanFile"
+    ],
+    [
+     "Inline",
+     "Sortfile",
+     "File",
+     "LeanFile",
+     "EagerCLI"
+    ],
+    [
+     "Sortfile",
+     "LeanFile",
+     "Inline",
+     "EagerCLI",
+     "File"
+    ],
+    [
+     "Inline",
+     "File",
+     "Sortfile",
+     "EagerCLI",
+     "LeanFile"
+    ],
+    [
+     "Sortfile",
+     "Inline",
+     "LeanFile",
+     "File",
+     "EagerCLI"
+    ],
+    [
+     "LeanFile",
+     "Sortfile",
+     "EagerCLI",
+     "Inline",
+     "File"
+    ],
+    [
+     "EagerCLI",
+     "LeanFile",
+     "File",
+     "Sortfile",
+     "Inline"
+    ],
+    [
+     "File",
+     "EagerCLI",
+     "Inline",
+     "LeanFile",
+     "Sortfile"
+    ]
+   ]
+  },
+  {
+   "code": "DE",
+   "title": "Festival running order by start time and stage",
+   "kind": "labels",
+   "density": "unique",
+   "order": "descending",
+   "limit": 10,
+   "count": 32768,
+   "seed": 492004,
+   "input_bytes": 2978797,
+   "input_sha": "3b173a68ad030d6a3cdfd1919e666e65dd9f103c78914354f32366efd4fab399",
+   "output_bytes": 950,
+   "output_sha": "72df4584077de55202d0891a25632dc58977e849faf839981f9293718234cc79",
+   "rounds": [
+    [
+     "File",
+     "LeanFile",
+     "EagerCLI",
+     "Inline",
+     "Sortfile"
+    ],
+    [
+     "LeanFile",
+     "Inline",
+     "File",
+     "Sortfile",
+     "EagerCLI"
+    ],
+    [
+     "Inline",
+     "Sortfile",
+     "LeanFile",
+     "EagerCLI",
+     "File"
+    ],
+    [
+     "Sortfile",
+     "EagerCLI",
+     "Inline",
+     "File",
+     "LeanFile"
+    ],
+    [
+     "EagerCLI",
+     "File",
+     "Sortfile",
+     "LeanFile",
+     "Inline"
+    ],
+    [
+     "Sortfile",
+     "Inline",
+     "EagerCLI",
+     "LeanFile",
+     "File"
+    ],
+    [
+     "EagerCLI",
+     "Sortfile",
+     "File",
+     "Inline",
+     "LeanFile"
+    ],
+    [
+     "File",
+     "EagerCLI",
+     "LeanFile",
+     "Sortfile",
+     "Inline"
+    ],
+    [
+     "LeanFile",
+     "File",
+     "Inline",
+     "EagerCLI",
+     "Sortfile"
+    ],
+    [
+     "Inline",
+     "LeanFile",
+     "Sortfile",
+     "File",
+     "EagerCLI"
+    ]
+   ]
+  },
+  {
+   "code": "DD",
+   "title": "Warehouse triage for kitchenware returns",
+   "kind": "labels",
+   "density": "sparse",
+   "order": "random",
+   "limit": 64,
+   "count": 32768,
+   "seed": 492003,
+   "input_bytes": 2884951,
+   "input_sha": "c9d63df4ebc5ef9e93e53006aeca9cac24d1dfc3f6fa67c36af6cdeca16cf921",
+   "output_bytes": 5780,
+   "output_sha": "aabbb00fdbe393a2eeccc7edebdeed9586b6441b03aef0f42657fe0502a7c4fd",
+   "rounds": [
+    [
+     "EagerCLI",
+     "File",
+     "Inline",
+     "LeanFile",
+     "Sortfile"
+    ],
+    [
+     "File",
+     "LeanFile",
+     "EagerCLI",
+     "Sortfile",
+     "Inline"
+    ],
+    [
+     "LeanFile",
+     "Sortfile",
+     "File",
+     "Inline",
+     "EagerCLI"
+    ],
+    [
+     "Sortfile",
+     "Inline",
+     "LeanFile",
+     "EagerCLI",
+     "File"
+    ],
+    [
+     "Inline",
+     "EagerCLI",
+     "Sortfile",
+     "File",
+     "LeanFile"
+    ],
+    [
+     "Sortfile",
+     "LeanFile",
+     "Inline",
+     "File",
+     "EagerCLI"
+    ],
+    [
+     "Inline",
+     "Sortfile",
+     "EagerCLI",
+     "LeanFile",
+     "File"
+    ],
+    [
+     "EagerCLI",
+     "Inline",
+     "File",
+     "Sortfile",
+     "LeanFile"
+    ],
+    [
+     "File",
+     "EagerCLI",
+     "LeanFile",
+     "Inline",
+     "Sortfile"
+    ],
+    [
+     "LeanFile",
+     "File",
+     "Sortfile",
+     "EagerCLI",
+     "Inline"
+    ]
+   ]
+  },
+  {
+   "code": "DC",
+   "title": "Live train departures board",
+   "kind": "labels",
+   "density": "few",
+   "order": "ascending",
+   "limit": 20,
+   "count": 32768,
+   "seed": 492002,
+   "input_bytes": 2492911,
+   "input_sha": "fe9c80904b26b4f5d7bd60a05cc22691897630189d69a22ee42ddb22f8a87d26",
+   "output_bytes": 1409,
+   "output_sha": "ca70bf78b9e4a367f2213aa4496dcf270cfe554cfd870e13bcf1fa4092ba4c2e",
+   "rounds": [
+    [
+     "File",
+     "Sortfile",
+     "LeanFile",
+     "EagerCLI",
+     "Inline"
+    ],
+    [
+     "Sortfile",
+     "EagerCLI",
+     "File",
+     "Inline",
+     "LeanFile"
+    ],
+    [
+     "EagerCLI",
+     "Inline",
+     "Sortfile",
+     "LeanFile",
+     "File"
+    ],
+    [
+     "Inline",
+     "LeanFile",
+     "EagerCLI",
+     "File",
+     "Sortfile"
+    ],
+    [
+     "LeanFile",
+     "File",
+     "Inline",
+     "Sortfile",
+     "EagerCLI"
+    ],
+    [
+     "Inline",
+     "EagerCLI",
+     "LeanFile",
+     "Sortfile",
+     "File"
+    ],
+    [
+     "LeanFile",
+     "Inline",
+     "File",
+     "EagerCLI",
+     "Sortfile"
+    ],
+    [
+     "File",
+     "LeanFile",
+     "Sortfile",
+     "Inline",
+     "EagerCLI"
+    ],
+    [
+     "Sortfile",
+     "File",
+     "EagerCLI",
+     "LeanFile",
+     "Inline"
+    ],
+    [
+     "EagerCLI",
+     "Sortfile",
+     "Inline",
+     "File",
+     "LeanFile"
+    ]
+   ]
+  },
+  {
+   "code": "DB",
+   "title": "Cataloguing art prints by drawer and title",
+   "kind": "labels",
+   "density": "pairs",
+   "order": "random",
+   "limit": null,
+   "count": 32768,
+   "seed": 492001,
+   "input_bytes": 3196287,
+   "input_sha": "283f7cf8738b60d9fbcebd898f8b5675d24542853d7824f47f93455dcfcaaac0",
+   "output_bytes": 3196287,
+   "output_sha": "73a4afb057320d15270b70bc75c7a455845d50cbfe9d68a721cec828ff1c617b",
+   "rounds": [
+    [
+     "EagerCLI",
+     "LeanFile",
+     "File",
+     "Sortfile",
+     "Inline"
+    ],
+    [
+     "LeanFile",
+     "Sortfile",
+     "EagerCLI",
+     "Inline",
+     "File"
+    ],
+    [
+     "Sortfile",
+     "Inline",
+     "LeanFile",
+     "File",
+     "EagerCLI"
+    ],
+    [
+     "Inline",
+     "File",
+     "Sortfile",
+     "EagerCLI",
+     "LeanFile"
+    ],
+    [
+     "File",
+     "EagerCLI",
+     "Inline",
+     "LeanFile",
+     "Sortfile"
+    ],
+    [
+     "Inline",
+     "Sortfile",
+     "File",
+     "LeanFile",
+     "EagerCLI"
+    ],
+    [
+     "File",
+     "Inline",
+     "EagerCLI",
+     "Sortfile",
+     "LeanFile"
+    ],
+    [
+     "EagerCLI",
+     "File",
+     "LeanFile",
+     "Inline",
+     "Sortfile"
+    ],
+    [
+     "LeanFile",
+     "EagerCLI",
+     "Sortfile",
+     "File",
+     "Inline"
+    ],
+    [
+     "Sortfile",
+     "LeanFile",
+     "Inline",
+     "EagerCLI",
+     "File"
+    ]
+   ]
+  },
+  {
+   "code": "DA",
+   "title": "Dispatch order for repair parts",
+   "kind": "labels",
+   "density": "unique",
+   "order": "random",
+   "limit": null,
+   "count": 32768,
+   "seed": 492000,
+   "input_bytes": 2718142,
+   "input_sha": "50dbd7cc032cf1f0d3ae06d0de20f4d47f4056fb52956f4cedc39c48ae8bed3b",
+   "output_bytes": 2718142,
+   "output_sha": "9757b9889cca11aebf6716c3dcbd230c5a56d9e46f1fd2eac6b8fb549d0b2c35",
+   "rounds": [
+    [
+     "EagerCLI",
+     "Sortfile",
+     "LeanFile",
+     "File",
+     "Inline"
+    ],
+    [
+     "Sortfile",
+     "File",
+     "EagerCLI",
+     "Inline",
+     "LeanFile"
+    ],
+    [
+     "File",
+     "Inline",
+     "Sortfile",
+     "LeanFile",
+     "EagerCLI"
+    ],
+    [
+     "Inline",
+     "LeanFile",
+     "File",
+     "EagerCLI",
+     "Sortfile"
+    ],
+    [
+     "LeanFile",
+     "EagerCLI",
+     "Inline",
+     "Sortfile",
+     "File"
+    ],
+    [
+     "Inline",
+     "File",
+     "LeanFile",
+     "Sortfile",
+     "EagerCLI"
+    ],
+    [
+     "LeanFile",
+     "Inline",
+     "EagerCLI",
+     "File",
+     "Sortfile"
+    ],
+    [
+     "EagerCLI",
+     "LeanFile",
+     "Sortfile",
+     "Inline",
+     "File"
+    ],
+    [
+     "Sortfile",
+     "EagerCLI",
+     "File",
+     "LeanFile",
+     "Inline"
+    ],
+    [
+     "File",
+     "Sortfile",
+     "Inline",
+     "EagerCLI",
+     "LeanFile"
+    ]
+   ]
+  },
+  {
+   "code": "empty",
+   "input_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "output_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "rounds": [
+    [
+     "PythonEmpty",
+     "SortfileEmpty"
+    ],
+    [
+     "SortfileEmpty",
+     "PythonEmpty"
+    ],
+    [
+     "PythonEmpty",
+     "SortfileEmpty"
+    ],
+    [
+     "SortfileEmpty",
+     "PythonEmpty"
+    ],
+    [
+     "PythonEmpty",
+     "SortfileEmpty"
+    ],
+    [
+     "SortfileEmpty",
+     "PythonEmpty"
+    ],
+    [
+     "PythonEmpty",
+     "SortfileEmpty"
+    ],
+    [
+     "SortfileEmpty",
+     "PythonEmpty"
+    ],
+    [
+     "PythonEmpty",
+     "SortfileEmpty"
+    ],
+    [
+     "SortfileEmpty",
+     "PythonEmpty"
+    ]
+   ]
+  }
+ ]
+}
