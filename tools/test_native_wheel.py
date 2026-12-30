@@ -61,7 +61,14 @@ def negative(pure, native, folder):
     sources = ["speedups/" + image.source for image in images]
     if src.has_rank:
         sources.append("speedups/order.py")
+    if src.has_columns:
+        sources.extend(("speedups/columns.py", "speedups/accelerator.py"))
+    c.require(len(images) == 1 + src.has_rank + src.has_columns, "missing release image")
     for name in sources:
+        incomplete = dict(src.files)
+        del incomplete[name]
+        copy.write_bytes(archive(incomplete, key))
+        reject(lambda: c.portable(copy), "missing portable source " + name)
         copy.write_bytes(archive({**src.files, name: src.files[name] + b" "}, key))
         reject(lambda: c.portable(copy), "changed source with recomputed RECORD " + name)
         changed = archive({**files, name: files[name] + b" "}, key)
@@ -84,7 +91,14 @@ def negative(pure, native, folder):
         bad = archive({**files, path: changed}, key)
         reject(lambda: c.verify(src, target, bad), "wrong tag or pure flag")
 
-    for image in images:
+    for index, image in enumerate(images):
+        missing = dict(binaries)
+        del missing[image.member]
+        reject(lambda: c.pack(src, target, missing), "missing extension " + image.filename)
+        for other in images[index + 1:]:
+            swapped = {**binaries, image.member: binaries[other.member], other.member: binaries[image.member]}
+            bad = c.pack(src, target, swapped)
+            reject(lambda: c.verify(src, target, bad), "swapped " + image.module + " and " + other.module)
         for other in images:
             if image != other:
                 substituted = {**binaries, image.member: files[other.member]}

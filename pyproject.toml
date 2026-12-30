@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "speedups-lab"
-version = "0.22.0"
+version = "0.23.0"
 description = "General-purpose acceleration with reproducible checks and benchmarks"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -14,7 +14,7 @@ dependencies = []
 packages = ["speedups"]
 
 [tool.setuptools.package-data]
-speedups = ["pair.c", "rows.c", "queries.c", "objects.c", "top.c", "diff.c", "fused.c", "editops.c", "rankbuckets.c"]
+speedups = ["pair.c", "rows.c", "queries.c", "objects.c", "top.c", "diff.c", "fused.c", "editops.c", "rankbuckets.c", "frontier.c"]
 
 [project.optional-dependencies]
 numpy = ["numpy>=2.0"]

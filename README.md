@@ -8,17 +8,21 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 
 ## One accelerator
 
-[Quick start](docs/command-line.md) · [Operations](docs/accelerator.md) · [Stream planner](docs/streams.md) · [Measured gains and losses](benchmarks/accelerator/INDEX.md) · [Download the offline explorer](https://github.com/hugolikesC/speedups/releases/download/v0.22.0/speedups-results.html)
+[Quick start](docs/command-line.md) · [Operations](docs/accelerator.md) · [Stream planner](docs/streams.md) · [Measured gains and losses](benchmarks/accelerator/INDEX.md) · [Download the offline explorer](https://github.com/hugolikesC/speedups/releases/download/v0.23.0/speedups-results.html)
 
 Install the wheel in a virtual environment with Python 3.10 or later. It has no required dependencies. The commands use local data.
 
 ~~~sh
-python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.22.0/speedups_lab-0.22.0-py3-none-any.whl
+python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.23.0/speedups_lab-0.23.0-py3-none-any.whl
 python3 -m speedups first
 python3 -m speedups demo
 python3 -m speedups plan
 python3 -m speedups compare
 ~~~
+
+### Use column numbers and computed tie-breakers together
+
+[Rank a tuple by columns](docs/columns.md) with `Accelerator().rank_columns(rows, 0, 1, limit=16)`. In a matching Apple Silicon wheel, `Accelerator.from_bundled()` selects the compiled method from the input and request sizes. [Read the evidence](benchmarks/accelerator/frontier/RESULTS.md) for situations where the choice matters.
 
 ### Skip work when the first key settles the order
 

@@ -33,7 +33,7 @@ LIBSYSTEM = b"/usr/lib/libSystem.B.dylib"
 LOCAL_PATHS = re.compile(rb"/(?:Users|home|Library|private|opt|Applications|tmp|var|usr/local)/")
 LIMIT = 8 * 1024 * 1024
 REQUIRE_API_HELP = ("require the bundled map, stages and engine APIs plus bundled "
-                    "ranking for releases from 0.22.0 onward")
+                    "ranking from 0.22.0 and column ranking from 0.23.0")
 
 
 class Target(NamedTuple):
@@ -46,7 +46,8 @@ class Target(NamedTuple):
 
     @property
     def source(self):
-        return {"_fused": "fused.c", "_rankbuckets": "rankbuckets.c"}[self.module]
+        return {"_fused": "fused.c", "_rankbuckets": "rankbuckets.c",
+                "_frontier": "frontier.c"}[self.module]
 
     @property
     def member(self):
@@ -54,10 +55,13 @@ class Target(NamedTuple):
 
     def images(self, src):
         require(self.module == "_fused", "expected the base interpreter target")
+        suffix = self.filename[len("_fused"):]
+        images = [self]
         if src.has_rank:
-            rank = self._replace(filename="_rankbuckets" + self.filename[len("_fused"):])
-            return self, rank
-        return (self,)
+            images.append(self._replace(filename="_rankbuckets" + suffix))
+        if src.has_columns:
+            images.append(self._replace(filename="_frontier" + suffix))
+        return tuple(images)
 
 
 class Portable(NamedTuple):
@@ -67,8 +71,12 @@ class Portable(NamedTuple):
 
     @property
     def has_rank(self):
-        # Require both images by release version, irrespective of archive contents.
+        # Determine required images by release version, irrespective of archive contents.
         return tuple(map(int, self.version.split("."))) >= (0, 22, 0)
+
+    @property
+    def has_columns(self):
+        return tuple(map(int, self.version.split("."))) >= (0, 23, 0)
 
     @property
     def info(self):
@@ -145,6 +153,8 @@ def portable(path):
     required = {"speedups/fused.c"}
     if src.has_rank:
         required.update(("speedups/rankbuckets.c", "speedups/order.py"))
+    if src.has_columns:
+        required.update(("speedups/frontier.c", "speedups/columns.py", "speedups/accelerator.py"))
     require(set(files) == names.union(expected) and required <= expected.keys(),
             "unexpected or missing files in portable wheel")
     verify_record(files, src.info + "RECORD")
@@ -285,7 +295,9 @@ sys.setdlopenflags(os.RTLD_NOW | os.RTLD_LOCAL)
 assert not any(name == "speedups" or name.startswith("speedups.") for name in sys.modules)
 before = set(sys.modules)
 import speedups
-assert not {"speedups._fused", "speedups._rankbuckets"}.intersection(sys.modules)
+extensions = {"speedups._fused", "speedups._rankbuckets", "speedups._frontier"}
+assert not extensions.intersection(sys.modules)
+source_mode = mode in ("columns-portable", "columns-engine-portable")
 items = (-3, 5, -3, 5) * 1025
 job = ((("x", 4), ("y", 8)), (((), (0, 1, 0)), ((("x", 9),), (0, 1, 0))))
 def score(item, read):
@@ -325,12 +337,65 @@ if mode == "rank":
         raise AssertionError("ranking invoked a key with zero limit")
     assert rank_bundled(rows, forbidden, forbidden, 0) == ()
     assert "speedups._rankbuckets" in sys.modules, "ranking did not load its extension"
-    assert "speedups._fused" not in sys.modules, "ranking loaded the map extension"
+    assert extensions.intersection(sys.modules) == {"speedups._rankbuckets"}, "eager extension"
     added = (set(sys.modules) - before) & {"sysconfig", "subprocess", "setuptools",
                                            "speedups._extensions", "speedups.prebuilt"}
     assert not added, ("unexpected ranking imports", added)
     lib = sys.modules["speedups._rankbuckets"]
     module = "speedups._rankbuckets"
+elif mode.startswith("columns"):
+    expected_modules = set()
+    if mode.startswith("columns-engine"):
+        from speedups.accelerator import Accelerator
+        if source_mode:
+            run = Accelerator().rank_columns
+        else:
+            run = Accelerator.from_bundled().rank_columns
+            expected_modules.add("speedups._fused")
+        module = "speedups.accelerator"
+    else:
+        from speedups.columns import rank_columns, rank_columns_bundled
+        run = rank_columns if source_mode else rank_columns_bundled
+        module = "speedups.columns"
+    assert extensions.intersection(sys.modules) == expected_modules, "eager column import"
+    # Four tied rows compete for two places. The third equal label is a
+    # distinct but equal record. Returning it would break stable ordering.
+    rows = ((2, "z", []), (2, "a", []), (2, "a", []), (2, "a", []),
+            (1, "t", [])) + tuple((7, str(i), []) for i in range(11))
+    expected = (rows[4], rows[1], rows[2])
+    for direct_a, direct_b in ((True, True), (False, True), (True, False), (False, False)):
+        first, second = [], []
+        def key_a(row):
+            first.append(id(row))
+            return row[0]
+        def key_b(row):
+            second.append(id(row))
+            return row[1]
+        got = run(rows=rows, primary=0 if direct_a else key_a,
+                  secondary=1 if direct_b else key_b, limit=3)
+        assert type(got) is tuple and len(got) == len(expected)
+        assert all(a is b for a, b in zip(got, expected)), "unstable column result"
+        assert first == ([] if direct_a else list(map(id, rows)))
+        assert sorted(second) == ([] if direct_b else sorted(map(id, rows[:4])))
+    def forbidden(row):
+        raise AssertionError("unexpected zero-limit callback")
+    assert run(rows, forbidden, forbidden, 0) == ()
+    assert run(rows, 0, 1, 10**90) == tuple(sorted(rows, key=lambda r: (r[0], r[1])))
+    for primary, secondary, error in ((-1, 1, ValueError), (0, True, TypeError), (0, 3, IndexError)):
+        try:
+            run(rows, primary, secondary)
+        except error:
+            pass
+        else:
+            raise AssertionError("accepted invalid column")
+    if not source_mode:
+        module = "speedups._frontier"
+        expected_modules.add(module)
+    assert extensions.intersection(sys.modules) == expected_modules, "incorrect column backend"
+    added = (set(sys.modules) - before) & {"sysconfig", "subprocess", "setuptools",
+                                           "speedups._extensions", "speedups.prebuilt"}
+    assert not added, ("unexpected column imports", added)
+    lib = sys.modules[module]
 else:
     if mode != "core":
         assert "speedups._fused" in sys.modules, "public call did not load the bundled module"
@@ -343,7 +408,7 @@ else:
     plan.clear()
     if has_map == "yes":
         assert _fused.map_once(abs, items) == tuple(map(abs, items))
-    assert "speedups._rankbuckets" not in sys.modules, "map extension loaded ranking"
+    assert extensions.intersection(sys.modules) == {"speedups._fused"}, "map loaded ranking"
     lib, module = _fused, "speedups._fused"
 added = (set(sys.modules) - before) & {"typing", "pathlib", "speedups._native_build"}
 assert not added, ("unexpected first-use imports", added)
@@ -354,14 +419,16 @@ import sysconfig
 base = Path(stage if location == "unpacked" else sysconfig.get_path("platlib")).resolve()
 if location == "installed":
     assert base.is_relative_to(Path(stage).resolve())
-    for name in ("speedups", "speedups.accelerator", "speedups.first", "speedups.order"):
+    for name in ("speedups", "speedups.accelerator", "speedups.first",
+                 "speedups.order", "speedups.columns"):
         if name in sys.modules:
             assert Path(sys.modules[name].__spec__.cached).is_file(), ("missing bytecode", name)
-so = base / "speedups" / filename
+loaded = base / "speedups" / filename
 assert Path(speedups.__file__).resolve() == base/"speedups"/"__init__.py"
 assert lib.__name__ == module and lib.__spec__.name == module
-assert isinstance(lib.__loader__, machinery.ExtensionFileLoader)
-assert Path(lib.__file__).resolve() == so and sha256(so.read_bytes()).hexdigest() == digest
+loader = machinery.SourceFileLoader if source_mode else machinery.ExtensionFileLoader
+assert isinstance(lib.__loader__, loader)
+assert Path(lib.__file__).resolve() == loaded and sha256(loaded.read_bytes()).hexdigest() == digest
 assert metadata.version("speedups-lab") == version
 print("Verified", location, mode, version, filename)
 '''
@@ -406,6 +473,8 @@ def exercise(src, target, files, raw, *, installed=False, require_api=False):
             "bundled map, stages and engine APIs required")
     if src.has_rank:
         modes.append("rank")
+    if src.has_columns:
+        modes.extend(("columns-portable", "columns-engine-portable", "columns", "columns-engine"))
     with TemporaryDirectory(prefix="test-") as temporary:
         directory = Path(temporary)
         if installed:
@@ -422,11 +491,13 @@ def exercise(src, target, files, raw, *, installed=False, require_api=False):
             python, flags = sys.executable, ["-I", "-B", "-S"]
         location = "installed" if installed else "unpacked"
         images = {image.module: image for image in target.images(src)}
+        routes = {"rank": "_rankbuckets", "columns": "_frontier", "columns-engine": "_frontier"}
+        sources = {"columns-portable": "columns.py", "columns-engine-portable": "accelerator.py"}
         for mode in modes:
-            image = images["_rankbuckets" if mode == "rank" else "_fused"]
-            key = sha256(files[image.member]).hexdigest()
+            name = sources[mode] if mode in sources else images[routes.get(mode, "_fused")].filename
+            key = sha256(files["speedups/" + name]).hexdigest()
             subprocess.run([str(python), *flags, "-", location, str(root), src.version,
-                            image.filename, key, mode, "yes" if has_map else "no"],
+                            name, key, mode, "yes" if has_map else "no"],
                            input=SMOKE.encode("utf-8"), cwd=directory,
                            env=environment(directory), check=True)
 

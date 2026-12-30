@@ -65,7 +65,7 @@ def verify_archive(wheel, root):
 
     src = root / "speedups"
     paths = [*src.rglob("*.py"), src / "pair.c"]
-    for source in ("rows.c", "queries.c", "objects.c", "top.c", "diff.c", "fused.c", "editops.c", "rankbuckets.c"):
+    for source in ("rows.c", "queries.c", "objects.c", "top.c", "diff.c", "fused.c", "editops.c", "rankbuckets.c", "frontier.c"):
         if (src / source).is_file():
             paths.append(src / source)
     wanted = {p.relative_to(root).as_posix(): p for p in paths}
@@ -122,7 +122,7 @@ def smoke(wheel, version, native):
         bundled = resources.files("speedups")
         source = bundled.joinpath("pair.c").read_bytes()
         require(source == archive.read("speedups/pair.c"), "wrong pair.c resource")
-        for name in ("top.c", "diff.c", "fused.c", "editops.c", "rankbuckets.c"):
+        for name in ("top.c", "diff.c", "fused.c", "editops.c", "rankbuckets.c", "frontier.c"):
             require(bundled.joinpath(name).read_bytes() == archive.read("speedups/" + name),
                     f"wrong {name} resource")
         fast = "speedups/fastrows.py" in archive.namelist()

@@ -559,6 +559,28 @@ class Accelerator:
         return Tuned.restore(reference, alternatives, data, revision=revision,
                              group=group, verify=self.verify)
 
+    def rank_columns(self, rows, primary, secondary, limit=None):
+        """Rank by zero-based tuple fields, pure callbacks or a mixture.
+
+        Callbacks and fields follow the contract of speedups.columns.
+        Verification performs an additional complete eager ranking.
+        """
+        from .columns import _bundled_strategy, _direct_columns, rank_columns
+        if self.strategy == "direct":
+            return _direct_columns(rows, primary, secondary, limit)
+        fn = rank_columns
+        if self._native is not None:
+            from .first import _Bundled
+            if isinstance(self._native, _Bundled):
+                fn = _bundled_strategy
+        result = fn(rows, primary, secondary, limit)
+        if self.verify:
+            expected = _direct_columns(rows, primary, secondary, limit)
+            if (type(result) is not tuple or len(result) != len(expected) or
+                    any(a is not b for a, b in zip(result, expected))):
+                raise AssertionError("column ranking differs from stable direct evaluation")
+        return result
+
     def rank_once(self, rows, primary, secondary, limit=None):
         """Select a stable two-key prefix of a tuple, preserving row identity.
 

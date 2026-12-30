@@ -1,6 +1,8 @@
 """Build an optional Speedups wheel for this macOS arm64 CPython interpreter.
 
 Run from a trusted release checkout with matching headers and a portable wheel.
+Compile each release's images separately with the same macOS 11 target.
+From 0.23.0 this includes the integer engine and both ranking extensions.
 All compilation occurs in new temporary directories, never inside the package.
 """
 import argparse
@@ -50,7 +52,9 @@ def compile_extension(src, target):
 
 
 def compile_extensions(src, target):
-    return {image.member: compile_extension(src, image) for image in target.images(src)}
+    images = target.images(src)
+    require(len({image.member for image in images}) == len(images), "duplicate build target")
+    return {image.member: compile_extension(src, image) for image in images}
 
 
 def main():
