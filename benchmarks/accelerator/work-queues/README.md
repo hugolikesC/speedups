@@ -4,6 +4,10 @@
 
 For a group that mixes single batches with queued reviews, the follow-up favored **24 active workers**. At that count the slower of the two relative rates was 95.1% of its workload’s best, against 84.8% with 20. For a list of independent jobs that can be refilled immediately, **20 workers** gave the best combined throughput on both queue sizes. Each count excludes the coordinator. On the 40-job queues the difference was small, and each count won one pass. The original, stricter memory rule favored 12 for the index task.
 
+### What changes if the workers are ready?
+
+The [time breakdown](RESULTS.md#how-much-time-went-into-setup) separates preparation from everything after it. Over two queues of 40 reviews, preparing 20 workers saved 5.90 seconds. The 24 workers made up 0.68 seconds after setup. That left a 5.22 second advantage for 20 from a fresh start. The shorter queues also favored 20 after setup. Keep the entire wait in the decision for a fresh group. If workers are already available, the small difference in the second comparison gives little reason to resize the group midway.
+
 ## A practical rule
 
 1. Count the tasks that can proceed independently. A list of roles does not tell you how much work can run in parallel.

@@ -91,11 +91,12 @@ def summary(rows):
             n = sum(len(q["jobs"]) for q in group)
             ok = sum(q["good"] for q in group)
             elapsed = sum(q["elapsed"] for q in group)
+            setup_total = sum(q["setup"] for q in group)
             rates = [q["good"] * 60e6 / q["elapsed"] for q in group]
             swap = max(q["swap"] for q in group)
             out[w] = dict(rate=ok * 60e6 / elapsed, ok=ok, n=n, elapsed=elapsed, rates=rates,
                           swap=swap, peak=max(q["peak"] for q in group),
-                          setup=sum(q["setup"] for q in group)/len(group),
+                          setup_total=setup_total, setup=setup_total/len(group),
                           qualifies=(len(group) == 2 and ok >= .95 * n))
         result[mode] = out
     return result
@@ -107,6 +108,51 @@ def choose(by_mode):
     common = set.intersection(*map(set, rates))
     keep = {w:min(table[w]/max(table.values()) for table in rates) for w in sorted(common)}
     return max(keep, key=keep.get), min(w for w in keep if keep[w] >= .9 * max(keep.values())), keep
+
+
+def timing_split(data):
+    """Separate the two recorded time intervals, without simulating new jobs."""
+    lines = [
+        "## How much time went into setup?", "",
+        "Each row sums both runs except the single exploratory run at 48. "
+        "Setup ends just before the first dispatch. The rest includes dispatch, waiting for "
+        "every reply and checking the results. The final column divides the accepted count "
+        "by that remaining interval. The main comparison above uses the whole clock.", "",
+        "| Work | Active | Valid | Setup s | Rest s | Total s | Valid/min overall | Valid/min after setup |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for mode, table in data.items():
+        for width, entry in table.items():
+            total, setup, ok = entry["elapsed"], entry["setup_total"], entry["ok"]
+            rest = total - setup
+            lines.append(f"| {mode} | {width} | {ok} | {setup/1e6:.3f} | {rest/1e6:.3f} | "
+                         f"{total/1e6:.3f} | {ok*60e6/total:.2f} | {ok*60e6/rest:.2f} |")
+
+    def difference(mode):
+        a, b = data[mode][20], data[mode][24]
+        assert a["ok"] == b["ok"]
+        setup = b["setup_total"] - a["setup_total"]
+        rest = (b["elapsed"] - a["elapsed"]) - setup
+        return a["ok"], setup/1e6, rest/1e6
+
+    proposals, start, after = difference("Test")
+    reviews, prep, remaining = difference("Review queue")
+    assert start > 0 and after > 0 and prep > -remaining > 0
+    lines += [
+        "",
+        f"**Queues of 30.** Across {proposals} proposals, 20 workers spent {start:.2f} seconds less "
+        f"on setup and {after:.2f} seconds less on the rest. Both intervals favored 20.",
+        "",
+        f"**Queues of 40.** Across {reviews} reviews, 20 workers finished {prep+remaining:.2f} seconds "
+        f"earlier overall. They saved {prep:.2f} seconds on setup. After setup, 24 workers "
+        f"finished {-remaining:.2f} seconds earlier in total. The faster group changed between passes.",
+        "",
+        "If a group is already available, measure the next queue before resizing it. "
+        "Subtracting elapsed setup time cannot show how a reused group would perform. "
+        "The recorded intervals also cannot distinguish client, network and service delays.",
+        "",
+    ]
+    return lines
 
 
 def report(rows):
@@ -137,6 +183,7 @@ def report(rows):
            all(t["swap"] < 128*1024 and t["pressure"] == 1
                for t in rows if t["mode"] == "Index" and t["workers"] == w)}
     safe = choose([low])[0]
+    lines += timing_split(data)
     lines += ["## A shared setting", "",
               f"Under the original normal-pressure criterion, the fastest eligible "
               f"Index group had {safe} workers at {low[safe]['rate']:.2f} per minute.", "",

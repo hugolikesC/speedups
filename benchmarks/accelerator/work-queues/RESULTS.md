@@ -49,6 +49,36 @@ Fastest combined count **24**. Smallest within 10% **24**. Pass winners 24 and 2
 
 Fastest combined count **20**. Smallest within 10% **20**. Pass winners 20 and 24.
 
+## How much time went into setup?
+
+Each row sums both runs except the single exploratory run at 48. Setup ends just before the first dispatch. The rest includes dispatch, waiting for every reply and checking the results. The final column divides the accepted count by that remaining interval. The main comparison above uses the whole clock.
+
+| Work | Active | Valid | Setup s | Rest s | Total s | Valid/min overall | Valid/min after setup |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Index | 1 | 2 | 1.156 | 11.231 | 12.387 | 9.69 | 10.68 |
+| Index | 2 | 4 | 0.976 | 11.809 | 12.784 | 18.77 | 20.32 |
+| Index | 4 | 8 | 1.273 | 13.849 | 15.122 | 31.74 | 34.66 |
+| Index | 8 | 16 | 1.809 | 40.628 | 42.437 | 22.62 | 23.63 |
+| Index | 12 | 24 | 7.334 | 19.709 | 27.044 | 53.25 | 73.06 |
+| Index | 16 | 32 | 6.537 | 24.481 | 31.018 | 61.90 | 78.43 |
+| Index | 24 | 47 | 13.188 | 25.912 | 39.100 | 72.12 | 108.83 |
+| Index | 32 | 64 | 23.702 | 70.336 | 94.038 | 40.83 | 54.60 |
+| Index | 48 | 48 | 18.448 | 76.732 | 95.180 | 30.26 | 37.53 |
+| Test | 12 | 60 | 4.146 | 90.709 | 94.855 | 37.95 | 39.69 |
+| Test | 16 | 60 | 12.520 | 151.608 | 164.127 | 21.93 | 23.75 |
+| Test | 20 | 60 | 10.637 | 21.639 | 32.277 | 111.54 | 166.36 |
+| Test | 24 | 60 | 14.151 | 45.532 | 59.683 | 60.32 | 79.07 |
+| Review batch | 20 | 40 | 11.612 | 29.090 | 40.703 | 58.96 | 82.50 |
+| Review batch | 24 | 48 | 14.383 | 27.059 | 41.442 | 69.49 | 106.43 |
+| Review queue | 20 | 80 | 12.057 | 88.443 | 100.500 | 47.76 | 54.27 |
+| Review queue | 24 | 80 | 17.959 | 87.760 | 105.718 | 45.40 | 54.69 |
+
+**Queues of 30.** Across 60 proposals, 20 workers spent 3.51 seconds less on setup and 23.89 seconds less on the rest. Both intervals favored 20.
+
+**Queues of 40.** Across 80 reviews, 20 workers finished 5.22 seconds earlier overall. They saved 5.90 seconds on setup. After setup, 24 workers finished 0.68 seconds earlier in total. The faster group changed between passes.
+
+If a group is already available, measure the next queue before resizing it. Subtracting elapsed setup time cannot show how a reused group would perform. The recorded intervals also cannot distinguish client, network and service delays.
+
 ## A shared setting
 
 Under the original normal-pressure criterion, the fastest eligible Index group had 12 workers at 53.25 per minute.
