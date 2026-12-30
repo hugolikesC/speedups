@@ -8,6 +8,7 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## Installable package
 
+- [One extra result can make a ranking faster](../benchmarks/accelerator/rank-width/SUMMARY.md)
 - [How 16 wins paid for 83 losses](../benchmarks/accelerator/rank-route/SUMMARY.md)
 - [How much faster can one command return the right rows?](../benchmarks/accelerator/rank-launch/SUMMARY.md)
 - [A fast first page and a costly delivery list](../benchmarks/accelerator/frontier/SUMMARY.md)
