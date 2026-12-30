@@ -1,0 +1,34 @@
+{
+ "python": "3.13.18",
+ "modules": {
+  "Radix": "6c22035b157b574dfbf2cdcf196fcd103be205bbccc0ada3ee5b8d3adcf47dca",
+  "Chains": "3446c927ee77fd2a329bdc7463a70ee1b18f30deb882e612418f52879dd00461"
+ },
+ "tests": {
+  "Radix": {
+   "cases": 3823,
+   "rows": 139829,
+   "outputs": 77579,
+   "primary_calls": 128764,
+   "secondary_calls": 69095,
+   "tied_rows": 69095,
+   "invalid_cases": 12
+  },
+  "Chains": {
+   "cases": 3823,
+   "rows": 139829,
+   "outputs": 77579,
+   "primary_calls": 128764,
+   "secondary_calls": 69095,
+   "tied_rows": 69095,
+   "invalid_cases": 12
+  }
+ },
+ "sources": {
+  "PLAN.md": "54184ba0a8de5182acc44960032d4876adde4ed5cfc97da052072dcfebac2fe6",
+  "compile_rank.py": "032182353a058441723675d4ae4afd5337b49dea95eb1a981917aaa0b2e21742",
+  "experiment.py": "0caff03e705244ff507f806a5187a31b458515d7180d9ca4c48343e1fbb5804e",
+  "runs/rankruns.c": "75d5179b85700c57735dfe27ffc53fe602f9574a830f5fc01ccf39184f7038f5",
+  "buckets/rankbuckets.c": "9acdd1fa1b919f612940fa8aace59a8a79ef0e7cfd023be0b9d1474da229461f"
+ }
+}
