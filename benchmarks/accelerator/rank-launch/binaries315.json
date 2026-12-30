@@ -1,0 +1,11 @@
+{
+ "python": "3.15.3",
+ "release": "0.22.0",
+ "system": "Darwin",
+ "cpu": "arm64",
+ "interpreter": "635ed205310195dfe5d70eea5dce52c138e315fab289c90b1f61f7e79072308e",
+ "order": "e7c9a7c9c5dbaf202284fd5150d3333d9ec272a7b8f1175191ca5265fccbdf48",
+ "engine": "5eeeebcb9a1e2d0915ce547ba6ef247288acb9ffa7bfa76c4504bdb5574fe1f4",
+ "scanner": "1bbfc72ba7de2855fadff6af69f4ce0c70cc6f71c4df5beab3990207cddd018d",
+ "executable": "72627095e1b1f4ba5c921ca57b30ee2d403f50a7b499c87d90b251039d31901e"
+}
