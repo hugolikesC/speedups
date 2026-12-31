@@ -24,6 +24,12 @@ PY
 
 The first command checks independent answers, exact types, example output bytes, round trips, truncations and extra data. The example prints `(True, False, True)`.
 
+## Development results from 720 compiled launches
+
+[Build the command and compare six methods per operation](native/README.md). The Rust command uses the same reader, writer and compiler flags for every method. A five-run comparison used 3,072 requests per job. Relative to direct evaluation, the fastest fixed alternatives by family gave ratios from 1.281× to 2.685×. An indexed control was often much closer. These are separate, larger inputs than the Python jobs.
+
+The [test harness](challenge.py) sent the compiled implementations 1,856 complete batches containing 234,462 answers. It included [288 independent challenges](challenges/) and maximum-size examples. Some inputs repeat. There were 1,661 distinct byte streams. All six implementations of each operation produced identical expected bytes on these fixtures. The individual module tests also passed, 121 in total.
+
 ## Development results from 504 launches
 
 Each application contributed one synthetic batch of 1,200 requests. Each process answered the entire batch, including input and output. Each family has six applications, one direct method and six alternatives. Three launches per cell gave 504 launches. The [audit](review.py) reconstructs input and answer fingerprints, execution order and every table from the records.
