@@ -2,7 +2,11 @@
 
 The [installed Python comparison](../periodic/LAUNCH.md) found a 4.86× and 4.18× total advantage over a direct loop at two million steps. There was little daylight between the automatic solver and a general matrix method over a whole process. This experiment asks how much a native program can change that first-use cost.
 
-## Try the pilot
+[Distribution guide](RELEASE.md) · [4,000-character report](SUMMARY.md) · [Full results](RESULTS.md) · [Reproduce](REPLAY.md)
+
+The release first tries [CO](engines/CO/README.md) and uses [AS](engines/AS/README.md) for jobs outside its checked arithmetic. Across 96 reserved jobs, the installed Python release took 4.35× and 3.88× the total time of the selected command. AS alone came close in both passes.
+
+## Try the command
 
 A single file holds a JSON array containing the initial state, ordered schedule and tick count. Use `-` for standard input. From this directory with Go 1.23 or newer, build the current version with the standard library.
 
@@ -22,8 +26,8 @@ Each step reads all old state fields before updating them simultaneously. Each r
 * Use bounded growth. The calculation may refuse a state or power longer than 4,096 bits. A small final answer need not imply all intermediate powers are small. A refusal writes a diagnostic to standard error with a nonzero exit code.
 * Outputs can exceed 64 bits. Read them with an arbitrary-precision integer parser. A reader converting JSON numbers to floating point may lose information.
 
-## Status
+## Earlier pilot
 
 The pilot combined the early [BT](engines/BT/README.md) checked solver with [AA](engines/AA/README.md) for arbitrary precision. It produced the expected output in 856 fresh processes, including 704 cross-language regressions, 56 extra long-run examples and 96 familiar jobs. Those were correctness checks. They do not measure speed.
 
-The [source of the examples](cases.py) reuses the independent Python reference, literal loops and earlier specialist functions. The 704 regression inputs include 384 short random schedules, 192 earlier hand-designed cases, 64 long tests and 64 boundary translations. Each development job uses one of the 24 earlier workloads with a new seed and one of four horizons. Inputs marked as reserved for this experiment will be separate.
+The [source of the examples](cases.py) reuses the independent Python reference, literal loops and earlier specialist functions. The 704 regression inputs include 384 short random schedules, 192 earlier hand-designed cases, 64 long tests and 64 boundary translations. Each development job uses one of the 24 earlier workloads with a new seed and one of four horizons. The 24 reserved applications are [available here](new).
