@@ -1,6 +1,6 @@
 # Count the overlap of two changing rates
 
-[Results](RESULTS.md) · [Implementation](product.py) · [Application examples](apps) · [Specialists](custom) · [Boundary cases](edges) · [General method](../README.md)
+[Short report](SUMMARY.md) · [Results](RESULTS.md) · [Implementation](product.py) · [Application examples](apps) · [Specialists](custom) · [Boundary cases](edges) · [General method](../README.md)
 
 A concert uses extra lights during one part of a show. The fixtures also switch to a brighter setting during a second period. Each second contributes the number of lights times the energy each light uses. To compute the total, it suffices to know how long each change lasts and how long both changes apply.
 

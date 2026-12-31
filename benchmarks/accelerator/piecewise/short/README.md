@@ -1,6 +1,6 @@
 # Summing one to sixteen positions
 
-[Results](RESULTS.md) · [Verification](audit.py) · [Full-length arithmetic](../RESULTS.md) · [Checked interface](../../conditional-sums/RESULTS.md)
+[Short report](SUMMARY.md) · [Results](RESULTS.md) · [Verification](audit.py) · [Full-length arithmetic](../RESULTS.md) · [Checked interface](../../conditional-sums/RESULTS.md)
 
 The 0.28.0 calculation finds integer intervals on which a branch is true. For one or two positions it can cost less to examine the positions directly. This experiment compares 24 short-range methods with the released calculation and with a straightforward interpreter. Give each method an already validated tree. All 24 methods must return an exact signed sum for every supported expression and each length from zero through sixteen. They are research code. The public method continues to use its full-length solver.
 

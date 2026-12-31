@@ -8,6 +8,8 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## First-use commands and conditional calculations
 
+- [Calculate the overlap without stepping through every position](../benchmarks/accelerator/piecewise/overlap/SUMMARY.md)
+- [Why two positions change the best algorithm](../benchmarks/accelerator/piecewise/short/SUMMARY.md)
 - [One launch for 32 different calculations](../benchmarks/accelerator/first-command/packets/SUMMARY.md)
 - [Combine four commands in one executable](../benchmarks/accelerator/first-command/SUMMARY.md)
 - [Read a formula, check it and total changing rates](../benchmarks/accelerator/conditional-sums/SUMMARY.md)
