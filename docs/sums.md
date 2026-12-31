@@ -1,5 +1,7 @@
 # Sum many choices in one call
 
+For a single integer result from a JSON file, the [standalone command](../benchmarks/accelerator/query-command/RELEASE.md) accepts a subset of the table syntax below. See its [measured first runs](../benchmarks/accelerator/query-command/SUMMARY.md) and [download](https://github.com/hugolikesC/speedups/releases/tag/sum-v1.0.0).
+
 A warehouse has two orders and two offers. Each offer can handle only certain parcel lengths. To price all compatible pairs, multiply each order's quantity by each qualifying unit price. If all you need is a total, you can often avoid visiting the full set of pairs.
 
 ```python

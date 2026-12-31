@@ -12,6 +12,8 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 
 [Count and sum tree joins](benchmarks/accelerator/tree-join/README.md) with Python, SQLite or Rust. See the [controlled high-fanout example](benchmarks/accelerator/tree-join/RESULTS.md) and the [in-memory comparison with 24 specialists](benchmarks/accelerator/tree-join/FUNCTIONS.md).
 
+[Speedups Sum 1.0.0](https://github.com/hugolikesC/speedups/releases/tag/sum-v1.0.0) reads a table query and prints one exact integer. Over 72 reserved jobs the installed Python solver took [4.69× and 3.90× as long](benchmarks/accelerator/query-command/SUMMARY.md) from launch to exit. The two native solvers traded places.
+
 ## One accelerator
 
 [Quick start](docs/command-line.md) · [Operations](docs/accelerator.md) · [Stream planner](docs/streams.md) · [Measured gains and losses](benchmarks/accelerator/INDEX.md) · [Download the offline explorer](https://github.com/hugolikesC/speedups/releases/download/v0.23.0/speedups-results.html)

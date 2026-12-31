@@ -6,6 +6,10 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 [Open the Speedups Galaxy vault](../galaxy/README.md) to browse 250 reports in Obsidian, compare studies and record a new test.
 
+## One native table query
+
+- [One table query before the program exits](../benchmarks/accelerator/query-command/SUMMARY.md)
+
 ## Integer ranges
 
 - [Summing a stepped panel without counting every piece](../benchmarks/accelerator/range-sums/SUMMARY.md)

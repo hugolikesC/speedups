@@ -67,6 +67,7 @@ STUDIES = {
     "sum-query": ("audit", (), "boundary"),
     "periodic": ("audit", (), "boundary"),
     "range-sums": ("audit", (), "boundary"),
+    "query-command": ("audit", (), "boundary"),
     "rank-prefix": ("driver", (), "stress"),
     "dual": ("driver", ("probes313.json", "probes315.json", "dev313.json", "dev315.json",
                         "confirm313.json", "confirm315.json"), "check"),
