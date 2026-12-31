@@ -10,6 +10,8 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 
 [Speedups Batch](benchmarks/accelerator/fresh-process/README.md) answers filtered totals, overlapping byte searches, directed path questions and range statistics. The [12,960-launch comparison](benchmarks/accelerator/fresh-process/RESULTS.md) includes strong controls and losses.
 
+[Count and sum tree joins](benchmarks/accelerator/tree-join/README.md) with Python, SQLite or Rust. See the [controlled high-fanout example](benchmarks/accelerator/tree-join/RESULTS.md) and the [in-memory comparison with 24 specialists](benchmarks/accelerator/tree-join/FUNCTIONS.md).
+
 ## One accelerator
 
 [Quick start](docs/command-line.md) · [Operations](docs/accelerator.md) · [Stream planner](docs/streams.md) · [Measured gains and losses](benchmarks/accelerator/INDEX.md) · [Download the offline explorer](https://github.com/hugolikesC/speedups/releases/download/v0.23.0/speedups-results.html)

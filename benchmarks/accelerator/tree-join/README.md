@@ -4,6 +4,12 @@ Suppose a booking can use several compatible rooms, catering plans and equipment
 
 [Study design and method selection](PLAN.md) · [Reference functions](reference.py) · [File reader and writer](wire.py)
 
+[Short report](SUMMARY.md) · [7,550 fresh processes](RESULTS.md) · [5,236 Python calls](FUNCTIONS.md) · [24 reserved generators](new/README.md)
+
+The compiled reduction beat the indexed enumerator by 1.156× and 1.032× across the 72 reserved jobs. The twofold target was missed. On one separate case with 16,777,216 matches, rewriting a SQL query reduced a whole command from 4.79 seconds to 57.54 ms on one pass and 4.64 seconds to 40.26 ms on the next. The [frozen rules](PLAN.md) separate those examples from the application results.
+
+In memory, the Python reduction beat a partial join on all 72 reserved jobs in both passes, with aggregate ratios of 12.52× and 11.84×. The 24 specialists were faster overall on the familiar jobs. The two experiments answer different questions.
+
 ## Contract
 
 There are 1 to 12 tables, each containing up to 32,768 rows. A row is a signed 32-bit weight and three signed 32-bit fields. Keep duplicate rows. Each table after table zero has exactly one earlier parent. Edge `(parent, a, b)` for table c requires its parent's field a to equal field b of the row in c. Field numbers run from 1 to 3. A separate field of the root row determines the group. An empty table makes the whole join empty.
@@ -53,3 +59,21 @@ python3 -IBS -c 'import sys; sys.path.insert(0,"."); import wire; print(wire.dec
 ```
 
 The answer is `((4, 1, 6),)`. The command accepts the eight [method identifiers](native/engines.rs). Use the separate `ENUM` control only on small known result counts. It explicitly walks every matching combination.
+
+## Verify the records
+
+Run the following in this directory. The extra input check regenerates every confirmation file and independently computes each answer. The ordinary verification checks the reserved manifest, schedules, timings, checksums and generated tables without running the timed programs. Neither check establishes the state of the machine at measurement time.
+
+```sh
+python3 -IBS -bb audit.py verify
+python3 -IBS -bb audit.py verify --inputs
+python3 -IBS -bb in_memory.py check
+python3 -IBS -bb in_memory.py verify
+```
+
+To repeat the measurements, follow the [whole-command instructions](new/README.md). To time the Python functions use these commands with a fresh output directory. Each pass also tests each method’s answer against the independent oracle.
+
+```sh
+python3.13 -IBS -bb in_memory.py run 1 "$out/memory-1.jsonl"
+python3.15 -IBS -bb in_memory.py run 2 "$out/memory-2.jsonl"
+```

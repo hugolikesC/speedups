@@ -61,6 +61,7 @@ STUDIES = {
     "rank-width": ("driver", (), "stress"),
     "work-queues": ("audit", (), "boundary"),
     "fresh-process": ("audit", (), "boundary"),
+    "tree-join": ("audit", (), "boundary"),
     "rank-prefix": ("driver", (), "stress"),
     "dual": ("driver", ("probes313.json", "probes315.json", "dev313.json", "dev315.json",
                         "confirm313.json", "confirm315.json"), "check"),
@@ -97,6 +98,8 @@ def check(name, runner, files, mode):
         execute(folder, runner + ".py", "verify")
         if name == "fresh-process":
             execute(folder, "external.py", "verify")
+        if name == "tree-join":
+            execute(folder, "in_memory.py", "verify")
         return
     if mode == "stress":
         execute(folder, runner + ".py", "verify")
