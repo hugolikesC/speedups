@@ -576,6 +576,16 @@ class Accelerator:
                 raise AssertionError("tree totals differ from the independent calculation")
         return result
 
+    def advance(self, state, schedule, ticks):
+        """Jump through simultaneous integer updates in a repeating schedule."""
+        from .periodic import advance, _reference
+        if self.strategy == "direct":
+            return _reference(state, schedule, ticks)
+        result = advance(state, schedule, ticks)
+        if self.verify and result != _reference(state, schedule, ticks):
+            raise AssertionError("repeated update differs from dense matrix powers")
+        return result
+
     def sum_product(self, tables, expr, *, check=True):
         """Sum an integer formula over all independent row selections."""
         from .sum_query import _validate, sum_product
