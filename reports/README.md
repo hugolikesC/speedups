@@ -6,6 +6,17 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 [Open the Speedups Galaxy vault](../galaxy/README.md) to browse 250 reports in Obsidian, compare studies and record a new test.
 
+## First-use commands and conditional calculations
+
+- [One launch for 32 different calculations](../benchmarks/accelerator/first-command/packets/SUMMARY.md)
+- [Combine four commands in one executable](../benchmarks/accelerator/first-command/SUMMARY.md)
+- [Read a formula, check it and total changing rates](../benchmarks/accelerator/conditional-sums/SUMMARY.md)
+- [Find exact branch boundaries without floating point](../benchmarks/accelerator/piecewise/SUMMARY.md)
+- [Count time at each load using the changes](../benchmarks/accelerator/event-load/SUMMARY.md)
+- [Read a graph and follow weighted paths](../benchmarks/accelerator/walk-command/SUMMARY.md)
+- [Sum nested ranges in a new process](../benchmarks/accelerator/range-command/SUMMARY.md)
+- [Advance a repeating schedule from a file](../benchmarks/accelerator/step-command/SUMMARY.md)
+
 ## Arithmetic statements
 
 - [Turn a few assignment lines into one exact update](../benchmarks/accelerator/assignments/SUMMARY.md)

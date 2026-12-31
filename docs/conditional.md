@@ -28,7 +28,7 @@ assert engine.piecewise_sum(5, expr) == 10
 
 An expression is an integer, the string `"x"`, a tuple `(op, left, right)` or a tuple `("if", comparison, a, b, c, yes, no)`. Each arithmetic or conditional node has two child expressions. Include both branches when counting nodes. For either interface the tree has at most 95 nodes, depth 24 with leaves at depth one, and degree at most eight. Multiplication adds degrees. Other nodes keep the greater degree. A condition itself contributes no polynomial degree. Use plain built-in values. Both the typed interface and the source interface check their inputs before calculating, even for an empty range.
 
-The [first-call measurements](../benchmarks/accelerator/piecewise/RESULTS.md) use an already formed expression and omit parsing and validation. For 200,000 positions, direct Python loops took 1,642 and 2,173 times as long on 24 reserved jobs. At eight positions the direct loops won all 24. These measurements describe the solver and do not predict the time to parse and check a new formula.
+The [first-call measurements](../benchmarks/accelerator/piecewise/RESULTS.md) use an already formed expression and omit parsing and validation. For 200,000 positions, direct Python loops took 1,642 and 2,173 times as long on 24 reserved jobs. At eight positions the direct loops won all 24. The [separate checked comparison](../benchmarks/accelerator/conditional-sums/RESULTS.md) starts with a formula string and includes parsing, validation and a fresh engine. At 200,000 positions direct loops took 512 and 658 times as long. The two studies use different applications.
 
 ## Time at each load
 

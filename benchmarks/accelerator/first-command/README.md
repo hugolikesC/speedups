@@ -15,6 +15,8 @@ printf '%s\n' '{"n":4}' | ./speedups-first ranges 'sum(i+j for i in range(n) for
 
 The example prints `30`. Build inside this directory in a trusted checkout with Go 1.23 or later. There are no external modules. The [archive builder](package.py) includes all five local modules with their selected source and tests. Download the prebuilt Apple Silicon release from the [release list](https://github.com/hugolikesC/speedups/releases).
 
+For several requests ready at once, see [Speedups Packet](packets/README.md) and [the comparison with separate launches](packets/RESULTS.md).
+
 ## What combining costs
 
 The four original executables were 2,714,386, 2,029,154, 2,697,522 and 1,773,954 bytes. The combined one is 2,831,394 bytes, a 69.3% saving compared with installing all four. If you only use one command, its standalone binary is smaller. The combined executable took 0.6% and 2.4% longer in total than launching the matching standalone commands on 72 reserved problems. Individual differences were larger in both directions.

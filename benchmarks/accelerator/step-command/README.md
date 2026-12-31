@@ -2,7 +2,7 @@
 
 The [installed Python comparison](../periodic/LAUNCH.md) found a 4.86× and 4.18× total advantage over a direct loop at two million steps. There was little daylight between the automatic solver and a general matrix method over a whole process. This experiment asks how much a native program can change that first-use cost.
 
-[Distribution guide](RELEASE.md) · [4,000-character report](SUMMARY.md) · [Full results](RESULTS.md) · [Reproduce](REPLAY.md)
+[Download Speedups Step](https://github.com/hugolikesC/speedups/releases/tag/step-v1.0.0) · [Distribution guide](RELEASE.md) · [4,000-character report](SUMMARY.md) · [Full results](RESULTS.md) · [Reproduce](REPLAY.md)
 
 The release first tries [CO](engines/CO/README.md) and uses [AS](engines/AS/README.md) for jobs outside its checked arithmetic. Across 96 reserved jobs, the installed Python release took 4.35× and 3.88× the total time of the selected command. AS alone came close in both passes.
 

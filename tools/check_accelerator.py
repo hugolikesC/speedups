@@ -70,6 +70,15 @@ STUDIES = {
     "query-command": ("audit", (), "boundary"),
     "workflow-steps": ("audit", (), "boundary"),
     "assignments": ("audit", (), "boundary"),
+    "step-command": ("audit", (), "boundary"),
+    "range-command": ("audit", (), "boundary"),
+    "piecewise": ("audit", (), "boundary"),
+    "walk-command": ("audit", (), "boundary"),
+    "first-command": ("audit", (), "boundary"),
+    "event-load": ("audit", (), "boundary"),
+    "conditional-sums": ("audit", (), "boundary"),
+    "first-command/packets": ("audit", (), "boundary"),
+    "first-command/readers": ("audit", (), "boundary"),
     "rank-prefix": ("driver", (), "stress"),
     "dual": ("driver", ("probes313.json", "probes315.json", "dev313.json", "dev315.json",
                         "confirm313.json", "confirm315.json"), "check"),
@@ -141,6 +150,10 @@ def check(name, runner, files, mode):
     folder = ROOT / name
     if mode == "boundary":
         execute(folder, runner + ".py", "verify")
+        if name == "first-command":
+            execute(folder, "experts.py", "verify")
+        if name == "first-command/packets":
+            execute(folder, "variants.py", "verify")
         if name == "fresh-process":
             execute(folder, "external.py", "verify")
         if name == "range-sums":

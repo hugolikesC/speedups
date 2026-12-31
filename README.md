@@ -14,6 +14,8 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 
 [Speedups Sum 1.0.0](https://github.com/hugolikesC/speedups/releases/tag/sum-v1.0.0) reads a table query and prints one exact integer. Over 72 reserved jobs the installed Python solver took [4.69× and 3.90× as long](benchmarks/accelerator/query-command/SUMMARY.md) from launch to exit. The two native solvers traded places.
 
+[Speedups Packet 1.0.0](https://github.com/hugolikesC/speedups/releases/tag/packet-v1.0.0) handles up to 128 different calculations in one process. Across 24 applications with 32 small requests ready together, the same Go solvers launched separately took [30.67× and 30.70× as long](benchmarks/accelerator/first-command/packets/RESULTS.md). The gain comes from avoiding repeated launches. For one request the programs were close. [Try a packet](benchmarks/accelerator/first-command/packets/RELEASE.md).
+
 [Speedups First 1.0.0](https://github.com/hugolikesC/speedups/releases/tag/first-v1.0.0) combines table sums, integer ranges, repeating updates and weighted paths in one executable. It uses 69.3% less space than the four programs together. In [2,880 launches](benchmarks/accelerator/first-command/RESULTS.md), the installed Python accelerator took 4.29× and 3.85× as long in total on 72 reserved jobs. The original Go tools were slightly faster overall. See [examples and limits](benchmarks/accelerator/first-command/RELEASE.md) and [application-specific controls](benchmarks/accelerator/first-command/EXPERTS.md).
 
 Separate downloads are available for [Step](https://github.com/hugolikesC/speedups/releases/tag/step-v1.0.0) and [Ranges](https://github.com/hugolikesC/speedups/releases/tag/ranges-v1.0.0). The [route comparison](benchmarks/accelerator/walk-command/RESULTS.md) includes the first read of each input.
@@ -42,7 +44,7 @@ print(engine.load_histogram(8, ((1, 5, 3), (4, 7, -4))))
 # ((-4, 2), (-1, 1), (0, 2), (3, 3))
 ```
 
-[Conditional sums and event loads](docs/conditional.md) can skip long spans between changes. Their direct controls often win on tiny inputs.
+[Conditional sums and event loads](docs/conditional.md) can skip long spans between changes. Their direct controls often win on tiny inputs. [Tests that include reading a formula](benchmarks/accelerator/conditional-sums/RESULTS.md) also show when application-specific arithmetic wins.
 
 ### Sum every possible window
 
