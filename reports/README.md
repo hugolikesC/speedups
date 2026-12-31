@@ -6,6 +6,10 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 [Open the Speedups Galaxy vault](../galaxy/README.md) to browse 250 reports in Obsidian, compare studies and record a new test.
 
+## Repeating schedules
+
+- [When 200,000 updates cost less than a millisecond](../benchmarks/accelerator/periodic/SUMMARY.md)
+
 ## Complete batch commands
 
 - [Comparing 3,439 documents in one command](../benchmarks/accelerator/sum-query/corpus/SUMMARY.md)

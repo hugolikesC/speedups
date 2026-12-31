@@ -2,6 +2,10 @@
 
 An application starts with a list of counters. Each step replaces all the counters simultaneously. The same short sequence of steps repeats for a known number of ticks. A renderer might carry positions and offsets, a production line might track totals by stage, and a report might need an accumulated quantity from each earlier state. When only the final state matters, how much of that history does the program actually have to visit?
 
+[What changed](SUMMARY.md) · [Both passes](RESULTS.md) · [Public interface](../../../docs/periodic.md)
+
+The selected method beat all 24 reserved literal loops at 4,096 and 200,000 updates and lost all 24 at twelve updates on both interpreters. These are first calls after import, with generated data already loaded. [Run the checks](audit.py) to reproduce the summaries.
+
 [Reference methods](model.py) · [Correctness tests](check.py) · [Selection](screen.py) · [Confirmation](confirm.py)
 
 ## Exact scope
@@ -49,3 +53,7 @@ python3.15 -IBS -bb confirm.py 2 "$out/two.jsonl"
 ```
 
 The two confirmation calls use the original ranking for reproducibility. Local rankings can differ. The earlier selection used 6,912 calls in addition to the confirmation comparison.
+
+The [fixed selection](CHOICES.md) was published before the [sealed manifest](https://github.com/hugolikesC/speedups/blob/e67bf64f763aa81629a6d795f04bd6b4f539217d/benchmarks/accelerator/periodic/RESERVED.txt) was opened. A [reserved job](new) includes three files. Process the folder names in ASCII order and each folder’s README.md, check.py and workload.py in that order. Emit each lowercase file SHA-256, two spaces, the folder name, slash, filename and LF. The SHA-256 of the concatenation must agree with [RESERVED.txt](RESERVED.txt).
+
+Run `python3 -IBS -bb audit.py verify` to check the stored timings and report. Add `--inputs` to rebuild the schedules, expected states and input fingerprints as well.

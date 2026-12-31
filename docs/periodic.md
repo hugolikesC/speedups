@@ -43,4 +43,4 @@ Use this for bounded-growth inputs. A result longer than 4,096 bits in any field
 
 If a rule rounds numbers, enforces a conditional cap or depends on an external event, these fixed rows may give a different process. If every intermediate state is required, the final tuple alone cannot supply it. For very short sequences a direct update can be faster because no new representation is needed.
 
-The [research comparison](../benchmarks/accelerator/periodic/README.md) studies preparsed inputs. The [selected algorithm](../benchmarks/accelerator/periodic/CHOICES.md) also uses exact vector differences. The public interface adds type, shape and growth checks. Its total cost can differ from the research timing.
+The [research comparison](../benchmarks/accelerator/periodic/RESULTS.md) studies preparsed inputs. The [selected algorithm](../benchmarks/accelerator/periodic/CHOICES.md) also uses exact vector differences. The public interface adds type, shape and growth checks. Its total cost can differ from the research timing.
