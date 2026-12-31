@@ -19,7 +19,7 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 Install the wheel in a virtual environment with Python 3.10 or later. It has no required dependencies. The commands use local data.
 
 ~~~sh
-python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.23.0/speedups_lab-0.23.0-py3-none-any.whl
+python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.24.0/speedups_lab-0.24.0-py3-none-any.whl
 python3 -m speedups first
 python3 -m speedups demo
 python3 -m speedups plan
@@ -28,7 +28,7 @@ python3 -m speedups compare
 
 ### Count and price combinations in one call
 
-The [source checkout](docs/sums.md) can sum a limited Python comprehension over integer tables. It builds its own indexes during the call and keeps none of them afterward. The 0.23.0 wheel predates this interface.
+The [query interface](docs/sums.md) can sum a limited Python comprehension over integer tables. It builds its own indexes during the call and keeps none of them afterward.
 
 ```python
 from speedups.accelerator import Accelerator
