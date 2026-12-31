@@ -11,7 +11,7 @@ NAMES=["D","G","R","V","AA","AE","AM","AN","AS","AY","BD","BH","BJ","BO","BP","B
 
 def load(folder,name):
     file={"python":"candidate","applications":"workload","new":"workload",
-          "challenges":"stress","specialists":"specialist"}[folder]
+          "challenges":"stress","specialists":"specialist","loop":"workload"}[folder]
     if name not in NAMES:
         raise ValueError(name)
     spec=spec_from_file_location(folder+"_"+name,HERE/folder/name/(file+".py"))

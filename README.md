@@ -26,6 +26,17 @@ python3 -m speedups plan
 python3 -m speedups compare
 ~~~
 
+### Sum every possible window
+
+Use [nested range sums](docs/range-sums.md) for a single polynomial total over integer ranges. The next expression counts all contiguous windows of a trillion blocks. It uses no saved plan.
+
+```python
+from speedups.accelerator import Accelerator
+
+windows = "sum(1 for end in range(n) for start in range(end+1))"
+assert Accelerator().range_sum(windows, {"n": 10**12}) == 500000000000500000000000
+```
+
 ### Skip repeated steps and keep the exact final counters
 
 Use [repeated updates](docs/periodic.md) when each step updates all counters together and a short schedule repeats. The following calculation tracks stock and cumulative end-of-shift stock. The first shift adds three units, the second removes one.

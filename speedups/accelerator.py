@@ -576,6 +576,20 @@ class Accelerator:
                 raise AssertionError("tree totals differ from the independent calculation")
         return result
 
+    def range_sum(self, source, params):
+        """Sum one bounded integer formula over dependent range loops."""
+        from .range_sum import _read, _solve
+        args = _read(source, params)
+        if self.strategy == "direct":
+            from ._range_check import oracle
+            return oracle(*args)
+        value = _solve(*args)
+        if self.verify:
+            from ._range_check import oracle
+            if type(value) is not int or value != oracle(*args):
+                raise AssertionError("range sum differs from the rational calculation")
+        return value
+
     def advance(self, state, schedule, ticks):
         """Jump through simultaneous integer updates in a repeating schedule."""
         from .periodic import advance, _reference
