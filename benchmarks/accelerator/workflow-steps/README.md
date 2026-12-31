@@ -2,6 +2,8 @@
 
 A workflow has one successor for each state. Moving out of a state incurs a signed cost. A question specifies the starting state and the exact number of steps. Return both the destination and the sum of all departure costs. For example, the path can describe repeating frames in a [sprite preview](applications/BT/README.md). A previewer needs the frame and total displacement at a particular point without drawing all earlier frames.
 
+[Results](RESULTS.md) · [Short report](SUMMARY.md) · [Python interface](../../../docs/walk.md) · [Size limits](differential.py)
+
 [Independent calculations](model.py) · [Common checks](check.py) · [Development](screen.py) · [Confirmation](confirm.py)
 
 ## What makes a jump possible
@@ -51,4 +53,6 @@ python3.15 -IBS -bb screen.py measurements/screen.jsonl --inputs
 python3.13 -IBS -bb check.py --folder new --extra
 python3.13 -IBS -bb confirm.py 1 "$out/one.jsonl"
 python3.15 -IBS -bb confirm.py 2 "$out/two.jsonl"
+python3.13 -IBS -bb audit.py verify --inputs
+python3.13 -IBS -bb differential.py
 ```

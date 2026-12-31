@@ -21,7 +21,7 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 Install the wheel in a virtual environment with Python 3.10 or later. It has no required dependencies. The commands use local data.
 
 ~~~sh
-python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.26.0/speedups_lab-0.26.0-py3-none-any.whl
+python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.27.0/speedups_lab-0.27.0-py3-none-any.whl
 python3 -m speedups first
 python3 -m speedups demo
 python3 -m speedups plan
@@ -29,6 +29,17 @@ python3 -m speedups compare
 ~~~
 
 ### Sum every possible window
+
+Use [weighted walks](docs/walk.md) for repeating routes with one successor and a signed cost per state. A batch can share paths even when every starting point differs.
+
+```python
+from speedups.accelerator import Accelerator
+
+engine = Accelerator()
+assert engine.walk((1, 2, 1), (7, -2, 5), ((0, 7), (2, 10**15))) == (
+    (1, 16), (2, 1500000000000000)
+)
+```
 
 Use [nested range sums](docs/range-sums.md) for a single polynomial total over integer ranges. The next expression counts all contiguous windows of a trillion blocks. It uses no saved plan.
 

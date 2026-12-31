@@ -590,6 +590,17 @@ class Accelerator:
                 raise AssertionError("range sum differs from the rational calculation")
         return value
 
+    def walk(self, nxt, cost, queries):
+        """Follow deterministic transitions and total their departure costs."""
+        from .walk import _validate, _solve, _reference
+        _validate(nxt, cost, queries)
+        if self.strategy == "direct":
+            return _reference(nxt, cost, queries)
+        result = _solve(nxt, cost, queries)
+        if self.verify and result != _reference(nxt, cost, queries):
+            raise AssertionError("weighted walk differs from transition doubling")
+        return result
+
     def advance(self, state, schedule, ticks):
         """Jump through simultaneous integer updates in a repeating schedule."""
         from .periodic import advance, _reference
