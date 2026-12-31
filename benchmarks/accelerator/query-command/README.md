@@ -4,6 +4,10 @@ Compute one integer sum over one to eight related tables. The command reads a li
 
 The [development comparison](SCREEN.md) selected [AM](engines/AM/README.md) from 24 candidates. It performs bounded machine arithmetic where safe and uses arbitrary precision for large values. Trying a separate checked solver first missed the required saving. The [original pilot](https://github.com/hugolikesC/speedups/tree/ed4dcd44545105d10f889e67e4fb899034218024/benchmarks/accelerator/query-command) paired BT with AN before ranking. The existing [Python interface](../../../docs/sums.md) also supports grouped outputs.
 
+[Distribution guide](RELEASE.md) · [4,280 fresh commands](RESULTS.md) · [Reproduction](REPLAY.md)
+
+On one Apple Silicon Mac the command finished sooner than the installed Python solver on all 72 reserved jobs in two passes. The ratios of totals were 4.69× and 3.90×. The other general Go implementation beat the selection on the second pass in total. This measures process and runtime costs alongside the numerical work.
+
 ## Try one calculation
 
 Start in this directory with a local Go toolchain, version 1.23 or later. The command has no external module dependencies. From a trusted checkout on macOS or Linux, run
