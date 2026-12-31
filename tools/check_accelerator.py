@@ -62,6 +62,7 @@ STUDIES = {
     "work-queues": ("audit", (), "boundary"),
     "fresh-process": ("audit", (), "boundary"),
     "tree-join": ("audit", (), "boundary"),
+    "cartesian": ("audit", (), "boundary"),
     "rank-prefix": ("driver", (), "stress"),
     "dual": ("driver", ("probes313.json", "probes315.json", "dev313.json", "dev315.json",
                         "confirm313.json", "confirm315.json"), "check"),

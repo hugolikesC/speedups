@@ -4,6 +4,10 @@ A workshop has a list of frame measurements and a list of paint prices. How much
 
 This experiment extends the same idea to integer polynomials. It preserves correlation within one row, so summing each column separately would be wrong for a product of fields from the same table. The [reference program](model.py) groups each term's fields by input table. Each local sum is a moment, such as the sum of width times height across actual frames. A table missing from a term contributes its row count.
 
+[Short report](SUMMARY.md) · [All medians](RESULTS.md) · [Reserved applications](new) · [Verification program](audit.py)
+
+On 72 reserved jobs the selected algorithm was 11.90× and 11.74× as fast as the straightforward factorized reference. Its closest development rival took less time overall on these jobs in both passes. The full target was missed. All measures are complete calls in a running Python process.
+
 ## Contract
 
 Each of one to eight independent tables is a tuple containing at most 65,536 rows. Each row has four plain integer fields. Each combination picks a single physical row per table. Duplicate selections count. If any table is empty, the total is zero. The output is one exact Python integer. No rounding or floating point is involved.
@@ -41,3 +45,21 @@ The SHA-256 of the reserved manifest is `b4071285f8d31c8c5107913208fd9cf6bed0c2b
 * Compare the selected BH with CR and the generic factorized [reference](model.py). On familiar jobs include the [specialists](specialists), whose authors could hardwire the formula structure and table count but had to accept arbitrary row values and lengths. On all size-four jobs include full enumeration. Do not time or extrapolate larger exhaustive products.
 * Make seven calls per method per job in shuffled blocks. Reverse both job order and the entire sequence of calls within each job on a second pass, using CPython 3.13 and 3.15 in that order. Time the full function including planning and all scans through the returned integer. Do not time generation, imports, correctness checks or interpreter startup. Work on immutable in-memory tuples without retaining a query plan across calls. Data, bytecode and the interpreter may be warm. The measurements cannot establish cold executable performance.
 * Report ratios of summed per-job medians, wins and losses against each rival. A broad twofold improvement requires at least 2× over the factorized reference on all three reserved sizes on both passes, no reserved job more than 10% slower than that reference and aggregate parity or better with CR on both passes. Retain all losses against hand-specialized formulas. A reduction in the number of arithmetic operations is not a measured elapsed-time ratio.
+
+## Verify or repeat
+
+The [plan was published before opening the new generators](https://github.com/hugolikesC/speedups/commit/6be41a51d3c264f8b32889a563820ef4c2adc2d3). The first command checks the submitted schedules, timings, selection, input manifest and report. The second also rebuilds the inputs and answers for both experiments. The third compares all 24 algorithms on the reserved applications.
+
+```sh
+python3 -IBS -bb audit.py verify
+python3 -IBS -bb audit.py verify --inputs
+python3 -IBS -bb check.py --extra --folder new
+```
+
+To repeat the comparisons with new output paths, run the same two passes on the same machine. Verify the local programs and work from the trusted checkout.
+
+```sh
+out=$(mktemp -d)
+python3.13 -IBS -bb confirm.py 1 "$out/formula-1.jsonl"
+python3.15 -IBS -bb confirm.py 2 "$out/formula-2.jsonl"
+```

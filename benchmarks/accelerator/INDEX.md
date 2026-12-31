@@ -4,7 +4,7 @@ Start with [the package guide](../../docs/accelerator.md) and [the installed dem
 
 ## Pick the closest comparison
 
-The thirty-six studies below ran on one shared arm64 Mac with ordinary CPython 3.13.18 and 3.15.3. Five studies included the project's own documentation or its published vault. The remaining comparisons use controlled workloads. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
+The thirty-seven studies below ran on one shared arm64 Mac with ordinary CPython 3.13.18 and 3.15.3. Five studies included the project's own documentation or its published vault. The remaining comparisons use controlled workloads. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
 
 | Question | What happened | Where to look |
 | --- | --- | --- |
@@ -55,6 +55,7 @@ The thirty-six studies below ran on one shared arm64 Mac with ordinary CPython 3
 | Does a short label prefix help rank a partial list? | Across 24 new applications at three sizes the extension won 302 of 360 jobs against the best fixed alternative on each build. Combined ratios were 1.1385× and 1.1706×. | [Results](rank-prefix/RESULTS.md) · [Install and verify](rank-prefix/README.md) |
 | Does one batch command save time on its first invocation? | Over 144 files and two passes the ratios against the stronger Python command were 5.52× and 4.99×. A fixed compiled alternative took less time in both passes. | [Results](fresh-process/RESULTS.md) · [First use](fresh-process/README.md) |
 | Can an aggregate skip a large join? | On 72 reserved jobs, 1.156× and 1.032× against a compiled enumerator. In memory, the general Python method beat a partial join by 12.52× and 11.84×, but specialists led on familiar jobs. | [Processes](tree-join/RESULTS.md) · [Functions](tree-join/FUNCTIONS.md) |
+| Can Python sum over independent choices without making them? | Across 72 reserved jobs the selected method was 11.90× and 11.74× as fast as a factorized reference. Its closest development rival won overall in both passes. | [Results](cartesian/RESULTS.md) · [Examples](cartesian/README.md) |
 
 The [review of 99 specialists](transfer/README.md) describes which ideas require extra facts about the problem. For example, a complete lookup table requires a guarantee that the function works for every key it will precompute. The review is a classification of code, separate from the timed experiments.
 
