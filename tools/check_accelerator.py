@@ -141,6 +141,7 @@ def check(name, runner, files, mode):
             execute(folder, "external.py", "verify")
         if name == "sum-query":
             execute(folder, "audit_documents.py", "verify")
+            execute(folder, "parts_audit.py", "verify")
         if name == "tree-join":
             execute(folder, "in_memory.py", "verify")
         return

@@ -1,6 +1,6 @@
 # Reducing the setup cost inside one call
 
-[Whole command](RESULTS.md) · [Development measurements](measurements/parts-313.jsonl) · [Selection](parts.py) · [Follow-up collector](parts_confirm.py)
+[New application results](SELECTION.md) · [Whole command](RESULTS.md) · [Development measurements](measurements/parts-313.jsonl) · [Selection](parts.py) · [Follow-up collector](parts_confirm.py)
 
 Most of the small jobs in the installed study finished sooner using a Python loop. Here we ask which parts of an already imported solver can be made cheaper. These timings leave out program startup, imports, input conversion and preparing the tables. A smaller number here cannot by itself demonstrate a faster command.
 
@@ -47,3 +47,15 @@ python3.13 -IBS -bb parts.py "$out/development.jsonl" --measure
 ```
 
 For the second comparison, the collector requires a sealed manifest and new workloads. It uses the saved development selection. A local development run may give different winners.
+
+
+## Check the new comparison
+
+The [choices](https://github.com/hugolikesC/speedups/blob/21fe676de6944029c3adf30acdec3503774a7047/benchmarks/accelerator/sum-query/COMPONENTS.md) and the [reserved manifest](https://github.com/hugolikesC/speedups/blob/196790d53216f90d489078dee48bc8386be09ee8/benchmarks/accelerator/sum-query/PARTS.txt) were fixed before the new inputs were read. The manifest uses the same file order and hashing as the [earlier query trial](README.md). Run these commands from this directory, with a fresh output folder for any new measurements.
+
+```sh
+python3 -IBS -bb parts_audit.py verify --inputs
+out=$(mktemp -d)
+python3.13 -IBS -bb parts_confirm.py 1 "$out/one.jsonl"
+python3.15 -IBS -bb parts_confirm.py 2 "$out/two.jsonl"
+```

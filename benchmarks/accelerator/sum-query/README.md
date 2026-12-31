@@ -2,7 +2,7 @@
 
 A programmer might write `sum(o[0]*q[2] for o in orders for q in offers if q[1]>=o[3])`. The [published Python package](https://github.com/hugolikesC/speedups/releases/tag/v0.24.0) accepts this limited notation as text. It can group matching rows, look up cumulative sums at thresholds and evaluate products without visiting every possible combination. Each program still has to start, import code and read the input. Can the savings repay all of that in one call?
 
-[4,000-character summary](SUMMARY.md) · [All 5,160 commands](RESULTS.md) · [Reserved jobs](new) · [Document design](DOCUMENTS.md) · [Document results](TRANSFER.md) · [Case study](corpus/SUMMARY.md)
+[4,000-character summary](SUMMARY.md) · [All 5,160 commands](RESULTS.md) · [Reserved jobs](new) · [Document design](DOCUMENTS.md) · [Document results](TRANSFER.md) · [Case study](corpus/SUMMARY.md) · [Selection and parsing](SELECTION.md)
 
 The checked command gained 2.193× and 2.011× in aggregate on the large reserved jobs. It lost most individual comparisons across all three sizes. A separate four-list control gained 77.74× and 70.62× at 96 rows per list. The [predeclared plan](https://github.com/hugolikesC/speedups/tree/3fc3db30bd65499463deac91075352deef1d895e/benchmarks/accelerator/sum-query) predates the opening of the reserved set.
 
