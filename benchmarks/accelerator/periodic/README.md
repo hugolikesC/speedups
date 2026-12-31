@@ -2,7 +2,7 @@
 
 An application starts with a list of counters. Each step replaces all the counters simultaneously. The same short sequence of steps repeats for a known number of ticks. A renderer might carry positions and offsets, a production line might track totals by stage, and a report might need an accumulated quantity from each earlier state. When only the final state matters, how much of that history does the program actually have to visit?
 
-[What changed](SUMMARY.md) · [Both passes](RESULTS.md) · [Public interface](../../../docs/periodic.md)
+[What changed](SUMMARY.md) · [Both passes](RESULTS.md) · [6,240 fresh launches](LAUNCH.md) · [Public interface](../../../docs/periodic.md)
 
 The selected method beat all 24 reserved literal loops at 4,096 and 200,000 updates and lost all 24 at twelve updates on both interpreters. These are first calls after import, with generated data already loaded. [Run the checks](audit.py) to reproduce the summaries.
 

@@ -34,3 +34,12 @@ python3.15 -IBS -bb launch.py 2 "$out/two/bin/python" "$out/b.jsonl"
 ```
 
 Use new output paths. The results include the Python versions, platform and hashes of the installed sources. A reproduction may take several minutes.
+
+## Check the recorded runs
+
+The [original design](https://github.com/hugolikesC/speedups/blob/6f3c8aed43bd639adc365b25c8f6bc03665cfa45/benchmarks/accelerator/periodic/COMMANDS.md) preceded both passes. The [report](LAUNCH.md) includes the results. From this directory, use the following commands to validate the recorded timing structure, reconstruct the inputs and regenerate the Markdown.
+
+```sh
+python3 -IBS -bb audit_launch.py verify --inputs
+python3 -IBS -bb audit_launch.py report
+```

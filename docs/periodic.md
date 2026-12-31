@@ -44,3 +44,7 @@ Use this for bounded-growth inputs. A result longer than 4,096 bits in any field
 If a rule rounds numbers, enforces a conditional cap or depends on an external event, these fixed rows may give a different process. If every intermediate state is required, the final tuple alone cannot supply it. For very short sequences a direct update can be faster because no new representation is needed.
 
 The [research comparison](../benchmarks/accelerator/periodic/RESULTS.md) studies preparsed inputs. The [selected algorithm](../benchmarks/accelerator/periodic/CHOICES.md) also uses exact vector differences. The public interface adds type, shape and growth checks. Its total cost can differ from the research timing.
+
+## What a new process costs
+
+In a [fresh command comparison](../benchmarks/accelerator/periodic/LAUNCH.md) the installed method beat every one of 24 direct loops at both 200,000 and two million steps in two passes. At two million steps the loops took 4.86× and 4.18× as long in total. At twelve steps most loops finished first. The dense matrix comparison stayed close over the full process lifetime. Each timer included Python startup, imports, reading a prepared file, public checks and exit. Installation and input preparation were separate. All measurements used one Apple Silicon Mac.
