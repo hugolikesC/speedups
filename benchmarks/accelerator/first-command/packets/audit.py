@@ -71,12 +71,14 @@ def stats(rows,n,k):
 
 
 def passed(rows,n,k):
-    ratio,w,t,lost,low,*_=stats(rows,n,k)
+    times=[r["t"] for r in rows if r["job"]["count"]==n]
+    batch=sum(v["B"] for v in times)
+    other=sum(v[k] for v in times)
     if k!="S":
-        return ratio>=2 and low>=10/11
+        return other>=2*batch and all(11*v[k]>=10*v["B"] for v in times)
     if n==1:
-        return ratio>=10/11
-    return ratio>=n/2 and lost==0
+        return 11*other>=10*batch
+    return 2*other>=n*batch and all(v[k]>=v["B"] for v in times)
 
 
 def report(inputs=False):

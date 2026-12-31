@@ -4,6 +4,8 @@
 
 One launch reads one to 128 ready requests and emits the exact answers in order. It shares the same four calculations as [Speedups First](../README.md). The shortcut is useful when starting a fresh process per calculation takes much longer than the calculations themselves.
 
+The [release download](https://github.com/hugolikesC/speedups/releases/tag/packet-v1.0.0) includes example files, a binary for Apple Silicon and source for rebuilding offline. The [follow-up comparison](VARIANTS.md) removes process launch and input conversion and tests a second set of Python implementations on the same applications. The [reader comparison](../readers/README.md) measures a separate part of first-use cost.
+
 ## Try it in this checkout
 
 From the directory containing this file with Go 1.23 or newer, build and exercise the program offline. For users of the prebuilt archive, the [release guide](RELEASE.md) explains the examples and format.
@@ -26,6 +28,7 @@ In a trusted checkout the first command rechecks the ordering, measurements, tot
 ```sh
 python3 -IBS -bb audit.py verify
 python3 -IBS -bb audit.py verify --inputs
+python3 -IBS -bb variants.py verify --inputs
 python3 -IBS -bb measure.py ./speedups-packet
 ```
 
