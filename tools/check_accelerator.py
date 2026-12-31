@@ -75,6 +75,7 @@ STUDIES = {
     "piecewise": ("audit", (), "boundary"),
     "piecewise/short": ("audit", (), "boundary"),
     "piecewise/overlap": ("audit", (), "boundary"),
+    "piecewise/command": ("audit", (), "boundary"),
     "walk-command": ("audit", (), "boundary"),
     "first-command": ("audit", (), "boundary"),
     "event-load": ("audit", (), "boundary"),

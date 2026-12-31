@@ -10,6 +10,23 @@ python3 -IBS -bb reference.py
 
 The example prints 140. It totals twice the index for indices zero through nine and 25 for each remaining position. Use trusted local data and Go 1.23 or later. The build requires only the standard library.
 
+## Measurements and reproduction
+
+The [1,728 fresh launches](RESULTS.md) compared 96 distinct jobs against the Python 0.28.0 calculation. Curve won all 96 per pass. The mean of the individual medians went from 45.017 to 11.285 milliseconds, then from 43.530 to 12.765 milliseconds. Those are factors of 3.989 and 3.410 for these jobs. They include the interpreter costs of the Python commands. We have no comparison here with a dedicated native formula.
+
+The 24 [existing applications](../applications) run at lengths 8 and 200,000 using seed 430371 plus the zero-based roster position. Each also has a [tailored Python formula](../specialists) and a direct Python loop. The [new examples](cases) supply 48 additional jobs using the same language. They were designed to challenge exact arithmetic. None requires looping over a quadrillion positions. All tools read the same input bytes for each job, prepared before the clock starts. The original Python implementation and the native command both check the entire formula. The application routines already know which inputs they accept.
+
+The build used Go 1.27.5 and the flags above. The two Python versions were 3.13.18 and 3.15.3 on the same Apple Silicon Mac. Run these commands from this directory.
+
+```sh
+python3 -IBS -bb examples.py ./speedups-curve
+python3 -IBS -bb audit.py verify
+python3.13 -IBS -bb audit.py measure --turn 1 --binary ./speedups-curve --dest local-1.jsonl
+python3.15 -IBS -bb audit.py measure --turn 2 --binary ./speedups-curve --dest local-2.jsonl
+```
+
+The verifier regenerates the inputs, checks both schedules and the matching binary hashes, and rebuilds the table from the saved timings. The measurements check the answer from each process before keeping its time. For an optional rebuild of the [macOS archive](RELEASE.md), run `python3.13 -IBS package.py ./speedups-curve dist /path/to/go/LICENSE` with the exact measured executable and the Go distribution's license file.
+
 ## What it computes
 
 An index is a nonnegative integer below the requested length, which can be zero through 10¹⁵. An expression is an integer of magnitude at most 10⁶, the string `"x"` for the index, an arithmetic triple or a conditional array. Arithmetic triples begin with `"+"`, `"-"` or `"*"` and contain two expressions. A conditional takes the form `["if",test,a,b,c,yes,no]`. It compares a·x² + b·x + c with zero using one of `<`, `<=`, `==`, `!=`, `>=` and `>`. The coefficients are integers of magnitude at most 10³⁰. Both arms are expressions. Use JSON integer literals without decimal points or exponents. The command checks all branches even for an empty range.

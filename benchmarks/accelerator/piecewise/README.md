@@ -4,6 +4,8 @@ A sequence of orders has different charges for different volumes. At index x the
 
 [Short report](SUMMARY.md) · [Results](RESULTS.md) · [Read and validate a formula](../conditional-sums/RESULTS.md) · [Python interface](../../../docs/conditional.md)
 
+[Speedups Curve](command/README.md) reads one tree in a new native process and prints the exact sum. See the [launch comparison](command/RESULTS.md) with 96 jobs per pass.
+
 [Short inputs](short/README.md) tests 24 specialized approaches for lengths up to sixteen against the published kernel.
 
 [Overlapping rates](overlap/README.md) counts how often two prices change together. It includes direct loops, 24 tailored formulas and the cost of checking for this shape on other inputs.
