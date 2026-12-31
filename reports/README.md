@@ -6,6 +6,10 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 [Open the Speedups Galaxy vault](../galaxy/README.md) to browse 250 reports in Obsidian, compare studies and record a new test.
 
+## Complete batch commands
+
+- [How much can one program save on the first run?](../benchmarks/accelerator/fresh-process/SUMMARY.md)
+
 ## Scheduling independent work
 
 - [How many workers should run at once?](../benchmarks/accelerator/work-queues/SUMMARY.md)

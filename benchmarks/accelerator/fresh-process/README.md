@@ -4,6 +4,21 @@ A train planner asks whether it is possible to travel between many pairs of stop
 
 This investigation applies that question to graph paths, byte searches, weighted totals and range statistics. See the [measurement plan](PLAN.md) for the decision rule and the [file contract](FORMAT.md) for exact inputs and outputs. The [direct implementations](direct.py) state the operations in Python. The [binary reader and writer](wire.py) give every implementation the same work.
 
+## Confirmation on 144 distinct files
+
+[Short report](SUMMARY.md) · [All 12,960 launches](RESULTS.md) · [Selection rules](DECISION.md) · [New generators](new/README.md)
+
+The automatic command beat both Python comparators on all 144 job medians in two passes. Against the stronger Python program the ratios of summed medians were 5.52× and 4.99×. Against the direct compiled control they were 1.36× and 1.33×. Compiled method 5 took less time in total than automatic selection in both passes. The twofold target across all four families was missed.
+
+Check the arithmetic, schedules, answer fingerprints across passes and tables with the first command. The second regenerates each input and computes every reference answer again. Neither command collects new timings.
+
+```sh
+python3 -IBS -bb audit.py verify
+python3 -IBS -bb audit.py verify --inputs
+```
+
+The records include both runtime versions, build fingerprints, method order and complete timings. The verifier checks internal consistency. It cannot recover machine state or attest that clocks and result labels were recorded faithfully. See [the protocol](DECISION.md) to measure locally.
+
 ## Try a batch
 
 From this directory, run the following with Python 3.10 or newer. No dependencies are required.

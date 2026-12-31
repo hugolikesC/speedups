@@ -8,6 +8,8 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 
 [Sortfile for labeled records](docs/sortfile.md) · [Measured from launch to exit](benchmarks/accelerator/rank-launch/SUMMARY.md) · [Lighter Python repeat](benchmarks/accelerator/rank-launch/REPEAT.md)
 
+[Speedups Batch](benchmarks/accelerator/fresh-process/README.md) answers filtered totals, overlapping byte searches, directed path questions and range statistics. The [12,960-launch comparison](benchmarks/accelerator/fresh-process/RESULTS.md) includes strong controls and losses.
+
 ## One accelerator
 
 [Quick start](docs/command-line.md) · [Operations](docs/accelerator.md) · [Stream planner](docs/streams.md) · [Measured gains and losses](benchmarks/accelerator/INDEX.md) · [Download the offline explorer](https://github.com/hugolikesC/speedups/releases/download/v0.23.0/speedups-results.html)
