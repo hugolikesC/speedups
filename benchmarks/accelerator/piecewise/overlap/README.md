@@ -12,6 +12,18 @@ Compared with the released 0.28.0 function, the checked version reduced the sum 
 
 The choice of baseline matters. The direct loops took 4,423 and 4,177 times as long as the checked calculation on the long inputs. With only eight positions the loops won all 24 comparisons in both passes. Formulas written specifically for each application won at both lengths. At length 200,000 those formulas used about a quarter of the checked time. On 48 earlier applications where the shortcut did not apply, checking the shape and falling back added about 1% to total time on both passes. These results come from one Mac. This method remains an experiment.
 
+## Include process startup
+
+The [fresh launch comparison](LAUNCH.md) changes the seed and gives each method a separate Python process. The checked shortcut still beat all long loops, by factors of 1.277 and 1.226 overall. At length 200,000 the released function took 48.512 and 44.584 milliseconds per job against 49.503 and 45.133 for the shortcut. The small arithmetic saving did not produce a launch advantage over the released function. At length eight the loops were faster overall too.
+
+The runner uses only trusted generated files and supplies the same expression to all four methods. The Python library is loaded from this checkout. Its two source files match the 0.28.0 release. The parent verifies exact output bytes. These commands verify the archived table or write new observations to separate files.
+
+```sh
+python3 -IBS -bb launch.py verify
+python3.13 -IBS -bb launch.py measure --turn 1 --dest local-launch-1.jsonl
+python3.15 -IBS -bb launch.py measure --turn 2 --dest local-launch-2.jsonl
+```
+
 ## Why it works
 
 Write the two factors as `p + d I` and `q + e J`. Each indicator is one on an exceptional set and zero elsewhere. For n positions, let A and B count the two exceptional sets and C their intersection. Expanding the product and adding over all indices gives

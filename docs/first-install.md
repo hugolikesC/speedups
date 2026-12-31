@@ -1,5 +1,7 @@
 # First use without a local build
 
+[Choose a first-run tool](first-run.md) for a single command, a packet of ready requests or in-process Python calculations.
+
 The [0.28.0 release](https://github.com/hugolikesC/speedups/releases/tag/v0.28.0) has a portable Python wheel and optional wheels for standard GIL-enabled CPython 3.10 through 3.15 on Apple Silicon. Each platform wheel contains the same Python package plus three compiled extensions. Use `speedups._frontier` via [rank_columns_bundled](columns.md) for ordering by column numbers, functions or both. Use `speedups._rankbuckets` via [rank_bundled](order.md) for stable two-key ordering. Use `speedups._fused` for [one transformation or two successive steps](first.md) and [an integer program](first-integers.md). Other optional extensions still require local builds.
 
 All seven wheels include [conditional sums and load histograms](conditional.md), [weighted walks](walk.md), [nested range sums](range-sums.md), [repeated integer updates](periodic.md) and the [query and grouped sum interface](sums.md). The new calculations use the same Python code on each platform. The optional compiled ranking and mapping extensions serve their original operations.
