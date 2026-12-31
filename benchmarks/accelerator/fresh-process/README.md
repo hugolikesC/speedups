@@ -24,4 +24,36 @@ PY
 
 The first command checks independent answers, exact types, example output bytes, round trips, truncations and extra data. The example prints `(True, False, True)`.
 
-This directory starts with the reference and protocol. Neither establishes a performance result.
+## What happened with 1,200 filtered totals?
+
+Of six approaches, the [sweep by position](algorithms/rect/AA/README.md) had the best development median on the synthetic voltage records. It took 57.45 ms for an entire process. Scanning each range individually took 636.79 ms. On a bus timetable, direct scanning beat all six alternatives. Choosing just one of the six across these jobs gave a 3.757× ratio of sums for [CI](algorithms/rect/CI/README.md) against scanning. Several other indexed methods came close.
+
+[Every development launch](dev/python-rect.json) · [All six comparisons](dev/python-rect.md) · [Decisions and limits](PLAN.md)
+
+These results guided further work. We picked the best methods after measurement and tested on one machine while other work was active. They cannot predict how much a preselected method will save on a new distribution.
+
+## Six algorithms per family
+
+Each link leads to an explanation beside a standalone implementation and its own tests. The [common checks](differential.py) exercise all 24 against identical input for each family, including degenerate windows and graph cycles.
+
+| Family | Methods |
+| --- | --- |
+| rect | [D](algorithms/rect/D/README.md) · [AA](algorithms/rect/AA/README.md) · [AS](algorithms/rect/AS/README.md) · [BJ](algorithms/rect/BJ/README.md) · [BT](algorithms/rect/BT/README.md) · [CI](algorithms/rect/CI/README.md) |
+| text | [G](algorithms/text/G/README.md) · [AE](algorithms/text/AE/README.md) · [AY](algorithms/text/AY/README.md) · [BO](algorithms/text/BO/README.md) · [BU](algorithms/text/BU/README.md) · [CJ](algorithms/text/CJ/README.md) |
+| reach | [R](algorithms/reach/R/README.md) · [AM](algorithms/reach/AM/README.md) · [BD](algorithms/reach/BD/README.md) · [BP](algorithms/reach/BP/README.md) · [BW](algorithms/reach/BW/README.md) · [CO](algorithms/reach/CO/README.md) |
+| span | [V](algorithms/span/V/README.md) · [AN](algorithms/span/AN/README.md) · [BH](algorithms/span/BH/README.md) · [BQ](algorithms/span/BQ/README.md) · [BY](algorithms/span/BY/README.md) · [CR](algorithms/span/CR/README.md) |
+
+Run these checks and recreate the table from this directory.
+
+```sh
+python3 -IBS -bb differential.py --small 320
+python3 -IBS review.py dev/python-rect.json
+```
+
+To take a fresh measurement use a new destination. The input seed, child order and first execution of each child are included in the [driver](develop.py). A new file will contain new times.
+
+```sh
+python3 -IBS develop.py new-rect.json --kind rect --n 12288 --q 1200 --runs 3
+```
+
+The Rust [decoder](native/codec.rs) implements the same byte format independently. Compile its tests with `rustc --edition 2021 --test native/codec.rs -o codec-test`, then run `./codec-test`.
