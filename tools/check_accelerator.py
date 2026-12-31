@@ -73,6 +73,7 @@ STUDIES = {
     "step-command": ("audit", (), "boundary"),
     "range-command": ("audit", (), "boundary"),
     "piecewise": ("audit", (), "boundary"),
+    "piecewise/short": ("audit", (), "boundary"),
     "walk-command": ("audit", (), "boundary"),
     "first-command": ("audit", (), "boundary"),
     "event-load": ("audit", (), "boundary"),

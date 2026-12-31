@@ -4,6 +4,8 @@ A sequence of orders has different charges for different volumes. At index x the
 
 [Short report](SUMMARY.md) · [Results](RESULTS.md) · [Read and validate a formula](../conditional-sums/RESULTS.md) · [Python interface](../../../docs/conditional.md)
 
+[Short inputs](short/README.md) tests 24 specialized approaches for lengths up to sixteen against the published kernel.
+
 ## Inputs
 
 Use an integer n from zero through 10¹⁵. Each index from zero through n−1 contributes one signed integer. A leaf is the string `"x"` for the index, or an integer of magnitude up to one million. Use triples `(op, left, right)` for addition, subtraction or multiplication. Use `("if", comparison, a, b, c, yes, no)` for a conditional. It compares a·x² + b·x + c with zero using one of the six ordinary integer comparisons. Each coefficient has magnitude at most 10³⁰. Take the indicated branch. The tree has at most 95 nodes, depth 24 and degree eight. Multiplication adds degrees. All other nodes take the larger degree of their children.
