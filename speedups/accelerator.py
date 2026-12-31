@@ -576,6 +576,40 @@ class Accelerator:
                 raise AssertionError("tree totals differ from the independent calculation")
         return result
 
+    def piecewise_sum(self, n, expr):
+        """Sum an integer expression with quadratic conditions on the index."""
+        from .piecewise import _validate
+        _validate(n, expr)
+        return self._piecewise(n, expr)
+
+    def conditional_sum(self, source, params):
+        """Sum a restricted expression such as a tariff with conditional rates."""
+        from ._conditional import read
+        return self._piecewise(*read(source, params))
+
+    def _piecewise(self, n, expr):
+        from .piecewise import _solve
+        if self.strategy == "direct":
+            from ._piecewise_check import oracle
+            return oracle(n, expr)
+        result = _solve(n, expr)
+        if self.verify:
+            from ._piecewise_check import oracle
+            if result != oracle(n, expr):
+                raise AssertionError("sum differs from the finite-difference result")
+        return result
+
+    def load_histogram(self, horizon, events):
+        """Count ticks at every signed load for half-open event intervals."""
+        from .event_load import _validate, _solve, _reference
+        _validate(horizon, events)
+        if self.strategy == "direct":
+            return _reference(horizon, events)
+        result = _solve(horizon, events)
+        if self.verify and result != _reference(horizon, events):
+            raise AssertionError("durations differ from the endpoint calculation")
+        return result
+
     def range_sum(self, source, params):
         """Sum one bounded integer formula over dependent range loops."""
         from .range_sum import _read, _solve

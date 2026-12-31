@@ -14,6 +14,10 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 
 [Speedups Sum 1.0.0](https://github.com/hugolikesC/speedups/releases/tag/sum-v1.0.0) reads a table query and prints one exact integer. Over 72 reserved jobs the installed Python solver took [4.69× and 3.90× as long](benchmarks/accelerator/query-command/SUMMARY.md) from launch to exit. The two native solvers traded places.
 
+[Speedups First 1.0.0](https://github.com/hugolikesC/speedups/releases/tag/first-v1.0.0) combines table sums, integer ranges, repeating updates and weighted paths in one executable. It uses 69.3% less space than the four programs together. In [2,880 launches](benchmarks/accelerator/first-command/RESULTS.md), the installed Python accelerator took 4.29× and 3.85× as long in total on 72 reserved jobs. The original Go tools were slightly faster overall. See [examples and limits](benchmarks/accelerator/first-command/RELEASE.md) and [application-specific controls](benchmarks/accelerator/first-command/EXPERTS.md).
+
+Separate downloads are available for [Step](https://github.com/hugolikesC/speedups/releases/tag/step-v1.0.0) and [Ranges](https://github.com/hugolikesC/speedups/releases/tag/ranges-v1.0.0). The [route comparison](benchmarks/accelerator/walk-command/RESULTS.md) includes the first read of each input.
+
 ## One accelerator
 
 [Quick start](docs/command-line.md) · [Operations](docs/accelerator.md) · [Stream planner](docs/streams.md) · [Measured gains and losses](benchmarks/accelerator/INDEX.md) · [Download the offline explorer](https://github.com/hugolikesC/speedups/releases/download/v0.23.0/speedups-results.html)
@@ -21,12 +25,24 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 Install the wheel in a virtual environment with Python 3.10 or later. It has no required dependencies. The commands use local data.
 
 ~~~sh
-python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.27.0/speedups_lab-0.27.0-py3-none-any.whl
+python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.28.0/speedups_lab-0.28.0-py3-none-any.whl
 python3 -m speedups first
 python3 -m speedups demo
 python3 -m speedups plan
 python3 -m speedups compare
 ~~~
+
+### Count time at each load
+
+```python
+from speedups.accelerator import Accelerator
+
+engine = Accelerator()
+print(engine.load_histogram(8, ((1, 5, 3), (4, 7, -4))))
+# ((-4, 2), (-1, 1), (0, 2), (3, 3))
+```
+
+[Conditional sums and event loads](docs/conditional.md) can skip long spans between changes. Their direct controls often win on tiny inputs.
 
 ### Sum every possible window
 

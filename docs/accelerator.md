@@ -29,6 +29,9 @@ Run [the command-line demo](command-line.md) with `python3 -m speedups demo` aft
 | Work you have | Start here | What can be reused |
 | --- | --- | --- |
 | Order by columns, callbacks or both | `engine.rank_columns(rows, 0, 1, limit=k)` | [Use the size of the requested prefix](columns.md) |
+| Sum an integer formula with quadratic conditions | `engine.conditional_sum(source, params)` | [Conditional sums](conditional.md) |
+| Sum an existing expression tree | `engine.piecewise_sum(n, expr)` | [Expression inputs](conditional.md) |
+| Count time at each load across overlapping events | `engine.load_histogram(horizon, events)` | [Load durations](conditional.md) |
 | Follow deterministic routes and total signed costs | `engine.walk(nxt, cost, queries)` | [Weighted walks](walk.md) |
 | Sum over nested integer ranges | `engine.range_sum(source, params)` | [Polynomial sums](range-sums.md) |
 | Advance a repeating schedule with exact integer updates | `engine.advance(state, schedule, ticks)` | [Repeated updates](periodic.md) |
