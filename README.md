@@ -19,12 +19,25 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 Install the wheel in a virtual environment with Python 3.10 or later. It has no required dependencies. The commands use local data.
 
 ~~~sh
-python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.24.0/speedups_lab-0.24.0-py3-none-any.whl
+python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.25.0/speedups_lab-0.25.0-py3-none-any.whl
 python3 -m speedups first
 python3 -m speedups demo
 python3 -m speedups plan
 python3 -m speedups compare
 ~~~
+
+### Skip repeated steps and keep the exact final counters
+
+Use [repeated updates](docs/periodic.md) when each step updates all counters together and a short schedule repeats. The following calculation tracks stock and cumulative end-of-shift stock. The first shift adds three units, the second removes one.
+
+```python
+from speedups.accelerator import Accelerator
+
+shifts = (((1, 0, 3), (1, 1, 3)), ((1, 0, -1), (1, 1, -1)))
+assert Accelerator().advance((10, 0), shifts, 3) == (15, 40)
+```
+
+Across 24 reserved 200,000-step examples, the [research implementation](benchmarks/accelerator/periodic/RESULTS.md) was 827× and 812× as fast in total as the direct loops. It lost every comparison with the 12-step loops. The tests began with inputs in memory. The public method also checks shapes and limits integer growth.
 
 ### Count and price combinations in one call
 
