@@ -2,6 +2,10 @@
 
 Imagine planning train connections with a rule that the first train must arrive before the second leaves. The connection must be at the same station as a third service. You want a count and a total for each route. The routine processes a tree of individual comparisons, with one parent link per new table. It can mix time thresholds, equality conditions and independent options. A rule requiring two conditions on the same new table is outside this particular interface.
 
+[Short report](SUMMARY.md) · [6,720 calls](RESULTS.md) · [Reserved applications](new) · [Bicycle example cross-check](bikes.py)
+
+Across 72 reserved jobs the selected method was 6.86× and 7.25× as fast as the reference. Both passes showed a win on all 48 medium and large jobs. Small jobs missed the twofold target. Another finalist won more individual jobs and took slightly more time overall.
+
 ## Inputs and outputs
 
 Each of one to eight tuple tables has zero to 16,384 rows. A row consists of four plain integers. Select one physical row from each table. For child table i, edge `(p,a,op,b)` compares field a of an earlier row p with field b of the new row. Field numbers range from zero to three. The comparison is always parent on the left. Use `==`, `!=`, `<`, `<=`, `>`, `>=` or `*` for no filter. Every edge must hold. Group by the specified field on the root. Return a sorted tuple of (label, number of selections, sum of the formula) for every matched group. A sum of zero can accompany a positive count.
@@ -39,3 +43,22 @@ The reserved manifest SHA-256 is `cc23aa1f92e19afe09cb112e0e0b567f7c7ac0b703ea64
 * Compare AS against BT and the per-term reference. On size-four jobs also run the direct exhaustive calculation. Record seven complete calls per method in shuffled blocks, then reverse both file order and each file’s call order in a second pass. Use CPython 3.13 followed by 3.15.
 * Include planning, comparison indexes, arithmetic and the final grouped result. Exclude imports, input creation, starting Python and answer validation. Do not retain a plan or index across calls. The interpreter and data may be warm. This tests the first calculation on in-memory tables.
 * Require full exact matches and report ratios of summed job medians plus wins and losses. A twofold gain must hold against the per-term reference at each reserved size and in both passes, with aggregate parity or better against BT and no individual reserved job more than 10% slower than the reference. List counterexamples to any failed criterion. Time no large exhaustive loops and never substitute extrapolations for measurements.
+
+## Audit or repeat
+
+The [selection commit](https://github.com/hugolikesC/speedups/commit/8bdae9fcaf1c215f7d9cd447439f8db0cec5a6b6) contains the manifest digest and decision rule. The offline check validates schedules, answers across passes, the ranking, the reserved manifest and generated results. Add `--inputs` to recreate the inputs and answers as well. Neither check recovers the original state of the machine.
+
+```sh
+python3 -IBS -bb audit.py verify
+python3 -IBS -bb audit.py verify --inputs
+python3 -IBS -bb bikes.py
+python3 -IBS -bb check.py --extra --folder new
+```
+
+The bike calculation ignores the expression tree and rederives the prices from the specification of one application. To rerun all the comparisons, use fresh files and keep the output separate from the recorded measurements.
+
+```sh
+out=$(mktemp -d)
+python3.13 -IBS -bb confirm.py 1 "$out/expr-1.jsonl"
+python3.15 -IBS -bb confirm.py 2 "$out/expr-2.jsonl"
+```
