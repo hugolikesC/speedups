@@ -6,6 +6,10 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 [Open the Speedups Galaxy vault](../galaxy/README.md) to browse 250 reports in Obsidian, compare studies and record a new test.
 
+## Arithmetic statements
+
+- [Turn a few assignment lines into one exact update](../benchmarks/accelerator/assignments/SUMMARY.md)
+
 ## Deterministic workflows
 
 - [Follow a route once and answer many walks](../benchmarks/accelerator/workflow-steps/SUMMARY.md)

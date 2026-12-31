@@ -4,7 +4,7 @@ Start with [the package guide](../../docs/accelerator.md) and [the installed dem
 
 ## Pick the closest comparison
 
-The forty-three studies below ran on one shared arm64 Mac with ordinary CPython 3.13.18 and 3.15.3. Seven studies included the project's own documentation or its published vault. The remaining comparisons use controlled workloads. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
+The forty-four studies below ran on one shared arm64 Mac with ordinary CPython 3.13.18 and 3.15.3. Seven studies included the project's own documentation or its published vault. The remaining comparisons use controlled workloads. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
 
 | Question | What happened | Where to look |
 | --- | --- | --- |
@@ -58,6 +58,7 @@ The forty-three studies below ran on one shared arm64 Mac with ordinary CPython 
 | Can Python sum over independent choices without making them? | Across 72 reserved jobs the selected method was 11.90× and 11.74× as fast as a factorized reference. Its closest development rival won overall in both passes. | [Results](cartesian/RESULTS.md) · [Examples](cartesian/README.md) |
 | Can we combine range filters and arithmetic? | On 72 reserved jobs the measured gains over separate term reductions were 6.86× and 7.25×. The smallest size missed the twofold target. | [Results](expressions/RESULTS.md) · [Cross-check](expressions/bikes.py) |
 | Can a sum expression repay process startup? | Across 72 reserved jobs it won 17 and 26. Large jobs took 2.193× and 2.011× as long with the direct loops. A separate four-list control reached 77.74× and 70.62×. | [Whole commands](sum-query/RESULTS.md) · [24 document questions](sum-query/TRANSFER.md) · [Checks](sum-query/README.md) |
+| Can one call recover and repeat a block of arithmetic? | Including reading valid assignments, Python loops at 200,000 updates took 302.46× and 307.67× as long. All twelve-step loops won. | [Assignments](assignments/SUMMARY.md) · [Numbers](assignments/RESULTS.md) · [Assumptions](assignments/README.md) |
 | Can many starting points share work on the first call? | On large reserved jobs, literal loops took 172.83× and 141.52× as long. Tracing each orbit separately took 5.40× and 4.92× as long. Literal loops won every short job. | [Workflow results](workflow-steps/RESULTS.md) · [Tradeoffs](workflow-steps/SUMMARY.md) |
 | Is a table query faster as a standalone program? | On 72 reserved jobs, Python 0.24.0 took 4.69× and 3.90× as long in total. Each Go solver won one pass overall. | [Speedups Sum](query-command/SUMMARY.md) · [All launches](query-command/RESULTS.md) · [Guide](query-command/RELEASE.md) |
 | Can a nested range total skip every individual addition? | At large sizes, the 24 reserved literal loops took 7,418× and 7,342× as long as the selected method. Every tiny loop won. The second finalist was close. | [Parsed inputs](range-sums/RESULTS.md) · [Launch to exit](range-sums/LAUNCH.md) · [Limits](range-sums/README.md) |

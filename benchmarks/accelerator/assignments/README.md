@@ -2,6 +2,8 @@
 
 A calculator may describe a step as a handful of assignments. Its fields can depend on each other. A total might use a counter after its increment, or two positions might swap on every round. We ask whether converting those statements into one matrix pays for itself during a single call. The time to read the statements is part of every end-to-end calculation.
 
+[Results and job medians](RESULTS.md) · [Short report](SUMMARY.md) · [Selection](CHOICES.md) · [Verify the comparison](audit.py)
+
 ## The statements
 
 Use a tuple of one through ten names and up to twelve lines of ordinary assignments, with at most 1,024 ASCII characters altogether. Each right side uses integer literals, names, addition, subtraction, parentheses and multiplication by constant expressions. A negative literal can have a leading minus. Allow augmented assignments and parallel assignment to distinct variables on a line. Evaluate a line with the values before that line and make its updates together. Later lines observe those updates. No supplied source is executed. The [reference](model.py) reads syntax and evaluates expressions on zero and the unit vectors to recover coefficients.
