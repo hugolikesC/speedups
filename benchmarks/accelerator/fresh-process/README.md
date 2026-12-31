@@ -24,6 +24,28 @@ PY
 
 The first command checks independent answers, exact types, example output bytes, round trips, truncations and extra data. The example prints `(True, False, True)`.
 
+## Development results from 504 launches
+
+Each application contributed one synthetic batch of 1,200 requests. Each process answered the entire batch, including input and output. Each family has six applications, one direct method and six alternatives. Three launches per cell gave 504 launches. The [audit](review.py) reconstructs input and answer fingerprints, execution order and every table from the records.
+
+| Family | Direct total | Best fixed alternative | Its total | Ratio | Times direct beat all six |
+| --- | ---: | --- | ---: | ---: | ---: |
+| [Weighted filters](dev/python-rect.md) | 1,081.04 ms | [CI](algorithms/rect/CI/README.md) | 287.70 ms | 3.757× | 1 |
+| [Byte searches](dev/python-text.md) | 331.40 ms | [AE](algorithms/text/AE/README.md) | 242.80 ms | 1.365× | 1 |
+| [Directed paths](dev/python-reach.md) | 321.10 ms | [BW](algorithms/reach/BW/README.md) | 265.08 ms | 1.211× | 2 |
+| [Range statistics](dev/python-span.md) | 447.32 ms | [CR](algorithms/span/CR/README.md) | 237.38 ms | 1.884× | 0 |
+
+Totals sum six medians. The selection uses these measurements, so it needs a fresh test. The machine ran CPython 3.13 on Apple Silicon. Review input creation, selection and timing separately in [the source](develop.py). Other project work was active during development. Python process startup and runtime overhead were substantial. Only one family cleared 2× against scanning. Four jobs were faster with direct evaluation than with any competing algorithm.
+
+Use the following commands to check the 24 generators and all the development tables. Each application has a description and its own checks in the [applications folder](applications/).
+
+```sh
+python3 -IBS -bb differential.py --applications --small 320
+python3 -IBS review.py dev/python-*.json
+```
+
+The same tests on CPython 3.10, 3.13 and 3.15 checked 582,666 primary answers per interpreter plus extra reversed and empty batches. This checks finite samples. It cannot prove an algorithm correct for every input.
+
 ## What happened with 1,200 filtered totals?
 
 Of six approaches, the [sweep by position](algorithms/rect/AA/README.md) had the best development median on the synthetic voltage records. It took 57.45 ms for an entire process. Scanning each range individually took 636.79 ms. On a bus timetable, direct scanning beat all six alternatives. Choosing just one of the six across these jobs gave a 3.757× ratio of sums for [CI](algorithms/rect/CI/README.md) against scanning. Several other indexed methods came close.
