@@ -1,6 +1,6 @@
 # Speedups First
 
-[User guide](RELEASE.md) · [Results](RESULTS.md) · [Plan](DESIGN.md) · [Check the measurements](audit.py)
+[Download 1.0.0](https://github.com/hugolikesC/speedups/releases/tag/first-v1.0.0) · [User guide](RELEASE.md) · [Results](RESULTS.md) · [Specialist controls](EXPERTS.md) · [Plan](DESIGN.md) · [Audit](audit.py)
 
 Use one executable for a sum across linked tables, a sum over nested integer ranges, a repeating schedule of updates or a path through a deterministic system. It performs one calculation per process. Each command uses an explicit verb. It saves no state between launches.
 
@@ -28,6 +28,7 @@ Run from this directory. The second command also recreates the data and checks a
 ```sh
 python3 -IBS -bb audit.py verify
 python3 -IBS -bb audit.py verify --inputs
+python3 -IBS -bb experts.py verify
 ```
 
 To retime the experiment, install the portable [0.27.0 Python wheel](https://github.com/hugolikesC/speedups/releases/tag/v0.27.0) in two clean environments. Set PY313 and PY315 to the paths of the respective interpreters. Build the [sum](../query-command/README.md), [ranges](../range-command/README.md), [step](../step-command/README.md) and [walk](../walk-command/README.md) commands with the same options, then point SUM, RANGES, STEP and WALK at those executables. The controller takes the combined command first, then the four separate ones in this order. Each output path must be new.
@@ -35,6 +36,13 @@ To retime the experiment, install the portable [0.27.0 Python wheel](https://git
 ```sh
 python3 -IBS -bb launch.py 1 "$PY313" ./speedups-first "$SUM" "$RANGES" "$STEP" "$WALK" local-1.jsonl
 python3 -IBS -bb launch.py 2 "$PY315" ./speedups-first "$SUM" "$RANGES" "$STEP" "$WALK" local-2.jsonl
+```
+
+For the [follow-up comparison](EXPERTS.md), 24 tailored Python solutions each run against the combined program on their own application. The two passes use the same input records as the original comparison. The application-specific solver receives the parameters without parsing source code.
+
+```sh
+python3 -IBS -bb experts.py measure --turn 1 --python "$PY313" --program ./speedups-first --dest paired-1.jsonl
+python3 -IBS -bb experts.py measure --turn 2 --python "$PY315" --program ./speedups-first --dest paired-2.jsonl
 ```
 
 The archival audit checks the measured executable identities. New builds can have different hashes. Preserve new records separately. The script checks every output before accepting its time.
