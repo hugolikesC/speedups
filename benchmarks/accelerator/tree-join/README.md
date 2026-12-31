@@ -1,5 +1,7 @@
 # Count matches without building every combination
 
+[Download Speedups Join 1.0.0](https://github.com/hugolikesC/speedups/releases/tag/join-v1.0.0) · [Use Python, SQLite or the command](RELEASE.md) · [Standalone Python module](../../../speedups/joins.py)
+
 Suppose a booking can use several compatible rooms, catering plans and equipment sets. You want a total for each venue. The number of rows describing the options may be tiny compared with the number of possible bookings. This experiment computes the count and the sum of products without writing a record for every booking.
 
 [Study design and method selection](PLAN.md) · [Reference functions](reference.py) · [File reader and writer](wire.py)
