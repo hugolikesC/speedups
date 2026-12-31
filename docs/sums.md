@@ -75,3 +75,7 @@ Rearrangement works because the operations use exact integers and choices in dif
 [Independent formulas](../benchmarks/accelerator/cartesian/SUMMARY.md) · [Mixed comparisons](../benchmarks/accelerator/expressions/SUMMARY.md) · [Weighted joins](../benchmarks/accelerator/tree-join/SUMMARY.md)
 
 Those measurements time the underlying calculations under their stated contracts. They exclude the public text reader and row checks. The independent public path uses the close rival CR from the earlier formula study because it led on the additional applications. That choice came after viewing those results. The grouped path uses the preselected AS method. Neither choice guarantees a faster answer on an arbitrary query.
+
+## When a whole command pays off
+
+With metadata from 3,439 public documents, the checked package beat 24 direct Python comprehensions on both interpreters. The ratios of summed job medians were 7.19× and 6.58×. The specialist programs written for those questions still won most comparisons. The [document study](../benchmarks/accelerator/sum-query/TRANSFER.md) includes startup and JSON decoding after the metadata export. [Smaller synthetic jobs](../benchmarks/accelerator/sum-query/RESULTS.md) often ran faster as direct loops.

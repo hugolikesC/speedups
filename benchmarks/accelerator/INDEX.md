@@ -4,7 +4,7 @@ Start with [the package guide](../../docs/accelerator.md) and [the installed dem
 
 ## Pick the closest comparison
 
-The thirty-nine studies below ran on one shared arm64 Mac with ordinary CPython 3.13.18 and 3.15.3. Five studies included the project's own documentation or its published vault. The remaining comparisons use controlled workloads. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
+The thirty-nine studies below ran on one shared arm64 Mac with ordinary CPython 3.13.18 and 3.15.3. Six studies included the project's own documentation or its published vault. The remaining comparisons use controlled workloads. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
 
 | Question | What happened | Where to look |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ The thirty-nine studies below ran on one shared arm64 Mac with ordinary CPython 
 | Can an aggregate skip a large join? | On 72 reserved jobs, 1.156× and 1.032× against a compiled enumerator. In memory, the general Python method beat a partial join by 12.52× and 11.84×, but specialists led on familiar jobs. | [Processes](tree-join/RESULTS.md) · [Functions](tree-join/FUNCTIONS.md) |
 | Can Python sum over independent choices without making them? | Across 72 reserved jobs the selected method was 11.90× and 11.74× as fast as a factorized reference. Its closest development rival won overall in both passes. | [Results](cartesian/RESULTS.md) · [Examples](cartesian/README.md) |
 | Can we combine range filters and arithmetic? | On 72 reserved jobs the measured gains over separate term reductions were 6.86× and 7.25×. The smallest size missed the twofold target. | [Results](expressions/RESULTS.md) · [Cross-check](expressions/bikes.py) |
-| Can a sum expression repay process startup? | Across 72 reserved jobs it won 17 and 26. Large jobs took 2.193× and 2.011× as long with the direct loops. A separate four-list control reached 77.74× and 70.62×. | [Whole commands](sum-query/RESULTS.md) · [Checks](sum-query/README.md) |
+| Can a sum expression repay process startup? | Across 72 reserved jobs it won 17 and 26. Large jobs took 2.193× and 2.011× as long with the direct loops. A separate four-list control reached 77.74× and 70.62×. | [Whole commands](sum-query/RESULTS.md) · [24 document questions](sum-query/TRANSFER.md) · [Checks](sum-query/README.md) |
 
 The [review of 99 specialists](transfer/README.md) describes which ideas require extra facts about the problem. For example, a complete lookup table requires a guarantee that the function works for every key it will precompute. The review is a classification of code, separate from the timed experiments.
 

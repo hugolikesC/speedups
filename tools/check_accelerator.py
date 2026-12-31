@@ -138,6 +138,8 @@ def check(name, runner, files, mode):
         execute(folder, runner + ".py", "verify")
         if name == "fresh-process":
             execute(folder, "external.py", "verify")
+        if name == "sum-query":
+            execute(folder, "audit_documents.py", "verify")
         if name == "tree-join":
             execute(folder, "in_memory.py", "verify")
         return

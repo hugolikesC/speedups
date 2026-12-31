@@ -1,5 +1,7 @@
 # A second test on the repository’s own documents
 
+[Results](TRANSFER.md) · [Heading example](corpus/SUMMARY.md) · [Predeclared plan](https://github.com/hugolikesC/speedups/tree/3ef5e15eed3310be6df473cad4aa43a0c3bf945d/benchmarks/accelerator/sum-query)
+
 What is the cost of one question about a real project? This experiment uses metadata derived from [a fixed public source tree](https://github.com/hugolikesC/speedups/tree/d29225ad86235f56f2bc1db361702325cbd80742). It tests [24 new formulas](corpus) written for this schema. These are generated questions, without production usage logs. The formulas and specialist implementations were written without the document data. This study reuses a known corpus, so it is a transfer check on a different task, separate from the reserved synthetic comparison.
 
 [Collector](transfer.py) · [Metadata](documents.py) · [Input reader](../fresh-process/corpus/pages.py) · [Commands](run.py) · [Query syntax](../../../docs/sums.md)
@@ -39,3 +41,5 @@ python3.15 -IBS -bb transfer.py 2 "$out/second/bin/python" "$out/document-2.json
 ```
 
 The output paths must be new. Each result records machine and interpreter information, module fingerprints, job identifiers, input and answer fingerprints, a method sequence and the corresponding times in nanoseconds.
+
+Run `python3 -IBS -bb audit_documents.py verify` to verify all recorded jobs and regenerate the results table without Git history. With `--inputs` the audit also reads the pinned Git tree and regenerates each input, expected result and specialist check.
