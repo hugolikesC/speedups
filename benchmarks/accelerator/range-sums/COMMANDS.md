@@ -20,3 +20,15 @@ Omit D only at a trillion. On every job compare all answers with a rational calc
 Use per-job medians and compare their sums separately at each scale with each rival. Report all losses. Call a gain consistent at a scale only if the rival takes at least twice as long in both passes and no individual comparison puts A more than 10% behind. The number of terms at one trillion describes the problem size. It cannot establish a speed ratio against an unmeasured loop.
 
 [Controller](launch.py) · [Child process](range_once.py)
+
+## Replay and audit
+
+The [design before timing](https://github.com/hugolikesC/speedups/blob/80b58880a8afc1d8bd3becfcee13fbbf37aad0de/benchmarks/accelerator/range-sums/COMMANDS.md) and [recorded results](LAUNCH.md) preserve both sides of the experiment. From this directory, use a trusted checkout with the [portable 0.26.0 wheel](https://github.com/hugolikesC/speedups/releases/download/v0.26.0/speedups_lab-0.26.0-py3-none-any.whl) installed in two isolated environments. Set PY313 and PY315 to the environment interpreters. Only the first two commands are needed to audit the data without new timings.
+
+```sh
+python3 -IBS -bb audit_launch.py verify --inputs
+python3 -IBS -bb audit_launch.py report
+out=$(mktemp -d)
+python3.13 -IBS -bb launch.py 1 "$PY313" "$out/pass-1.jsonl"
+python3.15 -IBS -bb launch.py 2 "$PY315" "$out/pass-2.jsonl"
+```

@@ -140,6 +140,8 @@ def check(name, runner, files, mode):
         execute(folder, runner + ".py", "verify")
         if name == "fresh-process":
             execute(folder, "external.py", "verify")
+        if name == "range-sums":
+            execute(folder, "audit_launch.py", "verify")
         if name == "periodic":
             execute(folder, "audit_launch.py", "verify")
         if name == "sum-query":

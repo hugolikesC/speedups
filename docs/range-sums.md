@@ -39,3 +39,9 @@ The [reader](../speedups/range_sum.py) accepts a restricted expression as data. 
 Expand the formula into powers of the indices. The sum of consecutive integer powers is a polynomial in the exclusive stop. Substitute each stop while eliminating loops from inside to outside. Each elimination increases total degree by at most one, which is why the degree budget includes the number of loops. The [main method](../speedups/_power_sums.py) keeps integer coefficients and a common denominator. The size of the integers still affects the work.
 
 The usual `auto` and `reuse` strategies prepare everything inside that call. With `strategy="direct"` the accelerator uses an independent [rational calculation](../speedups/_range_check.py). With `verify=True` the automatic path compares both exact arithmetic methods using the same reader. The tests also compare small examples to ordinary Python loops. See the [development comparison](../benchmarks/accelerator/range-sums/CHOICES.md) and [reproducible differential checks](../benchmarks/accelerator/range-sums/differential.py).
+
+## Does it pay from a new process?
+
+The [3,600-launch test](../benchmarks/accelerator/range-sums/LAUNCH.md) found 5.36× and 4.25× gains in total over direct generator expressions for 24 examples with at least 2.5 million terms. The solver won all 24 on both passes. At 25,000 terms the direct methods finished sooner in total. Handwritten formulas beat the general solver on 19 of the 24 large tasks in both passes. Across the trillion-size jobs, the mean of the solver’s 24 command medians was 47.29 and 45.77 ms. The timer included startup, loading the input, parsing, validation and exit.
+
+The [arithmetic experiment](../benchmarks/accelerator/range-sums/RESULTS.md) used different applications with the expression already parsed. Both studies were on one Apple Silicon Mac. If your application starts a new interpreter, use the complete command results for planning.
