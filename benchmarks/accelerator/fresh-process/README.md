@@ -1,5 +1,7 @@
 # Can the first batch be faster?
 
+[Download Speedups Batch 1.0.0](https://github.com/hugolikesC/speedups/releases/tag/batch-v1.0.0) · [Using the command and Python helper](RELEASE.md) · [Build and test](DECISION.md)
+
 A train planner asks whether it is possible to travel between many pairs of stops. Some searches start from the same stop, others end in the same place, and some paths run through the same cycle. The program gets the timetable and the list of questions together. Can it take advantage of shared work before it even has a cache?
 
 This investigation applies that question to graph paths, byte searches, weighted totals and range statistics. See the [measurement plan](PLAN.md) for the decision rule and the [file contract](FORMAT.md) for exact inputs and outputs. The [direct implementations](direct.py) state the operations in Python. The [binary reader and writer](wire.py) give every implementation the same work.
