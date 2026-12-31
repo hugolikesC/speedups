@@ -1,7 +1,9 @@
 //! Untimed cross-check. Standard input contains a sequence of framed test pairs.
 #![forbid(unsafe_code)]
+#[allow(dead_code)]
 mod codec;
 mod engines;
+mod planner;
 
 use std::io::{self, Read};
 
@@ -40,9 +42,12 @@ fn main() {
                 );
             }
         }
+        if planner::solve(&job).pack() != expected {
+            panic!("case {count}, automatic selection");
+        }
         count += 1;
     }
     let mut end = [0; 1];
     assert_eq!(input.read(&mut end).unwrap(), 0);
-    println!("Verified all six methods on {count} batches.");
+    println!("Verified all six methods and automatic selection on {count} batches.");
 }

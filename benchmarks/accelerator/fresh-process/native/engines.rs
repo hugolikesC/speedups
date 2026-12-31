@@ -1,52 +1,52 @@
 // Six independent algorithms for each batch. The method order is fixed by family.
 #[path = "reach/BT/candidate.rs"]
-mod reach_0;
+pub(super) mod reach_0;
 #[path = "reach/CI/candidate.rs"]
-mod reach_1;
+pub(super) mod reach_1;
 #[path = "reach/D/candidate.rs"]
-mod reach_2;
+pub(super) mod reach_2;
 #[path = "reach/AA/candidate.rs"]
-mod reach_3;
+pub(super) mod reach_3;
 #[path = "reach/AS/candidate.rs"]
-mod reach_4;
+pub(super) mod reach_4;
 #[path = "reach/BJ/candidate.rs"]
-mod reach_5;
+pub(super) mod reach_5;
 #[path = "rect/BW/candidate.rs"]
-mod rect_0;
+pub(super) mod rect_0;
 #[path = "rect/CO/candidate.rs"]
-mod rect_1;
+pub(super) mod rect_1;
 #[path = "rect/R/candidate.rs"]
-mod rect_2;
+pub(super) mod rect_2;
 #[path = "rect/AM/candidate.rs"]
-mod rect_3;
+pub(super) mod rect_3;
 #[path = "rect/BD/candidate.rs"]
-mod rect_4;
+pub(super) mod rect_4;
 #[path = "rect/BP/candidate.rs"]
-mod rect_5;
+pub(super) mod rect_5;
 #[path = "span/BU/candidate.rs"]
-mod span_0;
+pub(super) mod span_0;
 #[path = "span/CJ/candidate.rs"]
-mod span_1;
+pub(super) mod span_1;
 #[path = "span/G/candidate.rs"]
-mod span_2;
+pub(super) mod span_2;
 #[path = "span/AE/candidate.rs"]
-mod span_3;
+pub(super) mod span_3;
 #[path = "span/AY/candidate.rs"]
-mod span_4;
+pub(super) mod span_4;
 #[path = "span/BO/candidate.rs"]
-mod span_5;
+pub(super) mod span_5;
 #[path = "text/BY/candidate.rs"]
-mod text_0;
+pub(super) mod text_0;
 #[path = "text/CR/candidate.rs"]
-mod text_1;
+pub(super) mod text_1;
 #[path = "text/V/candidate.rs"]
-mod text_2;
+pub(super) mod text_2;
 #[path = "text/AN/candidate.rs"]
-mod text_3;
+pub(super) mod text_3;
 #[path = "text/BH/candidate.rs"]
-mod text_4;
+pub(super) mod text_4;
 #[path = "text/BQ/candidate.rs"]
-mod text_5;
+pub(super) mod text_5;
 
 use crate::codec::{Answers, Job};
 
