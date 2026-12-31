@@ -559,6 +559,60 @@ class Accelerator:
         return Tuned.restore(reference, alternatives, data, revision=revision,
                              group=group, verify=self.verify)
 
+    def join_totals(self, tables, edges, group, *, check=True):
+        """Count matching choices and sum their weight products on an integer tree."""
+        from .joins import _tables, join_totals
+        if self.strategy == "direct":
+            from ._formula_check import join
+            if type(check) is not bool:
+                raise TypeError("check must be a bool")
+            if check:
+                _tables(tables, edges, group)
+            return join(tables, edges, group)
+        result = join_totals(tables, edges, group, check=check)
+        if self.verify:
+            from ._formula_check import join
+            if result != join(tables, edges, group):
+                raise AssertionError("tree totals differ from the independent calculation")
+        return result
+
+    def sum_product(self, tables, expr, *, check=True):
+        """Sum an integer formula over all independent row selections."""
+        from .sum_query import _validate, sum_product
+        if self.strategy == "direct":
+            from ._formula_check import scalar
+            _validate(tables, (), 0, expr, check, True)
+            return scalar(tables, expr)
+        result = sum_product(tables, expr, check=check)
+        if self.verify:
+            from ._formula_check import scalar
+            if type(result) is not int or result != scalar(tables, expr):
+                raise AssertionError("formula sum differs from the independent calculation")
+        return result
+
+    def grouped_totals(self, tables, edges, group, expr, *, check=True):
+        """Group counts and formula sums over a tree of field comparisons."""
+        from .sum_query import _validate, grouped_totals
+        if self.strategy == "direct":
+            from ._formula_check import oracle
+            _validate(tables, edges, group, expr, check)
+            return oracle(tables, edges, group, expr)
+        result = grouped_totals(tables, edges, group, expr, check=check)
+        if self.verify:
+            from ._formula_check import oracle
+            if result != oracle(tables, edges, group, expr):
+                raise AssertionError("grouped totals differ from the independent calculation")
+        return result
+
+    def sum_query(self, source, data, *, check=True):
+        """Plan and sum a restricted comprehension without running its source."""
+        from .sum_query import _query_input
+        tables, edges, expr = _query_input(source, data)
+        if all(e[2] == "*" for e in edges):
+            return self.sum_product(tables, expr, check=check)
+        totals = self.grouped_totals(tables, edges, 0, expr, check=check)
+        return sum(s for _, _, s in totals)
+
     def rank_columns(self, rows, primary, secondary, limit=None):
         """Rank by zero-based tuple fields, pure callbacks or a mixture.
 

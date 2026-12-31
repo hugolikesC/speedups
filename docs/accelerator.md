@@ -29,6 +29,9 @@ Run [the command-line demo](command-line.md) with `python3 -m speedups demo` aft
 | Work you have | Start here | What can be reused |
 | --- | --- | --- |
 | Order by columns, callbacks or both | `engine.rank_columns(rows, 0, 1, limit=k)` | [Use the size of the requested prefix](columns.md) |
+| Sum a comprehension of table rows | `engine.sum_query(source, data)` | [Queries and exact integer formulas](sums.md) |
+| Count choices and sum their values by label | `engine.grouped_totals(tables, edges, group, expr)` | [Group and filter without listing every match](sums.md) |
+| Multiply weights on a tree of equalities | `engine.join_totals(tables, edges, group)` | [Python and SQLite](sums.md) |
 | Stable two-key order or its first k rows | `engine.rank_once(rows, primary, secondary, limit=k)` | [Skip tie-breakers outside the answer](order.md) |
 | One batch of independent function calls | `map_once(fn, items)` | [Duplicate work within this batch](first.md) |
 | A ready job of integer batches | `engine.first_integers(score, post, payload)` | [Computed scores and field reads in one job](first-integers.md) |

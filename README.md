@@ -26,6 +26,18 @@ python3 -m speedups plan
 python3 -m speedups compare
 ~~~
 
+### Count and price combinations in one call
+
+The [source checkout](docs/sums.md) can sum a limited Python comprehension over integer tables. It builds its own indexes during the call and keeps none of them afterward. The 0.23.0 wheel predates this interface.
+
+```python
+from speedups.accelerator import Accelerator
+
+items = {"orders": ((2, 7, 0, 6), (3, 8, 0, 9)), "offers": ((1, 6, 100, 0), (2, 10, 150, 0))}
+formula = "sum(o[0]*q[2] for o in orders for q in offers if q[1]>=o[3])"
+assert Accelerator().sum_query(formula, items) == 950
+```
+
 ### Use column numbers and computed tie-breakers together
 
 [Rank a tuple by columns](docs/columns.md) with `Accelerator().rank_columns(rows, 0, 1, limit=16)`. In a matching Apple Silicon wheel, `Accelerator.from_bundled()` selects the compiled method from the input and request sizes. [The packaged method](benchmarks/accelerator/rank-route/RESULTS.md) took about 27% less time in total than the best fixed control on 99 new synthetic applications. It lost most individual comparisons with that control. When request sizes are consistent, check [the workload mix](benchmarks/accelerator/rank-route/MIX.md) before choosing.
