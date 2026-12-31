@@ -6,6 +6,10 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 [Open the Speedups Galaxy vault](../galaxy/README.md) to browse 250 reports in Obsidian, compare studies and record a new test.
 
+## Integer ranges
+
+- [Summing a stepped panel without counting every piece](../benchmarks/accelerator/range-sums/SUMMARY.md)
+
 ## Repeating schedules
 
 - [When 200,000 updates cost less than a millisecond](../benchmarks/accelerator/periodic/SUMMARY.md)
