@@ -75,6 +75,11 @@ class ConditionalTests(unittest.TestCase):
             with self.assertRaises((TypeError, ValueError)):
                 piecewise_sum(n, "x")
 
+    def test_names_independent_of_python_startup(self):
+        for key in ("help", "quit", "license", "credits", "exit", "copyright", "sentinel"):
+            with self.assertRaises(ValueError):
+                conditional_sum(f"sum({key} for x in range(n))", {"n": 3, key: 2})
+
     def test_rejected_source(self):
         for source in ("", "x", "sum(i for i in range(n))", "sum(1 for x in range(0,n))",
                        "sum(1 for x in range(n) if x)", "sum(n for x in range(n))",
@@ -128,6 +133,13 @@ class LoadTests(unittest.TestCase):
         self.assertEqual(load_histogram(n, disjoint), expected)
         self.assertEqual(load_histogram(10**15, ((0, 10**15, -10**6),)*200000),
                          ((-200000*10**6, 10**15),))
+
+    def test_idle_durations_across_histogram_flush(self):
+        for k in (1, 4094, 4095, 4096):
+            events = tuple((i, i+1, i+1) for i in range(k)) + (
+                (k+1, k+3, 1), (k+1, k+2, -1), (k+2, k+2, 9))
+            want = ((0, 3), (1, 2)) + tuple((i, 1) for i in range(2, k+1))
+            self.assertEqual(Accelerator(verify=True).load_histogram(k+4, events), want)
 
     def test_rejection(self):
         for args in ((-1, ()), (True, ()), (10**15+1, ()), (1, []), (1, (1,)),
