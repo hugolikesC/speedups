@@ -2,7 +2,7 @@
 
 Compute one integer sum over one to eight related tables. The command reads a limited comprehension as **data**. It accepts no callbacks, runs no supplied code and keeps no index after exit. It builds lookups for the current rows, reduces matching choices and emits a signed decimal integer followed by a newline.
 
-This is the Go research build. The first version pairs the [BT checked path](engines/BT/README.md) with [AN exact arithmetic](engines/AN/README.md). It is a pilot, chosen from the first two implementations available for integration. No performance selection was used. The existing [Python interface](../../../docs/sums.md) also supports grouped outputs.
+The [development comparison](SCREEN.md) selected [AM](engines/AM/README.md) from 24 candidates. It performs bounded machine arithmetic where safe and uses arbitrary precision for large values. Trying a separate checked solver first missed the required saving. The [original pilot](https://github.com/hugolikesC/speedups/tree/ed4dcd44545105d10f889e67e4fb899034218024/benchmarks/accelerator/query-command) paired BT with AN before ranking. The existing [Python interface](../../../docs/sums.md) also supports grouped outputs.
 
 ## Try one calculation
 
