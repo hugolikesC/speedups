@@ -8,6 +8,7 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## Complete batch commands
 
+- [Can an ordinary Python sum repay its startup cost?](../benchmarks/accelerator/sum-query/SUMMARY.md)
 - [Counting the rebuilds a bicycle shop could quote](../benchmarks/accelerator/expressions/SUMMARY.md)
 - [A lighting calculation with a quintillion choices](../benchmarks/accelerator/cartesian/SUMMARY.md)
 - [What if the answer is small and the join is enormous?](../benchmarks/accelerator/tree-join/SUMMARY.md)

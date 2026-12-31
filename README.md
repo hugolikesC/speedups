@@ -28,7 +28,7 @@ python3 -m speedups compare
 
 ### Count and price combinations in one call
 
-The [query interface](docs/sums.md) can sum a limited Python comprehension over integer tables. It builds its own indexes during the call and keeps none of them afterward.
+The [query interface](docs/sums.md) can sum a limited Python comprehension over integer tables. It builds its own indexes during the call and keeps none of them afterward. In [5,160 whole commands](benchmarks/accelerator/sum-query/RESULTS.md), larger reserved jobs gained about 2× in total and smaller ones usually lost time.
 
 ```python
 from speedups.accelerator import Accelerator
