@@ -1,0 +1,3 @@
+For each parent, subtract the matching bucket from the unrestricted child choices. Subtract counts and signed totals separately. Counts retain duplicates. In the balanced case, two credits of six and one debit of twelve sum to zero. Excluding the two credits leaves one choice worth minus twelve. An absent key keeps all three choices and their zero total.
+
+Descendant filters change the size and value of each bucket. Siblings can forbid overlapping combinations, so subtracting their exclusions independently can remove a combination twice. Along a chain, unequal adjacent keys can still have equal endpoints. The residue case leaves exactly one unit after subtracting a bucket worth 2047 times the fourth power of one million. Floating point can lose that unit.
