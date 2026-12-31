@@ -95,6 +95,8 @@ def check(name, runner, files, mode):
     folder = ROOT / name
     if mode == "boundary":
         execute(folder, runner + ".py", "verify")
+        if name == "fresh-process":
+            execute(folder, "external.py", "verify")
         return
     if mode == "stress":
         execute(folder, runner + ".py", "verify")

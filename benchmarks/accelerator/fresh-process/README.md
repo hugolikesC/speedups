@@ -21,6 +21,24 @@ python3 -IBS -bb audit.py verify --inputs
 
 The records include both runtime versions, build fingerprints, method order and complete timings. The verifier checks internal consistency. It cannot recover machine state or attest that clocks and result labels were recorded faithfully. See [the protocol](DECISION.md) to measure locally.
 
+## Does it work on real documents?
+
+We ran the unchanged executable on 24 questions about a particular snapshot of this repository, then on 24 stress tests. The questions are synthetic, the documents are real and the clock starts once an input file is ready. In the two passes the automatic command was 5.48× and 4.95× as fast as the stronger Python method on the document jobs. Its comparison with a direct compiled method changed direction across passes. See the [individual medians and all 4,320 launches](TRANSFER.md). The result does not measure reading a vault or starting an editor.
+
+The first check runs without Git. The second additionally needs the [pinned tree](https://github.com/hugolikesC/speedups/tree/d29225ad86235f56f2bc1db361702325cbd80742) in the local Git history. It rebuilds each input and answer, then compares their fingerprints with both passes.
+
+```sh
+python3 -IBS -bb external.py verify
+python3 -IBS -bb external.py verify --inputs
+```
+
+To repeat the experiment, use the [original build instructions](DECISION.md) and the matching executable and timer. This runner checks the two binary fingerprints before launching. A different build needs a separate experiment. Choose new paths for the output files.
+
+```sh
+python3.13 -IBS -bb external.py run 1 "$out/batch" "$out/clock" "$out/one-extra.jsonl"
+python3.15 -IBS -bb external.py run 2 "$out/batch" "$out/clock" "$out/two-extra.jsonl"
+```
+
 ## Try a batch
 
 From this directory, run the following with Python 3.10 or newer. No dependencies are required.
