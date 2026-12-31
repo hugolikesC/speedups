@@ -28,3 +28,7 @@ and replaces only the initializer inside the temporary package. Relative
 files created there disappear on exit. Capture standard output outside
 the helper to keep a report. Use a normal invocation for new measurements
 of the installed package.
+
+## Ranking on 0.23.0
+
+The [ranking comparison](../accelerator/rank-route/README.md) recorded all 56 source files in the installed package. The [archived accelerator module](accelerator_023.py) is byte-identical to [the original source](https://github.com/hugolikesC/speedups/blob/3090792dd7fee08d8e7d49c169176ea9785bd187/speedups/accelerator.py). The ranking check builds a temporary copy of that release’s inventory and verifies each file against the original measurement records. From the project root run `python3 -IBS tools/check_accelerator.py --rank-route`.

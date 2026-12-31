@@ -14,19 +14,19 @@ The trial used the released [0.23.0 wheels](https://github.com/hugolikesC/speedu
 
 ## Check the record offline
 
-Run the following in this directory of a complete checkout with Python 3.10 or later. The verifier recreates the records, reference order and schedule, then checks both raw archives. The final two commands rebuild every table, including the omission analysis. No wheel or compiler is required for this check.
+From this directory in a complete checkout, use Python 3.10 or later. This command verifies the original source inventory, rebuilds all 297 jobs, checks the raw archives and regenerates both reports. No wheel, compiler, network or Git history is required.
 
 ```sh
-python3 -IBS driver.py verify
-python3 -IBS tables.py --check RESULTS.md
-python3 -IBS mix.py --check MIX.md
+python3 -IBS ../../../tools/check_accelerator.py --rank-route
 ```
+
+The recorded wheel contains the 56 Python and C files present in 0.23.0. The verifier copies those files into a temporary checkout. It uses the [original accelerator](../../archive/accelerator_023.py) and checks all 56 digests against both records. The study driver, schedules and results are unchanged. Running the driver directly in a newer package tree rejects the different source inventory, as intended.
 
 The [job file](jobs.json) has source hashes, input identities and expected positions. The order of each row in [py313.json](py313.json) and [py315.json](py315.json) is given by that job's matching round. Times are in nanoseconds. Passing the checks confirms internal agreement. It cannot authenticate a stopwatch.
 
 ## Collect a new session
 
-In a new copy of the study and its surrounding checkout, move the two module records, the two timing archives and `jobs.json` into a separate evidence folder first. The original installations use clean virtual environments with matching standard arm64 CPython 3.13.18 and 3.15.3, the corresponding native wheels, and no working directory on the import path. Point `PY313` and `PY315` at those Python executables.
+Use the [original release](https://github.com/hugolikesC/speedups/tree/3090792dd7fee08d8e7d49c169176ea9785bd187/speedups) for the contents of the speedups directory. In a new copy of the study and its surrounding checkout, move the two module records, the two timing archives and `jobs.json` into a separate evidence folder first. The original installations use clean virtual environments with matching standard arm64 CPython 3.13.18 and 3.15.3, the corresponding native wheels, and no working directory on the import path. Point `PY313` and `PY315` at those Python executables.
 
 ```sh
 "$PY313" -IB driver.py register

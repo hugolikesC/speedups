@@ -94,7 +94,44 @@ def compare(folder, result, filename="RESULTS.md"):
         raise SystemExit(f"Regenerated report differs from {folder / filename}")
 
 
+def rank_route():
+    """Run the unmodified 0.23.0 ranking audit against its exact source inventory."""
+    from hashlib import sha256
+    import json
+    from shutil import copyfile, copytree
+    source = ROOT.parent.parent / "speedups"
+    study = ROOT / "rank-route"
+    inventory = json.loads((study / "modules313.json").read_bytes())["sources"]
+    assert inventory == json.loads((study / "modules315.json").read_bytes())["sources"]
+    assert len(inventory) == 56
+    archive = ROOT.parent / "archive" / "accelerator_023.py"
+    with TemporaryDirectory(prefix="ranking-023-") as temp:
+        home = Path(temp)
+        package = home / "speedups"
+        package.mkdir()
+        for name, want in inventory.items():
+            if Path(name).name != name or not name.endswith((".py", ".c")):
+                raise ValueError("invalid source entry")
+            path = archive if name == "accelerator.py" else source / name
+            raw = path.read_bytes()
+            if sha256(raw).hexdigest() != want:
+                raise ValueError(f"historical ranking source mismatch in {name}")
+            (package / name).write_bytes(raw)
+        base = home / "benchmarks" / "accelerator"
+        folder = base / study.name
+        copytree(study, folder)
+        for rel in ("ties/controls.py", "frontier/driver.py", "frontier/engine/frontier.c",
+                    "frontier/modules313.json", "frontier/modules315.json"):
+            (base / rel).parent.mkdir(parents=True, exist_ok=True)
+            copyfile(ROOT / rel, base / rel)
+        execute(folder, "driver.py", "verify")
+        execute(folder, "tables.py", "--check", "RESULTS.md")
+        execute(folder, "mix.py", "--check", "MIX.md")
+
+
 def check(name, runner, files, mode):
+    if name == "rank-route":
+        return rank_route()
     folder = ROOT / name
     if mode == "boundary":
         execute(folder, runner + ".py", "verify")
@@ -113,8 +150,6 @@ def check(name, runner, files, mode):
             execute(folder, "stress.py")
         if name == "rank-prefix":
             execute(folder, "edges.py")
-        if name == "rank-route":
-            execute(folder, "mix.py", "--check", "MIX.md")
         if name == "rank-launch":
             execute(folder, "check.py")
         if name in ("one-shot", "rank-launch"):
@@ -156,7 +191,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--history", action="store_true",
                         help="also check deferred and declared against local Git history")
+    parser.add_argument("--rank-route", action="store_true",
+                        help="run just the frozen ranking audit for version 0.23.0")
     args = parser.parse_args()
+    if args.rank_route:
+        rank_route()
+        print("Verified the 0.23.0 ranking study and both reports")
+        return
     studies = STUDIES | HISTORY if args.history else STUDIES
     for name, spec in studies.items():
         check(name, *spec)
