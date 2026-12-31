@@ -151,6 +151,8 @@ def check(name, runner, files, mode):
     folder = ROOT / name
     if mode == "boundary":
         execute(folder, runner + ".py", "verify")
+        if name == "piecewise/short":
+            execute(folder, "pairs.py", "verify")
         if name == "first-command":
             execute(folder, "experts.py", "verify")
         if name == "first-command/packets":
