@@ -61,6 +61,10 @@ The [two requirements](PLAN.md#how-to-decide) for considering a default both pas
 
 When the caller knows the job is small, call the original. The wrapper can be useful when the same function receives short and long requests and enough of the long ones qualify for arithmetic. A declined shortcut runs the original function to completion. Check the selected method before trying an input too large to run directly.
 
+## How often is the larger input worth it?
+
+The [request mix comparison](corrected/MIX.md) reweights the two measured sizes. With imports ready, the first whole percentage of large requests at which the wrapper beat direct Python on all four passes fell from 36% to 29% across the 384 cases. Removing one group at a time moved the 0.44 result between 26% and 32%. The [interactive chart](corrected/mix.html) uses only the corrected observations. Save the file and open it locally. It also compares the same 31 programs with and without interpreter startup.
+
 ## Replaying the evidence
 
 The [comparison](cohort.py) constructs two private source trees. They share all module bytes except for the insertion of the extra decision and its helper in `loops.py`. The recorded SHA-256 inventory covers the baseline, the change and the scripts that construct the cases. The [recorder](timing.py) stores the method, path, answer, input and source identifiers with each observation. It checks each result, including standard output and exit status for child processes. Replaying on both recording versions also checks each version's recorded early decisions.

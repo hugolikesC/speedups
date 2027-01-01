@@ -201,6 +201,8 @@ def check(name, runner, files, mode):
     folder = ROOT / name
     if mode == "boundary":
         execute(folder, runner + ".py", "verify")
+        if name == "ordinary-loops/single-count":
+            execute(folder, "corrected/mix.py", "verify")
         if name == "piecewise/overlap":
             execute(folder, "launch.py", "verify")
         if name == "piecewise/short":

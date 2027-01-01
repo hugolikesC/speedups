@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>When does a loop pay off? · Speedups</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0a101d;--panel:#10192b;--edge:#27344c;--soft:#acbcd5;--text:#edf3ff;--a:#75f0d0;--b:#bbacff;--gold:#ffd182;--mono:ui-monospace,Menlo,monospace}
+body{margin:0;background:radial-gradient(ellipse at 15% -8%,#162540,transparent 42rem),var(--bg);font:15px/1.52 system-ui,sans-serif;color:var(--text);font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:28px 28px 38px}
+header,.row,.legend,nav,.spread{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.spread{justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1px solid var(--edge);color:var(--soft)}
+.brand,.caps,small{font:600 11px/1.5 var(--mono);letter-spacing:.105em;text-transform:uppercase}
+.brand{color:var(--a);letter-spacing:.15em}
+.mark{width:30px;height:30px;vertical-align:middle;margin-right:9px}
+h1{font-weight:620;font-size:clamp(31px,4.4vw,52px);line-height:1.08;letter-spacing:-.045em;margin:24px 0 10px}
+h2{font-size:18px;line-height:1.38;margin:0;font-weight:590;letter-spacing:-.015em}
+p{margin:0 0 12px;color:var(--soft)}
+a{color:var(--a);text-underline-offset:3px}
+.bar{display:flex;gap:14px;align-items:center;justify-content:space-between;margin:20px 0 12px;flex-wrap:wrap}
+nav{gap:5px;padding:4px;background:#060d19;border:1px solid var(--edge);border-radius:13px}
+button,select{font:inherit;font-size:13px;font-weight:550;cursor:pointer;border:1px solid transparent;border-radius:9px;min-height:38px;padding:8px 13px;background:transparent;color:var(--soft)}
+select{color:var(--text);background:#121e34;border-color:var(--edge);max-width:100%;min-height:44px}
+button:hover,select:hover{background:#21304b;color:var(--text)}
+button[aria-pressed=true]{color:#0a1930;background:var(--a)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.cards{display:grid;grid-template-columns:1.07fr .93fr;gap:16px}
+section{padding:19px 21px;border:1px solid var(--edge);border-radius:16px;background:var(--panel);min-width:0}
+.controls{margin:0 0 16px;background:linear-gradient(102deg,#111e32,#152035)}
+label,.caps{color:var(--soft)}
+.slider{display:grid;grid-template-columns:1fr auto;gap:9px 16px;align-items:center}
+input[type=range]{width:100%;height:26px;accent-color:var(--a);margin:0;cursor:pointer}
+output{font:600 27px var(--mono);letter-spacing:-.04em;color:var(--a);min-width:74px;text-align:right}
+#distribution{font:13px var(--mono);color:var(--soft)}
+#plot{margin:6px 0 8px;display:block;width:100%;height:244px;touch-action:pan-y;cursor:crosshair}
+.legend{gap:15px;color:var(--soft);font-size:12px;margin-top:8px}
+.legend span:before{content:"";display:inline-block;width:20px;margin-right:6px;vertical-align:middle;border-top:2px solid var(--a)}
+.legend span:nth-child(2):before{border-top:2px dashed var(--b)}
+.legend span:nth-child(3):before{border-top:1px solid var(--gold)}
+.caption,.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+.result{font-size:clamp(23px,2.35vw,30px);letter-spacing:-.04em;font-weight:600;line-height:1.2;color:var(--a);margin:9px 0}
+.result[data-level=split]{color:var(--gold)}
+.result[data-level=direct]{color:var(--text)}
+#detail{font-size:14px;min-height:46px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{border-bottom:1px solid var(--edge);text-align:right;padding:8px 0 8px 5px;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th{font-weight:520;color:var(--soft);font-size:12px}
+td{font:13px var(--mono)}
+td:last-child,th:last-child{color:var(--a)}
+td:nth-child(3),th:nth-child(3){color:var(--b)}
+table caption{text-align:left;color:var(--soft);font-size:12px;padding:6px 0 2px}
+dl{margin:15px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+dl div{border-top:1px solid var(--edge);padding-top:10px}
+dt{font-size:12px;color:var(--soft)}
+dd{margin:3px 0;font:600 22px var(--mono);color:var(--a)}
+dl div:first-child dd{color:var(--b)}
+footer{padding:20px 4px 0;font-size:13px}
+footer p{margin:6px 0}
+footer strong{color:var(--text)}
+@media(max-width:890px){.cards{grid-template-columns:1fr}.bar{gap:8px}body{font-size:14px}main{padding:17px 16px}#detail{min-height:0}}
+@media(max-width:560px){main{padding:12px}header{gap:3px;padding-bottom:9px}header small{font-size:10px}.brand{font-size:10px}nav{width:100%;display:grid;grid-template-columns:1fr 1fr}section{padding:15px 12px}.slider{gap:8px}#distribution{font-size:11px}td,th{font-size:11px}select{width:100%}h1{margin-top:18px}.legend{gap:9px;font-size:11px}#plot{height:216px}.caption,.note{font-size:12px}.bar .row{width:100%}.bar label{font-size:13px}.cards{gap:12px}.controls{margin-bottom:12px}dd{font-size:19px}}
+@media(max-width:380px){td,th{font-size:10px}.legend span:before{width:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg viewBox="0 0 32 32" class="mark" aria-hidden="true"><path d="M2 22 11 17 15 6 25 12 18 24 11 17 M25 12 30 4" fill="none" stroke="#75f0d0"/><g fill="#75f0d0"><circle cx="2" cy="22" r="1.6"/><circle cx="11" cy="17" r="2.4"/><circle cx="15" cy="6" r="1.7"/><circle cx="25" cy="12" r="2"/><circle cx="30" cy="4" r="1"/></g><circle cx="18" cy="24" r="3" fill="#bbacff"/></svg>Speedups</div><small>First answer &nbsp; / &nbsp; 0.44.0</small></header>
+<h1>When does the loop wrapper pay off?</h1>
+<p>Compare plain Python with two versions of Speedups. Change how often a request uses the larger input.</p>
+<div class="bar">
+<nav aria-label="Timing and sample">
+<button type="button" data-case="0" aria-pressed="true">384 · imports ready</button>
+<button type="button" data-case="1" aria-pressed="false">31 · imports ready</button>
+<button type="button" data-case="2" aria-pressed="false">31 · empty bytecode</button>
+<button type="button" data-case="3" aria-pressed="false">31 · prepared bytecode</button>
+</nav>
+<div class="row"><label for="group">Case group</label><select id="group"></select></div>
+</div>
+<section class="controls">
+<div class="spread"><h2><label for="share">Share of requests at size 4,096</label></h2><span id="distribution"></span></div>
+<div class="slider"><input type="range" id="share" min="0" max="100" step="1" value="30"><output for="share" id="out">30%</output></div>
+</section>
+<div class="cards">
+<section>
+<h2>Lowest ratio across four passes</h2>
+<div class="legend"><span>0.44</span><span>0.43</span><span>Equal time</span></div>
+<svg id="plot" role="img" aria-label="Ratio of plain Python time to wrapper time across the request mix"></svg>
+<p class="caption">Above 1×, the wrapper used less total time in every pass. Each point uses the least favourable pass for that version.</p>
+<dl>
+<div><dt>First whole share where 0.43 wins every pass</dt><dd id="oldLimit"></dd></div>
+<div><dt>First whole share where 0.44 wins every pass</dt><dd id="newLimit"></dd></div>
+</dl>
+</section>
+<section>
+<div class="caps" id="panel"></div>
+<div aria-live="polite"><div class="result" id="result"></div><p id="detail"></p></div>
+<table>
+<caption id="units"></caption>
+<thead><tr><th>Python · pass</th><th>Direct</th><th>0.43</th><th>0.44</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<p class="note" id="wins"></p>
+<p class="note" id="scope"></p>
+</section>
+</div>
+<noscript>Enable JavaScript to explore the recorded measurements. The published study also includes static tables.</noscript>
+<footer>
+<p><strong>What changes here?</strong> Each case gets the same weight. The slider mixes two measured sizes, 8 and 4,096. It projects time from per-case medians. It does not estimate the cost of an intermediate size.</p>
+<p><strong>What was timed?</strong> The ready tests include the first answer with imports available. Launch tests include the interpreter, imports, input, output and exit. Empty and prepared refer to the bytecode directory. File pages could be warm.</p>
+<p>Two input seeds on one Apple Silicon Mac. The 31 cases were selected for planning overhead. Individual programs can behave differently. <a href="https://github.com/hugolikesC/speedups/blob/main/benchmarks/accelerator/ordinary-loops/single-count/corrected/MIX.md" rel="noreferrer">Study and method ↗</a></p>
+</footer>
+</main>
+<script type="application/json" id="measurements">{"passes":[["3.13.18",1],["3.13.18",2],["3.15.3",1],["3.15.3",2]],"items":[{"name":"All cases","mode":"call","count":384,"sums":[[[368710,40790462,27622969],[252673991,111594674,112043119]],[[369967,40978821,27507148],[246206335,111460956,111940377]],[[359390,48925790,35004175],[206461769,117415084,117944785]],[[352833,48107925,33895338],[205610838,116314453,116518677]]],"wins":[[0,214],[0,214],[0,162],[0,164]],"always":[0,145],"limits":[36,41,29,34]},{"name":"Same 31","mode":"call","count":31,"sums":[[[23876,6999500,1519000],[10462542,9018584,9029081]],[[24458,7076748,1546375],[10283043,9171541,9208420]],[[22374,7719705,2239125],[8993498,9440334,9510793]],[[21623,7583083,2170710],[9071752,9489170,9467708]]],"wins":[[0,23],[0,23],[0,13],[0,12]],"always":[0,12],"limits":[null,null,null,null]},{"name":"Same 31","mode":"empty","count":31,"sums":[[[3033382004,3478934874,3361346710],[2976657083,3402175834,3430847249]],[[2956206495,3285603039,3195975666],[3026425623,3455266162,3465833423]],[[3119593293,3511202294,3451325457],[3096084830,3605007829,3619642875]],[[3100755376,3511638747,3386830704],[3133541422,3639010335,3646964665]]],"wins":[[3,0],[2,0],[0,0],[0,0]],"always":[0,0],"limits":[null,null,null,null]},{"name":"Same 31","mode":"prepared","count":31,"sums":[[[1293917001,1413484001,1355863249],[1326519251,1449810957,1435026750]],[[1280532874,1377674874,1331269873],[1333944666,1425800290,1452550753]],[[1295370207,1411826123,1382627168],[1338784377,1449524791,1440451535]],[[1324153542,1427369125,1399915955],[1336527873,1431431290,1454611789]]],"wins":[[5,1],[5,3],[1,1],[3,2]],"always":[0,0],"limits":[null,null,null,null]},{"name":"Development","mode":"call","count":192,"sums":[[[153462,11530339,5895421],[82314957,52279926,52394617]],[[153709,11541410,5653809],[80515669,52123947,52270592]],[[145466,12629330,6924174],[71402567,54487660,54749910]],[[145705,12679131,6660714],[70537750,53451247,53551217]]],"wins":[[0,84],[0,85],[0,56],[0,58]],"always":[0,50],"limits":[43,55,29,41]},{"name":"Additional","mode":"call","count":120,"sums":[[[148626,20435215,12828336],[147501324,41301455,41595751]],[[149093,20631622,12919131],[142935165,40990798,41192285]],[[129006,23291377,15080126],[109440664,43161132,43379793]],[[126002,23108250,14922085],[109453916,43335251,43371704]]],"wins":[[0,86],[0,84],[0,64],[0,65]],"always":[0,55],"limits":[26,30,19,22]},{"name":"Other shapes","mode":"call","count":72,"sums":[[[66622,8824908,8899212],[22857710,18013293,18052751]],[[67165,8805789,8934208],[22755501,18346211,18477500]],[[84918,13005083,12999875],[25618538,19766292,19815082]],[[81126,12320544,12312539],[25619172,19527955,19595756]]],"wins":[[0,44],[0,45],[0,42],[0,41]],"always":[0,40],"limits":[69,79,69,81]},{"name":"Expressions","mode":"call","count":24,"sums":[[[24168,3635544,2950752],[22676083,6673873,6709495]],[[25376,3686250,2779754],[21541458,6851415,6875086]],[[21042,3940374,3134794],[15803123,7187374,7222250]],[[21458,4146500,2984294],[15698418,7157042,7154751]]],"wins":[[0,14],[0,14],[0,6],[0,6]],"always":[0,6],"limits":[33,37,27,31]},{"name":"Remainders","mode":"call","count":24,"sums":[[[15293,503294,294750],[5473749,5934213,5974711]],[[14710,484666,277626],[5528418,6090498,6105959]],[[14874,502085,287542],[4475584,6404499,6411082]],[[15002,505501,288083],[4538209,6395334,6408000]]],"wins":[[0,3],[0,1],[0,0],[0,0]],"always":[0,0],"limits":[null,null,null,null]},{"name":"Routes","mode":"call","count":24,"sums":[[[15541,2226997,316498],[12082208,6523542,6527165]],[[15709,2256623,319667],[12170960,6644871,6707748]],[[15085,2493916,564878],[11320997,6908332,6945253]],[[15169,2436791,554376],[11561457,6877040,6894836]]],"wins":[[0,17],[0,16],[0,15],[0,15]],"always":[0,14],"limits":[36,43,12,15]},{"name":"Transfer","mode":"call","count":24,"sums":[[[13876,1506418,72249],[10610335,6012253,6049622]],[[14207,1518873,71836],[10563040,6097209,6120378]],[[13332,1728293,453504],[9913415,6596746,6677041]],[[13331,1614001,369000],[9802374,6502375,6496752]]],"wins":[[0,13],[0,14],[0,11],[0,10]],"always":[0,10],"limits":[35,42,12,16]},{"name":"Combined","mode":"call","count":24,"sums":[[[21123,1814457,1362252],[9666874,6287373,6292750]],[[20789,1781126,1352500],[9740333,6337917,6401626]],[[20168,1881959,1436832],[9104457,6988043,7045162]],[[19915,1870457,1421959],[9042000,6911834,6938168]]],"wins":[[0,17],[0,17],[0,12],[0,12]],"always":[0,12],"limits":[47,60,41,54]},{"name":"Field","mode":"call","count":24,"sums":[[[23087,571751,444835],[11006667,10179624,10195499]],[[23669,542790,388919],[10314125,9481832,9469789]],[[23210,732082,557416],[10868663,10229831,10261581]],[[23831,747295,561793],[9849290,9324041,9359087]]],"wins":[[0,10],[0,10],[0,4],[0,5]],"always":[0,3],"limits":[58,null,53,null]},{"name":"More combinations","mode":"call","count":24,"sums":[[[26500,1061878,244667],[8921000,8315337,8298292]],[[25456,1056834,247671],[8794584,8289831,8265045]],[[24210,1125954,265627],[8229788,8000873,8020915]],[[23500,1139919,260957],[8346335,8107041,8116083]]],"wins":[[0,10],[0,12],[0,7],[0,9]],"always":[0,5],"limits":[83,null,54,null]},{"name":"Varied","mode":"call","count":24,"sums":[[[13874,210000,209418],[1878041,2353711,2347083]],[[13793,214248,215836],[1862751,2330374,2324961]],[[13545,224667,223581],[1686540,2171962,2166626]],[[13499,218667,220252],[1699667,2176540,2183540]]],"wins":[[0,0],[0,1],[0,1],[0,1]],"always":[0,0],"limits":[null,null,null,null]},{"name":"Original","mode":"call","count":24,"sums":[[[30499,5839335,3279834],[39310829,8471457,8576291]],[[30045,5864539,3291042],[36924874,8329962,8374331]],[[23626,6372501,3541667],[27816123,9062418,9109168]],[[22877,6294166,3468122],[26487956,8862292,8885418]]],"wins":[[0,18],[0,17],[0,11],[0,12]],"always":[0,11],"limits":[27,30,17,19]},{"name":"Older transfer","mode":"call","count":24,"sums":[[[32625,4740999,1931582],[43706960,8615122,8694623]],[[32503,4784874,1989876],[43069165,8703587,8727500]],[[24706,5600209,2667420],[29459707,9176669,9233335]],[[24208,5476543,2643750],[29744878,9240625,9262954]]],"wins":[[0,21],[0,22],[0,12],[0,14]],"always":[0,12],"limits":[22,25,12,14]},{"name":"Further","mode":"call","count":24,"sums":[[[33253,5063253,3514251],[45024291,8665294,8779918]],[[34833,5443792,3834748],[44336583,8567665,8642458]],[[25834,5855837,4155372],[32434333,9044084,9098752]],[[25584,5903457,4181293],[33511749,9086168,9128168]]],"wins":[[0,19],[0,19],[0,13],[0,11]],"always":[0,11],"limits":[20,23,16,17]},{"name":"Broader","mode":"call","count":24,"sums":[[[24415,782040,59461],[8659205,7804123,7806333]],[[24418,810958,59211],[7900917,7635875,7660246]],[[22880,825626,56374],[7457332,7607835,7619665]],[[22749,860460,56961],[7467125,7797709,7748832]]],"wins":[[0,8],[0,6],[0,7],[0,8]],"always":[0,1],"limits":[null,null,null,null]},{"name":"Powers","mode":"call","count":24,"sums":[[[27834,4009588,4043208],[10800039,7745459,7738586]],[[27294,3727459,3744254],[10703626,7753709,7787750]],[[31960,4637204,4659293],[12273169,8270126,8318873]],[[30584,4573624,4571959],[12242208,8348457,8346332]]],"wins":[[0,20],[0,20],[0,21],[0,20]],"always":[0,20],"limits":[57,66,57,66]},{"name":"Relative","mode":"call","count":24,"sums":[[[21041,2976955,3006208],[6617292,5660709,5677414]],[[21495,2837664,2919623],[6548331,5746833,5802999]],[[24418,3870833,3861292],[7516249,6239543,6281209]],[[24915,3791789,3809749],[7453002,6117331,6134708]]],"wins":[[0,14],[0,14],[0,14],[0,14]],"always":[0,14],"limits":[78,94,80,96]},{"name":"Near","mode":"call","count":24,"sums":[[[14666,310705,310293],[6046002,6308583,6317711]],[[14168,314915,311042],[6048295,6388418,6432502]],[[15082,2439792,2455625],[5230874,6883418,6877581]],[[14879,2407379,2400042],[5166211,6772290,6811336]]],"wins":[[0,8],[0,9],[0,5],[0,4]],"always":[0,4],"limits":[null,null,null,null]},{"name":"Distant","mode":"call","count":24,"sums":[[[30915,5537248,5582711],[10194416,6044001,6057626]],[[31502,5653210,5703543],[10158875,6210960,6241999]],[[45418,6694458,6682958],[12871415,6643331,6656292]],[[41332,6121376,6102748],[12999959,6638334,6649712]]],"wins":[[0,22],[0,22],[0,23],[0,23]],"always":[0,22],"limits":[59,66,60,66]}],"omitted":{"Expressions":[29,34],"Remainders":[28,33],"Routes":[29,34],"Transfer":[29,34],"Combined":[28,33],"Field":[28,33],"More combinations":[29,33],"Varied":[28,33],"Original":[31,37],"Older transfer":[32,39],"Further":[32,39],"Broader":[29,33],"Powers":[27,31],"Relative":[27,31],"Near":[27,31],"Distant":[26,31]}}</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const data = JSON.parse(el("measurements").textContent);
+const options = el("group"), share = el("share"), chart = el("plot");
+const quick = Array.from(document.querySelectorAll("[data-case]"));
+const label = item => item.mode === "call" ? item.name + " · " + item.count : item.mode === "empty" ? "31 · empty bytecode" : "31 · prepared bytecode";
+let group;
+for (const [i,item] of data.items.entries()) {
+  if ([0,2,4,7].includes(i)) {
+    group = document.createElement("optgroup");
+    group.label = i===0 ? "Imports ready" : i===2 ? "Launch through exit" : i===4 ? "Panels · imports ready" : "Groups · imports ready";
+    options.append(group);
+  }
+  group.append(new Option(i===1 ? "Launch subset · 31" : label(item),String(i)));
+}
+function weights([s,l],p) { return s.map((n,j) => n*(100-p)+l[j]*p); }
+function smallest(item,p,j) {
+  return Math.min(...item.sums.map(pair => {
+    const t = weights(pair,p);
+    return t[0]/t[j];
+  }));
+}
+function draw(item,p) {
+  const width = Math.max(235,chart.clientWidth), height = chart.clientHeight || 244;
+  const left = 43, right = width-17, top = 14, bottom = height-31;
+  const x = q => left+(right-left)*q/100;
+  const all = [1,2].map(j=>Array.from({length:101},(_,q)=>smallest(item,q,j)));
+  const high = Math.max(1.25,Math.ceil(4*Math.max(...all.flat())*1.035)/4);
+  const y = n => bottom-n*(bottom-top)/high;
+  const svg = [];
+  const txt = (u,v,value,anchor,color="#acbcd5") => svg.push('<text x="'+u+'" y="'+v+'" text-anchor="'+anchor+'" fill="'+color+'" font-size="11" font-family="ui-monospace,monospace">'+value+'</text>');
+  function line(x1,y1,x2,y2,c,dash="") {
+    svg.push('<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" stroke="'+c+'" stroke-dasharray="'+dash+'"/>');
+  }
+  chart.setAttribute("viewBox","0 0 "+width+" "+height);
+  for(let level=0;level<=high;level+=high>2.5?1:.5) {
+    const color = level===1 ? "#ffd182" : "#33405a";
+    line(left,y(level),right,y(level),color);
+    txt(left-7,y(level)+4,level.toFixed(1)+"×","end",level===1?"#ffd182":"#acbcd5");
+  }
+  for(const tick of [0,25,50,75,100]) {
+    line(x(tick),top,x(tick),bottom,"#324058","2 5");
+    txt(x(tick),height-9,tick+"%","middle");
+  }
+  line(x(p),top,x(p),bottom,"#dce7f9","3 3");
+  for(let i=0;i<2;i++) {
+    const color = i===0 ? "#bbacff" : "#75f0d0";
+    const path = all[i].map((v,q)=>(q?"L":"M")+x(q).toFixed(2)+" "+y(v).toFixed(2)).join(" ");
+    svg.push('<path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="2.4" stroke-dasharray="'+(i?"none":"6 4")+'"/>');
+    svg.push('<circle cx="'+x(p)+'" cy="'+y(all[i][p])+'" r="'+(i?4.6:6)+'" stroke="#10192b" stroke-width="1.5" fill="'+color+'"/>');
+  }
+  chart.innerHTML = svg.join("");
+  const ratios = all.map(a=>a[p].toFixed(3)+"×");
+  chart.setAttribute("aria-label","At "+p+" percent large, the lowest direct time divided by wrapper time was "+ratios[0]+" for 0.43 and "+ratios[1]+" for 0.44.");
+}
+const limit = v => v === null ? "None" : v+"%";
+function render() {
+  const i=Number(options.value), item=data.items[i], p=Number(share.value);
+  const vals=item.sums.map(pair=>weights(pair,p));
+  const ratios=vals.map(t=>t[0]/t[2]);
+  const wins=vals.filter(t=>t[0]>t[2]).length, losses=vals.filter(t=>t[0]<t[2]).length;
+  const launch=item.mode!=="call";
+  const scale=(launch ? 1000000 : 1000)*100*item.count;
+  quick.forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.case)===i)));
+  el("out").textContent=p+"%";
+  el("distribution").textContent=(100-p)+"% at 8  ·  "+p+"% at 4,096";
+  el("oldLimit").textContent=limit(item.limits[0]);
+  el("newLimit").textContent=limit(item.limits[2]);
+  el("panel").textContent=launch ? label(item) : (i===0?"All 384 cases":i===1?"31 launch cases":item.name+" · "+item.count+" cases")+" · imports ready";
+  el("result").textContent=wins===4?"0.44 beats direct in all four":losses===4?"Direct beats 0.44 in all four":"Results vary by pass";
+  el("result").dataset.level=wins===4?"fast":losses===4?"direct":"split";
+  el("detail").textContent="Direct time divided by 0.44 time ranges from "+Math.min(...ratios).toFixed(3)+"× to "+Math.max(...ratios).toFixed(3)+"× at this mix.";
+  el("units").textContent="Projected time per request in "+(launch?"milliseconds":"microseconds");
+  el("rows").replaceChildren();
+  vals.forEach((row,n)=>{
+    const tr=document.createElement("tr");
+    for(const val of [data.passes[n].join(" · "),...row.map(x=>(x/scale).toFixed(2))]) {
+      const td=document.createElement("td");
+      td.textContent=val;
+      tr.append(td);
+    }
+    el("rows").append(tr);
+  });
+  el("wins").textContent="At 4,096, version 0.44 beat direct Python in all four passes for "+item.always[1]+" of "+item.count+" cases. At size 8 the count was "+item.always[0]+".";
+  el("scope").textContent=i===0?"Removing one group at a time puts the first whole share where 0.44 wins every pass between 26% and 32%.":i<=3?"These same 31 programs appear in all three comparisons. The launch results cover only this subset.":"This group was measured with imports ready. Launch times are unavailable for the full group.";
+  draw(item,p);
+}
+quick.forEach(b=>b.addEventListener("click",()=>{options.value=b.dataset.case;render();}));
+chart.addEventListener("click",e=>{
+  const r=chart.getBoundingClientRect();
+  share.value=String(Math.max(0,Math.min(100,Math.round(100*(e.clientX-r.left-43)/(r.width-60)))));
+  render();
+});
+options.addEventListener("change",render);
+share.addEventListener("input",render);
+window.addEventListener("resize",()=>draw(data.items[Number(options.value)],Number(share.value)));
+render();
+</script>
+</body>
+</html>
