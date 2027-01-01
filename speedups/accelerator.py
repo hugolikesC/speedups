@@ -576,6 +576,29 @@ class Accelerator:
                 raise AssertionError("tree totals differ from the independent calculation")
         return result
 
+    def rounded_sum(self, n, a, b, d, coefficients):
+        """Total a cubic weight over x and the rounded quantity (a*x+b)//d."""
+        from .rounded import _validate
+        _validate(n, a, b, d, coefficients)
+        return self._rounded(n, a, b, d, coefficients)
+
+    def rounded_query(self, source, params):
+        """Sum an expression over one rounded line, reading its syntax as data."""
+        from ._rounded_query import read
+        return self._rounded(*read(source, params))
+
+    def _rounded(self, n, a, b, d, coefficients):
+        if self.strategy == "direct":
+            from ._rounded_check import oracle
+            return oracle(n, a, b, d, coefficients)
+        from .rounded import _solve
+        result = _solve(n, a, b, d, coefficients)
+        if self.verify:
+            from ._rounded_check import oracle
+            if result != oracle(n, a, b, d, coefficients):
+                raise AssertionError("rounded sum differs from binomial interpolation")
+        return result
+
     def piecewise_sum(self, n, expr):
         """Sum an integer expression with quadratic conditions on the index."""
         from .piecewise import _validate
