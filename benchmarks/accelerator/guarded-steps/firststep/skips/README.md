@@ -1,5 +1,7 @@
 # FirstStep with proven skips
 
+[Results from 10,176 observations](RESULTS.md) · [Short account](SUMMARY.md) · [Audit](audit.py)
+
 This successor to [FirstStep 0.1.0](../README.md) combines its Python interface and three command languages in two builds from the same engine. A call analyzes only the current program and input. Five additions can remove work before a native loop runs.
 
 - [Strided sums](floors.rs) recognize constant strides and independent totals of linear expressions, including a final floor division or remainder by a constant. Summing the quotient uses a decreasing sequence of divisors. Checking both endpoints bounds every affine intermediate. Checking the sign change catches a counter overflow even if the final value would fit.
@@ -48,4 +50,4 @@ The first two results are `(79334038462, 103499904)` and `(472222, 28473)`. The 
 
 For rules and ranges the five counts give interpreted steps, polynomial or strided steps, cycle steps, native steps and proof attempts. The proof count refers to the original polynomial search or one successful strided proof. It excludes tests for a cycle. For byte scans the fields are interpreted input bytes, table input bytes, proven skips outside tables, compiled input bytes and zero. The first four counts always sum to the requested length. They do not count internal diagnostic probes as consumed input.
 
-Use trusted, valid, isolated source within the [earlier input contract](../README.md). Only the supported integer subset is accepted. Checks can decline a shortcut or the entire program. This is research software. The SHA-256 of the unopened transfer panel's checksum list is `89fbd7b7ef3ad1ad8dd60c1c47b288f1dfcfc3f16f00b5fc049627e999e2c1b9`.
+Use trusted, valid, isolated source within the [earlier input contract](../README.md). Only the supported integer subset is accepted. Checks can decline a shortcut or the entire program. This is research software. The SHA-256 of the [transfer panel's checksum list](sealed.sha256) is `89fbd7b7ef3ad1ad8dd60c1c47b288f1dfcfc3f16f00b5fc049627e999e2c1b9`.

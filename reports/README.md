@@ -8,6 +8,8 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## First-use commands and conditional calculations
 
+- [Five ways to skip work](../benchmarks/accelerator/guarded-steps/firststep/skips/SUMMARY.md) explains why a strong development result yielded only two repeated improvements over 0.1.0 on twelve new Mac jobs and five in Debian.
+
 - [FirstStep and the cost of first import](../benchmarks/accelerator/guarded-steps/firststep/SUMMARY.md) compares 7,488 observations with ready Python solutions, standalone commands and prebuilt C.
 
 - [One pass over a new file](../benchmarks/accelerator/guarded-steps/bytes/SUMMARY.md) compares byte scans over one million bytes of public source and synthetic data, with every first-use cost included after installation.
