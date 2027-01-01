@@ -29,7 +29,7 @@ Separate downloads are available for [Step](https://github.com/hugolikesC/speedu
 Install the wheel in a virtual environment with Python 3.10 or later. It has no required dependencies. The commands use local data.
 
 ~~~sh
-python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.33.0/speedups_lab-0.33.0-py3-none-any.whl
+python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.34.0/speedups_lab-0.34.0-py3-none-any.whl
 python3 -m speedups first
 python3 -m speedups demo
 python3 -m speedups plan
@@ -49,6 +49,17 @@ assert engine.rounded_query(rule, dict(n=5, items=9, box=5, price=10, rise=2)) =
 [Price orders, whole packs and other rounded quantities](docs/rounded.md) without visiting each position. On 24 applications at 200,000 positions the Python loops took [240× and 296× as long](benchmarks/accelerator/rounded/interface/RESULTS.md) as the checked formula in a running interpreter. In fresh processes without saved bytecode the ratios were 1.13× and 1.17×. The simple loop won every eight-position comparison against the 0.30.0 formula reader.
 
 In 0.30.0 the same API can [skip the general parser](benchmarks/accelerator/rounded/interface/readers/launch/RESULTS.md). Across 48 formulas, a fresh process with an empty bytecode directory took 1.76× and 1.14× as long with the previous version. Extra parentheses around the entire sum can still invoke the original reader.
+
+### Write a sum and let the library choose
+
+```python
+from speedups.formula import sum_formula
+
+kits = "sum(x*y for x in range(n) for y in range(h) if x+y <= limit)"
+assert sum_formula(kits, dict(n=8, h=8, limit=7)) == 126
+```
+
+The [formula reader](docs/formula.md) can choose a changing charge, a rounded quantity, a comparison between two schedules or a grid. On 24 examples with a million terms or 1,600 × 1,200 grids, ordinary loops took [2.59× to 4.79× as long from launch](benchmarks/accelerator/formula-sums/interface/RESULTS.md). Tiny loops usually finished sooner.
 
 ### Total a grid without scanning every point
 

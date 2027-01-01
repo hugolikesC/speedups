@@ -576,6 +576,21 @@ class Accelerator:
                 raise AssertionError("tree totals differ from the independent calculation")
         return result
 
+    def sum_formula(self, source, params):
+        """Read a bounded sum and choose one of four exact calculations."""
+        from .formula import _read, _apply
+        if self.strategy == "direct":
+            from ._formula_reference import read
+            return _apply(read(source, params), True)
+        request = _read(source, params)
+        result = _apply(request)
+        if self.verify:
+            from ._formula_reference import read
+            control = read(source, params)
+            if request != control or result != _apply(control, True):
+                raise AssertionError("formula differs from the reference calculation")
+        return result
+
     def grid_sum(self, width, height, rules, coefficients):
         """Sum a cubic across a rectangle subject to linear inequalities."""
         from .grid import _validate, _calculate

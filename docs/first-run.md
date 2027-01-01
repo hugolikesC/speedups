@@ -7,7 +7,7 @@ Start with the work you already have. A single pending request, a full batch and
 | One supported job in a file | [Speedups First](https://github.com/hugolikesC/speedups/releases/tag/first-v1.0.0) | One combined program covers four kinds of calculation. An existing dedicated Go command is competitive. |
 | One or more piecewise integer formulas | [Speedups Curve](https://github.com/hugolikesC/speedups/releases/tag/curve-v1.1.0) | Up to 128 requests in the supported grammar with exact integer operations. |
 | Several independent jobs ready together | [Speedups Packet](https://github.com/hugolikesC/speedups/releases/tag/packet-v1.1.0) | Up to 128 requests. Waiting for the next request can erase a saving. |
-| A changing formula or a list of intervals in Python | [Python 0.33.0](first-install.md) | Parsing and validating a short formula can cost more than the loop. |
+| A changing formula or a list of intervals in Python | [Python 0.34.0](first-install.md) | Parsing and validating a short formula can cost more than the loop. |
 | A fixed formula with a known exact shortcut | Keep the tailored formula as a control | Code that already knows the thresholds can skip general checks and planning. |
 
 ## One file
@@ -53,6 +53,8 @@ For [whole units such as boxes](rounded.md), one rounded quantity can drive an e
 For a [formula with changing rates](conditional.md), a controlled reader can find the indices where a price changes and sum the ranges between them. At 200,000 positions, ordinary Python loops took [512 and 658 times as long](../benchmarks/accelerator/conditional-sums/RESULTS.md) as reading, checking and computing the total. At eight positions the loop used only 4% to 5% of that time. Tailored mathematical formulas won even at 200,000.
 
 For a [histogram of concurrent loads](../benchmarks/accelerator/event-load/RESULTS.md), count the time between event boundaries. With 1,024 events and 200,000 ticks the dense application controls took 20.87 and 22.61 times as long as the selected calculation. An alternative that sorted endpoints took just 1.42 and 1.57 times as long. This comparison excludes validation and imports.
+
+Use [one formula](formula.md) to choose among four ways to calculate a sum. On the middle mix, ordinary loops took [1.24× to 1.72× as long from launch](../benchmarks/accelerator/formula-sums/interface/RESULTS.md). The large mix reached 2.59× to 4.79×. For a handful of terms, keep a simple loop.
 
 Use [grid totals](grid.md) for a pair of integer choices subject to linear limits. On 24 grids of 100,000 × 120,000, column arithmetic took [2.83× to 4.85× as long](../benchmarks/accelerator/grid-totals/interface/RESULTS.md) including process launch. The smaller examples did not meet the launch rule against that control.
 

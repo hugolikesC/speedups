@@ -84,6 +84,7 @@ STUDIES = {
     "grid-totals": ("audit", (), "boundary"),
     "grid-totals/interface": ("audit", (), "boundary"),
     "formula-sums": ("audit", (), "boundary"),
+    "formula-sums/interface": ("audit", (), "boundary"),
     "rounded/interface": ("audit", (), "boundary"),
     "rounded/interface/readers": ("audit", (), "boundary"),
     "rounded/interface/readers/launch": ("audit", (), "boundary"),
