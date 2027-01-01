@@ -12,6 +12,8 @@ python3 -IBS -bb reference.py
 
 The example prints 140. It totals twice the index for indices zero through nine and 25 for each remaining position. Use trusted local data and Go 1.23 or later. The build requires only the standard library.
 
+A separate [comparison of 24 calculation methods](kernels/README.md) includes exact checks, heap allocations and the cost of reading a JSON input in memory.
+
 ## Measurements and reproduction
 
 The [1,728 fresh launches](RESULTS.md) compared 96 distinct jobs against the Python 0.28.0 calculation. Curve won all 96 per pass. The mean of the individual medians went from 45.017 to 11.285 milliseconds, then from 43.530 to 12.765 milliseconds. Those are factors of 3.989 and 3.410 for these jobs. They include the interpreter costs of the Python commands. A [matched native comparison](native/RESULTS.md) found that Curve took 1.5% and 2.0% longer overall than formulas written for the individual applications.

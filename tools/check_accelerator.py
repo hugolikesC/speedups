@@ -77,6 +77,7 @@ STUDIES = {
     "piecewise/overlap": ("audit", (), "boundary"),
     "piecewise/command": ("audit", (), "boundary"),
     "piecewise/command/native": ("audit", (), "boundary"),
+    "piecewise/command/kernels": ("audit", (), "boundary"),
     "walk-command": ("audit", (), "boundary"),
     "first-command": ("audit", (), "boundary"),
     "event-load": ("audit", (), "boundary"),
