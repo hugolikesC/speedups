@@ -1,0 +1,3 @@
+Compute exact totals for signed rounded quantities. For x from zero through n−1, sum a cubic in x and y, where y equals floor((ax+b)/d). Extract the affine part by floor division, leaving residues a and b. Write an+b=hd+r. For i from zero through h−1, strip h−i covers the last floor((di+r)/a) positions. Zero slope requires no strips.
+
+The widths form another floor sequence. Summing suffix powers and restoring the affine part recovers six moments of y, xy, y², x²y, xy² and y³. Euclidean descent takes logarithmically many steps in d. Linear charges need no recursion. Integer costs grow with operand size.

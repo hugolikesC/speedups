@@ -1,0 +1,3 @@
+Sum the terms independent of the rounded quantity first. Python’s floor division separates a signed affine part from a nonnegative floor with reduced coefficients. Replace that floor by its maximum and sum the polynomial. For each lower level, subtract the cost increment over the prefix missing that level. Summing this increment gives another cubic in the level and prefix length.
+
+Six scaled coefficients keep updates integral. Euclidean division reduces the denominator at every step, giving logarithmically many reductions. The number of integers stays constant, though larger values cost more. The method assumes one floor and total degree at most three.

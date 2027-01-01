@@ -1,0 +1,3 @@
+# Summing rounded charges by horizontal strips
+
+Floor division separates a signed affine part from a residual floor that rises from zero to H. Sum the polynomial with the residual fixed at H. Then subtract the missing increments. For residual coefficients a,b and denominator d, increment j to j+1 is missing on a prefix of length floor((dj+d−b+a−1)/a). Summing over that prefix gives another cubic in j and its length. Shared products supply both calculations. Scaling by six keeps coefficients integral. The denominator follows Euclid’s algorithm, giving logarithmically many reductions. Large integer arithmetic and setup can outweigh savings on short inputs.

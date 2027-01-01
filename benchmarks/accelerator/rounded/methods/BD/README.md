@@ -1,0 +1,3 @@
+Split the rounded line into an integer affine part and a residual with slope between zero and one. For normalized coefficients, let h and r be the quotient and remainder of a·n+b divided by d. Each level h−t covers exactly the last floor((d·t+r)/a) positions. Swapping levels and positions reduces the denominator by Euclidean division.
+
+Linear charges need only the sum of those lengths. Quadratic charges carry three coefficients. Cubic charges use six moments. Pure rounded powers can also exploit equal plateaus or two distinct values. Reduction depth is logarithmic in d. Large integers and recursive cubic calls still cost memory.

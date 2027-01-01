@@ -1,0 +1,3 @@
+Split `y=floor((a*x+b)/d)` into `u*x+v+z` using floor division on both coefficients. The residual staircase z starts at zero and ends at h. Sum the polynomial along `u*x+v+h`. For each level t below h, subtract the change from t to t+1 over the prefix of length L where z ≤ t.
+
+Let `B(x,i)` denote a binomial coefficient. Differencing `B(t,j)` gives `B(t,j−1)` and summing `B(x,i)` before L gives `B(L,i+1)`. These identities transpose all strips into one smaller floor sum. Alternating signs eliminate the return stack. Euclidean reduction requires logarithmically many rounds. Six coefficients suffice through degree three. Arithmetic costs increase with integer size.

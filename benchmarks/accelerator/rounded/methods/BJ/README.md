@@ -1,0 +1,3 @@
+Write each charge as `P(x,0)` plus signed strips weighted by `P(x,t+1) − P(x,t)`. This quadratic difference telescopes even for negative heights. Sum strips under the integer affine part using power sums. Complement steep remainders to leave a residual height `floor((a*x+b)/d)` with 0 ≤ 2a ≤ d. Zero residual height ends the calculation.
+
+Reflect rows and columns. With r the final numerator’s remainder, residual row u contains `1 + floor((d*u+r)/a)` cells. Substitution preserves quadratic weights. Each reduction at least halves both length and denominator. Logarithmically many steps use a fixed number of integers. Large integers and short inputs can limit savings.

@@ -1,0 +1,3 @@
+Remove the pure index terms once. Floor division splits the quantity into an affine part and a nondecreasing remainder. Replace this remainder by its maximum and sum the resulting polynomial. Subtract each missing unit increase over the prefix where it does not apply.
+
+In the binomial basis, differencing lowers the quantity order by one. Prefix summation raises the index order by one, preserving total degree. Each prefix length is another floor expression with the previous slope remainder as denominator. Euclidean reduction takes logarithmically many steps in the original denominator. Integer sizes affect cost. The formulas cover cubics and lower degrees.
