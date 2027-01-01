@@ -576,6 +576,22 @@ class Accelerator:
                 raise AssertionError("tree totals differ from the independent calculation")
         return result
 
+    def tiered_sum(self, n, a, b, d, expr):
+        """Total cubic charges with thresholds on position and rounded quantity."""
+        from .tiered import _validate
+        _validate(n, a, b, d, expr)
+        if self.strategy == "direct":
+            from ._tiered_check import oracle
+            return oracle(n, a, b, d, expr)
+        from .rounded import _solve as total
+        from .tiered import _solve
+        result = _solve(n, a, b, d, expr, total)
+        if self.verify:
+            from ._tiered_check import oracle
+            if result != oracle(n, a, b, d, expr):
+                raise AssertionError("tiered sum differs from the independent calculation")
+        return result
+
     def rounded_sum(self, n, a, b, d, coefficients):
         """Total a cubic weight over x and the rounded quantity (a*x+b)//d."""
         from .rounded import _validate

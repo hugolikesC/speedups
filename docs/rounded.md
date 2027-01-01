@@ -53,7 +53,7 @@ Supply a plain string of at most 1,024 ASCII characters and a plain dictionary w
 - Include at least one `//` with an affine numerator and a positive constant denominator after substituting parameters and collecting terms. No nested floor divisions. Repeated occurrences must describe the same rational slope and intercept. For example, `(a*x+b)//d` and `(2*b+x*2*a)//(2*d)` can coexist if each meets the bounds.
 - Keep the expression within depth 24 and 191 expression nodes. No filters, additional generators, attribute access, indexing, strings, floating-point numbers or other function calls.
 
-An invalid input raises `ValueError` or `TypeError`. There is no automatic execution fallback. For a plain Python loop with just a few positions, keep the loop. For a price that changes at comparisons with zero, see [conditional sums](conditional.md).
+An invalid input raises `ValueError` or `TypeError`. There is no automatic execution fallback. For a plain Python loop with just a few positions, keep the loop. For rates that depend on the position or the rounded quantity, see [tiered charges](tiered.md). For changes based on position alone, see [conditional sums](conditional.md).
 
 ## Reading short formulas
 
