@@ -432,7 +432,12 @@ def analyse(fn):
     try:
         plan = _Loop(code,node)
     except (ValueError, TypeError):
-        from ._loop_routes import Routes
-        plan = Routes(code, node)
+        try:
+            _require("min" not in code.co_names)
+            from ._loop_routes import Routes
+            plan = Routes(code, node)
+        except (ValueError, TypeError):
+            from ._loop_series import Series
+            plan = Series(code, node)
     _require(_same_code(node,code))
     return plan

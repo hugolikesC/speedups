@@ -8,9 +8,9 @@ import sys
 from types import CodeType
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE), str(HERE.parents[3])]
+sys.path[:0] = [str(HERE), str(HERE.parents[3]), str(HERE.parent)]
 from fixtures import NAMES
-from speedups._loop_excerpt import extract
+from release038._loop_excerpt import extract
 
 
 def sources(group):

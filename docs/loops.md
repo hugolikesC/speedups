@@ -2,7 +2,7 @@
 
 Some functions visit a million positions to add up a predictable price, weight or count. When each term depends only on its position and the function's inputs, we can often add whole stretches at once. The original function stays available for comparison.
 
-[Install Python 0.38.0](first-install.md) · [See the timings](../benchmarks/accelerator/ordinary-loops/analysis/RESULTS.md) · [Read the tests](../tests/test_loops.py)
+[Install Python 0.39.0](first-install.md) · [See the timings](../benchmarks/accelerator/ordinary-loops/analysis/RESULTS.md) · [Read the tests](../tests/test_loops.py)
 
 ## Try a timetable
 
@@ -128,6 +128,40 @@ The rental rate is a temporary value. The wrapper finds the integer intervals wh
 
 See the [additional tests](../tests/test_loop_routes.py) for the exact input choices, late errors, changed arguments and examples that run as written.
 
+## Combined calculations
+
+Version 0.39 can follow several changing quantities at once, apply a fixed price after summing rounded units, compare two recurring schedules, charge by a change of category, total decimal digit prices or account for a changing cap on periodic demand. These are specific supported statement sequences. [The tests](../tests/test_loop_series.py) show the exact input forms.
+
+The two displays below advance at different intervals and share a set of labels. A negative offset starts one display before its zero tick. The printing example charges for every printed digit, including one zero digit for the number zero. Save the examples in a trusted local file.
+
+~~~python
+from speedups.loops import accelerate, loop_method
+
+
+def overlap(n, left, right, labels, offset):
+    return sum(((i + offset) // left) % labels == (i // right) % labels
+               for i in range(n))
+
+
+def ink(n, first, prices):
+    return sum(prices[int(d)] for number in range(first, first + n)
+               for d in str(number))
+
+
+fast = accelerate(overlap)
+assert fast(700, 3, 5, 10, -2) == overlap(700, 3, 5, 10, -2)
+assert accelerate(ink)(500, 0, [1] * 10) == 1390
+
+# A huge fall-through could run for a long time. Check the method first.
+args = (10**15, 1, 10**15, 3, 0)
+if loop_method(fast, *args) == "clocks":
+    assert fast(*args) == (10**15 + 2) // 3
+~~~
+
+- **Schedules** use two positive tick intervals and a common positive number of labels. Compare equality or inequality, with optional integer offsets. The [derivation](../benchmarks/accelerator/ordinary-loops/combinations/schedules/DERIVATION.md) shows how four rounded sums can skip even the joint period. The [tests](../tests/test_loop_schedules.py) include negative offsets and zero divisors.
+- **Counters** can change by independent fixed increments after each charge. The amount must reduce to a polynomial of degree at most three in the position. With a final floor division, its numerator must be at most linear and the divisor must be positive. The final transformation of the accumulated total must be linear or constant. Python constructs the range once. If the local loop bound is also a changing counter, a fixed increment can change the price on each iteration without changing the visit count. An increment that depends on a changing counter stays on the ordinary path.
+- **Tables** must be plain lists or tuples. Digit prices require exactly ten integers. A first serial must be nonnegative. Successors are valid indices into a table of the same length as the category table. A demand table must match its period. A table can contain at most 200,000 entries. Label, price, change-fee and demand magnitudes are limited to a million. The wrapper checks the current inputs every time. It cannot skip the cost of checking a large table.
+
 ## What qualifies
 
 Use ordinary sequential Python on code you trust. Use plain integers for scalar arguments. Keep the function at the top level of a module. For an ordinary loop without extra counters, use three statements after any docstring.
@@ -150,11 +184,17 @@ A bound can be a parameter or integer literal. A range can start away from zero,
 | `digits` | Adds a charge per digit for the labels in a range. |
 | `walk` | Follows a weighted route and skips complete cycles. |
 | `price` | Splits a charge that uses one conditional choice. |
+| `counters` | Sums charges on several quantities that change by fixed steps. |
+| `packs` | Sums whole quantities, then applies a fixed price. |
+| `clocks` | Counts equal or unequal readings on two repeating displays. |
+| `changes` | Charges for a transition between two labels along a route. |
+| `serials` | Prices the decimal representation of consecutive identifiers. |
+| `capacity` | Applies one change of limit to periodic demand. |
 | `original` | Uses the supplied function. Small inputs also take this path. |
 
-The wrapper checks Python argument binding, the running code, the built-ins `range`, `sum`, `len` and `divmod` where used, integer types, size and divisors. Analysis needs a regular source file of at most 512 KiB and a small function. It checks compiled instructions and constants against the loaded function, including the inner generator. It does not run the file a second time. Except for the timetable rule above, scalar inputs and axis lengths are limited to 10¹⁵ in magnitude. The formula reader has further limits on text, coefficients and degree. An eligible function can therefore take different paths for different arguments.
+The wrapper checks Python argument binding, the running code, the built-ins `range`, `sum`, `len`, `divmod`, `min`, `int` and `str` where used, integer types, size and divisors. Analysis needs a regular source file of at most 512 KiB and a small function. It checks compiled instructions and constants against the loaded function, including the inner generator. It does not run the file a second time. Except for the timetable rule above, scalar inputs and axis lengths are limited to 10¹⁵ in magnitude. The formula reader has further limits on text, coefficients and degree. An eligible function can therefore take different paths for different arguments.
 
-A shortcut requires more than 384 inner visits or more than 384 outer iterations. The four new patterns use the first timetable length or the outer loop count for this decision. That cutoff prevents some unnecessary calculations. Analysing source and calling a wrapper still cost time, even when the original runs. Skip wrapping short functions whose inputs stay small.
+A shortcut requires more than 384 inner visits or more than 384 outer iterations. For timetables the relevant size is the first timetable after any explicit swap. For the combined calculations the outer count determines eligibility. That cutoff prevents some unnecessary calculations. Analysing source and calling a wrapper still cost time, even when the original runs. Skip wrapping short functions whose inputs stay small.
 
 ## Finding a function in a larger file
 
@@ -178,6 +218,8 @@ assert engine.run_loop(departures, 720, interval=15) == 48
 Keep normal Python built-ins and avoid tracing, dynamic code replacement, concurrent mutation, or decorators that change behaviour. This interface is for values and ordinary exceptions. It does not preserve instruction counts, timing, frames or a debugger’s view of execution. Only use trusted functions and files. The fallback can run arbitrary Python supplied by the caller.
 
 ## What we observed
+
+The [0.39 comparison](../benchmarks/accelerator/ordinary-loops/combinations/RESULTS.md) reports 24 questions designed for the six forms, 24 earlier programs that influenced the design and 24 additional questions. At 100,000 positions the wrapper took a shortcut on eight of the last 24. The plain functions as a group took 1.49× to 1.52× as long with imports ready. At 64, trying the wrapper added 105 to 132 microseconds per call on average. The launch comparison covers only the targeted set.
 
 In the [0.38 file-size comparison](../benchmarks/accelerator/ordinary-loops/modules/RESULTS.md), making and using a fresh wrapper in memory took about 1.00 to 1.38 ms per function with 192 KiB of surrounding definitions. The same calls took about 28.85 to 30.13 ms per function under 0.37. Starting a fresh interpreter reduced the advantage. Single-function files showed no consistent improvement.
 

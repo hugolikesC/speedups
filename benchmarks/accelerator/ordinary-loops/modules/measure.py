@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from fixtures import BASE, ROOT, NAMES, SIZES, neighbours, module, arguments
 sys.path[:0] = [str(ROOT), str(BASE)]
-from speedups.loops import accelerate, loop_method
+from release038.loops import accelerate, loop_method
 from release037.loops import accelerate as previous, loop_method as before
 
 
@@ -40,7 +40,9 @@ print(accelerate(total)(*args))""")
 
 def sources(old):
     for filename in FILES + (() if old else ("_loop_excerpt.py",)):
-        folder = BASE / "release037" if old and filename == "_loop_plan.py" else ROOT / "speedups"
+        folder = ROOT / "speedups"
+        if filename in ("_loop_plan.py", "_loop_excerpt.py", "loops.py"):
+            folder = BASE / ("release037" if old else "release038")
         yield filename, folder / filename
 
 

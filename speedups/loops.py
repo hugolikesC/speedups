@@ -7,7 +7,7 @@ def _plan(function):
     # Every supported reduction must actually load the built-in range.
     # Decline unrelated functions before importing the source reader.
     names = function.__code__.co_names
-    if "range" not in names or any(name not in ("range", "sum", "len", "divmod") for name in names):
+    if "range" not in names or any(name not in ("range", "sum", "len", "divmod", "min") for name in names):
         return None
     from ._loop_plan import analyse
     try:
@@ -20,6 +20,9 @@ def _evaluate(request, check=False):
     if request[0] in ("rate", "rounded", "paired", "grid"):
         from .formula import _apply
         return _apply(request, check)
+    if request[0] in ("changes", "capacity", "serials", "clocks", "counters", "packs"):
+        from ._series_totals import evaluate
+        return evaluate(request, check)
     from ._loop_totals import evaluate
     return evaluate(request, check)
 

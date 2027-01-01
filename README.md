@@ -31,7 +31,7 @@ Separate downloads are available for [Step](https://github.com/hugolikesC/speedu
 Install the wheel in a virtual environment with Python 3.10 or later. It has no required dependencies. The commands use local data.
 
 ~~~sh
-python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.38.0/speedups_lab-0.38.0-py3-none-any.whl
+python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.39.0/speedups_lab-0.39.0-py3-none-any.whl
 python3 -m speedups first
 python3 -m speedups demo
 python3 -m speedups plan
@@ -71,6 +71,8 @@ def count_departures(minutes, interval):
 
 assert count_departures(720, 15) == 48
 ~~~
+
+Version 0.39 recognises [six more calculations](docs/loops.md#combined-calculations), including two shifted repeating schedules. Across [24 new programs](benchmarks/accelerator/ordinary-loops/combinations/RESULTS.md) at size 100,000, the original functions together took 1.49× to 1.52× as long as creating and using a wrapper with imports ready. Eight took shortcuts. At size 64, ordinary Python was much cheaper.
 
 Version 0.38 can [parse a single function in a larger module](benchmarks/accelerator/ordinary-loops/modules/RESULTS.md). With 192 KiB of surrounding definitions, creating a wrapper and calling it once took 21.79× to 28.97× as long in 0.37. That comparison starts after imports. The study reports fresh launches separately. A single-function file showed no consistent improvement.
 

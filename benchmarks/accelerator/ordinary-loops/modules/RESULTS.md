@@ -39,7 +39,7 @@ These 517 requests exercise the locator directly, including snippets below the p
 
 ## How to reproduce
 
-Start in this directory with assertions enabled. The verifier checks the candidates, selected reader, sample metadata, input and source digests, answers, methods, order, recorded durations and derived tables. It does not require a new timing run.
+Start in this directory with assertions enabled. Later checkouts keep the original [0.37 reader](../release037) and [0.38 reader](../release038) alongside their shared arithmetic. The verifier checks the candidates, selected reader, sample metadata, input and source digests, answers, methods, order, recorded durations and derived tables. It does not require a new timing run.
 
 ```sh
 python3 -IBS -bb audit.py verify

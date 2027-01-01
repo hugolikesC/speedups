@@ -77,6 +77,22 @@ def changing(n):
     return total
 
 
+def changing_price(n, step):
+    total = 0
+    for i in range(n):
+        total += n
+        n += step
+    return total
+
+
+def growing_step(n):
+    total = 0
+    for i in range(n):
+        total += n
+        n += n
+    return total
+
+
 def repeated(n):
     total = 0
     for i in range(n):
@@ -137,8 +153,34 @@ class LoopTests(unittest.TestCase):
         self.assertEqual(loop_method(square,8),"original")
         self.assertEqual(square(8),140)
 
+    def test_range_is_fixed_before_a_counter_changes(self):
+        from speedups.accelerator import Accelerator
+        # Updating the local n cannot extend a range already constructed.
+        # Check both an unused update and a value read on every iteration.
+        for f,args,want in ((changing, (900,), 900*899//2),
+                            (changing_price, (900,-3), 900**2-3*900*899//2)):
+            fast = accelerate(f)
+            self.assertEqual(loop_method(fast,*args),"counters")
+            self.assertEqual(f(*args),want)
+            self.assertEqual(fast(*args),want)
+            self.assertEqual(Accelerator(verify=True).run_loop(f,*args),want)
+        for n in (-2,0,1,384,385,1001):
+            for step in (-7,0,5):
+                self.assertEqual(accelerate(changing_price)(n,step),changing_price(n,step))
+        # A custom addition may be observable, even when n goes unused.
+        class Count(int):
+            calls = 0
+            def __add__(self, amount):
+                Count.calls += 1
+                return Count(int(self)+amount)
+        wrapped = accelerate(changing)
+        self.assertEqual(loop_method(wrapped,Count(410)),"original")
+        self.assertEqual(wrapped(Count(410)),410*409//2)
+        self.assertEqual(Count.calls,410)
+        self.assertEqual(accelerate(growing_step)(401),growing_step(401))
+
     def test_preserve_semantics(self):
-        for fn in (changing,repeated,feedback):
+        for fn in (growing_step,repeated,feedback):
             self.assertIs(accelerate(fn),fn)
             self.assertEqual(loop_method(fn,900),"original")
         self.assertIs(accelerate(len),len)
