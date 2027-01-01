@@ -91,11 +91,11 @@ pub fn run(input: &[u8], seed: i64, ticks: i64) -> Result<Answer, String> {
     } else if left < 100_000 {
         384
     } else if left < 3_000_000 {
-        1024
+        1664
     } else {
-        5120
+        5376
     };
-    let cap = horizon.min((110_000 / step.nodes.max(1)).max(64));
+    let mut cap = horizon.min((138_000 / step.nodes.max(1)).max(64));
     let mut history: Vec<Vec<i64>> = Vec::new();
     let mut leaps = 0usize;
     'phase: while left > 0 {
@@ -131,34 +131,91 @@ pub fn run(input: &[u8], seed: i64, ticks: i64) -> Result<Answer, String> {
                 span *= 2
             }
             history.push(state.clone());
-            if left < 16 || work.proofs >= 16 || leaps >= 6 {
+            if d == 64 && work.concrete == 64 && left >= 100_000 {
+                // Irregular, large second differences are a cheap signal to
+                // hand off sooner. An observation can change search effort
+                // but cannot justify a jump.
+                let irregular = (0..width).any(|i| {
+                    history
+                        .windows(3)
+                        .filter(|w| {
+                            (w[0][i] as i128 - 2 * w[1][i] as i128 + w[2][i] as i128).abs()
+                                > (1 << 19)
+                        })
+                        .take(16)
+                        .count()
+                        == 16
+                });
+                if irregular {
+                    cap = 64
+                } else {
+                    cap = 5632.min((685_000 / step.nodes.max(1)).max(64))
+                }
+            }
+            if left < 16 || work.proofs >= 32 || leaps >= 24 {
                 continue;
             }
             // Check a range of block lengths immediately and after short
             // transients. Additional offsets help when a guard becomes stable.
-            for offset in [0, 7, 64, 257, 1024] {
-                if d < offset + 5 || (d - offset) % 5 != 0 {
-                    continue;
-                }
-                let p = (d - offset) / 5;
-                if left < 2 * p || !candidate(&history, p) {
-                    continue;
-                }
-                let samples: Vec<_> = (0..6).map(|i| history[offset + i * p].clone()).collect();
-                work.proofs += 1;
-                if let Some((new_state, blocks)) =
-                    proof::certify(&rules.step, &samples, p, left / p)
-                {
-                    if blocks >= 2 && blocks * p >= 8 {
-                        left -= blocks * p;
-                        work.polynomial += blocks * p;
-                        state = new_state;
-                        leaps += 1;
-                        continue 'phase;
+            'probes: for degree in [2, 5] {
+                for offset in [0, 7, 64, 257, 1024] {
+                    if d < offset + degree || (d - offset) % degree != 0 {
+                        continue;
                     }
-                }
-                if work.proofs >= 16 {
-                    break;
+                    let p = (d - offset) / degree;
+                    if left < 2 * p {
+                        continue;
+                    }
+                    if degree == 2 {
+                        // Prefer six observations whenever the planned search
+                        // window can reach them. Try a line for longer periods.
+                        if offset + 5 * p <= cap {
+                            continue;
+                        }
+                        if !(0..width).all(|i| {
+                            state[i] as i128 + history[d - 2 * p][i] as i128
+                                == 2 * history[d - p][i] as i128
+                        }) {
+                            continue;
+                        }
+                    } else if !candidate(&history, p) {
+                        continue;
+                    }
+                    // Reject a redundant proposal when the block displacement
+                    // is exactly the last one-tick displacement scaled by p.
+                    if p > 1
+                        && (0..width).all(|i| {
+                            let now = state[i] as i128;
+                            now - history[d - p][i] as i128
+                                == p as i128 * (now - history[d - 1][i] as i128)
+                        })
+                    {
+                        continue;
+                    }
+                    let samples: Vec<_> = (0..=degree)
+                        .map(|i| history[offset + i * p].clone())
+                        .collect();
+                    work.proofs += 1;
+                    let jump = if degree == 2 {
+                        proof::certify_line(&rules.step, &samples, p, left / p)
+                    } else {
+                        proof::certify(&rules.step, &samples, p, left / p)
+                    };
+                    if let Some((new_state, blocks)) = jump {
+                        // A very short valid jump can mask a longer cycle by
+                        // repeatedly erasing the evidence for its period.
+                        let worth = (left / 1024).clamp(32, 256);
+                        if blocks >= 2 && (blocks * p >= worth || blocks * p == left) {
+                            left -= blocks * p;
+                            work.polynomial += blocks * p;
+                            state = new_state;
+                            leaps += 1;
+                            continue 'phase;
+                        }
+                    }
+                    if work.proofs >= 32 {
+                        break 'probes;
+                    }
                 }
             }
         }

@@ -218,3 +218,29 @@ fn no_extrapolation_from_samples_alone() {
         Some((vec![3], usize::MAX / 2))
     );
 }
+
+#[test]
+fn lines_are_still_required_to_close() {
+    use proof::certify_line;
+    let r = rule("x,y", "return (x + 1) % 3, y + 2");
+    let obs = vec![vec![1, -100], vec![1, -94], vec![1, -88]];
+    let (finish, b) = certify_line(&r, &obs, 3, 1_000_000).unwrap();
+    assert_eq!(b, 1_000_000);
+    assert_eq!(finish, vec![1, 5_999_912]);
+    assert!(certify_line(&r, &obs, 4, 10).is_none());
+    assert!(certify_line(&r, &obs[1..], 3, 10).is_none());
+    let wrong = vec![vec![1, -100], vec![1, -97], vec![1, -94]];
+    assert!(certify_line(&r, &wrong, 3, 100).is_none());
+    let guard = rule("x", "if x == 17:\n    x = 0\nelse:\n    x += 1\nreturn x,");
+    let (v, b) = certify_line(&guard, &[vec![2], vec![3], vec![4]], 1, 10_000).unwrap();
+    assert_eq!((v, b), (vec![17], 13));
+    let max = rule("x", "return x + 2,");
+    let (v, b) = certify_line(
+        &max,
+        &[vec![i64::MAX - 10], vec![i64::MAX - 8], vec![i64::MAX - 6]],
+        1,
+        8000,
+    )
+    .unwrap();
+    assert_eq!((v, b), (vec![i64::MAX], 3));
+}

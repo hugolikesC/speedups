@@ -8,6 +8,10 @@ For each field, forward differences at the oldest observation give coefficients 
 
 The six values suggest a trajectory. The step rule must establish it. The checker carries the vector `P(t)` symbolically through one full period. Addition and subtraction act on coefficients. For multiplication the sum of input degrees bounds the degree of the product. If this bound is `d ≤ 4`, values at `0..=d` determine the product exactly. Larger products are declined.
 
+## Long periods
+
+A separate entry, `certify_line`, accepts three equally spaced observations. It requires equal successive displacements in every field, then takes the newest value and that displacement as the only two coefficients. From this point on the exact same interval proof and identity check apply. Predictions choose a candidate only.
+
 ## One interval shared by every check
 
 Start with block indices `0 ≤ t < b` and shorten this interval whenever necessary. On nonnegative integer indices each `C(t,k)` is nonnegative and nondecreasing. A lower bound for a field is its constant coefficient plus all negative terms evaluated at `b - 1`. An upper bound uses all positive terms instead. These bounds widen monotonically with `b`, so binary search can find a shorter certified prefix. A guard that fails at zero ends the attempt.

@@ -337,9 +337,34 @@ pub fn certify(
     period: usize,
     max_blocks: usize,
 ) -> Option<(Vec<i64>, usize)> {
+    if samples.len() != 6 {
+        return None;
+    }
+    check(rule, samples, period, max_blocks)
+}
+
+/// Propose a straight line through three equally spaced states. The identity,
+/// arithmetic and path proof below are identical to the six-state case.
+pub fn certify_line(
+    rule: &Rule,
+    samples: &[Vec<i64>],
+    period: usize,
+    max_blocks: usize,
+) -> Option<(Vec<i64>, usize)> {
+    if samples.len() != 3 {
+        return None;
+    }
+    check(rule, samples, period, max_blocks)
+}
+
+fn check(
+    rule: &Rule,
+    samples: &[Vec<i64>],
+    period: usize,
+    max_blocks: usize,
+) -> Option<(Vec<i64>, usize)> {
     let width = rule.params.len();
     if !(1..=16).contains(&width)
-        || samples.len() != 6
         || samples.iter().any(|s| s.len() != width)
         || period == 0
         || max_blocks == 0
@@ -362,7 +387,16 @@ pub fn certify(
     };
     let mut start = [Poly::ZERO; 16];
     for (i, field) in start[..width].iter_mut().enumerate() {
-        *field = Poly::fit(samples, i)?;
+        if samples.len() == 3 {
+            let x = samples[2][i] as i128;
+            let y = samples[1][i] as i128;
+            if x - y != y - samples[0][i] as i128 {
+                return None;
+            }
+            *field = Poly([x, x - y, 0, 0, 0]);
+        } else {
+            *field = Poly::fit(samples, i)?;
+        }
         proof.integer(*field)?;
     }
 
