@@ -78,6 +78,10 @@ Use [paired schedules](paired.md) when a comparison of two rounded amounts selec
 
 Use [tiered charges](tiered.md) if the rate changes with the position or the rounded amount. Across 24 applications at a million positions, the loop took [2.37× to 3.78× as long](../benchmarks/accelerator/blended/interface/RESULTS.md) at launch. Tiny inputs favored the loop.
 
+## One state updated many times
+
+For a trusted integer step with a long regular trajectory, see [the checked block example](../benchmarks/accelerator/guarded-steps/PROOF.md). It attempts to prove the next stretch of states from the current call. In [24 independent examples](../benchmarks/accelerator/guarded-steps/RESULTS.md), the shared engine gained about 14–15% in throughput over a literal million-step loop from a new process. The independent solutions were faster overall. Keep a known direct formula when you have one.
+
 ## Why a large loop result can shrink at launch
 
 The experimental [two-rate shortcut](../benchmarks/accelerator/piecewise/overlap/README.md) beat the 0.28.0 function by 1.718 and 1.695 times at 200,000 positions in a running interpreter. In [1,152 fresh launches](../benchmarks/accelerator/piecewise/overlap/LAUNCH.md) the released function was slightly ahead in total at both lengths. The new method still beat each long direct loop, but the overall advantage was only 1.28 and 1.23 times. Starting Python and loading the code cost far more than the microseconds saved on the calculation. For a single Python launch, the released function remains the better starting point. Curve avoids starting Python altogether.

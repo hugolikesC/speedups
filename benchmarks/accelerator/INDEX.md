@@ -8,6 +8,7 @@ The studies below ran on one shared arm64 Mac. The Python comparisons generally 
 
 | Question | What happened | Where to look |
 | --- | --- | --- |
+| Can the engine skip a regular trajectory on first use? | Seven of 24 simulations skipped over 99% of a million ticks. Overall the fresh command gained 1.139–1.150× over ordinary stepping and lost to the independent controls. | [Guarded steps](guarded-steps/RESULTS.md) |
 | Does the original portable pipeline save work? | It beat direct evaluation on every ordinary repeat in 52 of 99 applications. None beat the strongest per-job choice consistently. | [First pipeline](RESULTS.md) · [Method](README.md) |
 | Does the integer loop help? | The native version beat direct evaluation in 87 of 99 applications on both ordinary seeds and builds. Five beat the best control including a specialist. Aggregate ratios against direct were **2.268× and 2.249×** on ordinary traffic and **0.883× and 0.875×** on adverse traffic. | [Integer pipelines](integers/RESULTS.md) · [Method](integers/README.md) |
 | Do different components compose well? | The default application beat the author's ordinary solution on both interpreters in 36 of 99 local cases. On high turnover that fell to two. | [Complete example programs](recipes/RESULTS.md) · [Sources](recipes/README.md) |
