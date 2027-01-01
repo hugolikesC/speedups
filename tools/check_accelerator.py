@@ -82,6 +82,7 @@ STUDIES = {
     "lattice-sums/quartic/native": ("audit", (), "boundary"),
     "first-command/boundaries": ("audit", (), "boundary"),
     "first-command/expanded": ("audit", (), "boundary"),
+    "first-command/expanded/repeat": ("audit", (), "boundary"),
     "lattice-sums": ("audit", (), "boundary"),
     "lattice-sums/interface": ("audit", (), "boundary"),
     "grid-totals": ("audit", (), "boundary"),

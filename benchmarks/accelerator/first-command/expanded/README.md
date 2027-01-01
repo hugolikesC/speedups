@@ -1,6 +1,6 @@
 # Eight operations in a single program
 
-[Packet 1.2.0](https://github.com/hugolikesC/speedups/releases/tag/packet-v1.2.0) · [Commands and examples](RELEASE.md) · [Measurements](RESULTS.md) · [Short report](SUMMARY.md) · [Protocol](PLAN.md) · [Source](../cmd/expanded)
+[Packet 1.2.0](https://github.com/hugolikesC/speedups/releases/tag/packet-v1.2.0) · [Commands and examples](RELEASE.md) · [Measurements](RESULTS.md) · [Short report](SUMMARY.md) · [Repeat on earlier operations](repeat/RESULTS.md) · [Protocol](PLAN.md) · [Source](../cmd/expanded)
 
 Packet 1.2 adds [grid totals](../../../../docs/grid.md) and [paired schedules](../../../../docs/paired.md) to the [previous six commands](../combined/README.md). The methods share a [fourth-degree calculation](../../lattice-sums/quartic/native/RESULTS.md). The [arithmetic comparison](../boundaries/RESULTS.md) selected one method per operation before the launch tests. The earlier command remains available for comparison.
 

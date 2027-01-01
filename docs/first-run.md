@@ -40,7 +40,7 @@ Packet accepts a file with one JSON request per line. It emits one answer per li
 ./speedups-packet examples/mixed.jsonl
 ```
 
-Packet 1.2 adds grid and paired schedule jobs. The Python shortcuts took [3.77× to 7.07× as long for large grids and 3.94× to 7.07× for million-term schedule comparisons](../benchmarks/accelerator/first-command/expanded/RESULTS.md) when each ran as a new process. Against 1.1, single requests were 12.56% slower on the first pass and 0.93% faster on the second. Batches of 32 were 12.21% faster and 8.98% slower.
+Packet 1.2 adds grid and paired schedule jobs. The Python shortcuts took [3.77× to 7.07× as long for large grids and 3.94× to 7.07× for million-term schedule comparisons](../benchmarks/accelerator/first-command/expanded/RESULTS.md) when each ran as a new process. Against 1.1, single requests were 12.56% slower on the first pass and 0.93% faster on the second. Batches of 32 were 12.21% faster and 8.98% slower. In [3,456 more launches with balanced order](../benchmarks/accelerator/first-command/expanded/repeat/RESULTS.md), both types were within 2% of 1.1 in aggregate. Individual inputs could still take longer.
 
 In the [six-operation study](../benchmarks/accelerator/first-command/combined/RESULTS.md), a batch of 32 requests including long formulas took 9.73 and 9.31 milliseconds from launch through exit. Starting two grouped commands concurrently took 12.66 and 12.16 milliseconds. A single Python interpreter handling all requests took 52.74 and 43.75 milliseconds. On single requests from the original four operations, Packet 1.0 usually finished faster.
 
