@@ -2,6 +2,20 @@
 
 Read an isolated Python integer loop from a file, build a state transition and compute one answer. The command is a Rust executable. It uses [StepFast](../../../README.md) for proof, cycle checks and native compilation. It does not launch Python or run the rest of the file.
 
+## Distribution and reproducibility
+
+The [download guide](USAGE.md) explains the standalone command. Use `python3 -IBS -bb release.py ./dist-target` to build the distribution version. Its one extra input check rejects unusual ASCII controls before selecting the function. In a review, a form feed after the leading spaces of a later helper reset Python indentation and hid a second definition from the original parser. That violates the independent-function assumption. The release checks the reproducer and both supported line endings. The timed source and its digest list remain unchanged so the original comparisons can be audited.
+
+To create a binary bundle, use the corresponding [StepFast 0.2.0 archive](https://github.com/hugolikesC/speedups/releases/tag/stepfast-v0.2.0) for its dependency notices. The [packager](package.py) checks the archive digest and only takes files under its notices directory. The example below is for macOS. For Debian ARM64 substitute `linux-aarch64` in both places.
+
+~~~sh
+python3 -IBS -bb release.py ./dist-target
+python3 -IBS -bb check.py ./dist-target/release/looprun --cases 512
+python3 -IBS -bb package.py macos-arm64 ./dist-target/release/looprun stepfast-0.2.0-macos-arm64.tar.gz ./archives
+~~~
+
+The frozen build instructions below reproduce the original benchmark command. Use the distribution version for new input.
+
 ## Build
 
 Use a trusted source checkout, standard CPython for the build helper, and a Rust toolchain compatible with the locked Cranelift version. From this folder, build into a new directory.
