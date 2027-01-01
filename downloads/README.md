@@ -1,6 +1,6 @@
 # Release directory
 
-This snapshot covers **59 releases and 352 attached files** through Speedups 0.44.0, Galaxy 2.3.0, StepFast 0.2.0, LoopRun 0.1.0 and FirstStep 0.3.0. The attached files total 210,777,131 bytes. It includes every uploaded checksum list and excludes GitHub’s automatically generated source archives. A release link opens its notes and downloads. A source link opens the exact tagged revision.
+This snapshot covers **60 releases and 355 attached files** through Speedups 0.44.0, Galaxy 2.3.0, StepFast 0.2.0, LoopRun 0.1.0, FirstStep 0.3.0 and Direct Launch 0.1.0. The attached files total 210,865,396 bytes. It includes every uploaded checksum list and excludes GitHub’s automatically generated source archives. A release link opens its notes and downloads. A source link opens the exact tagged revision.
 
 Start with [Python 0.44.0](https://github.com/hugolikesC/speedups/releases/tag/v0.44.0), [Galaxy 2.3.0](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v2.3.0) or the [first-run guide](https://github.com/hugolikesC/speedups/blob/v0.44.0/docs/first-run.md). Compare results in the [research index](https://github.com/hugolikesC/speedups/blob/v0.44.0/benchmarks/accelerator/INDEX.md). See [all GitHub releases](https://github.com/hugolikesC/speedups/releases) for later additions.
 
@@ -8,6 +8,7 @@ Start with [Python 0.44.0](https://github.com/hugolikesC/speedups/releases/tag/v
 
 | Goal | Entry point |
 | --- | --- |
+| Run a short command from Python on a Mac | [Direct Launch 0.1.0](https://github.com/hugolikesC/speedups/releases/tag/directlaunch-v0.1.0) |
 | Run a byte scan, range loop or update rule from one command or Python module | [FirstStep 0.3.0](https://github.com/hugolikesC/speedups/releases/tag/firststep-v0.3.0) |
 | Read a Python range loop from a command | [LoopRun 0.1.0](https://github.com/hugolikesC/speedups/releases/tag/looprun-v0.1.0) |
 | Run integer loops from source | [StepFast 0.2.0 binaries and wheels](https://github.com/hugolikesC/speedups/releases/tag/stepfast-v0.2.0) |
@@ -31,7 +32,7 @@ python3 -IBS check.py ./v0.44.0 --tag v0.44.0
 python3 -IBS check.py .
 ~~~
 
-To check the files inside each Python wheel as well, run `python3 -IBS check.py . --wheel-records`. The checker verifies all outer files first. It then reads each wheel’s `RECORD` and checks the listed sizes and SHA-256 digests against the members in the archive. It excludes `RECORD` itself from the payload count. This snapshot passed that check for 194 wheels containing 15,205 payload records.
+To check the files inside each Python wheel as well, run `python3 -IBS check.py . --wheel-records`. The checker verifies all outer files first. It then reads each wheel’s `RECORD` and checks the listed sizes and SHA-256 digests against the members in the archive. It excludes `RECORD` itself from the payload count. This snapshot passed that check for 200 wheels containing 15,703 payload records.
 
 Every listed attachment was checked against the size and digest reported by GitHub. We also compared the files with the checksum list in each release and verified each source revision against the repository’s main branch. This checks the bytes in the snapshot. It makes no claim of independent signing or current performance for the earlier releases. The [checker tests](test_check.py) run on small temporary files.
 
@@ -89,6 +90,7 @@ Every listed attachment was checked against the size and digest reported by GitH
 | [batch-v1.0.0](https://github.com/hugolikesC/speedups/releases/tag/batch-v1.0.0) | [32789a98e4](https://github.com/hugolikesC/speedups/tree/32789a98e4a1b5c2d5bef89ade0979ebcc01951a) | 2 | 341,912 |
 | [curve-v1.1.0](https://github.com/hugolikesC/speedups/releases/tag/curve-v1.1.0) | [4db1cb7bce](https://github.com/hugolikesC/speedups/tree/4db1cb7bce1cb214f58e526943cb33fa580bed82) | 2 | 1,169,862 |
 | [curve-v1.0.0](https://github.com/hugolikesC/speedups/releases/tag/curve-v1.0.0) | [63669287d1](https://github.com/hugolikesC/speedups/tree/63669287d1a76f66d1eab74ccda5dafe575fe9f4) | 2 | 1,147,632 |
+| [directlaunch-v0.1.0](https://github.com/hugolikesC/speedups/releases/tag/directlaunch-v0.1.0) | [66a7f04e70](https://github.com/hugolikesC/speedups/tree/66a7f04e7028c7d93d770e28f0400d30255960a2) | 3 | 88,265 |
 | [first-v1.0.0](https://github.com/hugolikesC/speedups/releases/tag/first-v1.0.0) | [49e4cae57f](https://github.com/hugolikesC/speedups/tree/49e4cae57fa4285a30fa3c539542f95a383452c1) | 2 | 1,237,967 |
 | [firststep-v0.3.0](https://github.com/hugolikesC/speedups/releases/tag/firststep-v0.3.0) | [f99d14b9d5](https://github.com/hugolikesC/speedups/tree/f99d14b9d550b59e27c1a4778fc33862740557b3) | 6 | 10,012,175 |
 | [firststep-v0.2.0](https://github.com/hugolikesC/speedups/releases/tag/firststep-v0.2.0) | [d825753bc0](https://github.com/hugolikesC/speedups/tree/d825753bc0f255263e23dd5a4e95b4c4f99e13af) | 6 | 9,548,429 |

@@ -6,6 +6,8 @@ A small CPython extension for running one trusted command and collecting its exi
 
 ## Try it locally
 
+A [Mac ARM64 download](https://github.com/hugolikesC/speedups/releases/tag/directlaunch-v0.1.0) contains a separate native module for each regular CPython version from 3.10 through 3.15, targeting macOS 27.2 or later. These builds are ad hoc signed and unnotarized. Test them with `python3 -IBS -bb check.py .` from the extracted folder. The commands below build the same interface from source.
+
 Use an ARM64 Mac with a C compiler, matching Python headers and a GIL-enabled CPython from 3.10 through 3.15. From this folder, use the same interpreter to build, test and run. Choose an empty, trusted output directory. No administrator access or package installation is needed.
 
 ~~~sh
