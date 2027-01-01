@@ -8,6 +8,7 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## First-use commands and conditional calculations
 
+- [When the rate and the number of boxes both change](../benchmarks/accelerator/blended/SUMMARY.md)
 - [When the formula costs more than the arithmetic](../benchmarks/accelerator/rounded/interface/readers/launch/SUMMARY.md)
 - [The second copy of a request can be cheaper](../benchmarks/accelerator/first-command/combined/overlap/full/SUMMARY.md)
 - [How to price a staircase in one calculation](../benchmarks/accelerator/rounded/SUMMARY.md)
