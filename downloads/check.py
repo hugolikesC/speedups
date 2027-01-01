@@ -64,23 +64,69 @@ def verify(directory, tag, files):
     return len(files), sum(size for size, _ in files.values())
 
 
+def wheel_records(path):
+    """Check the SHA-256 RECORD format used by this project's wheels."""
+    from base64 import urlsafe_b64encode
+    from csv import reader
+    from io import StringIO
+    from zipfile import BadZipFile, ZipFile
+
+    try:
+        with ZipFile(path) as wheel:
+            names = [f.filename for f in wheel.infolist() if not f.is_dir()]
+            files = set(names)
+            require(len(files) == len(names), "Duplicate wheel member")
+            manifests = [f for f in names if f.endswith(".dist-info/RECORD")]
+            require(len(manifests) == 1, "Expected one wheel RECORD")
+            record = manifests[0]
+            rows = reader(StringIO(wheel.read(record).decode("utf-8"), newline=""), strict=True)
+            seen = set()
+            for name, digest, size in rows:
+                require(name in files and name not in seen, "Unexpected wheel entry " + name)
+                seen.add(name)
+                if name == record:
+                    require(digest == size == "", "RECORD must omit its own checksum and size")
+                    continue
+                require(size == str(wheel.getinfo(name).file_size), "Wrong member size " + name)
+                actual = sha256()
+                with wheel.open(name) as f:
+                    for block in iter(lambda: f.read(1 << 20), b""):
+                        actual.update(block)
+                encoded = urlsafe_b64encode(actual.digest()).decode("ascii").rstrip("=")
+                require(digest == "sha256=" + encoded, "Wrong member checksum " + name)
+            require(seen == files, "Incomplete wheel RECORD")
+            return len(files) - 1
+    except (BadZipFile, CSVError, ValueError) as error:
+        raise ValueError(f"{path.name} — {error}") from error
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, help="archive root, or a single release with --tag")
     parser.add_argument("--tag", help="verify one named release in the supplied directory")
+    parser.add_argument("--wheel-records", action="store_true",
+                        help="also check member hashes inside the listed Python wheels")
     args = parser.parse_args()
     releases = records()
     if args.tag is not None:
         if args.tag not in releases:
             parser.error("unknown release")
         releases = {args.tag: releases[args.tag]}
+    wheels = []
     count = size = 0
     for tag, files in releases.items():
         directory = args.directory if args.tag else args.directory / tag
         n, b = verify(directory, tag, files)
         count += n
         size += b
-    print(f"Verified {len(releases)} releases, {count} files and {size:,} bytes")
+        if args.wheel_records:
+            wheels.extend(directory / f for f in files if f.endswith(".whl"))
+    noun = "release" if len(releases) == 1 else "releases"
+    print(f"Verified {len(releases)} {noun}, {count} files and {size:,} bytes")
+    if args.wheel_records:
+        entries = sum(wheel_records(path) for path in wheels)
+        noun = "wheel" if len(wheels) == 1 else "wheels"
+        print(f"Verified {len(wheels)} {noun} and {entries:,} payload records")
 
 
 if __name__ == "__main__":

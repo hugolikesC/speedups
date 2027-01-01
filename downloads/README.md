@@ -1,19 +1,20 @@
 # Release directory
 
-This snapshot covers **52 releases and 310 attached files** through Speedups 0.43.0 and Galaxy 2.2.0. The attached files total 150,988,449 bytes. It includes every uploaded checksum list and excludes GitHub’s automatically generated source archives. A release link opens its notes and downloads. A source link opens the exact tagged revision.
+This snapshot covers **53 releases and 319 attached files** through Speedups 0.44.0 and Galaxy 2.2.0. The attached files total 153,136,637 bytes. It includes every uploaded checksum list and excludes GitHub’s automatically generated source archives. A release link opens its notes and downloads. A source link opens the exact tagged revision.
 
-Start with [Python 0.43.0](https://github.com/hugolikesC/speedups/releases/tag/v0.43.0), [Galaxy 2.2.0](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v2.2.0) or the [first-run guide](https://github.com/hugolikesC/speedups/blob/v0.43.0/docs/first-run.md). Compare results in the [research index](https://github.com/hugolikesC/speedups/blob/v0.43.0/benchmarks/accelerator/INDEX.md). See [all GitHub releases](https://github.com/hugolikesC/speedups/releases) for later additions.
+Start with [Python 0.44.0](https://github.com/hugolikesC/speedups/releases/tag/v0.44.0), [Galaxy 2.2.0](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v2.2.0) or the [first-run guide](https://github.com/hugolikesC/speedups/blob/v0.44.0/docs/first-run.md). Compare results in the [research index](https://github.com/hugolikesC/speedups/blob/v0.44.0/benchmarks/accelerator/INDEX.md). See [all GitHub releases](https://github.com/hugolikesC/speedups/releases) for later additions.
 
 ## What to open first
 
 | Goal | Entry point |
 | --- | --- |
-| Evaluate a Python loop | [Start and length study](https://github.com/hugolikesC/speedups/tree/v0.43.0/benchmarks/accelerator/ordinary-loops/range-lengths) |
-| See when the wrapper declines | [24 varied programs](https://github.com/hugolikesC/speedups/tree/v0.43.0/benchmarks/accelerator/ordinary-loops/plain-sums/transfer) |
+| Check the first call on a short loop | [One count and a large price](https://github.com/hugolikesC/speedups/blob/v0.44.0/benchmarks/accelerator/ordinary-loops/single-count/RESULTS.md) |
+| Evaluate a Python loop | [Start and length study](https://github.com/hugolikesC/speedups/tree/v0.44.0/benchmarks/accelerator/ordinary-loops/range-lengths) |
+| See when the wrapper declines | [24 varied programs](https://github.com/hugolikesC/speedups/tree/v0.44.0/benchmarks/accelerator/ordinary-loops/plain-sums/transfer) |
 | Combine several ready calculations | [Packet 1.3](https://github.com/hugolikesC/speedups/releases/tag/packet-v1.3.0) |
 | Search files with many terms | [Speedfind 1.1](https://github.com/hugolikesC/speedups/releases/tag/speedfind-v1.1.0) |
 | Browse experiments and source notes | [Galaxy map and vault](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v2.2.0) |
-| Check the earlier prototypes | [Source guide](https://github.com/hugolikesC/speedups/blob/v0.43.0/benchmarks/SOURCE-NOTES.md) |
+| Check the earlier prototypes | [Source guide](https://github.com/hugolikesC/speedups/blob/v0.44.0/benchmarks/SOURCE-NOTES.md) |
 
 ## Check a download
 
@@ -22,9 +23,11 @@ The [file list](files.tsv) includes a source revision, size, SHA-256 and direct 
 For one release, download every attachment including `SHA256SUMS` into the same directory. For the full archive put each release in a folder named after its tag. For example, run these commands from the directory containing the checker and index.
 
 ~~~sh
-python3 -IBS check.py ./v0.43.0 --tag v0.43.0
+python3 -IBS check.py ./v0.44.0 --tag v0.44.0
 python3 -IBS check.py .
 ~~~
+
+To check the files inside each Python wheel as well, run `python3 -IBS check.py . --wheel-records`. The checker verifies all outer files first. It then reads each wheel’s `RECORD` and checks the listed sizes and SHA-256 digests against the members in the archive. It excludes `RECORD` itself from the payload count. This snapshot passed that check for 192 wheels containing 15,033 payload records.
 
 Every listed attachment was checked against the size and digest reported by GitHub. We also compared the files with the checksum list in each release and verified each source revision against the repository’s main branch. This checks the bytes in the snapshot. It makes no claim of independent signing or current performance for the earlier releases. The [checker tests](test_check.py) run on small temporary files.
 
@@ -32,6 +35,7 @@ Every listed attachment was checked against the size and digest reported by GitH
 
 | Release | Source | Files | Total bytes |
 | --- | --- | ---: | ---: |
+| [v0.44.0](https://github.com/hugolikesC/speedups/releases/tag/v0.44.0) | [6ae7822cad](https://github.com/hugolikesC/speedups/tree/6ae7822cadb2ffd6eda48afdb0f6934c003eb267) | 9 | 2,148,188 |
 | [v0.43.0](https://github.com/hugolikesC/speedups/releases/tag/v0.43.0) | [03c6b5c749](https://github.com/hugolikesC/speedups/tree/03c6b5c74908ee2de1afade34fbdb9c73551895d) | 9 | 2,141,438 |
 | [v0.42.0](https://github.com/hugolikesC/speedups/releases/tag/v0.42.0) | [77041813c4](https://github.com/hugolikesC/speedups/tree/77041813c46b7ceeede3dab51991a93e9d5f61cd) | 9 | 2,138,080 |
 | [v0.41.0](https://github.com/hugolikesC/speedups/releases/tag/v0.41.0) | [7cf524a922](https://github.com/hugolikesC/speedups/tree/7cf524a92260e267204d63df5b2b50b3e4072e9e) | 9 | 2,133,366 |

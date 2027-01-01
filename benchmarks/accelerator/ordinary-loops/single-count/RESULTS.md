@@ -97,3 +97,17 @@ python3 -IBS "$study/corrected/check_build.py" speedups/loops.py
 ~~~
 
 This last check is specific to the matching 0.44 source tree or release wheels. Its expected dispatcher SHA-256 is `be0fed349920d3dec7b7d0ea2b7f6a343a9344e5c3d74ecf58e1e350b9e5011f`.
+
+## Check the first answer from a release
+
+The [isolated check](corrected/check_first_answer.py) runs `tariff(10**10, 8)` before it asks the package which method it would choose. On CPython 3.10 through 3.15 the portable 0.43.0 wheel loaded the source planner. The portable and Apple Silicon installations of 0.44.0 loaded only `speedups.accelerator` and `speedups.loops` from the package at that point. Every run returned 280,000,000,000. In the same process the check then confirmed the `powers` path for `10**12 + 17` visits before comparing the large answer with the arithmetic series formula. This checks what the program loaded and what it returned. The timing tables above use separate runs.
+
+Run each command in a new interpreter after checking both portable wheels against the [release directory](../../../../downloads/README.md). These commands execute code from those wheels.
+
+~~~sh
+study=benchmarks/accelerator/ordinary-loops/single-count
+python3 -IBS -bb "$study/corrected/check_first_answer.py" ./speedups_lab-0.43.0-py3-none-any.whl 0.43
+python3 -IBS -bb "$study/corrected/check_first_answer.py" ./speedups_lab-0.44.0-py3-none-any.whl 0.44
+~~~
+
+For an installed copy, use its interpreter with `-IB -bb` and replace the wheel path with `-`. The last argument selects the expected behaviour.

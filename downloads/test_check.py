@@ -79,5 +79,60 @@ class ReleaseDirectory(TestCase):
             self.run_check()
 
 
+class WheelRecords(TestCase):
+    def setUp(self):
+        from base64 import urlsafe_b64encode
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.path = Path(temp.name) / "example.whl"
+        self.check = load_checker()
+        self.record = "example-1.dist-info/RECORD"
+        self.name = "example/data,sample"
+        self.data = b"sample"
+        self.digest = "sha256=" + urlsafe_b64encode(
+            sha256(self.data).digest()).decode("ascii").rstrip("=")
+        self.row = [self.name, self.digest, str(len(self.data))]
+        self.self_row = [self.record, "", ""]
+
+    def wheel(self, *rows):
+        from csv import writer
+        from io import StringIO
+        from zipfile import ZipFile
+        text = StringIO(newline="")
+        writer(text).writerows(rows)
+        with ZipFile(self.path, "w") as wheel:
+            wheel.writestr(self.name, self.data)
+            wheel.writestr(self.record, text.getvalue())
+        return self.check.wheel_records(self.path)
+
+    def test_quoted_filename(self):
+        self.assertEqual(self.wheel(self.row, self.self_row), 1)
+
+    def test_inconsistent_wheel(self):
+        for message, rows in (
+            ("Wrong member checksum", [[self.name, "sha256=wrong", "6"], self.self_row]),
+            ("Wrong member size", [[self.name, self.digest, "7"], self.self_row]),
+            ("Unexpected wheel entry", [self.row, self.row, self.self_row]),
+            ("Unexpected wheel entry", [["missing", self.digest, "6"], self.self_row]),
+            ("Incomplete wheel RECORD", [self.self_row]),
+            ("Incomplete wheel RECORD", [self.row]),
+            ("must omit", [self.row, [self.record, self.digest, "6"]]),
+        ):
+            with self.subTest(rows=rows), self.assertRaisesRegex(ValueError, message):
+                self.wheel(*rows)
+
+    def test_missing_record(self):
+        from zipfile import ZipFile
+        with ZipFile(self.path, "w") as wheel:
+            wheel.writestr(self.name, self.data)
+        with self.assertRaisesRegex(ValueError, "Expected one wheel RECORD"):
+            self.check.wheel_records(self.path)
+
+    def test_invalid_archive(self):
+        self.path.write_bytes(b"not a wheel")
+        with self.assertRaisesRegex(ValueError, "example.whl"):
+            self.check.wheel_records(self.path)
+
+
 if __name__ == "__main__":
     main()
