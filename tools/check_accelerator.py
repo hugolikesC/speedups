@@ -79,6 +79,7 @@ STUDIES = {
     "blended": ("audit", (), "boundary"),
     "blended/interface": ("audit", (), "boundary"),
     "lattice-sums/quartic": ("audit", (), "boundary"),
+    "lattice-sums/quartic/native": ("audit", (), "boundary"),
     "lattice-sums": ("audit", (), "boundary"),
     "lattice-sums/interface": ("audit", (), "boundary"),
     "grid-totals": ("audit", (), "boundary"),
