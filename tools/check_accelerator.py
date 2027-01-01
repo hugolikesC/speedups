@@ -119,6 +119,7 @@ STUDIES = {
     "guarded-steps/firststep/motifs": ("audit", (), "boundary"),
     "guarded-steps/firststep/patchwork": ("audit", (), "boundary"),
     "guarded-steps/firststep/loading": ("audit", (), "boundary"),
+    "direct-launch": ("audit", (), "boundary"),
     "ordinary-loops/single-count": ("audit", (), "boundary"),
     "rounded/interface": ("audit", (), "boundary"),
     "rounded/interface/readers": ("audit", (), "boundary"),

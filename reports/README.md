@@ -8,6 +8,8 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## First-use commands and conditional calculations
 
+- [Faster first commands across three Python versions](../benchmarks/accelerator/direct-launch/SUMMARY.md) counts import, execution and full process time for 24 commands, then repeats the test with the standard launcher loaded.
+
 - [When smaller imports lose on time](../benchmarks/accelerator/guarded-steps/firststep/loading/SUMMARY.md) counts all 226 earlier jobs, including the extra work when a deferred compiler is needed.
 
 - [Keeping the shortcut after a change](../benchmarks/accelerator/guarded-steps/firststep/patchwork/SUMMARY.md) follows the state across several repeating stretches, including a changed reading in a million bytes.
