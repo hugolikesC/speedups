@@ -2,7 +2,7 @@
 
 Changing one byte used to erase the entire benefit of a long repeated sequence. The new scanner found useful stretches on both sides of that change in all twelve programs. On eight previously unseen kinds of data, the first import and answer beat the released 0.2.0 module twice in **88 of 96 Mac comparisons and 89 of 96 in Debian**. Every job stayed in the results, including a group where the new scanner cost time.
 
-[Download and examples](USAGE.md) · [Short account](SUMMARY.md) · [Mac tables](TABLES.md) · [Debian tables](linux/TABLES.md) · [How it works](README.md)
+[Which gains survived all four comparisons?](OVERLAP.md) · [Download and examples](USAGE.md) · [Short account](SUMMARY.md) · [Mac tables](TABLES.md) · [Debian tables](linux/TABLES.md) · [How it works](README.md)
 
 ## What a first answer costs
 
