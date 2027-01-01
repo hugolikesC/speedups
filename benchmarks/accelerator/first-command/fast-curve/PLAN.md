@@ -1,0 +1,15 @@
+# A faster reader inside the command
+
+[Original Curve](../../piecewise/command/README.md) · [Arithmetic selection](../../piecewise/command/kernels/RESULTS.md) · [Go library](../curve) · [Command](../cmd/curve)
+
+Most of the remaining cost in the earlier in-memory test came from reading the input. This follow-up uses one pass through ordinary JSON to build the expression and collect the necessary endpoints. Escaped operators and inputs outside the simple reader's grammar use the general decoder. The same full input limits apply even to inactive branches. A batch accepts one through 128 formulas on separate lines, and every result must be ready before the command writes anything.
+
+## Decision rule before timing
+
+1. Match all 5,568 earlier arithmetic checks, limits, invalid inputs and batch ordering. Check the exact bytes and the exit status on every timed invocation. When a formula is invalid, the error text may differ. Both versions must reject it.
+2. Starting with an in-memory JSON slice, compare the original decoder and arithmetic, new arithmetic only, new reader and cut handling only, and both changes together. Use the same 24 initial and 24 transfer generators as the arithmetic study, with lengths 8, 200,000 and 10¹⁵. These inputs were used before. Include 96 boundary problems. Require a combined gain of at least 1.25× on the transfer set in both passes and at least 1.10× for each transfer length in both passes.
+3. Compare the original and new standalone programs on the 96 jobs used in the [original launch study](../../piecewise/command/RESULTS.md). Require no more than a 10% increase in the total time of individual requests in either pass. Include a separate observation of the first and second execution after making a new local copy of each binary. This measures first execution at a new path. The OS may know the code and cache the data. It does not approximate a first download on another machine.
+4. Feed 24 workloads with 8 and 32 distinct formulas ready together. Compare one new batch invocation against invoking the old command per formula, and against running the checked Python 0.28.0 method on the same batch in one interpreter. Require at least 4× and 16× overall versus separate launches at 8 and 32 requests respectively in both passes.
+5. Use nine shuffled blocks for in-memory timings, five for single invocations, three for batches and one pair of consecutive executions per newly copied path. Reverse both orders on the second pass, preserving the natural first and second launch order. Report sums of per-job medians and all losses. Do not combine factors from different comparisons.
+
+All files are prepared in advance. The timer for fresh processes includes starting the command, reading the input, computation, formatting, capturing the answer and exit. Compilation, local copying, preparation, verification and waiting for a batch to fill are separate. Time will also be recorded for copying and the first invocation together. These measures do not establish a universal gain.
