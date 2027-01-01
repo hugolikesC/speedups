@@ -26,6 +26,16 @@ assert (status, out, err) == (0, b"hello world", b"")
 
 The local binary is specific to the Python version and machine. Use a separate build for each interpreter. To use it in a project, put the built extension in the same trusted import directory as the caller. Remove that file to remove the extension.
 
+## Check both downloads together
+
+After checking the SHA-256 digests of the [Direct Launch](https://github.com/hugolikesC/speedups/releases/tag/directlaunch-v0.1.0) and [FirstStep](https://github.com/hugolikesC/speedups/releases/tag/firststep-v0.3.0) Mac bundles, extract them to trusted directories. Run the [paired example](combined.py) from this folder with the two resulting paths.
+
+~~~sh
+python3 -IBS -bb combined.py /path/to/direct-launch-0.1.0-macos-arm64 /path/to/firststep-0.3.0-macos-arm64
+~~~
+
+The example checks a million readings, including one unusual reading. It compares the in-process result, the standalone command launched as a child and a separate arithmetic calculation. The expected final level is 1,600,005 and the cumulative total is 680,003,800,000. The scanner checks both regions and skips 999,993 ordinary updates. This verifies interoperability. It does not multiply the speed ratios of the two studies.
+
 ## Contract
 
 - Pass one plain list or tuple of 1 to 4,096 arguments. Each must be a plain string or bytes object. Use an absolute executable path and no embedded NUL. Arguments are literal. There is no shell processing or search through PATH.
