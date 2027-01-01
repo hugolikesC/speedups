@@ -36,6 +36,11 @@ MANUAL = {
     "rounded":"Calculate a whole-unit charge",
     "tiered":"Change a rate by time and volume",
     "paired":"Compare two rounded schedules",
+    "grid":"Count choices inside a grid",
+    "formula":"Read an integer formula in Python",
+    "loops":"Try a shortcut on a Python loop",
+    "speedfind":"Find a list of terms in files",
+    "packet":"Run several jobs with Packet",
 }
 
 
@@ -69,7 +74,7 @@ def wiki(name,label=None):
 
 def note(title, kind, content, group="", **more):
     meta = dict(kind=kind,region="First runs",cssclasses=["sky-note","zone-1"],topic=title,
-                subgroup=group or HUB,edition="2.1",**more)
+                subgroup=group or HUB,edition="2.2",**more)
     header = "\n".join(k+": "+json.dumps(v,ensure_ascii=False) for k,v in meta.items())
     return ("---\n"+header+"\n---\n\n"+content.strip()+"\n").encode("utf-8")
 
@@ -78,9 +83,9 @@ def group_for(key):
     if key == "work-queues":
         return 0
     if key.startswith("lattice-sums"):
-        return 5
+        return 6
     if key.startswith("first-command/fast-curve"):
-        return 4
+        return 5
     for i,g in enumerate(GROUPS):
         if any(key == p or key.startswith(p+"/") for p in g.papers):
             return i
@@ -93,7 +98,11 @@ def register(files,rev):
     changes = set(git("diff","--name-only",OLD,rev,"--",PREFIX).splitlines())
     summaries = {p for p in changes if p in tree and p.endswith("/SUMMARY.md")}
     results = {p for p in changes if p in tree and p.endswith("/RESULTS.md")}
-    docs = {f"docs/{k}.md" for k in MANUAL if f"docs/{k}.md" in tree}
+    guides = {"speedfind": PREFIX+"first-search/command/stream/RELEASE.md",
+              "packet": PREFIX+"formula-sums/native/command/RELEASE.md"}
+    manuals = {guides.get(k, f"docs/{k}.md"): k for k in MANUAL}
+    docs = set(manuals)
+    assert docs <= tree and len(docs) == len(MANUAL)
     assert summaries == {PREFIX+p+"/SUMMARY.md" for g in GROUPS for p in g.papers}
     original = {}
     used = {PurePosixPath(name).stem.casefold() for name in files if name.endswith(".md")}
@@ -111,7 +120,7 @@ def register(files,rev):
         sources[path] = source
         title = clean(source.splitlines()[0])
         if path in docs:
-            slug = PurePosixPath(path).stem
+            slug = manuals[path]
             name = MANUAL[slug]
             groups[path] = next(i for i,g in enumerate(GROUPS) if slug in g.manuals)
             categories[path] = ("Manual","Guides")
@@ -210,8 +219,8 @@ def assemble(files,rev,art):
             page.append("- "+wiki(names[path],title))
             index.append("- "+wiki(names[path],title))
         index.append("")
-        page.extend(["","---","",wiki(GROUPS[(i-1)%6].title,"Previous group")+"  ·  "+
-                     wiki(GROUPS[(i+1)%6].title,"Next group")+"  ·  "+wiki(HUB,"All six groups")])
+        page.extend(["","---","",wiki(GROUPS[(i-1)%len(GROUPS)].title,"Previous group")+"  ·  "+
+                     wiki(GROUPS[(i+1)%len(GROUPS)].title,"Next group")+"  ·  "+wiki(HUB,"All eight groups")])
         files[card(g.title)] = note(g.title,"Topic","\n".join(page),method=g.label,position=i+1)
     home += ["","## Compare a fast calculation with a fast launch","",
              wiki(names[PREFIX+"blended/SUMMARY.md"],"Start with a box-count example")+
@@ -232,7 +241,7 @@ def assemble(files,rev,art):
         link = make_link(rev,src,tree)
         heading,_,body = text.partition("\n")
         title = names[src]
-        localnav = wiki(g.title,g.label)+"  ·  "+wiki(HUB,"All six groups")+"  ·  "+wiki("Start Here","Home")
+        localnav = wiki(g.title,g.label)+"  ·  "+wiki(HUB,"All eight groups")+"  ·  "+wiki("Start Here","Home")
         related = []
         if kind in ("Study","Report"):
             other = src.rsplit("/",1)[0]+("/SUMMARY.md" if kind=="Study" else "/RESULTS.md")
@@ -244,7 +253,7 @@ def assemble(files,rev,art):
             if i+1 < len(peers):
                 related.append(wiki(names[peers[i+1]],"Next report"))
             else:
-                related.append(wiki(GROUPS[(groups[src]+1)%6].title,"Next group"))
+                related.append(wiki(GROUPS[(groups[src]+1)%len(GROUPS)].title,"Next group"))
         if kind == "Study":
             related.append(wiki(INDEX,"All measurements"))
         if kind == "Manual":
@@ -258,7 +267,7 @@ def assemble(files,rev,art):
         assert text.count(pattern)==1
         files[target] = text.replace(pattern,pattern+fragment).encode()
     insert("Start Here.md","# Where would you like to start?\n",
-           "\n> [!tip] New in 2.1 · The first answer\n> "+wiki(CHART,"Explore the map")+"  ·  "+
+           "\n> [!tip] New in 2.2 · The first answer\n> "+wiki(CHART,"Explore the map")+"  ·  "+
            wiki(HUB,f"Read {count('Report')} new reports")+"  ·  "+wiki(TOOLS,"Choose a first-run tool")+"\n")
     insert("01 First runs/First runs.md","# First runs\n",
            "\n**"+wiki(HUB,"New first-run field guide")+"**  ·  "+wiki(CHART,"Open the new chart")+
@@ -342,7 +351,7 @@ def archive(files,target):
         assert {p[len(VAULT)+1:]:z.read(p) for p in z.namelist()} == files
 
 
-REVISION = "d7fd667a8033e64ea70a0543aeea4cd4f27df43f"
+REVISION = "03c6b5c74908ee2de1afade34fbdb9c73551895d"
 
 
 def main():
@@ -366,7 +375,7 @@ def main():
             art = args.artwork.resolve()
         assert (art/CHART).read_text(encoding="utf-8") == canvas()
         extra = assemble(files,REVISION,art)
-        assert extra == 89
+        assert extra == 141
         validate(files,extra)
         packed = work/"Speedups-Galaxy.zip"
         again = work/"check.zip"

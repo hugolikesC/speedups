@@ -29,7 +29,7 @@ def interactive(files):
             src = re.search(r'(?m)^source_path: "benchmarks/accelerator/([^"]+)/SUMMARY.md"$',data.decode())
             assert src
             names[src.group(1)] = filename
-    assert len(names) == 29
+    assert len(names) == sum(len(g.papers) for g in GROUPS)
 
     def caption(text):
         return (f'<g class="caption"><rect x="38" y="881" width="1524" height="85" rx="14" fill="#071121"/>'
@@ -59,9 +59,15 @@ def interactive(files):
     out = "".join(parts).encode()
     tree = ET.fromstring(out)
     links = tree.findall("{http://www.w3.org/2000/svg}a")
-    assert len(links) == 38
+    assert len(links) == len(names) + len(GROUPS) + 3
     seen = set()
+    areas = []
     for a in links:
+        rect = a.find("{http://www.w3.org/2000/svg}rect")
+        x, y, w, h = (int(rect.attrib[k]) for k in ("x", "y", "width", "height"))
+        assert 0 <= x < x+w <= 1600 and 0 <= y < y+h <= 1000
+        assert all(x+w <= a or a+c <= x or y+h <= b or b+d <= y for a,b,c,d in areas)
+        areas.append((x,y,w,h))
         url = urlparse(a.attrib["{http://www.w3.org/1999/xlink}href"])
         request = parse_qs(url.query,strict_parsing=True)
         assert (url.scheme,url.netloc) == ("obsidian","open")

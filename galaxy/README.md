@@ -1,10 +1,12 @@
 # Speedups Galaxy
 
-[Download the 2.1 vault](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.1.0/Speedups-Galaxy.zip) · [First-run field guide](first-run/README.md) · [Interactive chart](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.1.0/First-answer-atlas.svg) · [Files and checksums](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v2.1.0)
+[Download the 2.2 vault](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.2.0/Speedups-Galaxy.zip) · [First-run field guide](first-run/README.md) · [Interactive chart](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.2.0/First-answer-atlas.svg) · [Files and checksums](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v2.2.0)
 
-Version 2.1 has **739 linked notes** and ten canvases. Start at **Start Here** to explore 29 new reports in six groups, compare 41 sets of measurements and choose among ten first-run guides. Each star in the new chart opens one report. The vault includes the complete earlier edition below. Keep any personal edits in your old copy by extracting the new archive to a separate folder.
+Version 2.2 has **791 linked notes** and ten canvases. Start at **Start Here** to explore 45 reports in eight groups, compare 70 sets of measurements and choose among 15 first-run guides. Each star in the new chart opens one report. The vault includes the complete earlier edition below. Keep any personal edits in your old copy by extracting the new archive to a separate folder.
 
-![Six routes through 29 reports on getting the first answer sooner](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.1.0/First-answer-atlas.png)
+![Eight routes through 45 reports on getting the first answer sooner](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.2.0/First-answer-atlas.png)
+
+The [previous 739-note edition](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v2.1.0) remains available. The new map includes separate routes for ordinary Python loops and startup costs.
 
 ## The original 650-note atlas in version 2.0
 

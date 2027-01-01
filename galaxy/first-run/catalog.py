@@ -25,18 +25,19 @@ GROUPS = (
         "Keep one input alone as a control. Then try 32 inputs that are already available. Finally make every "
         "input different so grouping has to earn its cost.",
         ("fresh-process", "first-command", "first-command/packets", "first-command/combined",
-         "first-command/combined/overlap/full"),
+         "first-command/combined/overlap/full", "first-command/expanded"),
         ("first-run", "first-install")),
     Group(
-        "Which rows matter", "Table sums", "#93beff",
-        "Does the result need every matching pair?", "Add totals without listing pairs.",
+        "Find matching rows and files", "Rows and files", "#93beff",
+        "Which matching items must you keep?", "Find hits without copying them.",
         "When the output is a number, collecting every matching row can dominate the work. Start with the "
-        "join and check which columns participate in the result. Compare the arithmetic alone with a query "
-        "that must also read the input.",
+        "join and check which columns participate in the result. For text, ask whether each matching file "
+        "needs to appear once or whether you need every location. A compact record of the hits can avoid "
+        "allocating a list for each search term.",
         "Change the number of matching rows without changing the table sizes. A table with no matches "
         "is a useful control for the cost of preparing an index.",
-        ("tree-join", "sum-query", "query-command", "sum-query/corpus"),
-        ("sums",)),
+        ("tree-join", "sum-query", "query-command", "sum-query/corpus", "first-search"),
+        ("sums", "speedfind")),
     Group(
         "How many combinations", "Nested loops", "#b9a0ff",
         "Do you need every combination or just its total?", "Replace a loop with a formula.",
@@ -47,6 +48,19 @@ GROUPS = (
         "wrong by one row when a loop has an exclusive stopping point.",
         ("expressions", "cartesian", "range-sums", "range-command"),
         ("range-sums",)),
+    Group(
+        "Keep the original Python loop", "Python loops", "#8ce1ca",
+        "Which loops can Python skip safely?", "Check before skipping the work.",
+        "A short function may describe a very long calculation. Start with an ordinary loop and check which "
+        "calculation the wrapper selected. Look at the time spent reading the function, matching the code "
+        "and checking inputs. Include the cases that still use the original function.",
+        "Try eight iterations before a large job. A short loop can finish sooner than the analysis. "
+        "Check the selected method again if you change arguments or a table.",
+        ("ordinary-loops", "ordinary-loops/expressions", "ordinary-loops/routes",
+         "ordinary-loops/field", "ordinary-loops/modules", "ordinary-loops/combinations",
+         "ordinary-loops/small-calls", "ordinary-loops/power-sums", "ordinary-loops/plain-sums",
+         "ordinary-loops/plain-sums/transfer","ordinary-loops/range-lengths"),
+        ("loops",)),
     Group(
         "Skip repeated steps", "Repeated steps", "#ffc574",
         "Does the same update happen again?", "Jump over a repeated route.",
@@ -78,6 +92,16 @@ GROUPS = (
         "or skipped. A negative fraction must round down.",
         ("rounded", "rounded/interface/readers/launch", "blended", "lattice-sums"),
         ("rounded", "tiered", "paired")),
+    Group(
+        "Read a formula from the input", "Formula readers", "#ffbcf0",
+        "Can one expression describe the whole job?", "Read, check and total a formula.",
+        "Start with a grid of integer positions. Express a charge and a constraint, then see how a reader "
+        "chooses a calculation. The same input can reach a Python library or a command that handles multiple "
+        "requests in one launch. Include the time to parse and validate every expression.",
+        "Compare with a tailored implementation that already knows the rule. Use the same timing boundary "
+        "for both. A saved interpreter changes the comparison.",
+        ("grid-totals", "formula-sums", "formula-sums/native/command"),
+        ("grid", "formula", "packet")),
 )
 HUB = "First-run field guide"
 CHART = "Map 09 · First answer.canvas"
