@@ -8,6 +8,8 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## First-use commands and conditional calculations
 
+- [The value of a compiler you can throw away](../benchmarks/accelerator/guarded-steps/first-process/native/SUMMARY.md) tests StepRun against Python, installed C and the cost of compiling the same rule for a single use.
+
 - [How three wins can pay for nine losses](../benchmarks/accelerator/guarded-steps/first-process/SUMMARY.md) compares two WebAssembly commands from launch, with 12 unfamiliar programs and 24 development examples.
 
 - [What six observations can tell us about a million steps](../benchmarks/accelerator/guarded-steps/SUMMARY.md) follows a proved shortcut from a loaded program to a fresh launch in 24 simulations.

@@ -106,6 +106,7 @@ STUDIES = {
     "ordinary-loops/small-spans": ("audit", (), "boundary"),
     "guarded-steps": ("audit", (), "boundary"),
     "guarded-steps/first-process": ("audit", (), "boundary"),
+    "guarded-steps/first-process/native": ("audit", (), "boundary"),
     "ordinary-loops/single-count": ("audit", (), "boundary"),
     "rounded/interface": ("audit", (), "boundary"),
     "rounded/interface/readers": ("audit", (), "boundary"),
