@@ -2,6 +2,8 @@
 
 One CPython extension accepts a trusted Python integer range loop, a byte scan or an initial-state and step pair. The initializer loads one native module. It stores no application state, generated code, index or prior answer between calls. It has no background process. The CPython interface holds the interpreter lock while calculating.
 
+[Usage and downloads](USAGE.md) · [First-use study](RESULTS.md) · [Short summary](SUMMARY.md)
+
 ## Build and test
 
 Use a local Rust toolchain compatible with the locked dependencies, a C compiler and a standard CPython installation with headers. The recipe builds one stable-ABI file for the current platform. Tests cover CPython 3.10 and later with the GIL enabled. Run the following from this folder in a full checkout with fresh output paths.
@@ -43,6 +45,10 @@ Use only trusted, isolated, valid ASCII functions in the supported languages. Us
 
 The two reporting functions return `(answer, route, counts)`. Route 0 is an explicit rule, 1 an integer loop, 2 a small direct scan, 3 a compiled byte scan, 11–18 a transition table with one to eight states and 21–28 the sparse version. For a rule or integer loop the counts are individual steps, polynomial advances, exact cycle advances, native steps and proof attempts. For bytes the first four fields count directly interpreted bytes, table input bytes, zero and compiled input bytes. The final count is zero. Counts of table input bytes include neutral bytes.
 
-## Next comparison
+## Comparison
 
-The SHA-256 of the separate K panel checksum list is `e595d8e2b1c1d7a861e4317bb84294340db4d22aa3296cf12f24490fa5408d30`. The panel has six range functions and six byte scans with independent Python solutions. The integrator will publish the candidate, timing boundaries and criteria before opening the files. The earlier 102 examples are development material.
+The [plan](PLAN.md) and [candidate manifest](candidate.sha256) preceded the [twelve new problems](unseen). At a million iterations or bytes FirstStep repaid its first import on every literal loop twice on both systems. Against the better ready Python function in each case, it won four files twice on the Mac and five on Debian. See the [full results and replication steps](RESULTS.md) and the [separate sample tables](linux/TABLES.md) for the Linux environment.
+
+## Rebuild a distribution
+
+The [bundle recipe](package.py) packages the exact released executables and library. It checks them against both raw measurement headers for the target platform, reads dependency notices from the matching [StepFast bundle](https://github.com/hugolikesC/speedups/releases/tag/stepfast-v0.2.0) by pinned digest, and verifies all emitted file contents. The command accepts a platform name, a folder with the three standalone commands, a folder with the measured module, the corresponding StepFast 0.2.0 tarball and an output directory. Use `macos-arm64` or `linux-aarch64`. A local rebuild with different compiler versions or paths can differ in binary digest. For local development use `build.py` and the correctness checks instead.

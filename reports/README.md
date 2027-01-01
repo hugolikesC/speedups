@@ -8,6 +8,8 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## First-use commands and conditional calculations
 
+- [FirstStep and the cost of first import](../benchmarks/accelerator/guarded-steps/firststep/SUMMARY.md) compares 7,488 observations with ready Python solutions, standalone commands and prebuilt C.
+
 - [One pass over a new file](../benchmarks/accelerator/guarded-steps/bytes/SUMMARY.md) compares byte scans over one million bytes of public source and synthetic data, with every first-use cost included after installation.
 
 - [LoopRun on Mac and Debian](../benchmarks/accelerator/guarded-steps/first-process/native/hybrid/binding/ordinary/command/SUMMARY.md) compares 4,608 launches. The twelve new programs cleared the tenfold target over the better Python command on Debian and the twofold target over the previous translator on the Mac.
