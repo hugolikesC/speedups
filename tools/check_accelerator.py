@@ -217,6 +217,9 @@ def check(name, runner, files, mode):
     folder = ROOT / name
     if mode == "boundary":
         execute(folder, runner + ".py", "verify")
+        if name == "guarded-steps/firststep/patchwork":
+            for study in ("overlap.py", "capacity_time.py", "policy.py"):
+                execute(folder, study, "verify")
         if name == "ordinary-loops/single-count":
             execute(folder, "corrected/mix.py", "verify")
         if name == "piecewise/overlap":
