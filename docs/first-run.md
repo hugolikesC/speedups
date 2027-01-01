@@ -1,10 +1,11 @@
 # Which tool helps on the first run?
 
-Start with the work you already have. A single pending request, a full batch and an expression in a running Python program have different costs. All three paths below work without saved answers or training runs.
+Start with the work you already have. A single pending request, a full batch and an expression in a running Python program have different costs. These tools work without saved answers or training runs.
 
 | Work available now | Try first | Main limit |
 | --- | --- | --- |
 | One supported job in a file | [Speedups First](https://github.com/hugolikesC/speedups/releases/tag/first-v1.0.0) | One combined program covers four kinds of calculation. An existing dedicated Go command is competitive. |
+| One piecewise integer formula in a file | [Speedups Curve](https://github.com/hugolikesC/speedups/releases/tag/curve-v1.0.0) | Only the supported grammar and exact integer operations. |
 | Several independent jobs ready together | [Speedups Packet](https://github.com/hugolikesC/speedups/releases/tag/packet-v1.0.0) | Up to 128 requests. Waiting for the next request can erase a saving. |
 | A changing formula or a list of intervals in Python | [Python 0.28.0](first-install.md) | Parsing and validating a short formula can cost more than the loop. |
 | A fixed formula with a known exact shortcut | Keep the tailored formula as a control | Code that already knows the thresholds can skip general checks and planning. |
@@ -19,6 +20,16 @@ First covers table sums, nested ranges, repeating updates and weighted walks. Ru
 
 The answer is 56. On [72 jobs measured from launch to exit](../benchmarks/accelerator/first-command/RESULTS.md), the installed Python 0.27.0 accelerator took 4.29 and 3.85 times as long overall. The four original Go commands took about 1% and 2% less time than First in total. The combined executable saves disk space and gives one entry point.
 
+## One rate formula in a file
+
+[Speedups Curve](https://github.com/hugolikesC/speedups/releases/tag/curve-v1.0.0) takes a JSON file describing a length and a formula. It can handle additions, products and rates that change at integer or quadratic thresholds. Run the [order example](../benchmarks/accelerator/piecewise/command/RELEASE.md) from the extracted directory.
+
+```sh
+./speedups-curve examples/orders.json
+```
+
+The answer is 140. On [96 jobs measured from launch](../benchmarks/accelerator/piecewise/command/RESULTS.md), the checked Python command took 3.99 and 3.41 times as long overall. This includes interpreter startup. If your Python program is already running, use the [library](conditional.md) as the control before introducing another process.
+
 ## Several files ready at the same time
 
 Packet accepts a file with one JSON request per line. It emits one answer per line, in order, after all requests succeed. In the [example folder](../benchmarks/accelerator/first-command/packets/RELEASE.md), run
@@ -29,7 +40,7 @@ Packet accepts a file with one JSON request per line. It emits one answer per li
 
 In the [launch study](../benchmarks/accelerator/first-command/packets/RESULTS.md), 32 serial Go launches took about 307 milliseconds per batch. One Packet launch took about 10 milliseconds. Running eight requests together saved a factor of 7.79 and 7.50. At one request Packet lost 8 and 11 of 24 comparisons. A single Python process handling all 32 already gets the benefit of batching. Against that version of the installed package Packet won by 5.24 and 4.69 times.
 
-Both downloads target macOS 13 or later on Apple Silicon. The included binaries have ad hoc signatures and no Apple notarization. The release guides cover file verification and source builds.
+All three command downloads target macOS 13 or later on Apple Silicon. The included binaries have ad hoc signatures and no Apple notarization. The release guides cover file verification and source builds.
 
 ## Data already in a Python program
 
@@ -39,7 +50,7 @@ For a [histogram of concurrent loads](../benchmarks/accelerator/event-load/RESUL
 
 ## Why a large loop result can shrink at launch
 
-The experimental [two-rate shortcut](../benchmarks/accelerator/piecewise/overlap/README.md) beat the 0.28.0 function by 1.718 and 1.695 times at 200,000 positions in a running interpreter. In [1,152 fresh launches](../benchmarks/accelerator/piecewise/overlap/LAUNCH.md) the released function was slightly ahead in total at both lengths. The new method still beat each long direct loop, but the overall advantage was only 1.28 and 1.23 times. Starting Python and loading the code cost far more than the microseconds saved on the calculation. Keep the released function for a single launch.
+The experimental [two-rate shortcut](../benchmarks/accelerator/piecewise/overlap/README.md) beat the 0.28.0 function by 1.718 and 1.695 times at 200,000 positions in a running interpreter. In [1,152 fresh launches](../benchmarks/accelerator/piecewise/overlap/LAUNCH.md) the released function was slightly ahead in total at both lengths. The new method still beat each long direct loop, but the overall advantage was only 1.28 and 1.23 times. Starting Python and loading the code cost far more than the microseconds saved on the calculation. For a single Python launch, the released function remains the better starting point. Curve avoids starting Python altogether.
 
 ## How to test a different application
 

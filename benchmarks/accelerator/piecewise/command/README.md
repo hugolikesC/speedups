@@ -1,5 +1,7 @@
 # Speedups Curve
 
+[Download](https://github.com/hugolikesC/speedups/releases/tag/curve-v1.0.0) · [Examples](RELEASE.md) · [Short report](SUMMARY.md) · [Launch study](RESULTS.md)
+
 Compute an exact integer total from one JSON file or standard input. This research command starts a fresh process and requires no previous results. It implements the [piecewise formula language](../README.md) using a JSON pair with a length and an expression. Use JSON arrays for tuples.
 
 ```sh
@@ -20,6 +22,7 @@ The build used Go 1.27.5 and the flags above. The two Python versions were 3.13.
 
 ```sh
 python3 -IBS -bb examples.py ./speedups-curve
+python3 -IBS -bb limits.py ./speedups-curve
 python3 -IBS -bb audit.py verify
 python3.13 -IBS -bb audit.py measure --turn 1 --binary ./speedups-curve --dest local-1.jsonl
 python3.15 -IBS -bb audit.py measure --turn 2 --binary ./speedups-curve --dest local-2.jsonl
