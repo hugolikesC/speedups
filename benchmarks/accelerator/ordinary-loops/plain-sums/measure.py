@@ -40,6 +40,8 @@ PROGRAMS = (PLAIN,ENGINE,ENGINE)
 def sources(old):
     for name in FILES + COMMON + ("_loop_powers.py",):
         folder = BASE / "release041" if old and name in FROZEN else ROOT / "speedups"
+        if not old and name == "_loop_plan.py":
+            folder = BASE / "release042"
         yield name, folder / name
 
 

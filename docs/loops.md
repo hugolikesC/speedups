@@ -2,7 +2,7 @@
 
 Some functions visit a million positions to add up a predictable price, weight or count. When each term depends only on its position and the function's inputs, we can often add whole stretches at once. The original function stays available for comparison.
 
-[Install Python 0.42.0](first-install.md) · [See the timings](../benchmarks/accelerator/ordinary-loops/analysis/RESULTS.md) · [Read the tests](../tests/test_loops.py)
+[Install Python 0.43.0](first-install.md) · [See the timings](../benchmarks/accelerator/ordinary-loops/analysis/RESULTS.md) · [Read the tests](../tests/test_loops.py)
 
 ## Try a timetable
 
@@ -198,6 +198,36 @@ The [matched examples](../benchmarks/accelerator/ordinary-loops/plain-sums/RESUL
 
 Use the wrapper on a representative small input first. Keep existing direct formulas. In a [separate set of 24 programs](../benchmarks/accelerator/ordinary-loops/plain-sums/transfer/RESULTS.md) the wrapper chose the original function every time, even for questions with an arithmetic solution.
 
+## A starting position and a length
+
+Suppose each image uses one byte per pixel. The first image is a square with a side of two million pixels. Each subsequent image adds one pixel per side. How many bytes would the series need? No image buffers have to be allocated to answer the question.
+
+In 0.43, the ordinary sum can use `range(first_side, first_side + count)` directly. Save this example in a trusted Python file. The small comparison checks the loop. The larger calculation runs only if the engine recognises the formula.
+
+~~~python
+from speedups.accelerator import Accelerator
+from speedups.loops import loop_method
+
+
+def buffer_bytes(first_side, count):
+    return sum(side * side for side in range(first_side, first_side + count))
+
+
+engine = Accelerator(verify=True)
+start = 2_000_000
+assert engine.run_loop(buffer_bytes, start, 500) == buffer_bytes(start, 500)
+
+count = 10**12 + 17
+if loop_method(buffer_bytes, start, count) == "powers":
+    print(engine.run_loop(buffer_bytes, start, count))
+~~~
+
+The stop can be `start + span`, `span + start` or `start - span`. Use the same starting parameter or literal in both places. Supply the span as a parameter or integer literal. Steps still use parameters or integer literals. For example, `range(base, base - 12, -3)` visits four positions. A span is a distance, so a stride other than one changes the number of visits. A rectangular sum can use the rule independently on each axis.
+
+For this path the calculated stop must stay between −10¹⁵ and 10¹⁵ inclusive. A stop such as `other + span` does not qualify just because `other` and `start` happen to hold the same integer today. Neither do arbitrary calculations such as `start + 2 * width`. Pass a precomputed span to the function if you already have one.
+
+If an application already uses a short exact formula, preserve it. In the [earlier comparison](../benchmarks/accelerator/ordinary-loops/plain-sums/transfer/RESULTS.md) the buffer calculation already subtracted two sums of squares. It was the straightforward loop used to check that answer which became eligible.
+
 ## What qualifies
 
 Use ordinary sequential Python on code you trust. Use plain integers for scalar arguments. Keep the function at the top level of a module. For an ordinary loop without extra counters, use three statements after any docstring.
@@ -206,7 +236,7 @@ Use ordinary sequential Python on code you trust. Use plain integers for scalar 
 2. Loop over a built-in `range` or two independent ranges. Assign simple temporary values if needed. Add or subtract one expression from the total. The final update may be conditional. The one-dimensional case may have an alternative update in an `else`.
 3. Return the total.
 
-A bound can be a parameter or integer literal. A range can start away from zero, take non-unit steps or count down. The update may use addition, subtraction, products, powers two and three, and supported floor divisions by a positive integer. For the original formula path, costs must reduce to one of the forms in the [formula guide](formula.md). Calls, mutable state, feedback from the running sum, arbitrary conditions and loops that may stop early generally run as written.
+A bound can be a parameter or integer literal. The stop can also use the [start and span](#a-starting-position-and-a-length) rule. A range can start away from zero, take non-unit steps or count down. The update may use addition, subtraction, products, powers two and three, and supported floor divisions by a positive integer. For the original formula path, costs must reduce to one of the forms in the [formula guide](formula.md). Calls, mutable state, feedback from the running sum, arbitrary conditions and loops that may stop early generally run as written.
 
 `loop_method(fn, *args, **kwargs)` reports the path for **these arguments** without running the function.
 
@@ -257,6 +287,8 @@ Version 0.40 sometimes knows the answer to the size check before it reads the so
 Keep normal Python built-ins and avoid tracing, dynamic code replacement, concurrent mutation, or decorators that change behaviour. This interface is for values and ordinary exceptions. It does not preserve instruction counts, timing, frames or a debugger’s view of execution. Only use trusted functions and files. The fallback can run arbitrary Python supplied by the caller.
 
 ## What we observed
+
+In the [start and length trial](../benchmarks/accelerator/ordinary-loops/range-lengths/RESULTS.md), the new method applied to all 24 deliberately targeted loops on large inputs. On 24 targeted programs of size 200,000, plain loops took 49.52× to 54.72× as long with imports ready. From launch to exit with prepared bytecode, plain Python took 1.19× to 1.24× as long. With empty bytecode the ratio was 0.9985–1.0252×. At eight items 0.43 took 117–161 µs against 87–117 µs for 0.42 and about 1 µs for a direct call. These results come from one Apple Silicon Mac. Each application-specific formula was much faster than the new engine in memory.
 
 In the [power-sum study](../benchmarks/accelerator/ordinary-loops/power-sums/RESULTS.md), 0.41 matched all 22 answers that 0.40 had declined in 178 large examples. In 24 further programs designed for the method, the plain loops at size 200,000 took 37.76× to 62.62× as long after imports. The advantage shrank to 1.34× to 1.40× from launch with prepared bytecode. Starting with an empty bytecode directory gave no consistent 10% improvement over ordinary Python. Independent specialists won overall. At size eight call the original function directly.
 

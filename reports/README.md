@@ -10,6 +10,7 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 - [One formula operation for four kinds of planning](../benchmarks/accelerator/formula-sums/native/command/SUMMARY.md) compares nine-operation Packet with ordinary loops, the Python reader and tailored programs in two languages.
 
+- [When the stop is a sum](../benchmarks/accelerator/ordinary-loops/range-lengths/SUMMARY.md) asks what changes when the program supplies a start and a length instead of two endpoints.
 - [When the first shelf is ten billion places away](../benchmarks/accelerator/ordinary-loops/plain-sums/SUMMARY.md) compares the same 24 loops with two starting positions and shows what loading four fewer modules buys on a first call.
 - [What the program already knows](../benchmarks/accelerator/ordinary-loops/plain-sums/transfer/SUMMARY.md) follows 24 new questions through the algorithms contributors chose. The wrapper accelerated none of them.
 - [Why a billion is an awkward starting point](../benchmarks/accelerator/ordinary-loops/power-sums/SUMMARY.md) follows 22 missed sums to an exact calculation for large origins and higher powers.

@@ -9,8 +9,8 @@ HERE = Path(__file__).resolve().parent
 BASE = HERE.parent
 ROOT = BASE.parents[2]
 sys.path[:0] = [str(ROOT), str(BASE), str(BASE / "combinations")]
-from speedups.accelerator import Accelerator
-from speedups.loops import _plan, loop_method, accelerate
+from release042.accelerator import Accelerator
+from release042.loops import _plan, loop_method, accelerate
 from release041.accelerator import Accelerator as Earlier
 from release041.loops import loop_method as previous
 from check_series import capture, NAMES
@@ -46,14 +46,14 @@ def route(f,args,kw):
 def isolated():
     # Run first in a new interpreter. Do not inspect a method or import
     # the other implementation of the arithmetic before this check.
-    prohibited = {"speedups."+name for name in
+    prohibited = {"release042."+name for name in
                   ("formula","_formula_reference","_formula_fast","_formula_common")}
     assert not (prohibited & sys.modules.keys())
     for i,key in enumerate(NAMES):
         _, app = load(key)
         args = pair(app,SEEDS[0]+i,1000)[1]
         assert Accelerator().run_loop(app["total"],*args) == app["check"](*args)
-        assert "speedups._loop_powers" in sys.modules
+        assert "release042._loop_powers" in sys.modules
         assert not (prohibited & sys.modules.keys()), key
     print("Checked 24 distant jobs without loading the general formula readers",flush=True)
 

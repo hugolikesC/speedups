@@ -67,4 +67,4 @@ done
 python3.15 -IBS -bb measure.py --turn 1 --dest "$out/repeat"
 ```
 
-The [measurement driver](measure.py) uses separate copies of the relevant source files for fresh processes. The earlier engine shares the unchanged files with the current one. The [audit](audit.py) regenerates the inputs, decisions, answers and expected ordering before reconstructing the tables. It checks internal consistency. The recorded durations remain observations from this machine.
+The [measurement driver](measure.py) uses separate copies of the relevant source files for fresh processes. The [0.41](../release041) and [0.42](../release042) engines share the unchanged files. Both this study and the varied questions use the saved 0.42 planner. The [audit](audit.py) regenerates the inputs, decisions, answers and expected ordering before reconstructing the tables. It checks internal consistency. The recorded durations remain observations from this machine.

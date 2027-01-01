@@ -31,7 +31,7 @@ Separate downloads are available for [Step](https://github.com/hugolikesC/speedu
 Install the wheel in a virtual environment with Python 3.10 or later. It has no required dependencies. The commands use local data.
 
 ~~~sh
-python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.42.0/speedups_lab-0.42.0-py3-none-any.whl
+python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.43.0/speedups_lab-0.43.0-py3-none-any.whl
 python3 -m speedups first
 python3 -m speedups demo
 python3 -m speedups plan
@@ -71,6 +71,8 @@ def count_departures(minutes, interval):
 
 assert count_departures(720, 15) == 48
 ~~~
+
+Version 0.43 recognises [ranges described by a start and a length](docs/loops.md#a-starting-position-and-a-length). In [24 targeted programs](benchmarks/accelerator/ordinary-loops/range-lengths/RESULTS.md) of size 200,000, plain Python took 49.52× to 54.72× as long with imports ready and 1.19× to 1.24× as long from launch with prepared bytecode. With empty bytecode the two were within 3%. The wrapper regressed at size eight. Use the ordinary call there.
 
 Version 0.42 reuses the expression it has already read for [sums with large coordinates](benchmarks/accelerator/ordinary-loops/plain-sums/RESULTS.md). On 24 distant inputs the earlier version took 1.28× to 1.34× as long with imports ready. With a fresh process and empty bytecode the average saving was 6–13 ms. The wrapper found [no shortcut in 24 more varied programs](benchmarks/accelerator/ordinary-loops/plain-sums/transfer/RESULTS.md).
 

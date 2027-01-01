@@ -234,12 +234,30 @@ class _Loop:
         call = loop.iter
         _require(isinstance(call,ast.Call) and not call.keywords and 1 <= len(call.args) <= 3
                  and isinstance(call.func,ast.Name) and call.func.id == "range")
-        bounds = [self._bound(v) for v in call.args]
+        # The counted form range(start, start + count) always spans
+        # abs(count) or fewer positions. Requiring the very same start
+        # keeps the short-call bound in loops._short valid. No expression
+        # other than one addition or subtraction is evaluated here.
+        sign = 0
+        if len(call.args) >= 2 and isinstance(call.args[1],ast.BinOp):
+            start = self._bound(call.args[0])
+            stop = call.args[1]
+            _require(isinstance(stop.op,(ast.Add,ast.Sub)))
+            left, right = self._bound(stop.left), self._bound(stop.right)
+            if isinstance(stop.op,ast.Add) and right == start:
+                left, right = right, left
+            _require(left == start)
+            sign = 1 if isinstance(stop.op,ast.Add) else -1
+            bounds = [start,right]
+            if len(call.args) == 3:
+                bounds.append(self._bound(call.args[2]))
+        else:
+            bounds = [self._bound(v) for v in call.args]
         if len(bounds)==1:
             bounds.insert(0,(None,0))
         if len(bounds)==2:
             bounds.append((None,1))
-        self.bounds.append(bounds)
+        self.bounds.append((bounds,sign))
         value = name
         if bounds[2] != (None,1):
             # Use the low endpoint and positive spacing. The original high
@@ -382,8 +400,16 @@ class _Loop:
         visits = 1
         reverse = []
         try:
-            for name,var,axis in zip(("n","h"),"xy",self.bounds):
-                positions = _range(*(v if i is None else values[i] for i,v in axis))
+            for name,var,(axis,sign) in zip(("n","h"),"xy",self.bounds):
+                (i,a),(j,b),(k,d) = axis
+                start = a if i is None else values[i]
+                stop = b if j is None else values[j]
+                step = d if k is None else values[k]
+                if sign:
+                    stop = start + sign*stop
+                    if abs(stop) > _LIMIT:
+                        return None
+                positions = _range(start,stop,step)
                 size = len(positions)
                 if size>_LIMIT:
                     return None

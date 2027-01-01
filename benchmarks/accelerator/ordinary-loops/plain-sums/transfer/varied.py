@@ -36,6 +36,8 @@ def sources(index):
             parent = BASE / "release039"
         if index == 2 and name in ("_loop_plan.py","_loop_powers.py"):
             parent = BASE / "release041"
+        if index == 3 and name == "_loop_plan.py":
+            parent = BASE / "release042"
         yield name, parent / name
 
 
