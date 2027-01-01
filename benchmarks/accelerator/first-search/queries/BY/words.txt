@@ -1,0 +1,64 @@
+standard input
+os.Stdin
+io.Reader
+os.ReadFile
+io.LimitReader
+bufio.NewScanner
+json.NewDecoder
+ReadString
+os.Args[1:]
+os.Open
+flag.Args
+FILE (use - for stdin)
+Read up to 128 JSON lines
+maxBytes
+maxJobs
+io.ReadAll
+io.CopyBuffer
+bufio.ScanLines
+scan.Bytes()
+bytes.Cut
+bytes.NewReader
+bytes.SplitAfter
+bytes.Clone
+readFields
+compactFields
+standardFields
+expected [command,expression,data]
+asciiSpan
+closing quote
+backslash that needs decoding
+encoding/json
+json.RawMessage
+json.Unmarshal
+json.Valid
+DisallowUnknownFields
+UseNumber
+[state,schedule,ticks]
+[successors,costs,queries]
+expected arrays and signed integers
+invalid field type or integer
+validRow
+schema.Parse
+schema.Read
+q.Read(input)
+parser.Read(data)
+command.Run
+name, expr, data
+raw, out
+solve(rows, q.Edges, q.Formula)
+solve(bounds, tree)
+job.State, job.Schedule, job.Ticks
+solve(next, cost, qs)
+io.Writer
+bytes.Buffer
+json.NewEncoder
+strconv.AppendInt
+MarshalJSON
+bufio.NewWriter
+result.b.WriteTo
+os.Stdout
+io.ErrShortWrite
+results exceed 32 MiB
+after every job has succeeded
+io.MultiWriter

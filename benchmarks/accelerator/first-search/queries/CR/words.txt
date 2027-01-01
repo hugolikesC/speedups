@@ -1,0 +1,64 @@
+speedups-first
+--solver
+command.Run
+sum, ranges, step or walk
+one-shot interface
+--batch
+automatic selection
+baseline.Solve
+exact integer calculation
+Sum products over tables
+polynomials over nested ranges
+repeating affine updates
+weighted, deterministic paths
+shortest path
+piecewise polynomial
+rounded.Sum
+tables.Run
+joinsum.Solve
+polynomial.Solve
+updates.Solve
+paths.Solve
+curve.Sum
+grid.Sum
+--list-methods
+[command,expression,data]
+speedups-packet
+per-command limits
+empty expression
+--dry-run
+JSON lines
+every job has succeeded
+parallel jobs
+schema.Parse
+q.Edges, q.Formula
+solve(bounds, tree)
+job.State, job.Schedule, job.Ticks
+[successors,costs,queries]
+[length,expression]
+parameter defaults
+arithmetic budget
+command.Solver
+specialist
+workload-specific controls
+second general method
+fixed application
+full-precision
+fallback solver
+fastest available solver
+solvers[k]
+experts[args[1]]
+exact[k]
+fast[k]
+runAll()
+--partial
+solver registry
+declined
+unknown command
+--help
+missing engine
+solver timeout
+Solve
+incomplete calculation
+invalid output
+solver did not return an integer

@@ -1,0 +1,64 @@
+lost
+worst slowdown
+regression threshold
+adverse traffic
+failed to save
+slower than
+misses our target
+partial victory
+losses
+outliers
+slightly slower
+incomplete primary comparison
+narrow defeat
+prepared scans lose
+break-even
+worst adverse comparison
+cost of importing
+individual losses
+lost every pairing
+direct loops stayed ahead
+speedup disappeared
+expensive losses
+severe loss
+lost all
+largest absolute loss
+adverse histories
+performance cliff
+loss to Buckets
+wins alone
+slow launch
+setup penalty
+wrong answer
+correctness failure
+bad source
+unhandled exceptions
+empty range
+overhead
+hide losses
+reversals at larger sizes
+underperformed
+insufficient evidence
+slowest direct command
+cannot isolate
+barely outweighed
+intentionally favorable example
+failed to generalize
+lost on Python 3.15
+adverse single frames
+startup dominated
+fallback
+went the other way
+broad twofold win failed
+unprofitable
+at least twice the wait
+six wins and six losses
+outweigh many small wins
+time to recover setup costs
+cannot hide an expensive mistake
+badly overstate the actual number of steps
+failed validation
+no repeated work
+marginal gain
+cannot predict performance
+individual slowdown

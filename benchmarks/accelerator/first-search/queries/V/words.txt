@@ -1,0 +1,64 @@
+rank_columns
+row schema
+TopK
+table(size)
+secondary callback
+primary key
+stable sort
+FixedRows
+tuple of rows
+named tables
+column index
+field references
+tuple of four plain Python integers
+record layout
+row weights
+label field
+dictionary grouping
+grouped_totals
+join_totals
+column names
+missing table
+sparse domain
+translation table
+row factory
+repeated references
+tuple of references to the original rows
+ascending order
+descending order
+rank_once
+rank_bundled
+limit=None
+full ranking
+stable prefix
+complete ties
+input order
+tied group
+moving cutoff
+score threshold
+sorted reserve
+replacement score
+stable ID
+duplicate IDs
+score changes
+bounded heap
+top(k)
+dense rank
+nulls last
+tie breaker
+sort key
+field getters
+itemgetter
+callable
+skipped callback
+key calls
+deterministic, total and safe to skip
+stateful callbacks
+callback signature
+observable side effects
+fn(item, read)
+read(field)
+apply(items, changes)
+stats.evaluations
+key extraction
+memoized projection

@@ -1,0 +1,64 @@
+synthetic workloads
+input dimensions
+rows per job
+milliseconds
+batch size
+UTF-8 bytes
+p95 latency
+scored calls
+three sizes
+five workload groups
+number of requests
+distinct keys
+requests per job
+first-frame jobs
+jobs per second
+per-job medians
+median of seven calls
+separate starts per method
+fresh processes
+paired rounds
+five seeds
+warmup
+wall time
+CPU time
+microseconds
+nanoseconds
+clock cycles per byte
+operations per second
+bytes per second
+MiB
+GiB
+peak resident memory
+32 MiB of JSON
+output bytes
+bytes per record
+fixed-width fields
+tuple fields
+integer keys
+pair of strings in JSON
+byte inputs
+input rows
+rows per table
+number of columns
+120,000 rows
+grid dimensions
+quadrillion columns
+possible comparisons
+4,096 states
+16,384 steps
+horizons up to 10¹⁵
+200,000 updates
+2,048 rows
+4,096 records
+32,768 rows
+553 source files
+Markdown pages
+7,584 headings
+link counts
+line lengths
+page and folder sizes
+average document length
+4 MiB per page
+160 distinct tickets
+positions per frame

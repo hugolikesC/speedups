@@ -1,0 +1,64 @@
+CPython
+native execution
+direct Python
+compiled program
+PyPy
+Go command
+fresh interpreter
+JIT compiler
+prebuilt C extension
+portable Python
+standalone program
+Rust
+machine code
+integer API
+Python scanner
+speedindex
+Sortfile
+Speedups Curve
+literal Python loops
+handwritten control
+Cython
+Numba
+reference implementation
+fixed Python command
+Handwritten specialists
+automatic selection
+same binary input
+exactly the expected bytes
+stronger Python program
+installed Python accelerator
+interpreted loop
+process creation
+startup costs
+loading the extension
+running Python process
+precompiled package bytecode
+first complete answer
+import the library
+warm interpreter
+local compiler
+prebuilt wheel
+build from source
+statically linked
+stable ABI
+arm64
+compiling locally
+dynamic linker
+interpreter overhead
+native call
+data conversion
+reading prepared files
+writing the full output
+waiting for exit
+page faults
+wall time
+CPU time
+shuffled blocks
+median wait
+program order
+fastest competitor
+break-even point
+cost of a fresh Python interpreter
+building the executable
+keeping a process alive

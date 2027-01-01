@@ -1,0 +1,64 @@
+--help
+usage:
+--version
+--batch
+--input
+--partial
+standard input
+--output
+-h
+--list-commands
+speedups-first sum
+speedups-first ranges
+speedups-first step
+speedups-first walk
+speedups-packet FILE
+speedups-curve
+speedups-sum
+speedups-step
+'EXPRESSION' FILE
+FORMULA FILE
+X EXAMPLE FILE
+X APPLICATION FILE
+[--batch] [FILE|-]
+tables.json
+use - for stdin
+--format
+--dry-run
+--keep-going
+--max-bytes
+--jobs
+--quiet
+--validate
+choose sum, ranges, step or walk
+unknown command
+unexpected arguments
+expected a file name
+empty batch
+one JSON request
+[command,expression,data]
+[length,expression]
+[state,schedule,ticks]
+[successors,costs,queries]
+string command and expression
+step and walk must use an empty expression
+separate lines
+one per line
+after every job has succeeded
+per-command limits
+up to 128 JSON lines
+at most 128 requests
+limited to 32 MiB
+arrays and signed integers
+at most 128 KiB
+os.Args[1:]
+os.Stdin
+os.Stdout
+os.Stderr
+os.Open(args[0])
+flag.Parse
+TestHelp
+args[0] == "-"
+command.Run
+process(stdin, stdout, batch)
+schema.Parse

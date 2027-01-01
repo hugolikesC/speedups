@@ -1,0 +1,64 @@
+Accelerator
+strategy
+dispatch table
+name_for
+Decision
+Graph.plan()
+operation registry
+sum_formula
+"auto"
+"direct"
+"reuse"
+"replay"
+"patch"
+BatchStats
+execution policy
+backend priority
+tune(
+alternatives
+group labels
+min_gain
+max_loss
+Tuned
+cost model
+winner
+chosen method names
+NotImplemented
+unknown or declined inputs
+profile revision mismatch
+missing implementation for a saved choice
+restore(
+default method
+selection reason
+Program
+then(
+map_stages
+as_integers
+pure callbacks
+independent stream
+stage fusion
+pipeline builder
+EditGraph
+graph-local handles
+dependency graph
+inputs numbered first
+initial, nodes, targets
+tuple_of_earlier_indices
+opcode
+topological sort
+selector byte per instruction
+target order
+declaration order
+active nodes
+bit_count()
+compress(self.plan
+instruction pointer
+runner.apply(
+kind, args
+ast.IfExp
+ast.BinOp
+ast.Compare
+unsupported binary operator
+operator precedence
+conditional charge
+unknown calculation

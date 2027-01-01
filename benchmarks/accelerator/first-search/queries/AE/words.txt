@@ -1,0 +1,64 @@
+verify=True
+exact type
+full outputs
+AssertionError
+byte-for-byte comparison
+verification failure
+confidence interval
+interpreter startup
+check_stages.py
+--installed
+--native
+direct composition
+every returned position
+callback order
+early failure
+independent evaluator
+reference output
+separate standard library encoding
+trailing newline
+exact same bytes
+partial result
+typed immutable value rules
+interchangeable callback results
+first differing position
+round-trip validation
+accelerated results against the reference
+a failed equality check
+program.stats
+Verification calls are excluded
+wall-clock speed
+plan.timings
+elapsed_ns
+warm-up
+balanced schedule
+truncated schedule
+median for each sample
+raw measured times
+outside the individual timing
+p95 latency
+standard deviation
+cold compilation
+document hashing
+materializing all matches
+training and test reports
+from launch to exit
+time to first byte
+per-job state
+writer setup
+dispatch time
+calibration time
+break-even point
+unrepresentative samples
+separately held examples
+min_gain
+max_loss
+fastest qualifying method
+exact ties
+different machine, interpreter or input mix
+process isolation
+peak resident memory
+garbage collection
+CPU time
+benchmark harness
+measurement overhead

@@ -1,0 +1,64 @@
+exact integer
+add many charges at once
+closed-form total
+sums of powers
+skip the outer loop
+whole boxes
+calculate without iterating
+triangular number
+floor division
+rounding down at negative values
+round up to the next multiple
+whole part of the slope
+one level at a time
+smaller denominator
+fractional remainder
+crossing
+completing the square
+integer square root
+strict inequality
+isolated equality
+count the boundary once
+sign changes
+merges the intervals
+cutoff points
+checking every pair
+where the limits intersect
+endpoints
+over consecutive rows
+sorts by slope
+first winning column
+count points below a line
+rounded heights
+offset
+one large integer
+signed carries
+powers of two
+pack several numbers together
+units place
+separate the signed values
+exact division
+previous state
+repeating schedule
+net displacement
+leftover steps
+differences of differences
+jump to the final state
+complete repetitions
+without simulating the intervening periods
+running sum
+cost of one trip around a cycle
+skip entire cycles
+division to find its final position
+every other tick
+gap before rounding
+isolate ties
+parity
+total area
+cubes
+sum of products
+multiply the resulting sums
+avoid listing combinations
+common denominator
+prefix polynomial
+subtract two running totals

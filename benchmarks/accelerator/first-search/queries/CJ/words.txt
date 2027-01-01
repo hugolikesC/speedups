@@ -1,0 +1,64 @@
+encoding/json
+json.NewEncoder
+--pretty
+os.Stdout
+JSON lines
+[]*big.Int
+fmt.Fprintln
+result array
+json.RawMessage
+json.Unmarshal
+json.Valid
+json.NewDecoder
+json.Marshal
+SetEscapeHTML
+json:"declined"
+complete JSON grammar
+standardFields
+extra fields
+null and exponential or fractional forms
+[command,expression,data]
+[state,schedule,ticks]
+[successors,costs,queries]
+arrays and signed integers
+expected one JSON request
+final vector
+endpoints and costs
+len(result)
+len(vector)
+p.Answer
+[]byte
+sums[i].Append
+[]int
+result.Declined
+[]json.Number
+empty array
+incomplete calculation
+invalid result
+fields of at most 4096 bits
+missing answer
+one signed decimal and a newline
+strconv.AppendInt
+strconv.FormatInt
+answer.String()
+fmt.Sprintln
+fmt.Fprintf
+io.Writer
+output.Write
+bytes.Buffer
+answers.WriteTo
+bufio.NewWriter
+Flush
+io.ErrShortWrite
+results exceed 32 MiB
+after every job has succeeded
+one per line
+prints exact single or batched sums
+--batch
+os.Stderr
+encoder.Encode
+indentation
+trailing newline
+--output
+io.Discard
+partial results

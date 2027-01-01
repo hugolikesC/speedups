@@ -1,0 +1,64 @@
+cache
+TrackedMap
+edit journals
+cache hit rate
+SnapshotReducer
+invalidations
+max_entries
+memoization
+OrderedDict
+least recently used
+deferring eviction
+popitem(last=False)
+move_to_end
+cache_clear
+evictions
+capacity
+SingleFlight
+shared waits
+ttl
+expired slots
+invalidate(self, key
+stale-while-revalidate
+request coalescing
+retain successful results
+map_batches
+map_once
+map_stages
+AdaptiveMap
+sharing equal-key results
+Duplicate calls
+cache_info
+admission history
+TrackedStats
+max_edges
+read(field)
+read sets
+dependency tracking
+missing field
+replacements and deletions
+change log
+EditGraph
+cached answers are no longer valid
+edits require an input
+incremental recomputation
+dirty
+unchanged fragments
+change detector
+explicit score edits
+EditStats
+projection cache
+atomic splice batches
+untouched subtrees
+common prefix
+incremental diff
+recorded edits
+balanced subtree reuse
+SnapshotEncoder
+versioned records
+previous snapshot
+stable nonnegative integer versions
+replay
+checkpoint
+delta encoding
+rollback

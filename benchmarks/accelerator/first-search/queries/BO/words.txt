@@ -1,0 +1,64 @@
+TypeError
+ValueError
+OverflowError
+ValidationError
+index out of range
+signed 64-bit range
+plain integers
+duplicate ID
+IndexError
+ZeroDivisionError
+RecursionError
+AssertionError
+KeyError
+StopIteration
+isinstance(
+type(value)
+is not int
+exact built-ins
+check must be a bool
+plain dictionary
+plain tuple row
+tuple of values
+vocabulary entries must be plain bytes
+expected a callable
+operator.index
+nullable
+required field
+duplicate column
+ragged rows
+one-dimensional integer ndarray
+masked inputs
+shape mismatch
+field index must be nonnegative
+unknown row name or field
+invalid grouping field
+one weight and three fields
+one value per label
+distinct labels
+duplicate vocabulary entry
+rank outside interval
+cannot end before it starts
+ID outside the score table
+between 1 and the number of scores
+k exceeds the vocabulary size
+positive divisor
+division by zero
+negative step
+unsigned 64-bit integer
+signed 32-bit integer fields
+coefficient magnitude
+integer overflow
+4096-bit budget
+invalid result size
+expected ten coefficients
+slope, offset and divisor
+invalid expression
+empty expression
+polynomial degree exceeds three
+maximum recursion depth
+query depth exceeds
+printable ASCII line
+unsupported operator
+invalid edge
+one cost per state

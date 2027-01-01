@@ -1,0 +1,64 @@
+paired_sum
+clipped grid
+phase offset
+sum_formula
+integer coordinates
+repeating timetable
+slope, offset and divisor
+strict inequality
+Alternating shifts
+Accelerator.advance
+cycle length
+incomplete last period
+cumulative exposure
+dense matrix powers
+shift overlap
+load_histogram
+includes start and excludes end
+net load
+average concurrency
+IntervalIndex
+missed ticks
+rounded schedules
+inclusive comparison
+one-unit interval
+tie or differ by one
+schedule drift
+discrete antiderivative
+rounded_query
+rounding up
+negative infinity
+floor division
+(a*x+b)//d
+ceiling function
+conditional_sum
+piecewise_sum
+quadratic coefficient
+price threshold
+tiered_sum
+unused branches
+literal powers
+operator precedence
+total degree
+binomial interpolation
+integer overflow
+range_sum
+zero-based ranges
+dependent bounds
+grid_sum
+for x in range(n) for y in range(h)
+x+y <= limit
+u*x + v*y <= w
+feasible region
+linear inequality
+integer bound
+Equality uses two inequalities
+convex polygon
+highest permitted row
+Empty columns
+Negative weights
+lattice points
+x²y
+rounded sums of powers
+pair of boundaries
+diagonal constraint

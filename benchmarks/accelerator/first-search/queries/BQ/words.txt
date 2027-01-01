@@ -1,0 +1,64 @@
+rank_once
+TopK
+primary key
+tie-breaker
+heapq
+bisect_left
+stable ascending order
+nsmallest
+rank_columns
+rank_bundled
+itemgetter
+computed keys
+zero limit
+field projection
+attrgetter
+lexsort
+key=secondary
+primary(row)
+tied groups
+tied at the cutoff
+insort
+groups.setdefault
+limit=None
+stable prefix
+sorted(
+.sort(
+reverse=True
+key=lambda
+key=len
+dict.fromkeys
+cmp_to_key
+mergesort
+score replacements
+replacement_score
+decreasing integer score
+increasing ID
+ordered top-k
+stable position ranking
+first maximum
+winning IDs
+fixed cutoff
+duplicate ID
+demotions
+auxiliary keys
+mass refreshes
+nlargest
+priority queue
+heappushpop
+RangeIndex
+kth(
+median_low
+count_less
+bisect_right
+lower_bound
+order statistic
+quickselect
+frequency queries
+routing_bytes
+sorted(set(
+kth_numpy
+median_high
+quantile
+argpartition
+argsort

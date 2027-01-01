@@ -1,0 +1,64 @@
+maxBytes
+io.LimitReader
+--max-input
+empty batch
+json.Valid
+invalid row width
+trailing data
+maxRequests
+1 byte through 32 MiB
+per-command limits
+maxJobs
+bufio.NewScanner
+expected at most 128 KiB
+oversized token
+Scanner.Err
+--batch
+128 JSON lines
+bytes.Cut
+blank line
+expected one JSON request
+json.RawMessage
+[command,expression,data]
+standardFields
+compactFields
+unknown command
+unexpected arguments
+string command and expression
+empty expression
+extra fields
+schema.Parse
+schema.Read
+DisallowUnknownFields
+asciiSpan
+DEL
+control byte
+Non-ASCII
+invalid escape
+missing delimiter
+null
+duplicate keys
+bounded integer arrays
+[successors,costs,queries]
+invalid successor index
+query count
+[state,schedule,ticks]
+validRow
+json.Unmarshal
+signed integers
+fractional forms
+integer overflow
+initial fields
+1 to 16 update steps
+one row required for each state field
+coefficient outside allowed range
+negative step count
+within one million of zero
+10^15 individual steps
+arithmetic budget
+BitLen
+4096 bits
+maximum nesting depth
+results exceed 32 MiB
+invalid field type or integer
+--validate-only

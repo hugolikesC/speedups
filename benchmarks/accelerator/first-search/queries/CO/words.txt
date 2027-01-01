@@ -1,0 +1,64 @@
+TestCommands
+TestReaderAgreement
+TestRejected
+t.Run
+TestEmptyAndInvalid
+expected I/O error
+io.ErrShortWrite
+malformed JSON
+TestMixed
+TestStreams
+TestWide
+TestHelp
+ExampleRun
+t.TempDir()
+t.Fatalf
+wantErr
+--batch
+--help
+--example
+tables.json
+jobs.jsonl
+use - for stdin
+sum(i+j for i in range(n)
+for o in orders for q in offers
+unknown example
+unexpected arguments
+unknown command
+missing operand
+expected string command and expression
+step and walk must use an empty expression
+expected one JSON request
+trailing comma
+empty batch
+expected at most 128 requests
+blank line
+input cap
+results exceed 32 MiB
+expected at most 128 KiB
+request too large
+line %d: %w
+io.LimitReader
+strings.NewReader
+bytes.Buffer
+io.Discard
+missed write failure
+io.ErrUnexpectedEOF
+broken pipe
+output.Len() != 0
+expected arrays and signed integers
+invalid field type or integer
+one row required for each state field
+coefficient outside allowed range
+expected fields of at most 4096 bits
+integer overflow
+negative step count
+expected bounded integer arrays
+solver did not return an integer
+unable to complete within the arithmetic budget
+missing answer
+different reader result
+shape or input mutation
+null
+answer mismatch
+unexpected end of input

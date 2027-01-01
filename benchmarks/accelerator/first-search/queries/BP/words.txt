@@ -1,0 +1,64 @@
+range_sum
+affine ranges
+arithmetic progression
+floor_sum
+rounded_sum
+half-open intervals
+advance(state, schedule, ticks)
+closed form
+sum_formula
+nested ranges
+dependent range
+integer stop
+stepped range
+polynomial degree
+negative stride
+ascending powers
+power sums
+triangular sum
+Horner's rule
+Bernoulli numbers
+finite differences
+binomial weights
+moment vectors
+integer polynomials
+piecewise_sum
+conditional_sum
+quadratic branch conditions
+isqrt
+repeated root
+nonintegral roots
+integer endpoints
+discriminant
+rounded_query
+slope, offset and divisor
+divmod
+ceiling division
+signed line coefficients
+paired_sum
+floor schedules
+common denominator
+fractional part
+exceptional residue
+tiered_sum
+integer cuts
+grid_sum
+linear inequalities
+lattice points
+prefix polynomial
+inclusive upper bound
+load_histogram
+positive tick count
+signed endpoints
+idle spans
+cumulative duration
+repeating schedule
+simultaneous affine updates
+exact recurrences
+matrix powers
+constant displacement
+Backward differences
+period length
+cycle detection
+partial period
+4096-bit budget

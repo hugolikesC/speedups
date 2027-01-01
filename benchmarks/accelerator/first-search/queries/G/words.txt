@@ -1,0 +1,64 @@
+native wheel
+Python 3.10 or later
+Apple Silicon
+virtual environment
+manylinux
+GIL-enabled CPython
+C11 compiler
+Windows
+speedups-lab
+pip install
+--no-index
+--find-links
+--only-binary
+pipx
+conda environment
+site packages
+--installed
+outside the source checkout
+single Python file
+directly from the archive
+portable wheel
+py3-none-any.whl
+source distribution
+compatible platform wheel
+standalone launcher
+zlib
+zipimporter
+without installation
+package manager
+unpacking to disk
+build_native_wheel.py
+--require-api
+macOS 11 or later
+arm64
+Intel Mac
+universal2
+Linux
+x86_64
+musl libc
+PyPy
+free-threaded builds
+main interpreter
+interpreter ABI
+matching minor version
+processor architectures
+cross-compilation
+development headers
+bundled source
+Apple command-line developer tools
+SDKROOT
+xcrun
+--show-sdk-path
+CC
+hard links
+new or empty output directory
+--rebuild
+prebuilt library
+platform suffix
+--bundled
+Accelerator.from_native
+speedups.prebuilt
+ImportError
+extension cannot be loaded
+without a compiler

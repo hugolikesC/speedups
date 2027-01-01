@@ -1,0 +1,64 @@
+Choose an operation
+Start here
+Quickstart
+speedups.accelerator
+Accelerator(verify=True)
+speedups demo
+warehouse counts
+worked example
+CLI
+--help
+speedups first
+training_jobs
+expected output
+first answer without training
+duplicate products
+engine.watch
+read(name)
+conversion to boxes
+.then(
+top(k)
+leaders.apply
+stats.evaluations
+branch change
+Ties favor smaller positions
+batch of independent items
+map_once
+map_stages
+intermediate inputs from different items
+pure function
+engine.map
+watch_fields
+apply(items, changes)
+editable fields
+tuple of final values in input order
+map_batches
+rank_columns
+size of the requested prefix
+rank_once
+sort by multiple columns
+program.emit
+complete JSON response
+engine.edits
+Word counts and rankings
+engine.search
+range statistics
+load_histogram
+sum_formula
+nested integer ranges
+clipped grid
+weighted walks
+repeating schedule
+grouped_totals
+Several ways to do the same job
+operation selector
+strategy="auto"
+direct calculation
+key projection
+replay
+clear()
+reset()
+jobs.first
+reference implementation
+dry run
+troubleshooting

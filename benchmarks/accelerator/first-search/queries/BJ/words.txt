@@ -1,0 +1,64 @@
+map_once
+map_stages(prepare, finish, items)
+key=
+map_batches(
+batch_size: int
+max_workers
+watch(self, function, initial, *, key=None)
+prefetch(
+map_edits
+evaluate: Callable
+frames: Iterable[Frame]
+apply(self, items, changes=None)
+then(
+emit(self, names, *, style="rows")
+encode_trusted
+output_format=
+streams(self, *, integers=False, size=None, baseline=None)
+as_integers(
+first_integers
+k=None
+rank_once(
+rank_columns(rows, primary, secondary, limit=None)
+reverse=True
+sort_key
+words_from_first
+vocabulary, k
+from_numpy(
+kth_numpy
+median_low
+quantile(
+count_less(
+low: SupportsIndex, high: SupportsIndex
+active(
+load_histogram(horizon, events)
+interval_overlap(
+join_totals(
+join_sql(edges, group)
+grouped_totals(tables, edges, group, expr, *, check=True)
+sum_product
+sum_query(source, data
+group_by=
+grid_sum(width, height, rules, coefficients)
+rounded_query(
+paired_sum(n, left, relation, right, yes
+piecewise_sum
+sum_formula(source, params)
+advance(state, schedule, ticks)
+walk(
+max_depth=
+compile_guarded(marker, unless, suffix)
+scan(self, table, weights=None, *, start=0)
+find_all(
+count_file(
+block_size: int
+bounds(old, new, /, *window)
+timed_race(
+quantum: int
+fetch(self, load, *, concurrency=16, ttl=0)
+timeout=
+invalidate(self, key: K)
+max_entries
+prepare(direct, build, prepared, *, build_cost, quote)
+min_gain=10
+warmup_rounds

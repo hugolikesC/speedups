@@ -1,0 +1,64 @@
+stream planner
+groups changes by time
+partition key
+distinct keys
+grouped the options before joining
+ordered summaries
+sliding window
+first and last frames
+program.streams
+grouping function
+method for each group
+unfamiliar groups
+stream setup
+whole-stream calls
+field dependencies
+checkpoint interval
+local edits
+rapid turnover
+process the current request before seeing the next one
+working state
+disjoint requests
+state leaking across calls
+backpressure
+adjacent summaries
+associative operation
+two-sided identity
+running total
+event-time windows
+out-of-order events
+converting updates
+grouped commands
+batch size
+repeat inside the current input
+map from each line to the first position
+chain of candidate lines
+queue
+duplicate suppression
+each distinct line
+request order
+empty batches
+bounded sample
+colliding keys
+shards
+repetition arrived in the second half
+shared intermediates
+repeated values
+deduplication
+working set larger than the cache
+per-key state
+group by text
+matching group
+grouping engine
+Buckets
+same first key
+sort within groups
+original order on a complete tie
+group label
+rows sharing an outgoing key
+cumulative counts and costs
+streaming aggregation
+partial aggregates
+group options by the required key
+GROUP BY
+merge sorted streams

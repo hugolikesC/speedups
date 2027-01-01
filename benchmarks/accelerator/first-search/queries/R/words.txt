@@ -1,0 +1,64 @@
+calibration time
+--batch
+launch to exit
+planner overhead
+setup_ns
+break-even
+cold start latency
+paired rounds
+stream planner
+engine.tune
+plan.elapsed_ns
+training_jobs
+min_gain
+max_loss
+balanced schedule
+median for each sample
+cost model
+dispatch work
+repay calibration
+projected repeat counts
+plan.profile
+jobs.restore
+time to load the in-memory profile
+retraining interval
+table construction
+writer setup
+amortized cost per job
+training guards
+map_batches
+max_entries
+full batch scratch
+optimal grouping
+JSONL
+first and last batches
+batch fill time
+--max-batch-size
+one JSON request per line
+one answer per line
+speedups-curve --batch
+speedups-packet
+queueing
+Waiting for the next request
+grouped commands concurrently
+serial Go launches
+request coalescing
+individual process for every job
+interpreter startup
+CLI parsing
+helper import
+deferred imports
+fresh Python launch without saved bytecode
+plain-process control
+matched launch order
+newly copied path
+time to first byte
+total_ns
+speedups compare --json
+alternating order
+direct control
+fastest correct alternative
+end-to-end latency
+builds and installation
+I/O
+excludes validation and imports

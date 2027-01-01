@@ -1,0 +1,64 @@
+first pass
+second pass
+both runs
+steady-state latency
+repeated calls
+won every first cycle
+paired runs
+payback
+first answer
+startup
+warm filesystem
+after imports
+cold start penalty
+first call alone
+direct median
+process launch
+fresh processes
+first request
+time to first result
+pilot run
+before launch
+no saved plan
+training the previous planner from scratch
+setup costs
+earlier planner
+After training
+after charging for setup
+calibration
+repeated workloads
+break-even point
+later repeats
+cache warming
+across runs
+separate repeat
+fresh records
+second clock
+reversed both orders
+interleaved calls
+shuffled blocks
+order of commands
+run-to-run variance
+first build
+on the second build
+both interpreters
+job medians
+ratios
+average saving
+finished ahead
+first pass missed
+won every job
+lost all eight paired calls
+count of wins
+individual losses
+earlier results
+confirmation calls
+fresh measurement
+first call after imports and input reading
+cumulative savings
+second pass reversing the jobs
+repeatability
+change between runs
+Startup variation
+warm-up cost
+speedup after reuse
