@@ -4,6 +4,8 @@
 
 [Measured first-use cost](RESULTS.md) · [Per-program comparisons](TABLES.md)
 
+For an ordinary integer function with a range loop, see [Instant Loop](ordinary/README.md).
+
 ## Build a local copy
 
 Use normal GIL-enabled CPython 3.10 or later with development headers, a C compiler and a recent stable Rust toolchain. From this directory on macOS or Linux, use a new output directory.

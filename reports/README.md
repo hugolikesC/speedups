@@ -8,6 +8,8 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## First-use commands and conditional calculations
 
+- [Ordinary Python loops from source](../benchmarks/accelerator/guarded-steps/first-process/native/hybrid/binding/ordinary/SUMMARY.md) covers twelve new programs with checked integer state, full command timings, formulas and short-loop losses.
+
 - [The first call through CPython](../benchmarks/accelerator/guarded-steps/first-process/native/hybrid/binding/SUMMARY.md) measures two interfaces to the identical engine, including complete command times.
 
 - [First-use shortcuts and native execution](../benchmarks/accelerator/guarded-steps/first-process/native/hybrid/SUMMARY.md) tracks 6,048 launches, the jobs where StepFast beat installed C and losses to short Python formulas.
