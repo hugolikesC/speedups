@@ -1,0 +1,7 @@
+# Does a simple size choice transfer to other applications?
+
+The [original comparison](../RESULTS.md) selected BO overall. CI was faster in every group of 10¹⁵-position cases and BO led on all 200,000-position groups. Try a single branch before computation. Below 2²¹ positions use BO. At and above 2²¹ use CI. The scale is a prior guess based on the size of a cubic power at 2²¹. Inputs and weights still determine the actual cost.
+
+Use two separate application groups without timing-based tuning. The 24 [formula examples](../../forms) and 24 [additional mixed commands](../../../first-command/combined/extra) had no role in the earlier timing selection. Their outputs have been checked before. Generate lengths 8, 200,000, 10⁹ and 10¹⁵ with seeds 519026 and 158134 respectively plus the zero-based application index. Each of the 192 jobs gets both fixed methods and the size choice. Use eleven shuffled blocks per job with one computation per method per block. Reverse the order of jobs and methods in pass two. Check every returned integer after measuring. All arguments are prepared.
+
+Adopt the size choice only if it reduces total median time by at least 8% against **each** fixed method in **each** pass and takes at most 10% longer than BO on the 8 and 200,000 position groups separately in each pass across all 48 applications. Otherwise keep the existing overall choice. Include all groups and losses. Regardless of the outcome, these are arithmetic tests in a running Go process.

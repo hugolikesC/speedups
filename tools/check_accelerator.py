@@ -77,6 +77,7 @@ STUDIES = {
     "piecewise/overlap": ("audit", (), "boundary"),
     "rounded": ("audit", (), "boundary"),
     "rounded/interface": ("audit", (), "boundary"),
+    "rounded/native": ("audit", (), "boundary"),
     "piecewise/command": ("audit", (), "boundary"),
     "piecewise/command/native": ("audit", (), "boundary"),
     "piecewise/command/kernels": ("audit", (), "boundary"),
