@@ -2,6 +2,8 @@
 
 [Guide](RELEASE.md) · [Results](RESULTS.md) · [Short report](SUMMARY.md) · [Design](DESIGN.md) · [Raw data](measurements)
 
+See [Packet 1.1](../combined/README.md) for a combined command with two more operations. This directory preserves Packet 1.0 and its four-operation measurements.
+
 One launch reads one to 128 ready requests and emits the exact answers in order. It shares the same four calculations as [Speedups First](../README.md). The shortcut is useful when starting a fresh process per calculation takes much longer than the calculations themselves.
 
 The [release download](https://github.com/hugolikesC/speedups/releases/tag/packet-v1.0.0) includes example files, a binary for Apple Silicon and source for rebuilding offline. The [follow-up comparison](VARIANTS.md) removes process launch and input conversion and tests a second set of Python implementations on the same applications. The [reader comparison](../readers/README.md) measures a separate part of first-use cost.
