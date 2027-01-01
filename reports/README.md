@@ -8,6 +8,8 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## First-use commands and conditional calculations
 
+- [When smaller imports lose on time](../benchmarks/accelerator/guarded-steps/firststep/loading/SUMMARY.md) counts all 226 earlier jobs, including the extra work when a deferred compiler is needed.
+
 - [Keeping the shortcut after a change](../benchmarks/accelerator/guarded-steps/firststep/patchwork/SUMMARY.md) follows the state across several repeating stretches, including a changed reading in a million bytes.
 
 - [A million bytes, a handful of updates](../benchmarks/accelerator/guarded-steps/firststep/motifs/SUMMARY.md) shows why verifying and skipping a repeated input block can repay setup on a first request, and how a single changed byte stopped that proof.
