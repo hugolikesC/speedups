@@ -221,7 +221,7 @@ def check(name, runner, files, mode):
             execute(folder, "three.py", "verify")
             execute(folder, "external.py", "verify")
         if name == "guarded-steps/firststep/patchwork":
-            for study in ("overlap.py", "capacity_time.py", "policy.py"):
+            for study in ("overlap.py", "capacity_time.py", "policy.py", "fragmented.py"):
                 execute(folder, study, "verify")
         if name == "ordinary-loops/single-count":
             execute(folder, "corrected/mix.py", "verify")
