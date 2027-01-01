@@ -1,0 +1,23 @@
+def samples():
+    return (
+        ("sum((start + step*x)//cap for x in range(n))",
+         {"n": 24, "start": 38, "step": 5, "cap": 12}),
+        ("sum(2*x - ((stock - 3*x)//7)**2 for x in range(n))",
+         {"n": 17, "stock": 31}),
+        ("sum((6*x-12)//15 + x*((2*x-4)//5) for x in range(n))",
+         {"n": 29}),
+        ("sum(-(x//4)**2 + (-(x//4))**2 + 1 for x in range(n))",
+         {"n": 8}),
+        ("sum( (x**2 - x*x + x) // ((-3)**(2)) for x in range(n) )",
+         {"n": 10}),
+        ("sum(x//PackSize for x in range(n))",
+         {"n": 12, "PackSize": 4}),
+        ("sum(((x//3)**0)//4 for x in range(n))",
+         {"n": 13}),
+        ("sum(x//3 + (x+1)//3 for x in range(n))",
+         {"n": 4}),
+        ("sum(1 0*x//2 for x in range(n))",
+         {"n": 5}),
+        ("sum(m**2*(1+x+x//7)*(m**2*(x*(x//7)+x//7-x))*fee+x//7 for x in range(n))",
+         {"n": 8, "m": 1000000000000000, "fee": 0}),
+    )

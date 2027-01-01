@@ -1,0 +1,23 @@
+def samples():
+    return (
+        ("sum((rate*x + shift)//span for x in range(n))",
+         {"n": 27, "rate": -7, "shift": 12, "span": 9}),
+        ("sum ( -(x // 7)**2 + (-x)**2 - x**2 for x in range ( n ) )",
+         {"n": 13}),
+        ("sum(((6-4*x)//10) * ((3-2*x)//5) for x in range(n))",
+         {"n": 41}),
+        ("sum((x**2 - x*x + 2*x - 3)//(x-x+5) for x in range(n))",
+         {"n": 0}),
+        ("sum((3 - 2*x + (x-1)//2)**3 for x in range(n))",
+         {"n": 1000000000000000}),
+        ("sum((x//3)**(2) for x in range(n))",
+         {"n": 14}),
+        ("sum(((x//3)**0 + x)//5 for x in range(n))",
+         {"n": 21}),
+        ("sum(x//3 + (2*x+1)//6 for x in range(n))",
+         {"n": 12}),
+        ("sum((x + 00)//3 for x in range(n))",
+         {"n": 56}),
+        ("sum(p**3*p*2*0 + x//9 for x in range(n))",
+         {"n": 19, "p": 1000000000000000}),
+    )

@@ -1,0 +1,23 @@
+def samples():
+    return (
+        ("sum((width + step*x)//slat for x in range(n))",
+         {"n": 18, "width": 51, "step": -2, "slat": 4}),
+        ("sum ( -(x//3)**2 + (-(x//3))**2 + x*(x//3) for x in range ( n ) )",
+         {"n": 11}),
+        ("sum((6-4*x)//10 + ((3-2*x)//5)**3 for x in range(n))",
+         {"n": 19}),
+        ("sum((x*x - x**2 + x + 1)//(x-x+2) for x in range(n))",
+         {"n": 0}),
+        ("sum((x//3)**(2) for x in range(n))",
+         {"n": 9}),
+        ("sum((x//3)**0//2 for x in range(n))",
+         {"n": 9}),
+        ("sum(((rate+1)*x)//3 for x in range(n))",
+         {"n": 8, "rate": 1000000000000000}),
+        ("sum(1000000*(x//4) + x//4 for x in range(n))",
+         {"n": 13}),
+        ("sum(x//02 for x in range(n))",
+         {"n": 5}),
+        ("sum((x//3)* *2 for x in range(n))",
+         {"n": 10}),
+    )

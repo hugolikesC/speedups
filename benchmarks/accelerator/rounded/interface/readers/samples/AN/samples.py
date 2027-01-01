@@ -1,0 +1,23 @@
+def samples():
+    return (
+        ("sum(fee*((rise*x+phase)//pitch) for x in range(n))",
+         {"n": 71, "fee": 9, "rise": 3, "phase": 1, "pitch": 8}),
+        ("sum( ((6*x-4)//10 - x)**3 + ((3*x-2)//5) for x in range(n))",
+         {"n": 37}),
+        ("sum(-(x//7)**2 + (-x)**2*(x//7) for x in range(n))",
+         {"n": 49}),
+        ("sum((((x-x)*x+x+4)//(3+1))**0 for x in range(n))",
+         {"n": 0}),
+        ("sum((x//5)**(2) for x in range(n))",
+         {"n": 12}),
+        ("sum(((x//2)-(x//2)+x)//4 for x in range(n))",
+         {"n": 10}),
+        ("sum(x//5 + (2*x+1)//10 for x in range(n))",
+         {"n": 100}),
+        ("sum((x//3)*x**3 for x in range(n))",
+         {"n": 12}),
+        ("sum((x+00)//3 for x in range(n))",
+         {"n": 20}),
+        ("sum(x / / divisor for x in range(n))",
+         {"n": 14, "divisor": 3}),
+    )

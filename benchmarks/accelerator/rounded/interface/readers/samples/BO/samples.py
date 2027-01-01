@@ -1,0 +1,23 @@
+def samples():
+    return (
+        ("sum(rate*((step*x+carry)//lot) + x for x in range(n))",
+         {"n": 59, "rate": 145, "step": 13, "carry": 7, "lot": 12}),
+        ("sum(((6*x-10)//14)*x + (3*x-5)//7 for x in range(n))",
+         {"n": 21}),
+        ("sum(-x**2 + (-x)**2 + ((-2*x+3)//4)**3 for x in range(n))",
+         {"n": 18}),
+        ("sum((x**2-x*x+3*x-2)//(x-x+7) for x in range(n))",
+         {"n": 1000000000000000}),
+        ("sum((x+x//5)*(x-x//5)*(2+x) for x in range(n))",
+         {"n": 63}),
+        ("sum ( (x // 7) ** ( 2 ) for x in range ( n ) )",
+         {"n": 24}),
+        ("sum((6*x-9)//14 + (3*x-5)//7 for x in range(n))",
+         {"n": 21}),
+        ("sum(((x//2)**0)//1 for x in range(n))",
+         {"n": 0}),
+        ("sum(1_000*(x//2) for x in range(n))",
+         {"n": 31}),
+        ("sum(scale**3*scale*2*0 + x//2 for x in range(n))",
+         {"n": 10, "scale": 1000000000000000}),
+    )
