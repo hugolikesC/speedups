@@ -82,6 +82,7 @@ STUDIES = {
     "lattice-sums": ("audit", (), "boundary"),
     "lattice-sums/interface": ("audit", (), "boundary"),
     "grid-totals": ("audit", (), "boundary"),
+    "grid-totals/interface": ("audit", (), "boundary"),
     "rounded/interface": ("audit", (), "boundary"),
     "rounded/interface/readers": ("audit", (), "boundary"),
     "rounded/interface/readers/launch": ("audit", (), "boundary"),

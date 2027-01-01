@@ -29,7 +29,7 @@ Separate downloads are available for [Step](https://github.com/hugolikesC/speedu
 Install the wheel in a virtual environment with Python 3.10 or later. It has no required dependencies. The commands use local data.
 
 ~~~sh
-python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.32.0/speedups_lab-0.32.0-py3-none-any.whl
+python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.33.0/speedups_lab-0.33.0-py3-none-any.whl
 python3 -m speedups first
 python3 -m speedups demo
 python3 -m speedups plan
@@ -49,6 +49,17 @@ assert engine.rounded_query(rule, dict(n=5, items=9, box=5, price=10, rise=2)) =
 [Price orders, whole packs and other rounded quantities](docs/rounded.md) without visiting each position. On 24 applications at 200,000 positions the Python loops took [240× and 296× as long](benchmarks/accelerator/rounded/interface/RESULTS.md) as the checked formula in a running interpreter. In fresh processes without saved bytecode the ratios were 1.13× and 1.17×. The simple loop won every eight-position comparison against the 0.30.0 formula reader.
 
 In 0.30.0 the same API can [skip the general parser](benchmarks/accelerator/rounded/interface/readers/launch/RESULTS.md). Across 48 formulas, a fresh process with an empty bytecode directory took 1.76× and 1.14× as long with the previous version. Extra parentheses around the entire sum can still invoke the original reader.
+
+### Total a grid without scanning every point
+
+```python
+from speedups.grid import grid_sum
+
+unit = (1,) + (0,)*9
+assert grid_sum(8, 8, ((1, 1, 7),), unit) == 36
+```
+
+Count all pairs of nonnegative item quantities with at most seven items in total. [Grid totals](docs/grid.md) also handle weights and multiple limits. On 24 grids of 100,000 × 120,000, computing one column at a time took [2.83× to 4.85× as long from process launch](benchmarks/accelerator/grid-totals/interface/RESULTS.md). At 640 × 480 the column method often finished sooner from launch.
 
 ### Compare two rounded schedules
 

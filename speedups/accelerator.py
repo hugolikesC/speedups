@@ -576,6 +576,20 @@ class Accelerator:
                 raise AssertionError("tree totals differ from the independent calculation")
         return result
 
+    def grid_sum(self, width, height, rules, coefficients):
+        """Sum a cubic across a rectangle subject to linear inequalities."""
+        from .grid import _validate, _calculate
+        _validate(width, height, rules, coefficients)
+        if self.strategy == "direct":
+            from ._grid_check import oracle
+            return oracle(width, height, rules, coefficients)
+        result = _calculate(width, height, rules, coefficients)
+        if self.verify:
+            from ._grid_check import oracle
+            if result != oracle(width, height, rules, coefficients):
+                raise AssertionError("grid total differs from the independent calculation")
+        return result
+
     def paired_sum(self, n, left, relation, right, yes, no=(0,)*10):
         """Select one of two cubic charges by comparing two rounded quantities."""
         from .paired import _validate, _calculate

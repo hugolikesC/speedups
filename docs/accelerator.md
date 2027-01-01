@@ -30,6 +30,7 @@ Run [the command-line demo](command-line.md) with `python3 -m speedups demo` aft
 | --- | --- | --- |
 | Order by columns, callbacks or both | `engine.rank_columns(rows, 0, 1, limit=k)` | [Use the size of the requested prefix](columns.md) |
 | Sum an integer formula with quadratic conditions | `engine.conditional_sum(source, params)` | [Conditional sums](conditional.md) |
+| Total a grid clipped by linear limits | `engine.grid_sum(width, height, rules, coefficients)` | [Grid totals](grid.md) |
 | Compare two rounded schedules | `engine.paired_sum(n, left, relation, right, yes, no)` | [Paired charges](paired.md) |
 | Charge by time and rounded quantity | `engine.tiered_sum(n, a, b, d, expr)` | [Tiered charges](tiered.md) |
 | Sum an existing expression tree | `engine.piecewise_sum(n, expr)` | [Expression inputs](conditional.md) |
