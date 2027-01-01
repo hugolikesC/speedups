@@ -1,6 +1,6 @@
 # Release directory
 
-This snapshot covers **55 releases and 330 attached files** through Speedups 0.44.0, Galaxy 2.3.0 and StepFast 0.2.0. The attached files total 174,102,606 bytes. It includes every uploaded checksum list and excludes GitHub’s automatically generated source archives. A release link opens its notes and downloads. A source link opens the exact tagged revision.
+This snapshot covers **56 releases and 334 attached files** through Speedups 0.44.0, Galaxy 2.3.0, StepFast 0.2.0 and LoopRun 0.1.0. The attached files total 177,429,991 bytes. It includes every uploaded checksum list and excludes GitHub’s automatically generated source archives. A release link opens its notes and downloads. A source link opens the exact tagged revision.
 
 Start with [Python 0.44.0](https://github.com/hugolikesC/speedups/releases/tag/v0.44.0), [Galaxy 2.3.0](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v2.3.0) or the [first-run guide](https://github.com/hugolikesC/speedups/blob/v0.44.0/docs/first-run.md). Compare results in the [research index](https://github.com/hugolikesC/speedups/blob/v0.44.0/benchmarks/accelerator/INDEX.md). See [all GitHub releases](https://github.com/hugolikesC/speedups/releases) for later additions.
 
@@ -8,6 +8,7 @@ Start with [Python 0.44.0](https://github.com/hugolikesC/speedups/releases/tag/v
 
 | Goal | Entry point |
 | --- | --- |
+| Read a Python range loop from a command | [LoopRun 0.1.0](https://github.com/hugolikesC/speedups/releases/tag/looprun-v0.1.0) |
 | Run integer loops from source | [StepFast 0.2.0 binaries and wheels](https://github.com/hugolikesC/speedups/releases/tag/stepfast-v0.2.0) |
 | Explore the request mix | [Download the offline chart](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.3.0/First-answer-mix.html) |
 | Check the first call on a short loop | [One count and a large price](https://github.com/hugolikesC/speedups/blob/v0.44.0/benchmarks/accelerator/ordinary-loops/single-count/RESULTS.md) |
@@ -90,6 +91,7 @@ Every listed attachment was checked against the size and digest reported by GitH
 | [first-v1.0.0](https://github.com/hugolikesC/speedups/releases/tag/first-v1.0.0) | [49e4cae57f](https://github.com/hugolikesC/speedups/tree/49e4cae57fa4285a30fa3c539542f95a383452c1) | 2 | 1,237,967 |
 | [headings-v1.0.0](https://github.com/hugolikesC/speedups/releases/tag/headings-v1.0.0) | [ebc9e2159f](https://github.com/hugolikesC/speedups/tree/ebc9e2159f8495e67862832e48e168e36470789f) | 7 | 313,664 |
 | [join-v1.0.0](https://github.com/hugolikesC/speedups/releases/tag/join-v1.0.0) | [3b09cd3385](https://github.com/hugolikesC/speedups/tree/3b09cd3385233dbb5c2682fa7d5d32742273a6bb) | 2 | 276,535 |
+| [looprun-v0.1.0](https://github.com/hugolikesC/speedups/releases/tag/looprun-v0.1.0) | [56c27d16e5](https://github.com/hugolikesC/speedups/tree/56c27d16e5b0ec2e0df1d048e183d14c94180b07) | 4 | 3,327,385 |
 | [packet-v1.3.0](https://github.com/hugolikesC/speedups/releases/tag/packet-v1.3.0) | [a0aee2152e](https://github.com/hugolikesC/speedups/tree/a0aee2152e7c31b5de17ed340a42dfbf179bab35) | 2 | 1,366,620 |
 | [packet-v1.2.0](https://github.com/hugolikesC/speedups/releases/tag/packet-v1.2.0) | [4cb7b0018b](https://github.com/hugolikesC/speedups/tree/4cb7b0018b20068ee33fb0e8f8b318244ca02bca) | 2 | 1,339,539 |
 | [packet-v1.1.0](https://github.com/hugolikesC/speedups/releases/tag/packet-v1.1.0) | [bedd4e113d](https://github.com/hugolikesC/speedups/tree/bedd4e113dd4ec043817dd3cb2f055e12f5b4485) | 2 | 1,291,040 |

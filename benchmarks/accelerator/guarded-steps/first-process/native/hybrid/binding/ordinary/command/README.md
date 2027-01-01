@@ -2,7 +2,7 @@
 
 Read an isolated Python integer loop from a file, build a state transition and compute one answer. The command is a Rust executable. It uses [StepFast](../../../README.md) for proof, cycle checks and native compilation. It does not launch Python or run the rest of the file.
 
-[Measured results](RESULTS.md) · [All Mac timings](TABLES.md) · [All Linux timings](linux/TABLES.md) · [New files](unseen)
+[Download LoopRun 0.1.0](https://github.com/hugolikesC/speedups/releases/tag/looprun-v0.1.0) · [Measured results](RESULTS.md) · [All Mac timings](TABLES.md) · [All Linux timings](linux/TABLES.md) · [New files](unseen)
 
 ## Distribution and reproducibility
 
