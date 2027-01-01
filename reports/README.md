@@ -8,6 +8,8 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## First-use commands and conditional calculations
 
+- [How three wins can pay for nine losses](../benchmarks/accelerator/guarded-steps/first-process/SUMMARY.md) compares two WebAssembly commands from launch, with 12 unfamiliar programs and 24 development examples.
+
 - [What six observations can tell us about a million steps](../benchmarks/accelerator/guarded-steps/SUMMARY.md) follows a proved shortcut from a loaded program to a fresh launch in 24 simulations.
 
 - [One formula operation for four kinds of planning](../benchmarks/accelerator/formula-sums/native/command/SUMMARY.md) compares nine-operation Packet with ordinary loops, the Python reader and tailored programs in two languages.
