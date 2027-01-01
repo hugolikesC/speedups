@@ -124,6 +124,7 @@ HISTORY = {
     "first-search": ("audit", (), "boundary"),
     "first-search/command": ("audit", (), "boundary"),
     "first-search/further": ("audit", (), "boundary"),
+    "first-search/output": ("audit", (), "boundary"),
 }
 
 
