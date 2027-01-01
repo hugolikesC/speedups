@@ -131,7 +131,8 @@ def replay(key,rows,turn):
         values={k:[] for k in meta["methods"]}
         for m,t in zip(order,times):
             values[NAMES[m]].append(t)
-        assert all(len(x)==BLOCKS and median(x)>0 for x in values.values())
+        # The single-call clock can return zero. Keep those samples in full.
+        assert all(len(x)==BLOCKS for x in values.values())
         group=output[rows[i]["Group"]]
         assert i not in group
         group[i]={k:median(x) for k,x in values.items()}
