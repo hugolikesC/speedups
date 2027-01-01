@@ -10,8 +10,8 @@ HERE=Path(__file__).resolve().parent
 BASE=HERE.parent
 ROOT=BASE.parents[2]
 sys.path[:0]=[str(ROOT),str(BASE)]
-from speedups.loops import accelerate,loop_method
-from speedups import _loop_plan
+from release036.loops import accelerate,loop_method
+from release036 import _loop_plan
 from speedups.accelerator import Accelerator
 from release035.loops import loop_method as previous
 

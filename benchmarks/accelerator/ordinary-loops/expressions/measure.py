@@ -71,11 +71,18 @@ def plan(turn):
         yield from current if turn==1 else current[::-1]
 
 
+def module(file):
+    # Replay the exact 0.36 sources even when the installed package evolves.
+    if file in ("loops.py","_loop_plan.py","_loop_forms.py"):
+        return BASE/"release036"/file
+    return ROOT/"speedups"/file
+
+
 def setup(base):
     package=base/"lib"/"speedups"
     package.mkdir(parents=True)
     for file in FILES:
-        copyfile(ROOT/"speedups"/file,package/file)
+        copyfile(module(file),package/file)
     commands={}
     for mode in ("empty","prepared"):
         (base/mode).mkdir()

@@ -54,7 +54,7 @@ def collect():
                 more.setdefault((version,t,length),[]).append(dict(row,key=key))
     assert len(measured)==72 and len(more)==8
     assert all(len(rows)==24 for rows in (*measured.values(),*more.values()))
-    assert all(sha256((check_forms.ROOT/"speedups"/filename).read_bytes()).hexdigest()==digest
+    assert all(sha256(measure.module(filename).read_bytes()).hexdigest()==digest
                for filename,digest in reference.items())
     return versions,measured,more
 
