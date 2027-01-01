@@ -4,6 +4,8 @@ Run these from a source checkout. The tables below link to raw measurements. Sev
 
 For a saved check under `batched-cache` or `changes` that pins the original package, insert `tools/historical.py` between the Python flags and script path. The [replay guide](archive/README.md) explains the source check and the temporary copy. The full verifier handles it automatically.
 
+The [prototype archive](SOURCE-NOTES.md) includes source files, the scope of their checks and a command to reproduce the cross-checks.
+
 ## Complete accelerator
 
 The [accelerator results guide](accelerator/INDEX.md) brings together whole-program comparisons, integer pipelines, editing workloads, automatic choices and the commands for checking the evidence offline.

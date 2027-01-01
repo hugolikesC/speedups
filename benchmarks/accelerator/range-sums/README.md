@@ -2,7 +2,7 @@
 
 A sequence editor wants to audition every contiguous segment in a recording with n equal blocks. Each possible end position has a different number of possible starts. For a trillion blocks there are 500,000,000,000,500,000,000,000 valid windows. The [workload](applications/BT/README.md) adds a fixed pause and the playback length of every window. Can we get the total exactly without visiting every pair?
 
-[What changed](SUMMARY.md) · [Arithmetic](RESULTS.md) · [3,600 complete commands](LAUNCH.md) · [Python interface](../../../docs/range-sums.md) · [Two references](model.py) · [Common checks](check.py) · [Development](screen.py) · [Confirmation](confirm.py)
+[What changed](SUMMARY.md) · [Arithmetic](RESULTS.md) · [3,600 complete commands](LAUNCH.md) · [Python interface](../../../docs/range-sums.md) · [Two references](model.py) · [Common checks](check.py) · [Reading expressions](READERS.md) · [Development](screen.py) · [Confirmation](confirm.py)
 
 ## A restricted but useful family
 
