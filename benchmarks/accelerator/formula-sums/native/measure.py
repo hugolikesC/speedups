@@ -32,23 +32,31 @@ def corpus(key):
     return list(segments.rows())
 
 
-def sources(key):
+def sources(key,series=False):
     base=HERE/SECTIONS[key][0]
     yield HERE/"runner.go"
+    if series:
+        yield HERE/"precision"/"sequence.go"
     for code in NAMES:
         yield base/(key+"_"+code+".go")
 
 
-def source_digest(key):
-    return digest([[p.name,sha256(p.read_bytes()).hexdigest()] for p in sources(key)])
+def source_digest(key,series=False):
+    return digest([[p.name,sha256(p.read_bytes()).hexdigest()] for p in sources(key,series)])
 
 
-def build(key,dest):
+def build(key,dest,series=False):
     _,table,kind=SECTIONS[key]
     with TemporaryDirectory() as tmp:
         base=Path(tmp)
-        for src in sources(key):
+        for src in sources(key,series):
             copyfile(src,base/src.name)
+        if series:
+            driver=base/"runner.go"
+            text=driver.read_text()
+            old="elapsed, reason := c.sample(index)"
+            assert text.count(old)==1
+            driver.write_text(text.replace(old,"elapsed, reason := c.sequence(index)"))
         entries=",".join(key+code for code in NAMES)
         (base/"list.go").write_text(f"package main\nfunc init() {{ {table}=[]"+kind+"{"+entries+"} }\n")
         (base/"go.mod").write_text("module speedups.local/measurement/"+key+"\n\ngo 1.23.0\n")
@@ -90,7 +98,7 @@ def schedule(rows,accepted,turn):
     return jobs if turn==1 else jobs[::-1]
 
 
-def record(key,binary,dest,screen_only):
+def record(key,binary,dest,screen_only,series=False):
     rows=corpus(key)
     errors,version,platform=check(binary,rows)
     accepted=[k for k in NAMES if k not in errors]
@@ -104,7 +112,9 @@ def record(key,binary,dest,screen_only):
         data=call(binary,[dict(rows[i],Order=order) for i,order in jobs],False)
         assert (version,platform)==(data["Runtime"],data["Platform"]) and data["Failures"]=={}
         meta=dict(key=key,turn=turn,version=version,platform=platform,errors=errors,rows=digest(rows),
-                  binary=sha256(binary.read_bytes()).hexdigest(),sources=source_digest(key),methods=accepted)
+                  binary=sha256(binary.read_bytes()).hexdigest(),sources=source_digest(key,series),methods=accepted)
+        if series:
+            meta["per_sample"]=64
         with (dest/f"{key}-{turn}.jsonl").open("xb") as stream:
             stream.write(canonical(meta)+b"\n")
             for (i,order),times in zip(jobs,data["Times"],strict=True):
@@ -113,12 +123,14 @@ def record(key,binary,dest,screen_only):
         print(key,"pass",turn,len(jobs)*len(accepted)*BLOCKS,"checked observations",flush=True)
 
 
-def replay(key,rows,turn):
-    lines=(HERE/"measurements"/f"{key}-{turn}.jsonl").read_bytes().splitlines()
+def replay(key,rows,turn,series=False):
+    directory=HERE/"precision" if series else HERE
+    lines=(directory/"measurements"/f"{key}-{turn}.jsonl").read_bytes().splitlines()
     meta=json.loads(lines[0])
     assert meta["turn"]==turn and meta["key"]==key and meta["rows"]==digest(rows)
     assert meta["platform"]=="darwin/arm64" and meta["version"].startswith("go1.")
-    assert meta["sources"]==source_digest(key) and len(bytes.fromhex(meta["binary"]))==32
+    assert meta.get("per_sample",1)==(64 if series else 1)
+    assert meta["sources"]==source_digest(key,series) and len(bytes.fromhex(meta["binary"]))==32
     for code,(i,group,label,reason) in meta["errors"].items():
         assert code in NAMES and group==rows[i]["Group"] and label==rows[i]["Label"] and reason
     assert meta["methods"]==[k for k in NAMES if k not in meta["errors"]]
@@ -147,13 +159,14 @@ if __name__=="__main__":
     ap.add_argument("section",choices=tuple(SECTIONS))
     ap.add_argument("directory",type=Path)
     ap.add_argument("--dest",type=Path)
+    ap.add_argument("--series",action="store_true",help="higher-resolution 64-call samples")
     args=ap.parse_args()
     args.directory.mkdir(parents=True,exist_ok=True)
-    program=args.directory/args.section
+    program=args.directory/(args.section+("-series" if args.series else ""))
     if args.action=="build":
-        build(args.section,program)
+        build(args.section,program,args.series)
     else:
         if args.action=="record":
             assert args.dest is not None
             args.dest.mkdir(parents=True,exist_ok=True)
-        record(args.section,program,args.dest,args.action=="check")
+        record(args.section,program,args.dest,args.action=="check",args.series)
