@@ -7,7 +7,7 @@ Start with the work you already have. A single pending request, a full batch and
 | One supported job in a file | [Speedups First](https://github.com/hugolikesC/speedups/releases/tag/first-v1.0.0) | One combined program covers four kinds of calculation. An existing dedicated Go command is competitive. |
 | One or more piecewise integer formulas | [Speedups Curve](https://github.com/hugolikesC/speedups/releases/tag/curve-v1.1.0) | Up to 128 requests in the supported grammar with exact integer operations. |
 | Several independent jobs ready together | [Speedups Packet](https://github.com/hugolikesC/speedups/releases/tag/packet-v1.0.0) | Up to 128 requests. Waiting for the next request can erase a saving. |
-| A changing formula or a list of intervals in Python | [Python 0.28.0](first-install.md) | Parsing and validating a short formula can cost more than the loop. |
+| A changing formula or a list of intervals in Python | [Python 0.29.0](first-install.md) | Parsing and validating a short formula can cost more than the loop. |
 | A fixed formula with a known exact shortcut | Keep the tailored formula as a control | Code that already knows the thresholds can skip general checks and planning. |
 
 ## One file
@@ -45,6 +45,8 @@ In the [launch study](../benchmarks/accelerator/first-command/packets/RESULTS.md
 All three command downloads target macOS 13 or later on Apple Silicon. The included binaries have ad hoc signatures and no Apple notarization. The release guides cover file verification and source builds.
 
 ## Data already in a Python program
+
+For [whole units such as boxes](rounded.md), one rounded quantity can drive an exact cubic charge. On 24 examples at 200,000 positions the loops took [240 and 296 times as long](../benchmarks/accelerator/rounded/interface/RESULTS.md) as the checked formula inside Python. When each job paid for a fresh Python launch without saved bytecode, the ratios were 1.13 and 1.17. For eight positions the formula reader lost every comparison. Use typed coefficients when they are easy to obtain.
 
 For a [formula with changing rates](conditional.md), a controlled reader can find the indices where a price changes and sum the ranges between them. At 200,000 positions, ordinary Python loops took [512 and 658 times as long](../benchmarks/accelerator/conditional-sums/RESULTS.md) as reading, checking and computing the total. At eight positions the loop used only 4% to 5% of that time. Tailored mathematical formulas won even at 200,000.
 
