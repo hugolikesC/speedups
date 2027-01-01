@@ -1,6 +1,6 @@
 # Release directory
 
-This snapshot covers **54 releases and 324 attached files** through Speedups 0.44.0 and Galaxy 2.3.0. The attached files total 163,742,840 bytes. It includes every uploaded checksum list and excludes GitHub’s automatically generated source archives. A release link opens its notes and downloads. A source link opens the exact tagged revision.
+This snapshot covers **55 releases and 330 attached files** through Speedups 0.44.0, Galaxy 2.3.0 and StepFast 0.2.0. The attached files total 174,102,606 bytes. It includes every uploaded checksum list and excludes GitHub’s automatically generated source archives. A release link opens its notes and downloads. A source link opens the exact tagged revision.
 
 Start with [Python 0.44.0](https://github.com/hugolikesC/speedups/releases/tag/v0.44.0), [Galaxy 2.3.0](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v2.3.0) or the [first-run guide](https://github.com/hugolikesC/speedups/blob/v0.44.0/docs/first-run.md). Compare results in the [research index](https://github.com/hugolikesC/speedups/blob/v0.44.0/benchmarks/accelerator/INDEX.md). See [all GitHub releases](https://github.com/hugolikesC/speedups/releases) for later additions.
 
@@ -8,6 +8,7 @@ Start with [Python 0.44.0](https://github.com/hugolikesC/speedups/releases/tag/v
 
 | Goal | Entry point |
 | --- | --- |
+| Run integer loops from source | [StepFast 0.2.0 binaries and wheels](https://github.com/hugolikesC/speedups/releases/tag/stepfast-v0.2.0) |
 | Explore the request mix | [Download the offline chart](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.3.0/First-answer-mix.html) |
 | Check the first call on a short loop | [One count and a large price](https://github.com/hugolikesC/speedups/blob/v0.44.0/benchmarks/accelerator/ordinary-loops/single-count/RESULTS.md) |
 | Evaluate a Python loop | [Start and length study](https://github.com/hugolikesC/speedups/tree/v0.44.0/benchmarks/accelerator/ordinary-loops/range-lengths) |
@@ -28,7 +29,7 @@ python3 -IBS check.py ./v0.44.0 --tag v0.44.0
 python3 -IBS check.py .
 ~~~
 
-To check the files inside each Python wheel as well, run `python3 -IBS check.py . --wheel-records`. The checker verifies all outer files first. It then reads each wheel’s `RECORD` and checks the listed sizes and SHA-256 digests against the members in the archive. It excludes `RECORD` itself from the payload count. This snapshot passed that check for 192 wheels containing 15,033 payload records.
+To check the files inside each Python wheel as well, run `python3 -IBS check.py . --wheel-records`. The checker verifies all outer files first. It then reads each wheel’s `RECORD` and checks the listed sizes and SHA-256 digests against the members in the archive. It excludes `RECORD` itself from the payload count. This snapshot passed that check for 194 wheels containing 15,205 payload records.
 
 Every listed attachment was checked against the size and digest reported by GitHub. We also compared the files with the checksum list in each release and verified each source revision against the repository’s main branch. This checks the bytes in the snapshot. It makes no claim of independent signing or current performance for the earlier releases. The [checker tests](test_check.py) run on small temporary files.
 
@@ -99,4 +100,5 @@ Every listed attachment was checked against the size and digest reported by GitH
 | [speedfind-v1.1.0](https://github.com/hugolikesC/speedups/releases/tag/speedfind-v1.1.0) | [4104359bc0](https://github.com/hugolikesC/speedups/tree/4104359bc0d89f25397595810688e0d01481f2e8) | 2 | 738,790 |
 | [speedindex-v1.0.0](https://github.com/hugolikesC/speedups/releases/tag/speedindex-v1.0.0) | [f848f4b6c3](https://github.com/hugolikesC/speedups/tree/f848f4b6c38fad6000696847b451c3465ebe8ce6) | 2 | 840,772 |
 | [step-v1.0.0](https://github.com/hugolikesC/speedups/releases/tag/step-v1.0.0) | [c7c434bcc1](https://github.com/hugolikesC/speedups/tree/c7c434bcc1939fa74c4f4f4289b207dc3f846c96) | 2 | 1,155,115 |
+| [stepfast-v0.2.0](https://github.com/hugolikesC/speedups/releases/tag/stepfast-v0.2.0) | [09ee557195](https://github.com/hugolikesC/speedups/tree/09ee557195e914de17dd178f042a6c6f881f1e1a) | 6 | 10,359,766 |
 | [sum-v1.0.0](https://github.com/hugolikesC/speedups/releases/tag/sum-v1.0.0) | [6f2bf13869](https://github.com/hugolikesC/speedups/tree/6f2bf13869e4c5c3a5eb5a228a5055bebcbc199c) | 2 | 1,156,707 |

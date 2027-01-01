@@ -4,6 +4,10 @@ This experiment combines the [native compiler](../RESULTS.md) with a bounded sea
 
 [Measured results](RESULTS.md) · [Full comparison](TABLES.md) · [Direct CPython calls](binding/README.md)
 
+## Downloads
+
+[StepFast 0.2.0](https://github.com/hugolikesC/speedups/releases/tag/stepfast-v0.2.0) includes standalone commands, Python wheels, examples and checksums. See the [installation and input guide](distribution/USAGE.md). Mac builds are ad hoc signed and have no Apple notarization. The ARM64 Linux build was checked on Debian 13. Use the [source build instructions](distribution/README.md) for other environments.
+
 ## Try a rule
 
 Use the checkout for this folder and the parent compiler files, with a Rust toolchain. The reader expects a limited trusted integer rule file. See [the base command](../RESULTS.md) for the contract. The following commands use a separate output folder.
