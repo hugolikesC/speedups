@@ -29,7 +29,7 @@ MODES = ("call", "empty", "prepared")
 BLOCKS = 3
 SEEDS = (7103151,8049557)
 LAUNCH = {"combined":8,"new":64}
-FROZEN = ("loops.py","accelerator.py")
+FROZEN = ("loops.py","accelerator.py","_loop_plan.py")
 COMMON = ("_loop_series.py", "_series_totals.py", "_clock_totals.py")
 FILES = ("accelerator.py", "__init__.py", "loops.py", "_loop_plan.py", "_loop_forms.py", "_loop_charges.py",
          "_loop_routes.py", "_loop_totals.py", "walk.py", "_loop_excerpt.py", "piecewise.py", "formula.py",
@@ -46,7 +46,8 @@ print(Accelerator().run_loop(total,*args))""")
 
 def sources(old):
     for name in FILES + COMMON:
-        folder = BASE / "release039" if old and name in FROZEN else ROOT / "speedups"
+        release = "release039" if old else "release040"
+        folder = BASE / release if name in FROZEN else ROOT / "speedups"
         yield name, folder / name
 
 

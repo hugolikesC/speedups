@@ -2,7 +2,7 @@
 
 Some functions visit a million positions to add up a predictable price, weight or count. When each term depends only on its position and the function's inputs, we can often add whole stretches at once. The original function stays available for comparison.
 
-[Install Python 0.40.0](first-install.md) · [See the timings](../benchmarks/accelerator/ordinary-loops/analysis/RESULTS.md) · [Read the tests](../tests/test_loops.py)
+[Install Python 0.41.0](first-install.md) · [See the timings](../benchmarks/accelerator/ordinary-loops/analysis/RESULTS.md) · [Read the tests](../tests/test_loops.py)
 
 ## Try a timetable
 
@@ -162,6 +162,34 @@ if loop_method(fast, *args) == "clocks":
 - **Counters** can change by independent fixed increments after each charge. The amount must reduce to a polynomial of degree at most three in the position. With a final floor division, its numerator must be at most linear and the divisor must be positive. The final transformation of the accumulated total must be linear or constant. Python constructs the range once. If the local loop bound is also a changing counter, a fixed increment can change the price on each iteration without changing the visit count. An increment that depends on a changing counter stays on the ordinary path.
 - **Tables** must be plain lists or tuples. Digit prices require exactly ten integers. A first serial must be nonnegative. Successors are valid indices into a table of the same length as the category table. A demand table must match its period. A table can contain at most 200,000 entries. Label, price, change-fee and demand magnitudes are limited to a million. The wrapper checks the current inputs every time. It cannot skip the cost of checking a large table.
 
+## Large coordinates and higher powers
+
+In version 0.41 the calculation called `powers` can sum an integer polynomial even when the first position is large or the charge has degree above three. Save this example in a trusted Python file.
+
+~~~python
+from speedups.accelerator import Accelerator
+from speedups.loops import loop_method
+
+
+def squared_error(start, stop, target):
+    return sum((x - target)**2 for x in range(start, stop))
+
+
+engine = Accelerator(verify=True)
+small = (10**9, 10**9 + 500, 3)
+assert engine.run_loop(squared_error, *small) == squared_error(*small)
+
+large = (10**9, 10**9 + 10**12, 3)
+if loop_method(squared_error, *large) == "powers":
+    print(engine.run_loop(squared_error, *large))
+~~~
+
+The charge is quadratic in the position. When the range starts at a billion, the constant in the shifted square is much larger than a million. The [formula interface](formula.md) still enforces its earlier coefficient limits. The ordinary loop can use a separate calculation.
+
+Use one range or two independent ones. The charge can include signs, addition, subtraction, multiplication, squares and cubes. Products and repeated powers can give a total degree up to twelve. The engine checks intermediate degrees and caps stored coefficients at 2,048 bits. A higher degree, a floor division or a filter can rule out `powers`. The earlier methods still handle some cases with rounding or conditions. As always, a declined call will actually run the supplied function.
+
+Verification uses a table of forward differences from at most thirteen positions on each axis. This checks the arithmetic separately from the power sums. See the [derivation](../benchmarks/accelerator/ordinary-loops/power-sums/DERIVATION.md) and [boundary tests](../tests/test_loop_powers.py).
+
 ## What qualifies
 
 Use ordinary sequential Python on code you trust. Use plain integers for scalar arguments. Keep the function at the top level of a module. For an ordinary loop without extra counters, use three statements after any docstring.
@@ -176,6 +204,7 @@ A bound can be a parameter or integer literal. A range can start away from zero,
 
 | Result | What it does |
 | --- | --- |
+| `powers` | Sums a polynomial over a range or rectangular grid, including large coordinates. |
 | `rounded` | Adds a polynomial, optionally using a rounded quantity. |
 | `rate` | Finds where a quadratic comparison changes and adds charges by interval. |
 | `paired` | Compares two rounded schedules, as in the timetable. |
@@ -220,6 +249,8 @@ Version 0.40 sometimes knows the answer to the size check before it reads the so
 Keep normal Python built-ins and avoid tracing, dynamic code replacement, concurrent mutation, or decorators that change behaviour. This interface is for values and ordinary exceptions. It does not preserve instruction counts, timing, frames or a debugger’s view of execution. Only use trusted functions and files. The fallback can run arbitrary Python supplied by the caller.
 
 ## What we observed
+
+In the [power-sum study](../benchmarks/accelerator/ordinary-loops/power-sums/RESULTS.md), 0.41 matched all 22 answers that 0.40 had declined in 178 large examples. In 24 further programs designed for the method, the plain loops at size 200,000 took 37.76× to 62.62× as long after imports. The advantage shrank to 1.34× to 1.40× from launch with prepared bytecode. Starting with an empty bytecode directory gave no consistent 10% improvement over ordinary Python. Independent specialists won overall. At size eight call the original function directly.
 
 The [small-call study](../benchmarks/accelerator/ordinary-loops/small-calls/RESULTS.md) includes seven sets of 24 functions at size eight. With imports ready, constructing and calling the 0.39 engine took 2.77× to 2.93× as long as in 0.40. Calling the function directly was cheaper on every one of those small jobs. At 100,000, 133 jobs used the same shortcuts as before.
 

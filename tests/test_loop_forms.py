@@ -163,7 +163,13 @@ class Forms(unittest.TestCase):
         with self.assertRaises(ValueError):
             run(-741,741,0,0)
         self.assertEqual(accelerate(slot_count)(0,0,2),0)
-        self.assertEqual(loop_method(reverse,10**15,0,1),"original")
+        # A descending range still advances the independent counter in
+        # visit order. The charge on visit i is i+(i+1)-(n-i).
+        n = 10**15
+        self.assertEqual(loop_method(reverse,n,0,1),"powers")
+        self.assertEqual(Accelerator(verify=True).run_loop(reverse,n,0,1), n*(n-1)//2)
+        self.assertEqual(loop_method(reverse,n+1,0,1),"original")
+        self.assertEqual(loop_method(reverse,n,0,True),"original")
 
     def test_binding_and_fallback(self):
         wrapped = accelerate(odd_sum)

@@ -7,7 +7,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 from check_short import NAMES, _plan, _short, previous
-from speedups.loops import _evaluate
+from release040.loops import _evaluate
 
 
 def check():

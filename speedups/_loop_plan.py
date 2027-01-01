@@ -417,7 +417,8 @@ class _Loop:
                         return _read(self.source,other)
                     except ValueError:
                         pass
-                return None
+                from ._loop_powers import read
+                return read(self.source, params)
         except (ValueError,TypeError,OverflowError,RecursionError):
             return None
 

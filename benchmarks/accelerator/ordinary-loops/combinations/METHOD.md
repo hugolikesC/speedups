@@ -16,7 +16,7 @@ The [first set of compatibility tests](cases) and [second review](review) cover 
 
 The [second driver](schedules/check_clocks.py) checks independently supplied answers and compares the two clock calculations. The [derivation](schedules/DERIVATION.md) explains the equality test and the arithmetic. A few of the smaller examples overlap conceptually. All 370 supplied input tuples are distinct.
 
-The [verifier](audit.py) checks the [candidate source manifest](candidate.sha256), the timing records, job order, application digests, input identities, choices, answers, positive durations and the generated [tables](TABLES.md). The manifest names paths in [the measured version](https://github.com/hugolikesC/speedups/tree/v0.39.0). Use that version for a standalone checksum comparison. In later checkouts the verifier reads [the original single-call engine and wrapper](../release039) with the shared arithmetic. Verification recomputes the reported comparisons from the archive. It cannot establish the past timing of a process from first principles.
+The [verifier](audit.py) checks the [candidate source manifest](candidate.sha256), the timing records, job order, application digests, input identities, choices, answers, positive durations and the generated [tables](TABLES.md). The manifest names paths in [the measured version](https://github.com/hugolikesC/speedups/tree/v0.39.0). Use that version for a standalone checksum comparison. In later checkouts the verifier reads [the original single-call engine, planner and wrapper](../release039) with the shared arithmetic. Verification recomputes the reported comparisons from the archive. It cannot establish the past timing of a process from first principles.
 
 ## Repeat the timings
 

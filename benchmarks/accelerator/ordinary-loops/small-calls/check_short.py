@@ -9,8 +9,8 @@ HERE = Path(__file__).resolve().parent
 BASE = HERE.parent
 ROOT = BASE.parents[2]
 sys.path[:0] = [str(ROOT),str(BASE),str(BASE / "combinations")]
-from speedups.accelerator import Accelerator
-from speedups.loops import _FOR, _short, _plan, loop_method
+from release040.accelerator import Accelerator
+from release040.loops import _FOR, _short, _plan, loop_method
 from release039.loops import loop_method as previous
 from check_series import capture, NAMES
 

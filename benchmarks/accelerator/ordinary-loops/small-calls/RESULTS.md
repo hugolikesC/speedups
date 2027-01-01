@@ -50,7 +50,7 @@ Each tested version from CPython 3.10 through 3.15 agreed with 0.39 on all 4,258
 
 ## Replay
 
-Use the version 0.40.0 tree for standalone checksums. The reader for 0.39 is [preserved beside this study](../release039). From the repository root run the following with assertions enabled.
+Use the version 0.40.0 tree for standalone checksums. The readers for [0.39](../release039) and [0.40](../release040) are preserved beside this study. From the repository root run the following with assertions enabled.
 
 ~~~sh
 dir=benchmarks/accelerator/ordinary-loops/small-calls

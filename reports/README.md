@@ -10,6 +10,7 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 - [One formula operation for four kinds of planning](../benchmarks/accelerator/formula-sums/native/command/SUMMARY.md) compares nine-operation Packet with ordinary loops, the Python reader and tailored programs in two languages.
 
+- [Why a billion is an awkward starting point](../benchmarks/accelerator/ordinary-loops/power-sums/SUMMARY.md) follows 22 missed sums to an exact calculation for large origins and higher powers.
 - [When the best decision is to run the loop](../benchmarks/accelerator/ordinary-loops/small-calls/SUMMARY.md) measures the cost of declining 168 small calls and the effect on larger work.
 - [Eight new programs took a shortcut](../benchmarks/accelerator/ordinary-loops/combinations/SUMMARY.md) revisits the six earlier misses, tests new programs and derives a way to count matching clock readings without scanning the cycle.
 - [Why read the other functions?](../benchmarks/accelerator/ordinary-loops/modules/SUMMARY.md) separates time saved on source parsing from time saved on a complete Python launch.

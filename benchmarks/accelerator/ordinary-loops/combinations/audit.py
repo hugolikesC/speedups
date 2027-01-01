@@ -23,7 +23,7 @@ def checks():
     for line in (HERE / "candidate.sha256").read_text(encoding="ascii").splitlines():
         digest,name = line.split()
         path = ROOT / name
-        if path.name in ("loops.py","accelerator.py"):
+        if path.name in ("loops.py","accelerator.py","_loop_plan.py"):
             path = HERE.parent / "release039" / path.name
         assert sha256(path.read_bytes()).hexdigest() == digest, name
     for mode in MODES:

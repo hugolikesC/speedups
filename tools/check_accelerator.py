@@ -100,6 +100,7 @@ STUDIES = {
     "ordinary-loops/modules": ("audit", (), "boundary"),
     "ordinary-loops/combinations": ("audit", (), "boundary"),
     "ordinary-loops/small-calls": ("audit", (), "boundary"),
+    "ordinary-loops/power-sums": ("audit", (), "boundary"),
     "rounded/interface": ("audit", (), "boundary"),
     "rounded/interface/readers": ("audit", (), "boundary"),
     "rounded/interface/readers/launch": ("audit", (), "boundary"),

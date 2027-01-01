@@ -110,6 +110,9 @@ def _evaluate(request, check=False):
     if request[0] in ("changes", "capacity", "serials", "clocks", "counters", "packs"):
         from ._series_totals import evaluate
         return evaluate(request, check)
+    if request[0] == "powers":
+        from ._loop_powers import evaluate
+        return evaluate(request[1], check)
     from ._loop_totals import evaluate
     return evaluate(request, check)
 
