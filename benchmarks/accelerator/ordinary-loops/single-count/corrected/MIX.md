@@ -4,7 +4,7 @@ On the 384 cases with imports ready, the first whole percentage of larger reques
 
 This is a calculation from the [corrected observations](measurements), added after the [original comparison](../RESULTS.md). It describes this mix on one Apple Silicon Mac. It estimates neither a universal cutoff nor the time for an intermediate input size.
 
-[Download the interactive chart](mix.html) · [Reproduce the calculation](mix.py) · [Timing tables](TABLES.md) · [Launch selection](SUBSET.md)
+[Download the interactive chart](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.3.0/First-answer-mix.html) · [Chart source](mix.html) · [Reproduce the calculation](mix.py) · [Timing tables](TABLES.md) · [Launch selection](SUBSET.md)
 
 ## With imports ready
 

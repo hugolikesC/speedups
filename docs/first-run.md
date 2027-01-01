@@ -22,7 +22,7 @@ If the code uses `range(start, start + count)`, see the [start and length exampl
 
 ## How often is the larger job worth it?
 
-In the [384-case comparison](../benchmarks/accelerator/ordinary-loops/single-count/corrected/MIX.md), each first request had size 8 or 4,096. At 30% large requests with imports ready, direct Python took 1.038–1.437 times as long as 0.44 across four passes. In the 31 programs also timed from launch, direct Python had the lower total at both sizes on every pass. The [offline chart](../benchmarks/accelerator/ordinary-loops/single-count/corrected/mix.html) lets you change the mix and compare the same cases at each boundary. These projections use two measured sizes and equal case weights. Measure your own program before choosing a wrapper.
+In the [384-case comparison](../benchmarks/accelerator/ordinary-loops/single-count/corrected/MIX.md), each first request had size 8 or 4,096. At 30% large requests with imports ready, direct Python took 1.038–1.437 times as long as 0.44 across four passes. In the 31 programs also timed from launch, direct Python had the lower total at both sizes on every pass. The [offline chart](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.3.0/First-answer-mix.html) lets you change the mix and compare the same cases at each boundary. These projections use two measured sizes and equal case weights. Measure your own program before choosing a wrapper.
 
 ## One file
 

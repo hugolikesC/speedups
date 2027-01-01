@@ -144,7 +144,8 @@ def report(data):
         "This is a calculation from the [corrected observations](measurements), added after the "
         "[original comparison](../RESULTS.md). It describes this mix on one Apple Silicon Mac. "
         "It estimates neither a universal cutoff nor the time for an intermediate input size.", "",
-        "[Download the interactive chart](mix.html) · [Reproduce the calculation](mix.py) · "
+        "[Download the interactive chart](https://github.com/hugolikesC/speedups/releases/download/"
+        "galaxy-v2.3.0/First-answer-mix.html) · [Chart source](mix.html) · [Reproduce the calculation](mix.py) · "
         "[Timing tables](TABLES.md) · [Launch selection](SUBSET.md)", "",
         "## With imports ready", "",
         "Each request has nominal size 8 or 4,096. Give every case equal weight within each size. "

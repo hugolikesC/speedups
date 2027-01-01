@@ -1,19 +1,20 @@
 # Release directory
 
-This snapshot covers **53 releases and 319 attached files** through Speedups 0.44.0 and Galaxy 2.2.0. The attached files total 153,136,637 bytes. It includes every uploaded checksum list and excludes GitHub’s automatically generated source archives. A release link opens its notes and downloads. A source link opens the exact tagged revision.
+This snapshot covers **54 releases and 324 attached files** through Speedups 0.44.0 and Galaxy 2.3.0. The attached files total 163,742,840 bytes. It includes every uploaded checksum list and excludes GitHub’s automatically generated source archives. A release link opens its notes and downloads. A source link opens the exact tagged revision.
 
-Start with [Python 0.44.0](https://github.com/hugolikesC/speedups/releases/tag/v0.44.0), [Galaxy 2.2.0](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v2.2.0) or the [first-run guide](https://github.com/hugolikesC/speedups/blob/v0.44.0/docs/first-run.md). Compare results in the [research index](https://github.com/hugolikesC/speedups/blob/v0.44.0/benchmarks/accelerator/INDEX.md). See [all GitHub releases](https://github.com/hugolikesC/speedups/releases) for later additions.
+Start with [Python 0.44.0](https://github.com/hugolikesC/speedups/releases/tag/v0.44.0), [Galaxy 2.3.0](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v2.3.0) or the [first-run guide](https://github.com/hugolikesC/speedups/blob/v0.44.0/docs/first-run.md). Compare results in the [research index](https://github.com/hugolikesC/speedups/blob/v0.44.0/benchmarks/accelerator/INDEX.md). See [all GitHub releases](https://github.com/hugolikesC/speedups/releases) for later additions.
 
 ## What to open first
 
 | Goal | Entry point |
 | --- | --- |
+| Explore the request mix | [Download the offline chart](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.3.0/First-answer-mix.html) |
 | Check the first call on a short loop | [One count and a large price](https://github.com/hugolikesC/speedups/blob/v0.44.0/benchmarks/accelerator/ordinary-loops/single-count/RESULTS.md) |
 | Evaluate a Python loop | [Start and length study](https://github.com/hugolikesC/speedups/tree/v0.44.0/benchmarks/accelerator/ordinary-loops/range-lengths) |
 | See when the wrapper declines | [24 varied programs](https://github.com/hugolikesC/speedups/tree/v0.44.0/benchmarks/accelerator/ordinary-loops/plain-sums/transfer) |
 | Combine several ready calculations | [Packet 1.3](https://github.com/hugolikesC/speedups/releases/tag/packet-v1.3.0) |
 | Search files with many terms | [Speedfind 1.1](https://github.com/hugolikesC/speedups/releases/tag/speedfind-v1.1.0) |
-| Browse experiments and source notes | [Galaxy map and vault](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v2.2.0) |
+| Browse experiments and source notes | [Galaxy map and vault](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v2.3.0) |
 | Check the earlier prototypes | [Source guide](https://github.com/hugolikesC/speedups/blob/v0.44.0/benchmarks/SOURCE-NOTES.md) |
 
 ## Check a download
@@ -70,6 +71,7 @@ Every listed attachment was checked against the size and digest reported by GitH
 
 | Release | Source | Files | Total bytes |
 | --- | --- | ---: | ---: |
+| [galaxy-v2.3.0](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v2.3.0) | [4ad4e99774](https://github.com/hugolikesC/speedups/tree/4ad4e99774faee0f51d6cfa3414dbeda3b13bb18) | 5 | 10,606,203 |
 | [galaxy-v2.2.0](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v2.2.0) | [689f73260c](https://github.com/hugolikesC/speedups/tree/689f73260c010e2547f1cbb0ea92865be1279f3d) | 4 | 10,548,427 |
 | [galaxy-v2.1.0](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v2.1.0) | [3fdd381ffa](https://github.com/hugolikesC/speedups/tree/3fdd381ffaf82611e2b7bcac2d4b8ab3fcad28b1) | 4 | 10,197,882 |
 | [galaxy-v2.0.0](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v2.0.0) | [5947f37669](https://github.com/hugolikesC/speedups/tree/5947f3766965439ee37ea83b8db9f02c48c9b162) | 4 | 8,178,556 |
