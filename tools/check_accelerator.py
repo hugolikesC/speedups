@@ -91,6 +91,7 @@ STUDIES = {
     "formula-sums/interface": ("audit", (), "boundary"),
     "ordinary-loops": ("audit", (), "boundary"),
     "ordinary-loops/analysis": ("audit", (), "boundary"),
+    "ordinary-loops/broader": ("audit", (), "boundary"),
     "rounded/interface": ("audit", (), "boundary"),
     "rounded/interface/readers": ("audit", (), "boundary"),
     "rounded/interface/readers/launch": ("audit", (), "boundary"),
@@ -121,6 +122,7 @@ HISTORY = {
     "deferred": ("driver", PAIR, "check"),
     "declared": ("driver", PAIR, "check"),
     "first-search": ("audit", (), "boundary"),
+    "first-search/command": ("audit", (), "boundary"),
 }
 
 

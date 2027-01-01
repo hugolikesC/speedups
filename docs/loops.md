@@ -73,4 +73,6 @@ Keep normal Python built-ins and avoid tracing, dynamic code replacement, concur
 
 On 24 additional examples of supported arithmetic, the large jobs ran 2.00× to 3.15× faster from launch through exit. Each had a million iterations or a 1,600 × 1,200 grid. At 200,000 iterations or 640 × 480, the lowest ratio was 1.098×, just below our 1.10× target. The original functions won on the smallest mix in all four launch settings. With the interpreter and imports ready, the large loops took 207.2× and 175.8× as long as creating the wrapper and calling it once.
 
+In a [wider test of 24 everyday tasks](../benchmarks/accelerator/ordinary-loops/broader/RESULTS.md), only one took a shortcut on both sets of large inputs. The rest included word counts, path traversal, inventory changes and list operations. The wrapper did not give a consistent gain across this mix.
+
 The [first version](../benchmarks/accelerator/ordinary-loops/RESULTS.md) and the [follow-up](../benchmarks/accelerator/ordinary-loops/analysis/RESULTS.md) separate development examples from a further set written for the four supported calculations. The measurements cover one Apple Silicon Mac running CPython 3.13 and 3.15. The operating system could keep files in memory. They cannot tell you how often functions in a different program will qualify.
