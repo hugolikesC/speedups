@@ -36,7 +36,7 @@ are each limited to 32 MiB. See the guide for per-command limits.`
 )
 
 func calculate(line []byte, out io.Writer) error {
-	name, expr, data, ok := standardFields(line)
+	name, expr, data, ok := readFields(line)
 	if !ok {
 		return errors.New("expected [command,expression,data]")
 	}
