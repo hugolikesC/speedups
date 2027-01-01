@@ -1,0 +1,15 @@
+# How often does the automatic wrapper earn its cost?
+
+Use [the candidate fixed for four new calculations](../routes/candidate.sha256). The earlier 24 varied examples influenced its design. These [24 fresh problems](applications) were commissioned separately and their source was not used in writing the candidate. Some questions intentionally resemble calculations in the library. Others involve text, data structures or choices that the wrapper may never cover. This is a designed challenge. Do not extrapolate a success rate to software in general.
+
+## Before measuring
+
+Use the ordinary function as supplied. Check a second small implementation and a separate [specialist](specialists) for the same problem. The specialist author could read that application. Neither author received timing results. Check the original and every alternative with several seeds. For a sample of each input size, also check the wrapper with independent arithmetic verification enabled. Correct implementation mistakes before collecting timings and retain all 24 functions, including every rejection. The specialist may lose and is not presumed optimal.
+
+Use sizes 64 and 100,000, with a new seed on each pass. Time the original, prospective wrapper, specialist and the 0.36.0 wrapper on CPython 3.13 and 3.15. Run three shuffled blocks per input, reversing job and method order on pass two. Bind the loop and make one call on every wrapper sample. There is no saved answer, trained policy or background service. Include argument checks, recognition, any fallback and all computation. The specialist is a separate implementation that somebody has to write. Its development time is outside the clock.
+
+- In an existing interpreter, time the Python calls with imports available. Build fixtures before timing. Verify the result and check the inputs for changes afterward.
+- For each launch, start timing before creating a process. Include imports, reading a JSON argument list from standard input, computing the answer and printing it through process exit. Compare the output after the clock stops. Use a fresh Python process each time. Separate an empty bytecode directory with writes disabled from one populated using other inputs. Operating-system file pages can be warm.
+- Keep source digests, generated input digests, choice of calculation, answers, order and durations. Leave installation, interpreter selection, generating the inputs, encoding them and building the saved bytecode outside the clock. Do not add durations across boundaries.
+
+Compare each method with ordinary Python by dividing sums of per-job medians. A gain requires a ratio of at least 1.10 before rounding on both passes at a fixed size, boundary and Python version. Report per-program wins, ties, losses and worst ratios. Count how often each shortcut ran. Report rejected inputs separately, even if all 24 programs fail to qualify. Quantify how much room remains for improvement by also comparing specialists. The two collections designed around the new patterns stay in [their own study](../routes/PLAN.md).
