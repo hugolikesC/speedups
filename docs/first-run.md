@@ -5,7 +5,7 @@ Start with the work you already have. A single pending request, a full batch and
 | Work available now | Try first | Main limit |
 | --- | --- | --- |
 | One supported job in a file | [Speedups First](https://github.com/hugolikesC/speedups/releases/tag/first-v1.0.0) | One combined program covers four kinds of calculation. An existing dedicated Go command is competitive. |
-| One piecewise integer formula in a file | [Speedups Curve](https://github.com/hugolikesC/speedups/releases/tag/curve-v1.0.0) | Only the supported grammar and exact integer operations. |
+| One or more piecewise integer formulas | [Speedups Curve](https://github.com/hugolikesC/speedups/releases/tag/curve-v1.1.0) | Up to 128 requests in the supported grammar with exact integer operations. |
 | Several independent jobs ready together | [Speedups Packet](https://github.com/hugolikesC/speedups/releases/tag/packet-v1.0.0) | Up to 128 requests. Waiting for the next request can erase a saving. |
 | A changing formula or a list of intervals in Python | [Python 0.28.0](first-install.md) | Parsing and validating a short formula can cost more than the loop. |
 | A fixed formula with a known exact shortcut | Keep the tailored formula as a control | Code that already knows the thresholds can skip general checks and planning. |
@@ -22,13 +22,15 @@ The answer is 56. On [72 jobs measured from launch to exit](../benchmarks/accele
 
 ## One rate formula in a file
 
-[Speedups Curve](https://github.com/hugolikesC/speedups/releases/tag/curve-v1.0.0) takes a JSON file describing a length and a formula. It can handle additions, products and rates that change at integer or quadratic thresholds. Run the [order example](../benchmarks/accelerator/piecewise/command/RELEASE.md) from the extracted directory.
+[Speedups Curve](https://github.com/hugolikesC/speedups/releases/tag/curve-v1.1.0) takes a JSON file describing a length and a formula. It can handle additions, products and rates that change at integer or quadratic thresholds. Run the [order example](../benchmarks/accelerator/first-command/fast-curve/RELEASE.md) from the extracted directory.
 
 ```sh
 ./speedups-curve examples/orders.json
 ```
 
-The answer is 140. On [96 jobs measured from launch](../benchmarks/accelerator/piecewise/command/RESULTS.md), the checked Python command took 3.99 and 3.41 times as long overall. This includes interpreter startup. [Tailored Go formulas](../benchmarks/accelerator/piecewise/command/native/RESULTS.md) finished slightly faster than Curve overall. If your Python program is already running, use the [library](conditional.md) as the control before introducing another process.
+The answer is 140. In the original 1.0 study on [96 jobs measured from launch](../benchmarks/accelerator/piecewise/command/RESULTS.md), the checked Python command took 3.99 and 3.41 times as long overall. This includes interpreter startup. [Tailored Go formulas](../benchmarks/accelerator/piecewise/command/native/RESULTS.md) finished slightly faster than Curve overall. If your Python program is already running, use the [library](conditional.md) as the control before introducing another process.
+
+In 1.1, use `./speedups-curve --batch examples/together.jsonl` for formulas that are ready together. With 32 formulas per file, [one batch](../benchmarks/accelerator/first-command/fast-curve/RESULTS.md) took 8.66 to 10.77 milliseconds on average, compared with 266 to 283 milliseconds for separate 1.0 commands. A single process still takes about eight milliseconds. Launching from a newly copied path took longer. For an existing Go application, [use the library directly](../benchmarks/accelerator/first-command/curve/README.md).
 
 ## Several files ready at the same time
 

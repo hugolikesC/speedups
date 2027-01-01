@@ -2,6 +2,8 @@
 
 [Download](https://github.com/hugolikesC/speedups/releases/tag/curve-v1.0.0) · [Examples](RELEASE.md) · [Short report](SUMMARY.md) · [Launch study](RESULTS.md)
 
+For the newer batch mode and Go library, see [Curve 1.1.0](../../first-command/fast-curve/README.md). This directory preserves the 1.0.0 program used as a control.
+
 Compute an exact integer total from one JSON file or standard input. This research command starts a fresh process and requires no previous results. It implements the [piecewise formula language](../README.md) using a JSON pair with a length and an expression. Use JSON arrays for tuples.
 
 ```sh

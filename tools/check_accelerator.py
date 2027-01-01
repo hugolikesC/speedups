@@ -82,6 +82,7 @@ STUDIES = {
     "first-command": ("audit", (), "boundary"),
     "event-load": ("audit", (), "boundary"),
     "conditional-sums": ("audit", (), "boundary"),
+    "first-command/fast-curve": ("audit", (), "boundary"),
     "first-command/packets": ("audit", (), "boundary"),
     "first-command/readers": ("audit", (), "boundary"),
     "rank-prefix": ("driver", (), "stress"),
