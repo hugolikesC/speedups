@@ -2,6 +2,8 @@
 
 Read an isolated Python integer loop from a file, build a state transition and compute one answer. The command is a Rust executable. It uses [StepFast](../../../README.md) for proof, cycle checks and native compilation. It does not launch Python or run the rest of the file.
 
+[Measured results](RESULTS.md) · [All Mac timings](TABLES.md) · [All Linux timings](linux/TABLES.md) · [New files](unseen)
+
 ## Distribution and reproducibility
 
 The [download guide](USAGE.md) explains the standalone command. Use `python3 -IBS -bb release.py ./dist-target` to build the distribution version. Its one extra input check rejects unusual ASCII controls before selecting the function. In a review, a form feed after the leading spaces of a later helper reset Python indentation and hid a second definition from the original parser. That violates the independent-function assumption. The release checks the reproducer and both supported line endings. The timed source and its digest list remain unchanged so the original comparisons can be audited.

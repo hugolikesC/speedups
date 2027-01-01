@@ -39,7 +39,7 @@ def package(platform, command, stepfast, output):
                                    for k in sorted(files)).encode("ascii")
     output.mkdir(parents=True,exist_ok=True)
     path = output/(prefix+".tar.gz")
-    with path.open("xb") as stream, GzipFile(filename="",mode="wb",mtime=0,fileobj=stream) as gz:
+    with path.open("xb") as stream, GzipFile(filename="",mode="wb",compresslevel=9,mtime=0,fileobj=stream) as gz:
         with tarfile.open(mode="w",fileobj=gz,format=tarfile.PAX_FORMAT) as tx:
             for name,data in sorted(files.items()):
                 validate(name,data)

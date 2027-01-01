@@ -1,5 +1,7 @@
 # One ordinary Python loop from source
 
+For a standalone command, try [LoopRun](command/README.md) and see the [first-launch comparison](command/RESULTS.md).
+
 `instant_loop.run(source, name, *args)` evaluates one trusted integer function with a single range loop. Call `report` with the same arguments to obtain the value and a breakdown of the iteration count. See [the results](RESULTS.md) for where the translation paid for itself.
 
 ~~~python
