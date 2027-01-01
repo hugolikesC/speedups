@@ -4,6 +4,7 @@ Start with the work you already have. A single pending request, a full batch and
 
 | Work available now | Try first | Main limit |
 | --- | --- | --- |
+| A list of terms and local files | [Speedfind](../benchmarks/accelerator/first-search/command/stream/RELEASE.md) | Exact byte matches. The largest memory gain came from dense output. A single term gives little work to share. |
 | One supported job in a file | [Speedups First](https://github.com/hugolikesC/speedups/releases/tag/first-v1.0.0) | One combined program covers four kinds of calculation. An existing dedicated Go command is competitive. |
 | One or more piecewise integer formulas | [Speedups Curve](https://github.com/hugolikesC/speedups/releases/tag/curve-v1.1.0) | Up to 128 requests in the supported grammar with exact integer operations. |
 | Several independent jobs ready together | [Speedups Packet](https://github.com/hugolikesC/speedups/releases/tag/packet-v1.2.0) | Up to 128 requests. Waiting for the next request can erase a saving. |

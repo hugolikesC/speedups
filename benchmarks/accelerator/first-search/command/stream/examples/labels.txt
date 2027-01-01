@@ -1,0 +1,1 @@
+[{"file":"examples/day.txt","terms":["orange","pear","orange"]},{"file":"examples/night.txt","terms":["plum"]}]

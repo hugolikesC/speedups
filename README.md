@@ -4,6 +4,8 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 
 [Speedups Galaxy · 739 notes and ten canvases](galaxy/README.md) · [Latest release and wheel](https://github.com/hugolikesC/speedups/releases/latest) · [Row demo](examples/rows/README.md) · [Query demo](examples/queries/README.md) · [Best results and tradeoffs](reports/best.md) · [Highlights](reports/highlights.md) · [Performance reports](reports/README.md) · [Experiment catalog](labs/README.md) · [Benchmarks](benchmarks/README.md) · [Independent tests](labs/CHALLENGES.md)
 
+[Speedfind 1.1.0](https://github.com/hugolikesC/speedups/releases/tag/speedfind-v1.1.0) checks a whole list of terms against local files. With 8.4 million matches, [peak memory fell from 269 MiB to 6.4 MiB](benchmarks/accelerator/first-search/SUMMARY.md). On 100 ordinary searches of project files the total time changed by less than 2% from 1.0. [Run the example](benchmarks/accelerator/first-search/command/stream/RELEASE.md).
+
 [Speedindex for Markdown](benchmarks/accelerator/one-shot/README.md) · [Results from two sessions](benchmarks/accelerator/one-shot/SUMMARY.md) · [Scanner wheels](benchmarks/accelerator/native-headings/WHEELS.md)
 
 [Sortfile for labeled records](docs/sortfile.md) · [Measured from launch to exit](benchmarks/accelerator/rank-launch/SUMMARY.md) · [Lighter Python repeat](benchmarks/accelerator/rank-launch/REPEAT.md)
