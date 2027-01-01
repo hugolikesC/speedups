@@ -1,0 +1,9 @@
+# Two clocks without walking their cycle
+
+The main experiment on [six calculations](../PLAN.md) will include a way to count equal displays by evaluating four sums of rounded lines. This comparison separates the arithmetic from finding a loop in an ordinary function. The two calculations below were developed for this project. The interval method is an [unreleased prototype](prototype.py).
+
+- Keep all [24 sets of examples](examples). Check the ordinary calculation on every supplied small input. Check the fast code against every supplied answer, in both equality and inequality form. Never run a giant ordinary loop for a declined example. Use two different large supplied inputs per file, one per pass, for elapsed times of making and using a fresh wrapper with imports ready. Size, offsets and expected result come from the examples. Do not invent a ratio against the absent ordinary timing.
+- For a direct comparison with the interval method, use 24 unshifted schedules with short cycles and 24 near its previous limit of 200,000 scheduled changes. Set the length close to one quadrillion. Neither method explicitly visits that many seconds. Compare the outputs with separate arithmetic. Include argument checks internal to each arithmetic calculation. Leave imports, finding the function, wrapping, fixture generation and result checks outside this clock.
+- Use both CPython 3.13 and 3.15. Three shuffled blocks per job, then reverse method and job order on pass two with changed inputs. Divide sums of per-job medians at a fixed version, pass and group. Require at least 1.10× before rounding in both passes to count a gain. Include losses and worst ratios. The comparison concerns this mathematical operation only.
+
+The [assignment list](../QUESTIONS.md) describes the other applications. These schedule examples were written after the mathematical idea was selected. They are a structured check on cases where a derivation is available.
