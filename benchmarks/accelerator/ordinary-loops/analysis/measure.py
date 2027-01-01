@@ -75,7 +75,9 @@ def setup(base):
         dest.mkdir(parents=True)
         sources[route]={}
         for file in FILES:
-            root=BASE/"initial" if route=="old" and file in ("loops.py","_loop_plan.py") else BASE.parents[2]/"speedups"
+            root=BASE.parents[2]/"speedups"
+            if file in ("loops.py","_loop_plan.py"):
+                root=BASE/("initial" if route=="old" else "release035")
             copyfile(root/file,dest/file)
             sources[route][file]=sha256((dest/file).read_bytes()).hexdigest()
     commands={}

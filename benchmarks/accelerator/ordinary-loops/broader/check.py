@@ -6,8 +6,8 @@ import runpy
 import sys
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[3]))
-from speedups.loops import accelerate, loop_method
+sys.path[:0] = [str(HERE.parent), str(HERE.parents[3])]
+from release035.loops import accelerate, loop_method
 
 NAMES = tuple("D G R V AA AE AM AN AS AY BD BH BJ BO BP BQ BT BU BW BY CI CJ CO CR".split())
 SEEDS = (83122217, 182538317)

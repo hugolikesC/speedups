@@ -6,9 +6,9 @@ import runpy
 import sys
 
 HERE = Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(HERE.parents[2]))
-from speedups.loops import accelerate,loop_method
-from speedups import _loop_plan
+sys.path[:0]=[str(HERE),str(HERE.parents[2])]
+from release035.loops import accelerate,loop_method
+from release035 import _loop_plan
 
 NAMES = tuple("D G R V AA AE AM AN AS AY BD BH BJ BO BP BQ BT BU BW BY CI CJ CO CR".split())
 FAMILIES = {"applications":("rate","rounded","paired","grid")*6,

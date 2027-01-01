@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import platform
 from random import Random
+from shutil import copyfile
 from statistics import median
 from subprocess import run, PIPE
 import sys
@@ -66,7 +67,7 @@ def task(turn, name, n):
 def launch(folder, name, k, raw, prime=False):
     src = HERE / ("specialists" if k == 2 else "applications") / name
     cmd = [sys.executable, "-IS" if prime else "-IBS", "-bb", "-X",
-           "pycache_prefix=" + str(folder), "-c", PROGRAMS[k], str(src), str(ROOT)]
+           "pycache_prefix=" + str(folder), "-c", PROGRAMS[k], str(src), str(folder / "lib")]
     start = perf_counter_ns()
     p = run(cmd, input=raw, stdout=PIPE, stderr=PIPE)
     elapsed = perf_counter_ns() - start
@@ -76,6 +77,14 @@ def launch(folder, name, k, raw, prime=False):
 
 
 def prime(folder, turn):
+    # Keep the measured wrapper even if the development package moves on.
+    target = folder / "lib" / "speedups"
+    target.mkdir(parents=True)
+    for module in (ROOT / "speedups").glob("*.py"):
+        source = module
+        if module.name in ("_loop_plan.py", "loops.py"):
+            source = HERE.parent / "release035" / module.name
+        copyfile(source, target / module.name)
     # Use other inputs for bytecode preparation. No results reach timed children.
     for name in NAMES:
         app, _, _ = load(name)
