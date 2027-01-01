@@ -210,10 +210,34 @@ def prior_cases(engines):
     print("Unchanged choices for", sum(cases.values()), "cases and", giant, "giant witnesses")
 
 
+def marker_check(engines):
+    """Reproduce the old integration failure and require its repair on repeat."""
+    _, New, _, trial = engines
+    recorded = sha256((HERE / "count.py").read_bytes()).hexdigest()
+    first = recorded == "dba187f9387a0c77b70f7e043179affa247e8563020248e9b02a826ae9607d67"
+    marker = trial._FOR
+    if marker is None or not trial._COUNTS:
+        return
+    trial._FOR = None
+    try:
+        try:
+            result = New().run_loop(plain, 1000, 8)
+        except TypeError:
+            if not first:
+                raise
+            print("Reproduced the first trial's disabled-marker error")
+        else:
+            assert not first and result == 28000
+            print("Confirmed the corrected fallback with a disabled marker")
+    finally:
+        trial._FOR = marker
+
+
 def checks(engines):
     for line in (HERE / "frozen.sha256").read_text(encoding="ascii").splitlines():
         digest, name = line.split()
         assert sha256((sample.ROOT / name).read_bytes()).hexdigest() == digest, name
+    marker_check(engines)
     challenge(engines)
     prior_cases(engines)
 

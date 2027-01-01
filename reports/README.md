@@ -10,6 +10,7 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 - [One formula operation for four kinds of planning](../benchmarks/accelerator/formula-sums/native/command/SUMMARY.md) compares nine-operation Packet with ordinary loops, the Python reader and tailored programs in two languages.
 
+- [Which number tells us how long the loop runs?](../benchmarks/accelerator/ordinary-loops/single-count/SUMMARY.md) follows a cheaper decision across 384 cases and a repeat after a failed compatibility test.
 - [When eight steps cost less than deciding](../benchmarks/accelerator/ordinary-loops/small-spans/SUMMARY.md) compares an earlier return to Python on 48 design programs and checks its cost across 192 others.
 - [When the stop is a sum](../benchmarks/accelerator/ordinary-loops/range-lengths/SUMMARY.md) asks what changes when the program supplies a start and a length instead of two endpoints.
 - [When the first shelf is ten billion places away](../benchmarks/accelerator/ordinary-loops/plain-sums/SUMMARY.md) compares the same 24 loops with two starting positions and shows what loading four fewer modules buys on a first call.

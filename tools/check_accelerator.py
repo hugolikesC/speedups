@@ -104,6 +104,7 @@ STUDIES = {
     "ordinary-loops/plain-sums": ("audit", (), "boundary"),
     "ordinary-loops/range-lengths": ("audit", (), "boundary"),
     "ordinary-loops/small-spans": ("audit", (), "boundary"),
+    "ordinary-loops/single-count": ("audit", (), "boundary"),
     "rounded/interface": ("audit", (), "boundary"),
     "rounded/interface/readers": ("audit", (), "boundary"),
     "rounded/interface/readers/launch": ("audit", (), "boundary"),

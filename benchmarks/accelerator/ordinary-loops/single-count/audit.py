@@ -5,6 +5,10 @@ from tempfile import TemporaryDirectory
 import sys
 
 HERE = Path(__file__).resolve().parent
+if __name__ == "__main__" and sys.argv[1:] == ["verify"]:
+    from runpy import run_path
+    run_path(str(HERE.parent / "release043/replay.py"))["replay"](__file__)
+
 sys.path.insert(0, str(HERE))
 import timing
 from timing import VERSIONS, TURNS, MODES
@@ -206,6 +210,12 @@ if __name__ == "__main__":
         versions, families = collect(engines)
     for name, content in (("TABLES.md", tables(versions, families)),
                           ("SUBSET.md", subset_table(families))):
+        # The repeat is published one directory below the original
+        # study. Preserve the correct link targets in the rendered tables.
+        from hashlib import sha256
+        if sha256((HERE / "count.py").read_bytes()).hexdigest() == (
+                "93faa519b9134e65664ebfa5b576a4ec6f3d4eca3ba87ebf484a6f8cfdf62712"):
+            content = content.replace("](../", "](../../")
         target = HERE / name
         if args.action == "write":
             target.write_text(content, encoding="utf-8")

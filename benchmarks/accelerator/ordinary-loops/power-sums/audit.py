@@ -5,6 +5,10 @@ from pathlib import Path
 import sys
 
 HERE = Path(__file__).resolve().parent
+if __name__ == "__main__" and sys.argv[1:] == ["verify"]:
+    from runpy import run_path
+    run_path(str(HERE.parent / "release043/replay.py"))["replay"](__file__)
+
 sys.path.insert(0, str(HERE))
 from measure import ROOT, METHODS, MODES, HUGE, SIZES, NAMES, plan, reference, replay
 import check_cases
