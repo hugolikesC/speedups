@@ -43,6 +43,8 @@ PROGRAMS = tuple(PREFIX + body + SUFFIX for body in (PLAIN, WRAP, "from speciali
 def sources(old):
     for name in READERS + COMMON + (() if old else NEW):
         folder = HERE.parent / "release036" if old and name in READERS else ROOT / "speedups"
+        if not old and name in READERS + NEW and name != "walk.py":
+            folder = HERE.parent / "release037"
         yield name, folder / name
 
 

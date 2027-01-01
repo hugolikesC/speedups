@@ -7,8 +7,8 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parents[3]), str(HERE.parent)]
-from speedups.loops import accelerate, loop_method
-from speedups.accelerator import Accelerator
+from release037.loops import accelerate, loop_method
+from release037.accelerator import Accelerator
 from release036.loops import accelerate as prior, loop_method as previous
 
 NAMES = tuple("D G R V AA AE AM AN AS AY BD BH BJ BO BP BQ BT BU BW BY CI CJ CO CR".split())

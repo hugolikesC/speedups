@@ -2,6 +2,8 @@
 
 ## Reading the function
 
+The [candidate hashes](candidate.sha256) use the package paths from [version 0.37.0](https://github.com/hugolikesC/speedups/tree/v0.37.0). For a replay from a newer checkout, [the verifier](audit.py) maps those names to [the frozen reader](../release037) and unchanged shared modules. This keeps the original manifest intact. To use a standalone checksum tool against the original paths, check out that tag first.
+
 Each application comes from [the same four families](REFERENCES.md). The two collections have different functions. Both compare Python's ordinary answer with a newly created wrapper called exactly once. In the second collection, R loops over its second timetable and tests the first. That equivalent order did not match this version of the reader. It remains an ordinary loop on every input. No program was rewritten to qualify. Every timing includes that fallback.
 
 The [application checks](check_routes.py) use the ordinary implementation and an independent small calculation at sizes 0, 1, 3, 8, 63, 384, 385, 777 and 1,999. For every workload and five seeds, they also ask for 10¹² + 17 and 10¹⁵ positions. At those two sizes the ordinary loop could be impractical. The driver checks the actual method before calling the wrapper, records declined requests without executing the slow path, and compares each accepted result with two calculations. One is the [application-specific reference](REFERENCES.md). The other uses the library’s independent verification mode. Neither comparison is a proof over all possible functions.

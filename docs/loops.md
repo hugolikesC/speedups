@@ -2,7 +2,7 @@
 
 Some functions visit a million positions to add up a predictable price, weight or count. When each term depends only on its position and the function's inputs, we can often add whole stretches at once. The original function stays available for comparison.
 
-[Install Python 0.37.0](first-install.md) · [See the timings](../benchmarks/accelerator/ordinary-loops/analysis/RESULTS.md) · [Read the tests](../tests/test_loops.py)
+[Install Python 0.38.0](first-install.md) · [See the timings](../benchmarks/accelerator/ordinary-loops/analysis/RESULTS.md) · [Read the tests](../tests/test_loops.py)
 
 ## Try a timetable
 
@@ -156,6 +156,12 @@ The wrapper checks Python argument binding, the running code, the built-ins `ran
 
 A shortcut requires more than 384 inner visits or more than 384 outer iterations. The four new patterns use the first timetable length or the outer loop count for this decision. That cutoff prevents some unnecessary calculations. Analysing source and calling a wrapper still cost time, even when the original runs. Skip wrapping short functions whose inputs stay small.
 
+## Finding a function in a larger file
+
+Version 0.38 tries to parse just the requested definition when a file contains at least 4,096 bytes and the loaded function has at most 8,192 bytes of instructions. It uses the name, starting line and line information from the running function. A multiline expression can begin at the left margin inside a function. The parser uses the loaded line information before looking for the next definition.
+
+A decorated header, ambiguous strings, special encodings or an unusable excerpt can send the request through the full parser. Both paths require the same match with the loaded code. A stale function that fails this test stays on its original path. The file is still read in full and the 512 KiB limit still applies. The [source tests](../tests/test_loop_excerpt.py) include duplicate names, changed defaults, multiline bodies and a modified generator.
+
 ## Using the shared engine
 
 Pass the original function to the [accelerator](accelerator.md).
@@ -172,6 +178,8 @@ assert engine.run_loop(departures, 720, interval=15) == 48
 Keep normal Python built-ins and avoid tracing, dynamic code replacement, concurrent mutation, or decorators that change behaviour. This interface is for values and ordinary exceptions. It does not preserve instruction counts, timing, frames or a debugger’s view of execution. Only use trusted functions and files. The fallback can run arbitrary Python supplied by the caller.
 
 ## What we observed
+
+In the [0.38 file-size comparison](../benchmarks/accelerator/ordinary-loops/modules/RESULTS.md), making and using a fresh wrapper in memory took about 1.00 to 1.38 ms per function with 192 KiB of surrounding definitions. The same calls took about 28.85 to 30.13 ms per function under 0.37. Starting a fresh interpreter reduced the advantage. Single-function files showed no consistent improvement.
 
 In the [0.37 comparison](../benchmarks/accelerator/ordinary-loops/routes/RESULTS.md) the plain functions took 2.32× to 4.16× as long at a million positions from launch across two collections of 24. At size eight, plain calls in memory won every comparison. On 24 older varied programs the wrapper recognised seven or eight. On 24 new ones, none qualified. Check your actual call and compare the cost before adopting it.
 

@@ -57,12 +57,32 @@ def _syntax(code):
         _require(stat.S_ISREG(info.st_mode) and info.st_size <= _FILE_LIMIT)
         source = f.read(_FILE_LIMIT + 1)
     _require(len(source) <= _FILE_LIMIT)
-    tree = _parse(source,path,"exec")
+    first_line = code.co_firstlineno
+    tree = None
+    # Parsing thousands of unrelated definitions can dominate the very first
+    # call. Try a bounded excerpt on larger modules. Normalise only the line
+    # number used to find the node. analyse() still compares the loaded code.
+    if len(source) >= 4096 and len(code.co_code) <= 8192:
+        from ._loop_excerpt import extract
+        last = max((n for _, _, n in code.co_lines() if n is not None), default=first_line)
+        piece = extract(source, first_line, code.co_name, last)
+        if piece is not None:
+            try:
+                candidate = _parse(piece, path, "exec")
+            except (SyntaxError, ValueError, TypeError, RecursionError, OverflowError):
+                pass
+            else:
+                if (len(candidate.body) == 1 and isinstance(candidate.body[0], ast.FunctionDef)
+                        and candidate.body[0].name == code.co_name and candidate.body[0].lineno == 1
+                        and not candidate.body[0].decorator_list):
+                    tree, first_line = candidate, 1
+    if tree is None:
+        tree = _parse(source, path, "exec")
     for node in tree.body:
         if not isinstance(node, ast.FunctionDef) or node.name != code.co_name:
             continue
         line = node.decorator_list[0].lineno if node.decorator_list else node.lineno
-        if line == code.co_firstlineno:
+        if line == first_line:
             _require(not getattr(node, "type_params", None))
             # Defaults are taken from the current function on every call.
             # The header is never executed and its expressions are unnecessary.

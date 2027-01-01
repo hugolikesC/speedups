@@ -10,6 +10,7 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 - [One formula operation for four kinds of planning](../benchmarks/accelerator/formula-sums/native/command/SUMMARY.md) compares nine-operation Packet with ordinary loops, the Python reader and tailored programs in two languages.
 
+- [Why read the other functions?](../benchmarks/accelerator/ordinary-loops/modules/SUMMARY.md) separates time saved on source parsing from time saved on a complete Python launch.
 - [Twenty-four programs and no shortcuts](../benchmarks/accelerator/ordinary-loops/field/SUMMARY.md) shows the cost of a failed attempt and what a programmer could still save by writing separate solutions.
 - [Four shortcuts and a test that found none](../benchmarks/accelerator/ordinary-loops/routes/SUMMARY.md) compares two ways to write each calculation, the cost of trying a shortcut and the limits of recognition on other work.
 - [Generator sums, changing quantities and remainders](../benchmarks/accelerator/ordinary-loops/expressions/SUMMARY.md) includes startup times, the cost of an unsuccessful attempt and 24 more varied programs.

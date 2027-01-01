@@ -69,11 +69,18 @@ def plan(turn):
         yield from current if turn==1 else current[::-1]
 
 
+def module(filename):
+    if filename in ("loops.py", "_loop_plan.py", "_loop_forms.py", "_loop_routes.py",
+                    "_loop_totals.py", "_loop_charges.py"):
+        return BASE / "release037" / filename
+    return ROOT / "speedups" / filename
+
+
 def setup(base):
     package=base/"lib"/"speedups"
     package.mkdir(parents=True)
     for file in FILES:
-        copyfile(ROOT/"speedups"/file,package/file)
+        copyfile(module(file),package/file)
     commands={}
     for mode in ("empty","prepared"):
         (base/mode).mkdir()

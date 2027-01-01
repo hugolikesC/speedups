@@ -54,11 +54,11 @@ def collect():
                 more.setdefault((version,t,length),[]).append(dict(row,key=key))
     assert len(measured)==72 and len(more)==8
     assert all(len(rows)==24 for rows in (*measured.values(),*more.values()))
-    assert all(sha256((check_routes.ROOT/"speedups"/filename).read_bytes()).hexdigest()==digest
+    assert all(sha256(measure.module(filename).read_bytes()).hexdigest()==digest
                for filename,digest in reference.items())
     for line in (HERE / "candidate.sha256").read_text().splitlines():
         digest, path = line.split()
-        assert sha256((check_routes.ROOT / path).read_bytes()).hexdigest() == digest, path
+        assert sha256(measure.module(Path(path).name).read_bytes()).hexdigest() == digest, path
     return versions,measured,more
 
 
