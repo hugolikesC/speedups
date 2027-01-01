@@ -96,6 +96,7 @@ STUDIES = {
     "ordinary-loops/broader": ("audit", (), "boundary"),
     "ordinary-loops/expressions": ("audit", (), "boundary"),
     "ordinary-loops/routes": ("audit", (), "boundary"),
+    "ordinary-loops/field": ("audit", (), "boundary"),
     "rounded/interface": ("audit", (), "boundary"),
     "rounded/interface/readers": ("audit", (), "boundary"),
     "rounded/interface/readers/launch": ("audit", (), "boundary"),
