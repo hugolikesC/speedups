@@ -48,6 +48,8 @@ Skipped applications count work in the original program. They do not count the c
 
 ## Where time was lost
 
+The [independent disturbance check](DISTURBANCES.md) revisits the strongest pair after timing. On both input turns it retained over 98% skipped updates after 28 additional changes and lost all region skips at 40. Those are work counts. Timing depends on the cost of the checks.
+
 - **Long patterns.** P6 changes between striped images and a 911-byte gradient. At 0.904× and 0.905× against 0.2.0, the Mac took about 11% longer in total despite seven individual repeat wins. The worst individual Mac loss to that release was 2.25× on [N10](../motifs/unseen/n10.py) on the first chart. Discovering a repetition alone does not mean that proving it is cheap.
 - **Random data.** The uniform development input had zero region advances. The Mac ratios against 0.2.0 were 0.995× and 1.014×. Debian gave 1.001× and 0.986×. Neither environment triggered the declared uniform cost warning against either earlier version.
 - **A single change.** Both turns changed one byte in the old repeat at an interior position. All twelve jobs beat the previous single-region implementation twice. The Mac total ratios were 2.86× and 2.75× and the Debian ratios were 7.10× and 6.42×. These are separate development checks.
