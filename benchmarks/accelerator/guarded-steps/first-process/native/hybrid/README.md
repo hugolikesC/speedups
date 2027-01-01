@@ -2,6 +2,8 @@
 
 This experiment combines the [native compiler](../RESULTS.md) with a bounded search for exact cycles and [proven polynomial blocks](PROOF.md). A short checked interpreter runs the initial prefix. If it discovers an exact interval, the next calculation begins at the proved endpoint. If the discovery budget runs out, the command compiles the remaining loop using the actual state it has already reached. Nothing is learned across invocations.
 
+[Measured results](RESULTS.md) · [Full comparison](TABLES.md) · [Direct CPython calls](binding/README.md)
+
 ## Try a rule
 
 Use the checkout for this folder and the parent compiler files, with a Rust toolchain. The reader expects a limited trusted integer rule file. See [the base command](../RESULTS.md) for the contract. The following commands use a separate output folder.

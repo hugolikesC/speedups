@@ -8,6 +8,8 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## First-use commands and conditional calculations
 
+- [First-use shortcuts and native execution](../benchmarks/accelerator/guarded-steps/first-process/native/hybrid/SUMMARY.md) tracks 6,048 launches, the jobs where StepFast beat installed C and losses to short Python formulas.
+
 - [The value of a compiler you can throw away](../benchmarks/accelerator/guarded-steps/first-process/native/SUMMARY.md) tests StepRun against Python, installed C and the cost of compiling the same rule for a single use.
 
 - [How three wins can pay for nine losses](../benchmarks/accelerator/guarded-steps/first-process/SUMMARY.md) compares two WebAssembly commands from launch, with 12 unfamiliar programs and 24 development examples.
