@@ -576,6 +576,20 @@ class Accelerator:
                 raise AssertionError("tree totals differ from the independent calculation")
         return result
 
+    def paired_sum(self, n, left, relation, right, yes, no=(0,)*10):
+        """Select one of two cubic charges by comparing two rounded quantities."""
+        from .paired import _validate, _calculate
+        _validate(n, left, relation, right, yes, no)
+        if self.strategy == "direct":
+            from ._paired_check import oracle
+            return oracle(n, left, relation, right, yes, no)
+        result = _calculate(n, left, relation, right, yes, no)
+        if self.verify:
+            from ._paired_check import oracle
+            if result != oracle(n, left, relation, right, yes, no):
+                raise AssertionError("paired sum differs from the independent calculation")
+        return result
+
     def tiered_sum(self, n, a, b, d, expr):
         """Total cubic charges with thresholds on position and rounded quantity."""
         from .tiered import _validate

@@ -29,7 +29,7 @@ Separate downloads are available for [Step](https://github.com/hugolikesC/speedu
 Install the wheel in a virtual environment with Python 3.10 or later. It has no required dependencies. The commands use local data.
 
 ~~~sh
-python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.31.0/speedups_lab-0.31.0-py3-none-any.whl
+python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.32.0/speedups_lab-0.32.0-py3-none-any.whl
 python3 -m speedups first
 python3 -m speedups demo
 python3 -m speedups plan
@@ -49,6 +49,17 @@ assert engine.rounded_query(rule, dict(n=5, items=9, box=5, price=10, rise=2)) =
 [Price orders, whole packs and other rounded quantities](docs/rounded.md) without visiting each position. On 24 applications at 200,000 positions the Python loops took [240× and 296× as long](benchmarks/accelerator/rounded/interface/RESULTS.md) as the checked formula in a running interpreter. In fresh processes without saved bytecode the ratios were 1.13× and 1.17×. The simple loop won every eight-position comparison against the 0.30.0 formula reader.
 
 In 0.30.0 the same API can [skip the general parser](benchmarks/accelerator/rounded/interface/readers/launch/RESULTS.md). Across 48 formulas, a fresh process with an empty bytecode directory took 1.76× and 1.14× as long with the previous version. Extra parentheses around the entire sum can still invoke the original reader.
+
+### Compare two rounded schedules
+
+```python
+from speedups.paired import paired_sum
+
+unit = (1,) + (0,)*9
+assert paired_sum(10**15, (1, 0, 2), ">", (1, -1, 2), unit) == 5*10**14
+```
+
+The first count is ahead on every even tick. [Compare the two counts](docs/paired.md) and choose a charge without visiting all the switches. At a million positions, ordinary loops took [2.93× to 4.87× as long](benchmarks/accelerator/lattice-sums/interface/RESULTS.md) from process launch on 24 synthetic applications. Short loops can still win.
 
 ### Charge by date and volume together
 
