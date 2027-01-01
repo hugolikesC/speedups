@@ -8,6 +8,7 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## First-use commands and conditional calculations
 
+- [How to price a staircase in one calculation](../benchmarks/accelerator/rounded/SUMMARY.md)
 - [When a fivefold gain saves only microseconds](../benchmarks/accelerator/first-command/fast-curve/SUMMARY.md)
 - [One rate formula in a fresh process](../benchmarks/accelerator/piecewise/command/SUMMARY.md)
 - [Calculate the overlap without stepping through every position](../benchmarks/accelerator/piecewise/overlap/SUMMARY.md)
