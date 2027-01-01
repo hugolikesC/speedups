@@ -29,7 +29,7 @@ Separate downloads are available for [Step](https://github.com/hugolikesC/speedu
 Install the wheel in a virtual environment with Python 3.10 or later. It has no required dependencies. The commands use local data.
 
 ~~~sh
-python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.34.0/speedups_lab-0.34.0-py3-none-any.whl
+python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.35.0/speedups_lab-0.35.0-py3-none-any.whl
 python3 -m speedups first
 python3 -m speedups demo
 python3 -m speedups plan
@@ -49,6 +49,28 @@ assert engine.rounded_query(rule, dict(n=5, items=9, box=5, price=10, rise=2)) =
 [Price orders, whole packs and other rounded quantities](docs/rounded.md) without visiting each position. On 24 applications at 200,000 positions the Python loops took [240× and 296× as long](benchmarks/accelerator/rounded/interface/RESULTS.md) as the checked formula in a running interpreter. In fresh processes without saved bytecode the ratios were 1.13× and 1.17×. The simple loop won every eight-position comparison against the 0.30.0 formula reader.
 
 In 0.30.0 the same API can [skip the general parser](benchmarks/accelerator/rounded/interface/readers/launch/RESULTS.md). Across 48 formulas, a fresh process with an empty bytecode directory took 1.76× and 1.14× as long with the previous version. Extra parentheses around the entire sum can still invoke the original reader.
+
+### Keep a Python loop and try a shortcut
+
+Save the function in a trusted `.py` file. The [loop wrapper](docs/loops.md) checks the code and the arguments. If it cannot translate the calculation, it runs the original.
+
+~~~python
+from speedups.loops import accelerate
+
+
+@accelerate
+def count_departures(minutes, interval):
+    count = 0
+    for t in range(minutes):
+        if t // interval > (t - 1) // interval:
+            count += 1
+    return count
+
+
+assert count_departures(720, 15) == 48
+~~~
+
+On 24 large examples written for this kind of arithmetic, the ordinary functions took [2.00× to 3.15× as long from launch](benchmarks/accelerator/ordinary-loops/analysis/RESULTS.md). For tiny inputs the plain loop won. Check `loop_method` before trying a very large input.
 
 ### Write a sum and let the library choose
 

@@ -257,6 +257,35 @@ def same_name(n):
     return result
 
 
+class EngineTests(unittest.TestCase):
+    def test_engine(self):
+        from speedups.accelerator import Accelerator
+        checked = Accelerator(verify=True)
+        direct = Accelerator(strategy="direct")
+        for fn, args in ((charges.__wrapped__, (672,)), (packed, (4000, 0, -3, 10, 7)),
+                         (events, (732, 14)), (combinations, (57, 88, 93))):
+            self.assertNotEqual(loop_method(fn, *args), "original")
+            self.assertEqual(checked.run_loop(fn, *args), direct.run_loop(fn, *args))
+        self.assertEqual(checked.run_loop(charges.__wrapped__, 451, shift=3), charges(451, shift=3))
+        self.assertEqual(checked.run_loop(events, 10**15, width=2), 5*10**14)
+
+    def test_engine_calls_fallback_once(self):
+        from speedups.accelerator import Accelerator
+        seen = []
+
+        def record(*, function, self):
+            seen.append(function)
+            return self
+
+        engine = Accelerator(verify=True)
+        self.assertIs(engine.run_loop(record, function=3, self=seen), seen)
+        self.assertEqual(seen, [3])
+        with self.assertRaises(TypeError):
+            engine.run_loop(squared, unknown=999)
+        with self.assertRaises(ZeroDivisionError):
+            engine.run_loop(events, 999, 0)
+
+
 class ReviewTests(unittest.TestCase):
     def test_keyword_only_binding(self):
         calc=accelerate(scaled)

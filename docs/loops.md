@@ -1,0 +1,76 @@
+# Run an existing integer loop faster
+
+Some functions visit a million positions to add up a predictable price, weight or count. When each term depends only on its position and the function's inputs, we can often add whole stretches at once. The original function stays available for comparison.
+
+[Install Python 0.35.0](first-install.md) · [See the timings](../benchmarks/accelerator/ordinary-loops/analysis/RESULTS.md) · [Read the tests](../tests/test_loops.py)
+
+## Try a timetable
+
+Save this example as a local `.py` file and run it with Python. The first departure is at minute zero. Every fifteenth minute adds one more departure. The two floors tell us whether a departure boundary falls in the current minute.
+
+~~~python
+from speedups.loops import accelerate, loop_method
+
+
+def departures(minutes, interval):
+    count = 0
+    for minute in range(minutes):
+        if minute // interval > (minute - 1) // interval:
+            count += 1
+    return count
+
+
+fast = accelerate(departures)
+assert fast(720, 15) == departures(720, 15) == 48
+if loop_method(fast, 10**15, 2) == "paired":
+    assert fast(10**15, 2) == 5 * 10**14
+~~~
+
+The guard on the large example matters. If the source is missing or the method says `"original"`, an enormous loop could run for an impractically long time. Code entered interactively normally has no eligible file. Try a modest input first.
+
+You can put `@accelerate` above the function instead. Keep the result of `accelerate(fn)` if you call the same function repeatedly. This reuses the analysis of its source. It never saves an answer. With the decorator, the original is available as `__wrapped__` when a wrapper was created. An unrecognised function may be returned unchanged.
+
+## What qualifies
+
+Use ordinary sequential Python on code you trust. Pass plain integers. Aim for a module-level function with three statements after any docstring.
+
+1. Initialise an integer total with a literal.
+2. Loop over a built-in `range` or two independent ranges. Assign simple temporary values if needed. Add or subtract one expression from the total. The final update may be conditional. The one-dimensional case may have an alternative update in an `else`.
+3. Return the total.
+
+A bound can be a parameter or integer literal. A range can start away from zero, take non-unit steps or count down. The update may use addition, subtraction, products, powers two and three, and supported floor divisions by a positive integer. Costs must reduce to one of the forms in the [formula guide](formula.md). Calls, mutable state, feedback from the running sum, arbitrary conditions and loops that may stop early generally run as written.
+
+`loop_method(fn, *args, **kwargs)` reports the path for **these arguments** without running the function.
+
+| Result | What it does |
+| --- | --- |
+| `rounded` | Adds a polynomial, optionally using a rounded quantity. |
+| `rate` | Finds where a quadratic comparison changes and adds charges by interval. |
+| `paired` | Compares two rounded schedules, as in the timetable. |
+| `grid` | Adds contributions from a rectangle clipped by straight lines. |
+| `original` | Uses the supplied function. Small inputs also take this path. |
+
+The wrapper checks Python argument binding, the running code, the built-in range, integer types, size and divisors. Analysis needs a regular source file of at most 512 KiB and a small function. It checks compiled instructions and constants against the loaded function. It does not run the file a second time. Individual parameters and axis lengths are limited to 10¹⁵ in magnitude. The formula reader has further limits on text, coefficients and degree. An eligible function can therefore take different paths for different arguments.
+
+A shortcut requires more than 384 inner visits or more than 384 outer iterations. That cutoff prevents some unnecessary calculations. Analysing source and calling a wrapper still cost time, even when the original runs. Skip wrapping short functions whose inputs stay small.
+
+## Using the shared engine
+
+Pass the original function to the [accelerator](accelerator.md).
+
+~~~python
+from speedups.accelerator import Accelerator
+
+engine = Accelerator(verify=True)
+assert engine.run_loop(departures, 720, interval=15) == 48
+~~~
+
+`run_loop` examines the function on each call. Direct mode invokes the function as supplied. Verification checks the selected arithmetic using a second calculation. It does not independently prove that the Python source was translated correctly. Compare the two versions on manageable inputs when adopting a new function. An unsupported operation calls the supplied function only once, including any exception or side effect.
+
+Keep normal Python built-ins and avoid tracing, dynamic code replacement, concurrent mutation, or decorators that change behaviour. This interface is for values and ordinary exceptions. It does not preserve instruction counts, timing, frames or a debugger’s view of execution. Only use trusted functions and files. The fallback can run arbitrary Python supplied by the caller.
+
+## What we observed
+
+On 24 additional examples of supported arithmetic, the large jobs ran 2.00× to 3.15× faster from launch through exit. Each had a million iterations or a 1,600 × 1,200 grid. At 200,000 iterations or 640 × 480, the lowest ratio was 1.098×, just below our 1.10× target. The original functions won on the smallest mix in all four launch settings. With the interpreter and imports ready, the large loops took 207.2× and 175.8× as long as creating the wrapper and calling it once.
+
+The [first version](../benchmarks/accelerator/ordinary-loops/RESULTS.md) and the [follow-up](../benchmarks/accelerator/ordinary-loops/analysis/RESULTS.md) separate development examples from a further set written for the four supported calculations. The measurements cover one Apple Silicon Mac running CPython 3.13 and 3.15. The operating system could keep files in memory. They cannot tell you how often functions in a different program will qualify.

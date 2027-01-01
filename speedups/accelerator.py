@@ -576,6 +576,25 @@ class Accelerator:
                 raise AssertionError("tree totals differ from the independent calculation")
         return result
 
+    def run_loop(self, function, /, *args, **kwargs):
+        """Try an integer shortcut for a trusted, unwrapped Python function.
+
+        Direct mode calls the function as supplied. Verification checks the
+        selected arithmetic independently. Never repeat an arbitrary fallback.
+        """
+        if self.strategy != "direct":
+            from .loops import _plan
+            plan = _plan(function)
+            if plan is not None:
+                request = plan.prepare(function, args, kwargs)
+                if request is not None:
+                    from .formula import _apply
+                    result = _apply(request)
+                    if self.verify and result != _apply(request, True):
+                        raise AssertionError("loop total differs from the reference calculation")
+                    return plan.initial + result
+        return function(*args, **kwargs)
+
     def sum_formula(self, source, params):
         """Read a bounded sum and choose one of four exact calculations."""
         from .formula import _read, _apply

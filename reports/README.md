@@ -8,6 +8,7 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## First-use commands and conditional calculations
 
+- [Speeding up a loop on its first call](../benchmarks/accelerator/ordinary-loops/SUMMARY.md)
 - [One sum, four shortcuts](../benchmarks/accelerator/formula-sums/SUMMARY.md)
 - [Follow the edges of a grid](../benchmarks/accelerator/grid-totals/SUMMARY.md)
 - [Two schedules that switch every tick](../benchmarks/accelerator/lattice-sums/SUMMARY.md)
