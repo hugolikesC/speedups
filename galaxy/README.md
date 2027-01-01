@@ -1,6 +1,14 @@
 # Speedups Galaxy
 
-[Download the vault](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.0.0/Speedups-Galaxy.zip) · [Open the full chart](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.0.0/Galaxy-Atlas.png) · [All files and checksums](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v2.0.0)
+[Download the 2.1 vault](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.1.0/Speedups-Galaxy.zip) · [First-run field guide](first-run/README.md) · [Interactive chart](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.1.0/First-answer-atlas.svg) · [Files and checksums](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v2.1.0)
+
+Version 2.1 has **739 linked notes** and ten canvases. Start at **Start Here** to explore 29 new reports in six groups, compare 41 sets of measurements and choose among ten first-run guides. Each star in the new chart opens one report. The vault includes the complete earlier edition below. Keep any personal edits in your old copy by extracting the new archive to a separate folder.
+
+![Six routes through 29 reports on getting the first answer sooner](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.1.0/First-answer-atlas.png)
+
+## The original 650-note atlas in version 2.0
+
+[Download the 2.0 vault](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.0.0/Speedups-Galaxy.zip) · [Open the full chart](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.0.0/Galaxy-Atlas.png) · [All files and checksums](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v2.0.0)
 
 An offline Obsidian field guide to faster software. Its **650 linked notes** include 250 reports, 45 study records, 47 manual pages and 151 research roles. This fourth edition covers research through [revision 85dda17b](https://github.com/hugolikesC/speedups/tree/85dda17b886960de6e816f0f2a438b8874b79295).
 
@@ -40,7 +48,7 @@ The [twelve-limit comparison](../benchmarks/accelerator/rank-width/RESULTS.md) s
 
 Each source report has 4,000 Unicode characters, counting any trailing newline. Local versions add navigation, properties and updated links. The proposed variations are questions for future testing. Code, large tables and raw timings remain on GitHub. Opening those links requires a connection.
 
-## Rebuild this edition
+## Rebuild the 2.0 edition
 
 Use a clone that includes the pinned Git revision. Building needs Python 3.12 or later, Git, Node, macOS `sips` and the macOS Firefox application at its standard path. Node draws the sky. A separate offline Firefox profile renders the twelve illustrations. Reading the vault needs none of these tools.
 

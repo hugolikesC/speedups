@@ -4,7 +4,7 @@ These short reports describe the workload, the actual comparison and the point a
 
 Start with [which speedups we would use again](best.md) for the strongest results and the alternatives that come close. The [earlier highlights](highlights.md) include narrow wins and counterexamples. [What can a universal speedup promise?](universal.md) explains the limits of speeding up arbitrary programs and what the experiments actually measure.
 
-[Open the Speedups Galaxy vault](../galaxy/README.md) to browse 250 reports in Obsidian, compare studies and record a new test.
+[Open the Speedups Galaxy vault](../galaxy/README.md) to browse 279 reports in Obsidian, compare studies and record a new test.
 
 ## First-use commands and conditional calculations
 

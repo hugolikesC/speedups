@@ -2,7 +2,7 @@
 
 Reusable algorithms for ordinary software, with differential tests and measured baselines. The examples run locally on generated data and earlier versions of this project's public source tree. The core package uses only the Python standard library.
 
-[Speedups Galaxy · 650 notes and 58 subgroups](galaxy/README.md) · [Latest release and wheel](https://github.com/hugolikesC/speedups/releases/latest) · [Row demo](examples/rows/README.md) · [Query demo](examples/queries/README.md) · [Best results and tradeoffs](reports/best.md) · [Highlights](reports/highlights.md) · [Performance reports](reports/README.md) · [Experiment catalog](labs/README.md) · [Benchmarks](benchmarks/README.md) · [Independent tests](labs/CHALLENGES.md)
+[Speedups Galaxy · 739 notes and ten canvases](galaxy/README.md) · [Latest release and wheel](https://github.com/hugolikesC/speedups/releases/latest) · [Row demo](examples/rows/README.md) · [Query demo](examples/queries/README.md) · [Best results and tradeoffs](reports/best.md) · [Highlights](reports/highlights.md) · [Performance reports](reports/README.md) · [Experiment catalog](labs/README.md) · [Benchmarks](benchmarks/README.md) · [Independent tests](labs/CHALLENGES.md)
 
 [Speedindex for Markdown](benchmarks/accelerator/one-shot/README.md) · [Results from two sessions](benchmarks/accelerator/one-shot/SUMMARY.md) · [Scanner wheels](benchmarks/accelerator/native-headings/WHEELS.md)
 
