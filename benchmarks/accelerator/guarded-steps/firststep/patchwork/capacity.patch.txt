@@ -1,0 +1,61 @@
+--- a/pieces.rs
++++ b/pieces.rs
+@@ -4,7 +4,7 @@
+ const MIN: usize = 8192;
+ const MAX_P: usize = 1024;
+ const WINDOW: usize = 2 * MAX_P;
+-const LIMIT: usize = 32;
++const LIMIT: usize = 96;
+ type Piece = (usize, usize, usize);
+
+ // Every possible period has a multiple in 513..=1024. Test eight
+@@ -291,13 +291,17 @@
+         data.push(3);
+         assert!(checked(&data).is_empty());
+         let mut many = Vec::new();
+-        for x in 0u8..65 {
+-            many.extend([x; MIN]);
++        let parts = LIMIT * 2 + 1;
++        for x in 0..parts {
++            many.extend([x as u8; MIN]);
++            if x == 64 {
++                assert_eq!(checked(&many).len(), 65);
++            }
+         }
+         assert!(checked(&many).is_empty());
+         many.extend([255; MIN * 10]);
+         let runs = checked(&many);
+         assert_eq!(runs.len(), LIMIT);
+-        assert_eq!(runs.last(), Some(&(65 * MIN, 1, 10 * MIN)));
+-    }
+-}
++        assert_eq!(runs.last(), Some(&(parts * MIN, 1, 10 * MIN)));
++    }
++}
+--- a/stitch.rs
++++ b/stitch.rs
+@@ -98,6 +98,24 @@
+     if regions.is_empty() {
+         return None;
+     }
++    // Experimental admission test for highly fragmented data. This only
++    // chooses whether to try the proof. It cannot decide an answer.
++    if regions.len() > 32 {
++        let mut previous = 0;
++        let mut cost = 0;
++        for &(start, period, copies) in &regions {
++            let gap = start - previous;
++            if gap > 8192 {
++                return None;
++            }
++            cost += gap + period * 3;
++            previous = start + period * copies;
++        }
++        let remainder = data.len() - previous;
++        if remainder > 2048 || cost + remainder > 16_384 {
++            return None;
++        }
++    }
+     let budget = (2_000_000 / vm.nodes.max(1)).min(24_576);
+     let mut prog = Progress {
+         state: scan.initial.clone(),

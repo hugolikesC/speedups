@@ -56,3 +56,35 @@ Keep an unchanged checkout for the [checker](capacity.py). Use a separate full c
 All counts come from the same two original fixtures. This change is experimental. The distributed 0.3.0 engine retains its 32-region limit.
 
 Run `python3 -IBS -bb capacity_time.py verify` to reconstruct the timing table from the [204 observations](capacity-times.jsonl) and check both reference calculations. To gather new observations, run `python3 -IBS -bb capacity_time.py collect released-folder experimental-folder new.jsonl` with the two builds. The [measurement code](capacity_time.py) records separate import, call and whole-process clocks.
+
+## Follow-up with a cost check
+
+To limit losses at high fragmentation, a [second experiment](capacity.patch.txt) kept the 96-region search but declined some expensive attempts before the first proof. When there were more than 32 candidate regions, it counted uncovered bytes plus three copies of each pattern. It declined a gap over 8,192 bytes, a final tail over 2,048 bytes or an estimated cost over 16,384 byte updates. This estimate can only choose a path. It cannot establish correctness.
+
+The original cutoff test expected 65 equal regions to lose over half the input to a 32-region cap. Raising the cap made that expectation fail. The experimental test now verifies all 65 regions survive, then checks the original cutoff and final long run at twice the new capacity plus one. All 42 Rust tests passed with this change. The retested module was byte-identical to the timed one.
+
+Across all 17 comparisons the total ratios were 1.0417× and 0.9948×. Only 5 of 17 won on both turns.
+
+| Changes | Released 1 | Trial 1 | Released 2 | Trial 2 | Ratio 1 | Ratio 2 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 1.04892 | 1.08142 | 1.07304 | 1.08512 | 0.9699× | 0.9889× |
+| 1 | 1.08896 | 1.02783 | 1.07146 | 1.13900 | 1.0595× | 0.9407× |
+| 4 | 1.41883 | 1.30862 | 1.08787 | 1.05050 | 1.0842× | 1.0356× |
+| 8 | 1.62517 | 1.87971 | 1.10596 | 1.10342 | 0.8646× | 1.0023× |
+| 16 | 1.58342 | 1.76129 | 1.65667 | 1.57150 | 0.8990× | 1.0542× |
+| 24 | 2.20029 | 2.18983 | 2.23133 | 2.15296 | 1.0048× | 1.0364× |
+| 28 | 2.28917 | 2.21612 | 2.98817 | 3.65267 | 1.0330× | 0.8181× |
+| 32 | 2.91096 | 1.67754 | 4.27729 | 3.04967 | 1.7353× | 1.4025× |
+| 40 | 3.10025 | 1.63908 | 3.08767 | 2.65137 | 1.8915× | 1.1646× |
+| 48 | 3.12617 | 3.14567 | 5.62496 | 6.37229 | 0.9938× | 0.8827× |
+| 64 | 3.00308 | 2.94108 | 3.13275 | 3.16279 | 1.0211× | 0.9905× |
+| 80 | 3.23858 | 3.13575 | 3.09829 | 3.03904 | 1.0328× | 1.0195× |
+| 96 | 2.91342 | 3.11713 | 3.12517 | 3.24033 | 0.9346× | 0.9645× |
+| 112 | 3.13625 | 2.91688 | 3.01538 | 3.03904 | 1.0752× | 0.9922× |
+| 128 | 3.10825 | 3.12754 | 3.21008 | 3.17246 | 0.9938× | 1.0119× |
+| 256 | 3.26608 | 4.16062 | 3.46437 | 3.47571 | 0.7850× | 0.9967× |
+| uniform | 2.94150 | 2.99262 | 3.09571 | 3.63042 | 0.9829× | 0.8527× |
+
+The units and order are the same as above. Every timed answer agreed with both reference calculations. At 64 changes the trial was within about 2% of the original module on both turns. The larger losses at other counts and inconsistent totals argue for keeping the released engine. This is a tuned follow-up using the same program and inputs, with a fresh baseline in each run. It cannot establish transfer.
+
+The [204 measurements](policy-times.jsonl) are separate from the earlier 204. Run `python3 -IBS -bb policy.py verify` in the unchanged checkout. To rebuild the experiment, copy this directory's patch to a separate full checkout and apply it in that checkout's patchwork directory with `patch -p1 < capacity.patch.txt`. Build the module there and use the same collection command above with that variant as the second folder.
