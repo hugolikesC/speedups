@@ -31,6 +31,8 @@ If the code uses `range(start, start + count)`, see the [start and length exampl
 - **Applying an update to each byte.** When the input contains repeating stretches separated by changes, [FirstStep](../benchmarks/accelerator/guarded-steps/firststep/patchwork/README.md) checks whether it can advance several stretches in a single request. On eight previously unseen synthetic input types crossed with twelve known programs, [60 of 96 comparisons](../benchmarks/accelerator/guarded-steps/firststep/patchwork/OVERLAP.md) exceeded 10× against the quicker of two ready Python functions on both turns under both operating systems. Only 12 standalone comparisons beat dedicated unchecked C across all four conditions. Both systems used one physical Mac.
 - **An existing implementation already does most of this.** Compare against that implementation. A [smaller import](../benchmarks/accelerator/guarded-steps/firststep/loading/RESULTS.md) saved time on most individual requests and lost total time across the entire set. A [larger region limit](../benchmarks/accelerator/guarded-steps/firststep/patchwork/CAPACITY.md) recovered skipped updates but sometimes made the answer slower.
 
+The [same four jobs](../benchmarks/accelerator/direct-launch/THREE.md) favor different entry points depending on the caller. Use the module inside a running Python application. Starting the command directly took about a third of the time of launching a new Python interpreter just to use the module.
+
 The [combined example](../benchmarks/accelerator/direct-launch/combined.py) exercises the two Mac downloads and checks an independent calculation. The speed ratios measure different work. Multiplying them cannot predict the time of the combined example.
 
 ## How often is the larger job worth it?

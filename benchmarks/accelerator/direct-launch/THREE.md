@@ -38,3 +38,28 @@ The first turn had a higher total parent time across all methods. This small tes
 [Raw records](three.jsonl) · [Per-request driver](one.py) · [Analysis and collection](three.py)
 
 From this directory, `python3 -IBS -bb three.py verify` checks the result table, original output fingerprints, recorded binary identities and timing schedule. On the measured Mac with the same releases, set `LC_ALL=C` and run `python3 -IBS -bb three.py collect launcher-folder firststep-folder new.jsonl` to collect new observations. Use full paths to the two extracted bundle directories.
+
+## If the caller has no running Python interpreter
+
+**Launch the FirstStep executable directly when the only reason to start Python is to issue this command.** In a second test an outside observer launched either FirstStep itself or a new Python 3.15.3 interpreter with a minimal module caller. Both paths received the same command arguments, read the same files and produced exactly the same output bytes. Neither timed path used the Direct Launch extension.
+
+The full clock begins just before launching the executable or interpreter. It ends after collecting the streams and exit status. The observer is outside the timed interval in both cases. This follow-up used seven shuffled pairs per command per turn on the same Mac. Entries are milliseconds per median and each total sums four medians. A ratio above one favors starting the executable. Across the four jobs this was 3.24× and 3.26× faster than starting an interpreter for the module.
+
+| Turn | Job | New Python process with module | Executable directly | Ratio |
+| --- | --- | ---: | ---: | ---: |
+| 1 | fs-changes | 34.57354 | 10.61529 | 3.2570× |
+| 1 | fs-marks | 40.42546 | 12.89087 | 3.1360× |
+| 1 | fs-range | 34.70079 | 10.96012 | 3.1661× |
+| 1 | fs-step | 34.62300 | 10.12675 | 3.4190× |
+| 1 | Total | 144.32279 | 44.59304 | 3.2364× |
+| 2 | fs-changes | 34.00700 | 10.33687 | 3.2899× |
+| 2 | fs-marks | 32.54042 | 10.08471 | 3.2267× |
+| 2 | fs-range | 29.81104 | 9.09375 | 3.2782× |
+| 2 | fs-step | 30.89904 | 9.52983 | 3.2423× |
+| 2 | Total | 127.25750 | 39.04517 | 3.2592× |
+
+The two comparisons have different starting points. In a running Python application the module can return a value without starting a second process. From a system that needs only a command's output, direct execution also avoids starting Python.
+
+[112 observations](external.jsonl) · [Minimal Python caller](outside.py) · [Collection and audit](external.py)
+
+Run `python3 -IBS -bb external.py verify` to check these records or `python3 -IBS -bb external.py collect firststep-folder new-external.jsonl` on the measured Mac with the matching FirstStep Mac bundle.

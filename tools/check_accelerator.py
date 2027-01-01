@@ -219,6 +219,7 @@ def check(name, runner, files, mode):
         execute(folder, runner + ".py", "verify")
         if name == "direct-launch":
             execute(folder, "three.py", "verify")
+            execute(folder, "external.py", "verify")
         if name == "guarded-steps/firststep/patchwork":
             for study in ("overlap.py", "capacity_time.py", "policy.py"):
                 execute(folder, study, "verify")
