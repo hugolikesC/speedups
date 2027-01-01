@@ -70,6 +70,8 @@ def plan(turn):
 
 
 def module(filename):
+    if filename == "accelerator.py":
+        return BASE / "release039" / filename
     if filename in ("loops.py", "_loop_plan.py", "_loop_forms.py", "_loop_routes.py",
                     "_loop_totals.py", "_loop_charges.py"):
         return BASE / "release037" / filename

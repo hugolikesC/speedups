@@ -9,7 +9,7 @@ Start with the work you already have. A single pending request, a full batch and
 | One or more piecewise integer formulas | [Speedups Curve](https://github.com/hugolikesC/speedups/releases/tag/curve-v1.1.0) | Up to 128 requests in the supported grammar with exact integer operations. |
 | Several independent jobs ready together | [Speedups Packet](https://github.com/hugolikesC/speedups/releases/tag/packet-v1.3.0) | Up to 128 requests. Waiting for the next request can erase a saving. |
 | An existing integer loop in a Python file | [Loop wrapper](loops.md) | Check `loop_method`. The [coverage tests](../benchmarks/accelerator/ordinary-loops/routes/RESULTS.md) show how a different way of writing the same arithmetic can lose a shortcut. Tiny workloads pay for analysis even when the plain loop runs. |
-| A changing formula or a list of intervals in Python | [Python 0.39.0](first-install.md) | Parsing and validating a short formula can cost more than the loop. |
+| A changing formula or a list of intervals in Python | [Python 0.40.0](first-install.md) | Parsing and validating a short formula can cost more than the loop. |
 | A fixed formula with a known exact shortcut | Keep the tailored formula as a control | Code that already knows the thresholds can skip general checks and planning. |
 
 [Packet 1.3 examples](../benchmarks/accelerator/formula-sums/native/command/RELEASE.md) include a formula for a changing charge, whole boxes, a schedule comparison and a grid. The command reads the expression every time. Use a tailored function for a fixed question if it is already faster in your application.

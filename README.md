@@ -31,7 +31,7 @@ Separate downloads are available for [Step](https://github.com/hugolikesC/speedu
 Install the wheel in a virtual environment with Python 3.10 or later. It has no required dependencies. The commands use local data.
 
 ~~~sh
-python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.39.0/speedups_lab-0.39.0-py3-none-any.whl
+python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.40.0/speedups_lab-0.40.0-py3-none-any.whl
 python3 -m speedups first
 python3 -m speedups demo
 python3 -m speedups plan
@@ -71,6 +71,8 @@ def count_departures(minutes, interval):
 
 assert count_departures(720, 15) == 48
 ~~~
+
+Version 0.40 can skip a source read when the arguments rule out a useful shortcut. Across [168 small calls](benchmarks/accelerator/ordinary-loops/small-calls/RESULTS.md), creating an engine and using `run_loop` took 71 to 79 microseconds per job on average after imports, down from 198 to 220 in 0.39. Direct calls averaged less than one microsecond. Neither test of a fresh process showed a consistent 10% gain.
 
 Version 0.39 recognises [six more calculations](docs/loops.md#combined-calculations), including two shifted repeating schedules. Across [24 new programs](benchmarks/accelerator/ordinary-loops/combinations/RESULTS.md) at size 100,000, the original functions together took 1.49× to 1.52× as long as creating and using a wrapper with imports ready. Eight took shortcuts. At size 64, ordinary Python was much cheaper.
 

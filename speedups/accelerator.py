@@ -584,7 +584,7 @@ class Accelerator:
         """
         if self.strategy != "direct":
             from .loops import _plan
-            plan = _plan(function)
+            plan = _plan(function, args, kwargs)
             if plan is not None:
                 request = plan.prepare(function, args, kwargs)
                 if request is not None:

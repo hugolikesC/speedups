@@ -9,8 +9,8 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE.parents[4])]
 from check_series import NAMES
 from speedups._clock_totals import equal, _window
-from speedups.loops import accelerate, loop_method
-from speedups.accelerator import Accelerator
+from release039.loops import accelerate, loop_method
+from release039.accelerator import Accelerator
 
 
 def regular(n, a, b, m, u, v):

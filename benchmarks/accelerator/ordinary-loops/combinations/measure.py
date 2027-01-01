@@ -42,6 +42,8 @@ print(accelerate(total)(*args))""")
 def sources(old):
     for name in FILES + (() if old else EXTRA):
         folder = BASE / "release038" if old and name in FROZEN else ROOT / "speedups"
+        if not old and name == "loops.py":
+            folder = BASE / "release039"
         yield name, folder / name
 
 

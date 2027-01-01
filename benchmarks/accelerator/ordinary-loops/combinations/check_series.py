@@ -11,9 +11,9 @@ HERE = Path(__file__).resolve().parent
 BASE = HERE.parent
 ROOT = BASE.parents[2]
 sys.path[:0] = [str(ROOT), str(BASE)]
-from speedups.loops import accelerate, loop_method
-from speedups import _loop_plan
-from speedups.accelerator import Accelerator
+from release039.loops import accelerate, loop_method
+from release039 import _loop_plan
+from release039.accelerator import Accelerator
 
 
 NAMES = tuple("D G R V AA AE AM AN AS AY BD BH BJ BO BP BQ BT BU BW BY CI CJ CO CR".split())

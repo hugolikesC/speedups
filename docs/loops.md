@@ -2,7 +2,7 @@
 
 Some functions visit a million positions to add up a predictable price, weight or count. When each term depends only on its position and the function's inputs, we can often add whole stretches at once. The original function stays available for comparison.
 
-[Install Python 0.39.0](first-install.md) · [See the timings](../benchmarks/accelerator/ordinary-loops/analysis/RESULTS.md) · [Read the tests](../tests/test_loops.py)
+[Install Python 0.40.0](first-install.md) · [See the timings](../benchmarks/accelerator/ordinary-loops/analysis/RESULTS.md) · [Read the tests](../tests/test_loops.py)
 
 ## Try a timetable
 
@@ -213,11 +213,15 @@ engine = Accelerator(verify=True)
 assert engine.run_loop(departures, 720, interval=15) == 48
 ~~~
 
+Version 0.40 sometimes knows the answer to the size check before it reads the source. When the available integer arguments, defaults and constants imply that every supported range is short, `run_loop` can call the original immediately. It accounts for the possibility of two ranges. An uncertain case, including a large constant unrelated to the length, can still pay for full analysis. The check is enabled on recognised CPython 3.10 through 3.15 instruction layouts. The decorator sees no arguments at definition time, so it still analyses the function once.
+
 `run_loop` examines the function on each call. Direct mode invokes the function as supplied. Verification checks the selected arithmetic using a second calculation. It does not independently prove that the Python source was translated correctly. Compare the two versions on manageable inputs when adopting a new function. An unsupported operation calls the supplied function only once, including any exception or side effect.
 
 Keep normal Python built-ins and avoid tracing, dynamic code replacement, concurrent mutation, or decorators that change behaviour. This interface is for values and ordinary exceptions. It does not preserve instruction counts, timing, frames or a debugger’s view of execution. Only use trusted functions and files. The fallback can run arbitrary Python supplied by the caller.
 
 ## What we observed
+
+The [small-call study](../benchmarks/accelerator/ordinary-loops/small-calls/RESULTS.md) includes seven sets of 24 functions at size eight. With imports ready, constructing and calling the 0.39 engine took 2.77× to 2.93× as long as in 0.40. Calling the function directly was cheaper on every one of those small jobs. At 100,000, 133 jobs used the same shortcuts as before.
 
 The [0.39 comparison](../benchmarks/accelerator/ordinary-loops/combinations/RESULTS.md) reports 24 questions designed for the six forms, 24 earlier programs that influenced the design and 24 additional questions. At 100,000 positions the wrapper took a shortcut on eight of the last 24. The plain functions as a group took 1.49× to 1.52× as long with imports ready. At 64, trying the wrapper added 105 to 132 microseconds per call on average. The launch comparison covers only the targeted set.
 
