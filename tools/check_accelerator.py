@@ -90,6 +90,7 @@ STUDIES = {
     "formula-sums": ("audit", (), "boundary"),
     "formula-sums/interface": ("audit", (), "boundary"),
     "formula-sums/native": ("audit", (), "boundary"),
+    "formula-sums/native/command": ("audit", (), "boundary"),
     "ordinary-loops": ("audit", (), "boundary"),
     "ordinary-loops/analysis": ("audit", (), "boundary"),
     "ordinary-loops/broader": ("audit", (), "boundary"),
