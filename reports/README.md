@@ -8,6 +8,8 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## First-use commands and conditional calculations
 
+- [Generator sums, changing quantities and remainders](../benchmarks/accelerator/ordinary-loops/expressions/SUMMARY.md) includes startup times, the cost of an unsuccessful attempt and 24 more varied programs.
+
 - [Searching a folder for many terms at once](../benchmarks/accelerator/first-search/SUMMARY.md) compares repeated searches, multi-pattern methods and peak memory when nearly every term matches.
 
 - [Speeding up a loop on its first call](../benchmarks/accelerator/ordinary-loops/SUMMARY.md)

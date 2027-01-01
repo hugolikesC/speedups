@@ -2,7 +2,7 @@
 
 Some functions visit a million positions to add up a predictable price, weight or count. When each term depends only on its position and the function's inputs, we can often add whole stretches at once. The original function stays available for comparison.
 
-[Install Python 0.35.0](first-install.md) · [See the timings](../benchmarks/accelerator/ordinary-loops/analysis/RESULTS.md) · [Read the tests](../tests/test_loops.py)
+[Install Python 0.36.0](first-install.md) · [See the timings](../benchmarks/accelerator/ordinary-loops/analysis/RESULTS.md) · [Read the tests](../tests/test_loops.py)
 
 ## Try a timetable
 
@@ -30,9 +30,46 @@ The guard on the large example matters. If the source is missing or the method s
 
 You can put `@accelerate` above the function instead. Keep the result of `accelerate(fn)` if you call the same function repeatedly. This reuses the analysis of its source. It never saves an answer. With the decorator, the original is available as `__wrapped__` when a wrapper was created. An unrecognised function may be returned unchanged.
 
+## Count periodic events and add changing amounts
+
+These examples use the same interface in 0.36. A ticket desk opens every fifteen minutes, starting at minute zero. Another desk charges a fixed fee plus a meter reading that advances before each charge.
+
+~~~python
+from speedups.loops import accelerate, loop_method
+
+
+def openings(minutes, period):
+    return sum(1 for t in range(minutes) if t % period == 0)
+
+
+def readings(n, start, step, fee):
+    total = 0
+    meter = start
+    for i in range(n):
+        meter += step
+        total += fee + meter
+    return total
+
+
+count = accelerate(openings)
+bill = accelerate(readings)
+assert count(720, 15) == 48
+assert bill(1000, 7, 2, 3) == 1000 * 10 + 1000 * 1001
+if loop_method(count, 10**15, 10) == "paired":
+    assert count(10**15, 10) == 10**14
+~~~
+
+For `openings` the quotient jumps whenever another period ends. Counting the jumps gives the answer without visiting every minute. In `readings` the meter on visit i equals `start + (i + 1) * step`. If the update followed the charge, the multiplier would be i instead. A decreasing range can change the value of the index while the number of visits still increases.
+
+- Return a built-in `sum` directly over a generator with one range or two independent ranges. One final filter is allowed. A single range may use a conditional charge instead. Keep the default start value of zero and use the standard `sum` and `range`.
+- Or initialise one or two other integer quantities beside the literal total. Update each once per iteration with `+=` or `-=` and a parameter or literal step. The charge can use the values before or after their updates. Up to four unconditional additions or subtractions to the total and one conditional update can be combined.
+- A remainder with a positive modulus uses `a - m * (a // m)`. This also works for negative a. A comparison such as `a % m < c` can use two rounded counts. Use a parameter or literal on the right. Equality and inequality against a single residue require `0 <= c < m` for the shortcut. Not every combination of a remainder and a second rounded quantity fits the supported formulas.
+
+A bound such as `-n` computed inside a range, a changing step, a custom summation function or a coefficient outside the formula limits can still select `original`. In the first case, passing a negative starting value as a separate argument can help. The tests include [ordinals, binding and fallback](../tests/test_loop_forms.py).
+
 ## What qualifies
 
-Use ordinary sequential Python on code you trust. Pass plain integers. Aim for a module-level function with three statements after any docstring.
+Use ordinary sequential Python on code you trust. Pass plain integers. Keep the function at the top level of a module. For an ordinary loop without extra counters, use three statements after any docstring.
 
 1. Initialise an integer total with a literal.
 2. Loop over a built-in `range` or two independent ranges. Assign simple temporary values if needed. Add or subtract one expression from the total. The final update may be conditional. The one-dimensional case may have an alternative update in an `else`.
@@ -50,7 +87,7 @@ A bound can be a parameter or integer literal. A range can start away from zero,
 | `grid` | Adds contributions from a rectangle clipped by straight lines. |
 | `original` | Uses the supplied function. Small inputs also take this path. |
 
-The wrapper checks Python argument binding, the running code, the built-in range, integer types, size and divisors. Analysis needs a regular source file of at most 512 KiB and a small function. It checks compiled instructions and constants against the loaded function. It does not run the file a second time. Individual parameters and axis lengths are limited to 10¹⁵ in magnitude. The formula reader has further limits on text, coefficients and degree. An eligible function can therefore take different paths for different arguments.
+The wrapper checks Python argument binding, the running code, the built-in range and sum where used, integer types, size and divisors. Analysis needs a regular source file of at most 512 KiB and a small function. It checks compiled instructions and constants against the loaded function, including the inner generator. It does not run the file a second time. Individual parameters and axis lengths are limited to 10¹⁵ in magnitude. The formula reader has further limits on text, coefficients and degree. An eligible function can therefore take different paths for different arguments.
 
 A shortcut requires more than 384 inner visits or more than 384 outer iterations. That cutoff prevents some unnecessary calculations. Analysing source and calling a wrapper still cost time, even when the original runs. Skip wrapping short functions whose inputs stay small.
 
@@ -70,6 +107,12 @@ assert engine.run_loop(departures, 720, interval=15) == 48
 Keep normal Python built-ins and avoid tracing, dynamic code replacement, concurrent mutation, or decorators that change behaviour. This interface is for values and ordinary exceptions. It does not preserve instruction counts, timing, frames or a debugger’s view of execution. Only use trusted functions and files. The fallback can run arbitrary Python supplied by the caller.
 
 ## What we observed
+
+The [0.36 first-use comparison](../benchmarks/accelerator/ordinary-loops/expressions/RESULTS.md) covers 48 functions chosen for the new arithmetic. At a million positions or 1,600 × 1,200, the original functions took 1.37× to 2.76× as long from process launch. With imports already available the ratios were 99.64× to 204.58× including wrapping. At eight positions or 3 × 4, the plain functions won in aggregate.
+
+On 24 varied functions at 100,000 positions, only three or four took a shortcut depending on the input. The plain functions took 1.10× to 1.15× as long in aggregate in an existing interpreter. With 64 positions, a first attempt cost 54 to 59 microseconds more per call. Those results came from one machine and include four environments for the targeted launches.
+
+### Earlier comparison
 
 On 24 additional examples of supported arithmetic, the large jobs ran 2.00× to 3.15× faster from launch through exit. Each had a million iterations or a 1,600 × 1,200 grid. At 200,000 iterations or 640 × 480, the lowest ratio was 1.098×, just below our 1.10× target. The original functions won on the smallest mix in all four launch settings. With the interpreter and imports ready, the large loops took 207.2× and 175.8× as long as creating the wrapper and calling it once.
 

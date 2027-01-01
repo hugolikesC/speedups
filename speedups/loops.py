@@ -4,6 +4,11 @@
 def _plan(function):
     if type(function) is not type(accelerate):
         return None
+    # Every supported reduction must actually load the built-in range.
+    # Decline unrelated functions before importing the source reader.
+    names = function.__code__.co_names
+    if "range" not in names or any(name not in ("range", "sum") for name in names):
+        return None
     from ._loop_plan import analyse
     try:
         return analyse(function)

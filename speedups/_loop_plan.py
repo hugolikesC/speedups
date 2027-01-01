@@ -3,7 +3,7 @@ try:
     import _ast as ast
 except ImportError:
     import ast
-from builtins import range as _range
+from builtins import range as _range, sum as _sum
 import os
 import stat
 
@@ -82,7 +82,14 @@ def _same_code(node, code):
     functions = [x for x in compiled.co_consts if type(x) is type(code)]
     if len(functions) != 1:
         return False
-    other = functions[0]
+    return _identical(code, functions[0])
+
+
+def _identical(code, other):
+    # A generator expression contains its own executable code object.
+    # An unchanged outer function need not imply an unchanged term.
+    if (code.co_flags ^ other.co_flags) & (4 | 8 | 32 | 128 | 256 | 512):
+        return False
     for field in ("co_code","co_names","co_varnames","co_freevars","co_cellvars",
                   "co_argcount","co_posonlyargcount","co_kwonlyargcount","co_stacksize",
                   "co_exceptiontable"):
@@ -93,7 +100,12 @@ def _same_code(node, code):
     if len(code.co_consts) != len(other.co_consts):
         return False
     for a,b in zip(code.co_consts, other.co_consts):
-        if type(a) not in (str,int,type(None)) or type(a) is not type(b) or a != b:
+        if type(a) is not type(b):
+            return False
+        if type(a) is type(code):
+            if not _identical(a, b):
+                return False
+        elif type(a) not in (str,int,type(None)) or a != b:
             return False
     return True
 
@@ -108,10 +120,29 @@ class _Loop:
         self.aliases = {k:(i,0) for k,i in self.indices.items()}
         self.bounds = []
         self.divisors = []
+        self.uses_sum = self.ordered = False
+        self.remainders = {}
+        self.residue_limits = []
         first = node.body[0]
         doc = (isinstance(first,ast.Expr) and isinstance(first.value,ast.Constant)
                and type(first.value.value) is str)
         body = node.body[1:] if doc else node.body
+        if len(body) == 3:
+            _require(not code.co_cellvars)
+            self._ordinary(body)
+        elif len(body) == 1:
+            from ._loop_forms import generator
+            self.source = generator(self, body[0])
+        else:
+            _require(not code.co_cellvars and len(body) in (4, 5))
+            from ._loop_forms import running
+            self.source = running(self, body)
+        _require(len(self.source) <= 1024)
+        # Only names that survive local substitution belong to the formula.
+        tags = {t.id for t in _walk(_parse(self.source,"<sum>","eval")) if isinstance(t,ast.Name)}
+        self.arguments = [(f"p{i}",i) for i in _range(len(self.names)) if f"p{i}" in tags]
+
+    def _ordinary(self, body):
         _require(len(body) == 3)
         start, loop, end = body
         self.target = self._assignment(start)
@@ -152,10 +183,6 @@ class _Loop:
         else:
             charge = self._update(last)
         self.source = "sum(" + charge + ranges + suffix + ")"
-        _require(len(self.source) <= 1024)
-        # Only names that survive local substitution belong to the formula.
-        tags = {t.id for t in _walk(_parse(self.source,"<sum>","eval")) if isinstance(t,ast.Name)}
-        self.arguments = [(f"p{i}",i) for i in _range(len(self.names)) if f"p{i}" in tags]
 
     @staticmethod
     def _assignment(node):
@@ -213,13 +240,14 @@ class _Loop:
             _require(isinstance(node.op,(ast.UAdd,ast.USub)))
             sign = "-" if isinstance(node.op,ast.USub) else "+"
             return f"({sign}{self._expr(node.operand,depth+1)})"
-        _require(isinstance(node,ast.BinOp) and type(node.op) in _BINARY)
+        _require(isinstance(node,ast.BinOp) and
+                 (type(node.op) in _BINARY or isinstance(node.op,ast.Mod)))
         a = self._expr(node.left,depth+1)
         if isinstance(node.op,ast.Pow):
             power = _literal(node.right)
             _require(power in (2,3))
             b = str(power)
-        elif isinstance(node.op,ast.FloorDiv):
+        elif isinstance(node.op,(ast.FloorDiv,ast.Mod)):
             # Even an unused local assignment can raise on division by zero.
             bound = self._bound(node.right)
             self.divisors.append(bound)
@@ -227,7 +255,12 @@ class _Loop:
             b = str(v) if i is None else f"p{i}"
         else:
             b = self._expr(node.right,depth+1)
-        text = f"({a}{_BINARY[type(node.op)]}{b})"
+        if isinstance(node.op,ast.Mod):
+            # x % m = x - m*(x // m) for every signed integer and m>0.
+            text = f"({a}-({b}*({a}//{b})))"
+            self.remainders[text] = a, b, bound
+        else:
+            text = f"({a}{_BINARY[type(node.op)]}{b})"
         _require(len(text)<=1024)
         return text
 
@@ -237,6 +270,8 @@ class _Loop:
             return "("+" and ".join(self._condition(t) for t in node.values)+")"
         _require(isinstance(node,ast.Compare) and (len(node.ops)==1 or len(self.bounds)==2))
         left = self._expr(node.left)
+        if left in self.remainders and len(node.ops) == 1:
+            return self._window(left, node.ops[0], node.comparators[0])
         tests = []
         for op,rhs in zip(node.ops,node.comparators):
             _require(type(op) in _COMPARE)
@@ -244,6 +279,24 @@ class _Loop:
             tests.append(left+_COMPARE[type(op)]+right)
             left = right
         return " and ".join(tests)
+
+    def _window(self, left, op, rhs):
+        a, m, modulus = self.remainders[left]
+        limit = self._bound(rhs)
+        threshold = self._expr(rhs)
+        _require(type(op) in _COMPARE)
+        # For remainder r, r < c iff floor(a/m) > floor((a-c)/m).
+        # The inequality is valid even when c lies outside the period.
+        b = f"({a}-{threshold})"
+        if isinstance(op, (ast.Eq, ast.NotEq)):
+            # Equality is a single jump, valid only for 0 <= c < m.
+            self.residue_limits.append((limit, modulus))
+            a = b
+            b = f"({b}-1)"
+        elif isinstance(op, (ast.LtE, ast.Gt)):
+            b = f"({b}-1)"
+        relation = ">" if isinstance(op, (ast.Lt,ast.LtE,ast.Eq)) else "<="
+        return f"({a}//{m}){relation}({b}//{m})"
 
     def _update(self,node):
         _require(isinstance(node,ast.AugAssign) and isinstance(node.target,ast.Name)
@@ -290,11 +343,16 @@ class _Loop:
             return None
         if fn.__globals__.get("range",fn.__builtins__.get("range")) is not _range:
             return None
+        if self.uses_sum and fn.__globals__.get("sum", fn.__builtins__.get("sum")) is not _sum:
+            return None
         values = self._bind(fn,args,kwargs)
         if values is None or any(type(v) is not int or abs(v)>_LIMIT for v in values):
             return None
         for i,v in self.divisors:
             if (v if i is None else values[i])<=0:
+                return None
+        for (i,v),(j,m) in self.residue_limits:
+            if not 0 <= (v if i is None else values[i]) < (m if j is None else values[j]):
                 return None
         params = {name:values[i] for name,i in self.arguments}
         visits = 1
@@ -313,7 +371,13 @@ class _Loop:
                     params["base"+var] = lo
                     params["step"+var] = abs(positions.step) if size>=2 else 1
                     if size>=2 and positions.step<0:
-                        reverse.append((var,positions.start,positions.step))
+                        if self.ordered:
+                            # A running counter uses the ordinal, even when the
+                            # range target decreases. Never reverse just one.
+                            params["base"+var] = positions.start
+                            params["step"+var] = positions.step
+                        else:
+                            reverse.append((var,positions.start,positions.step))
                 visits *= size
             if max(visits,params["n"]) <= _SMALL:
                 return None
@@ -340,7 +404,7 @@ class _Loop:
 
 def analyse(fn):
     code = fn.__code__
-    _require(not code.co_freevars and not code.co_cellvars)
+    _require(not code.co_freevars)
     # Exclude varargs, kwargs, generators, coroutines and async generators.
     _require(not code.co_flags & (4 | 8 | 32 | 128 | 256 | 512))
     node = _syntax(code)

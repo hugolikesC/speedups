@@ -31,7 +31,7 @@ Separate downloads are available for [Step](https://github.com/hugolikesC/speedu
 Install the wheel in a virtual environment with Python 3.10 or later. It has no required dependencies. The commands use local data.
 
 ~~~sh
-python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.35.0/speedups_lab-0.35.0-py3-none-any.whl
+python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.36.0/speedups_lab-0.36.0-py3-none-any.whl
 python3 -m speedups first
 python3 -m speedups demo
 python3 -m speedups plan
@@ -71,6 +71,8 @@ def count_departures(minutes, interval):
 
 assert count_departures(720, 15) == 48
 ~~~
+
+Version 0.36 adds generator sums, one or two changing counters and periodic conditions such as `minute % 15 == 0`. Across 48 targeted large examples the original functions took [1.37× to 2.76× as long from launch](benchmarks/accelerator/ordinary-loops/expressions/RESULTS.md). Among 24 more varied functions, only three or four used a shortcut. For tiny workloads keep the plain function.
 
 On 24 large examples written for this kind of arithmetic, the ordinary functions took [2.00× to 3.15× as long from launch](benchmarks/accelerator/ordinary-loops/analysis/RESULTS.md). For tiny inputs the plain loop won. Check `loop_method` before trying a very large input.
 
