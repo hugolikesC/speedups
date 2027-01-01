@@ -4,6 +4,8 @@ Start with the work you already have. A single pending request, a full batch and
 
 | Work available now | Try first | Main limit |
 | --- | --- | --- |
+| One short command in a fresh Python process on macOS | [Direct Launch](../benchmarks/accelerator/direct-launch/README.md) | A trusted executable with null input and modest output. The gain shrinks when the standard launcher is already imported. |
+| A supported integer loop, state update or expanded byte stream | [FirstStep 0.3.0](../benchmarks/accelerator/guarded-steps/firststep/patchwork/USAGE.md) | Check the language limits first. A native program or an existing formula can already be faster. |
 | A list of terms and local files | [Speedfind](../benchmarks/accelerator/first-search/command/stream/RELEASE.md) | Exact byte matches. The largest memory gain came from dense output. A single term gives little work to share. |
 | One supported job in a file | [Speedups First](https://github.com/hugolikesC/speedups/releases/tag/first-v1.0.0) | One combined program covers four kinds of calculation. An existing dedicated Go command is competitive. |
 | One or more piecewise integer formulas | [Speedups Curve](https://github.com/hugolikesC/speedups/releases/tag/curve-v1.1.0) | Up to 128 requests in the supported grammar with exact integer operations. |
@@ -22,6 +24,14 @@ If one large integer is a price and another is a count, see the [short-count exa
 If the code uses `range(start, start + count)`, see the [start and length example](loops.md#a-starting-position-and-a-length). Try the original on a manageable case before using `loop_method` with the intended arguments. A decline runs the entire original function.
 
 [Packet 1.3 examples](../benchmarks/accelerator/formula-sums/native/command/RELEASE.md) include a formula for a changing charge, whole boxes, a schedule comparison and a grid. The command reads the expression every time. Use a tailored function for a fixed question if it is already faster in your application.
+
+## Which part of a first request is slow?
+
+- **Loading a tool for a single command.** If your Python program has yet to import `subprocess`, the [24-command comparison](../benchmarks/accelerator/direct-launch/RESULTS.md) found first answers 1.60× to 2.02× faster in total. Starting the parent interpreter and collecting its output narrowed the range to 1.21× to 1.27×. With `subprocess` already present in Python 3.15, whole-process gains fell to about 1.3%. Keep the standard API for interactive input, timeouts and streaming.
+- **Applying an update to each byte.** When the input contains repeating stretches separated by changes, [FirstStep](../benchmarks/accelerator/guarded-steps/firststep/patchwork/README.md) checks whether it can advance several stretches in a single request. On eight previously unseen synthetic input types crossed with twelve known programs, [60 of 96 comparisons](../benchmarks/accelerator/guarded-steps/firststep/patchwork/OVERLAP.md) exceeded 10× against the quicker of two ready Python functions on both turns under both operating systems. Only 12 standalone comparisons beat dedicated unchecked C across all four conditions. Both systems used one physical Mac.
+- **An existing implementation already does most of this.** Compare against that implementation. A [smaller import](../benchmarks/accelerator/guarded-steps/firststep/loading/RESULTS.md) saved time on most individual requests and lost total time across the entire set. A [larger region limit](../benchmarks/accelerator/guarded-steps/firststep/patchwork/CAPACITY.md) recovered skipped updates but sometimes made the answer slower.
+
+The [combined example](../benchmarks/accelerator/direct-launch/combined.py) exercises the two Mac downloads and checks an independent calculation. The speed ratios measure different work. Multiplying them cannot predict the time of the combined example.
 
 ## How often is the larger job worth it?
 
