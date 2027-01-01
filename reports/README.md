@@ -4,12 +4,13 @@ These short reports describe the workload, the actual comparison and the point a
 
 Start with [which speedups we would use again](best.md) for the strongest results and the alternatives that come close. The [earlier highlights](highlights.md) include narrow wins and counterexamples. [What can a universal speedup promise?](universal.md) explains the limits of speeding up arbitrary programs and what the experiments actually measure.
 
-[Open the Speedups Galaxy vault](../galaxy/README.md) to browse 279 reports in Obsidian, compare studies and record a new test.
+[Open the Speedups Galaxy vault](../galaxy/README.md) to browse 791 linked notes in Obsidian, compare studies and record a new test. The [first-run guide](../galaxy/first-run/README.md) covers the research through version 0.43.
 
 ## First-use commands and conditional calculations
 
 - [One formula operation for four kinds of planning](../benchmarks/accelerator/formula-sums/native/command/SUMMARY.md) compares nine-operation Packet with ordinary loops, the Python reader and tailored programs in two languages.
 
+- [When eight steps cost less than deciding](../benchmarks/accelerator/ordinary-loops/small-spans/SUMMARY.md) compares an earlier return to Python on 48 design programs and checks its cost across 192 others.
 - [When the stop is a sum](../benchmarks/accelerator/ordinary-loops/range-lengths/SUMMARY.md) asks what changes when the program supplies a start and a length instead of two endpoints.
 - [When the first shelf is ten billion places away](../benchmarks/accelerator/ordinary-loops/plain-sums/SUMMARY.md) compares the same 24 loops with two starting positions and shows what loading four fewer modules buys on a first call.
 - [What the program already knows](../benchmarks/accelerator/ordinary-loops/plain-sums/transfer/SUMMARY.md) follows 24 new questions through the algorithms contributors chose. The wrapper accelerated none of them.

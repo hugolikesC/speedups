@@ -288,6 +288,8 @@ Keep normal Python built-ins and avoid tracing, dynamic code replacement, concur
 
 ## What we observed
 
+The [short-span experiment](../benchmarks/accelerator/ordinary-loops/small-spans/RESULTS.md) asks whether a distant start and stop still describe a small loop. On eight visits with distant endpoints it brought the wrapper down to about six microseconds. Direct Python took less than two. This is an experimental preflight outside the installed package.
+
 In the [start and length trial](../benchmarks/accelerator/ordinary-loops/range-lengths/RESULTS.md), the new method applied to all 24 deliberately targeted loops on large inputs. On 24 targeted programs of size 200,000, plain loops took 49.52× to 54.72× as long with imports ready. From launch to exit with prepared bytecode, plain Python took 1.19× to 1.24× as long. With empty bytecode the ratio was 0.9985–1.0252×. At eight items 0.43 took 117–161 µs against 87–117 µs for 0.42 and about 1 µs for a direct call. These results come from one Apple Silicon Mac. Each application-specific formula was much faster than the new engine in memory.
 
 In the [power-sum study](../benchmarks/accelerator/ordinary-loops/power-sums/RESULTS.md), 0.41 matched all 22 answers that 0.40 had declined in 178 large examples. In 24 further programs designed for the method, the plain loops at size 200,000 took 37.76× to 62.62× as long after imports. The advantage shrank to 1.34× to 1.40× from launch with prepared bytecode. Starting with an empty bytecode directory gave no consistent 10% improvement over ordinary Python. Independent specialists won overall. At size eight call the original function directly.
