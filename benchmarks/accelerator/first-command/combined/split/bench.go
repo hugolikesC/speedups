@@ -1,3 +1,5 @@
+//go:build speedups_study
+
 // Compare the complete outer field reader on the same in-memory lines.
 package main
 

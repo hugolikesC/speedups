@@ -1,3 +1,5 @@
+//go:build speedups_study
+
 // Benchmark support for trusted generated arithmetic requests only.
 package main
 

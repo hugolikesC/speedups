@@ -7,7 +7,6 @@ from pathlib import Path
 from random import Random
 from statistics import median
 import os
-from shutil import copyfile
 from subprocess import run, PIPE
 import sys
 from tempfile import TemporaryDirectory
@@ -23,6 +22,7 @@ GROUPS = ("initial", "transfer")
 BLOCKS = 11
 
 
+# Omit the study-only build constraint to reproduce the measured source bytes.
 def build(binary):
     sources = sorted((HERE/"solvers").glob("repeat_*.go"))
     assert {p.stem for p in sources} == {"repeat_"+k for k in NAMES}
@@ -30,7 +30,7 @@ def build(binary):
     with TemporaryDirectory() as dirname:
         work = Path(dirname)
         for f in [*sources, HERE/"bench.go"]:
-            copyfile(f, work/f.name)
+            (work/f.name).write_bytes(f.read_bytes().removeprefix(b'//go:build speedups_study\n\n'))
         files = sorted(p.name for p in work.glob("*.go"))
         run(["go", "vet", *files], cwd=work, env=env, check=True)
         run(["go", "build", "-trimpath", "-buildvcs=false", "-o", str(binary.resolve()), *files],

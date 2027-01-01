@@ -1,3 +1,5 @@
+//go:build speedups_study
+
 // Compare first-occurrence tables. Inputs are bounded read-only request lines.
 package main
 

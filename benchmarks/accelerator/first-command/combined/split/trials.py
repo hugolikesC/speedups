@@ -5,7 +5,6 @@ import json
 import os
 from pathlib import Path
 from random import Random
-from shutil import copyfile
 from statistics import median
 from subprocess import run, PIPE
 import sys
@@ -20,6 +19,7 @@ GROUPS = ("initial", "transfer", "escaped")
 BLOCKS = 9
 
 
+# Omit the study-only build constraint to reproduce the measured source bytes.
 def build(path):
     files = sorted((HERE / "solvers").glob("split_*.go"))
     assert {p.stem for p in files} == {"split_"+k for k in NAMES}
@@ -28,7 +28,7 @@ def build(path):
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         for p in files:
-            copyfile(p, work / p.name)
+            (work/p.name).write_bytes(p.read_bytes().removeprefix(b'//go:build speedups_study\n\n'))
         names = sorted(p.name for p in files)
         run(["go", "vet", *names], cwd=work, env=env, check=True)
         run(["go", "build", "-trimpath", "-buildvcs=false", "-o", str(path.resolve()), *names],

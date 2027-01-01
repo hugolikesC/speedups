@@ -3,7 +3,6 @@ from argparse import ArgumentParser
 import json
 from pathlib import Path
 import os
-from shutil import copyfile
 from subprocess import PIPE, run
 import sys
 from tempfile import TemporaryDirectory
@@ -15,6 +14,7 @@ from problems import BATCHES, study, challenge
 from reference import jobs
 
 
+# Omit the study-only build constraint to reproduce the measured source bytes.
 def build(dest):
     with TemporaryDirectory() as dirname:
         folder = Path(dirname)
@@ -23,7 +23,7 @@ def build(dest):
             src = (HERE.parent / "curve" / name).read_text()
             assert src.count("package curve") == 1
             (folder / name).write_text(src.replace("package curve", "package main"))
-        copyfile(HERE / "bench.go", folder / "bench.go")
+        (folder/"bench.go").write_bytes((HERE/"bench.go").read_bytes().removeprefix(b'//go:build speedups_study\n\n'))
         files.append("bench.go")
         env = dict(os.environ, GOWORK="off", CGO_ENABLED="0", GOPROXY="off", GOTOOLCHAIN="local")
         run(["go", "vet", *files], env=env, cwd=folder, check=True)

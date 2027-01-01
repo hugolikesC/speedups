@@ -1,3 +1,5 @@
+//go:build speedups_study
+
 // Compare reader and arithmetic changes using exact same input bytes.
 package main
 

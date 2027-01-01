@@ -13,6 +13,7 @@ FOLDERS = {"paired":ROOT/"lattice-sums/native","grid":ROOT/"grid-totals/native"}
 EDGE = "CJ"
 
 
+# Omit the study-only build constraint to reproduce the measured source bytes.
 def build(kind,target):
     target = target.resolve()
     if target.exists():
@@ -26,7 +27,7 @@ def build(kind,target):
         for original in files:
             copyfile(original,work/original.name)
         copyfile(folder/("grid.go" if kind=="grid" else "pair.go"),work/"operation.go")
-        copyfile(HERE/"bench.go",work/"bench.go")
+        (work/"bench.go").write_bytes((HERE/"bench.go").read_bytes().removeprefix(b'//go:build speedups_study\n\n'))
         edge = work/"edge"
         edge.mkdir()
         source = (FOURTH/f"solvers/fourth_{EDGE}.go").read_text()
