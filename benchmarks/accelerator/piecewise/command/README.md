@@ -14,7 +14,7 @@ The example prints 140. It totals twice the index for indices zero through nine 
 
 ## Measurements and reproduction
 
-The [1,728 fresh launches](RESULTS.md) compared 96 distinct jobs against the Python 0.28.0 calculation. Curve won all 96 per pass. The mean of the individual medians went from 45.017 to 11.285 milliseconds, then from 43.530 to 12.765 milliseconds. Those are factors of 3.989 and 3.410 for these jobs. They include the interpreter costs of the Python commands. We have no comparison here with a dedicated native formula.
+The [1,728 fresh launches](RESULTS.md) compared 96 distinct jobs against the Python 0.28.0 calculation. Curve won all 96 per pass. The mean of the individual medians went from 45.017 to 11.285 milliseconds, then from 43.530 to 12.765 milliseconds. Those are factors of 3.989 and 3.410 for these jobs. They include the interpreter costs of the Python commands. A [matched native comparison](native/RESULTS.md) found that Curve took 1.5% and 2.0% longer overall than formulas written for the individual applications.
 
 The 24 [existing applications](../applications) run at lengths 8 and 200,000 using seed 430371 plus the zero-based roster position. Each also has a [tailored Python formula](../specialists) and a direct Python loop. The [new examples](cases) supply 48 additional jobs using the same language. They were designed to challenge exact arithmetic. None requires looping over a quadrillion positions. All tools read the same input bytes for each job, prepared before the clock starts. The original Python implementation and the native command both check the entire formula. The application routines already know which inputs they accept.
 

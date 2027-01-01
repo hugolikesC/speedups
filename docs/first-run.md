@@ -28,7 +28,7 @@ The answer is 56. On [72 jobs measured from launch to exit](../benchmarks/accele
 ./speedups-curve examples/orders.json
 ```
 
-The answer is 140. On [96 jobs measured from launch](../benchmarks/accelerator/piecewise/command/RESULTS.md), the checked Python command took 3.99 and 3.41 times as long overall. This includes interpreter startup. If your Python program is already running, use the [library](conditional.md) as the control before introducing another process.
+The answer is 140. On [96 jobs measured from launch](../benchmarks/accelerator/piecewise/command/RESULTS.md), the checked Python command took 3.99 and 3.41 times as long overall. This includes interpreter startup. [Tailored Go formulas](../benchmarks/accelerator/piecewise/command/native/RESULTS.md) finished slightly faster than Curve overall. If your Python program is already running, use the [library](conditional.md) as the control before introducing another process.
 
 ## Several files ready at the same time
 
