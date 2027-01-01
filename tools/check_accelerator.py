@@ -1,7 +1,7 @@
 """Validate accelerator records and regenerate their reports without measuring.
 
 Run against a trusted checkout. The default works in a full source archive.
-Use --history to include two studies that require older local Git objects.
+Use --history to include studies that require older local Git objects.
 """
 import argparse
 import os
@@ -120,6 +120,7 @@ STUDIES = {
 HISTORY = {
     "deferred": ("driver", PAIR, "check"),
     "declared": ("driver", PAIR, "check"),
+    "first-search": ("audit", (), "boundary"),
 }
 
 
@@ -252,7 +253,7 @@ def check(name, runner, files, mode):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--history", action="store_true",
-                        help="also check deferred and declared against local Git history")
+                        help="also verify studies that use local Git history")
     parser.add_argument("--rank-route", action="store_true",
                         help="run just the frozen ranking audit for version 0.23.0")
     args = parser.parse_args()
@@ -268,7 +269,7 @@ def main():
     compare(folder, execute(folder, "report.py"), "README.md")
     print(f"Verified {len(studies)} paired studies and the specialist transfer index.")
     if not args.history:
-        print("Use --history in a complete Git checkout for deferred and declared.")
+        print("Use --history in a complete Git checkout for " + ", ".join(HISTORY) + ".")
     print("No fresh timings collected. See the individual guides for execution replay.")
 
 

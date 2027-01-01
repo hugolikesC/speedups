@@ -4,7 +4,7 @@ Start with [the package guide](../../docs/accelerator.md) and [the installed dem
 
 ## Pick the closest comparison
 
-The studies below ran on one shared arm64 Mac. The Python comparisons generally use CPython 3.13.18 and 3.15.3. Native comparisons identify their own compilers. Seven studies included the project's own documentation or its published vault. The remaining comparisons use controlled workloads. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
+The studies below ran on one shared arm64 Mac. The Python comparisons generally use CPython 3.13.18 and 3.15.3. Native comparisons identify their own compilers. Several studies include the project's own documentation, source or published vault. Other comparisons use controlled workloads. The figures in each pair follow that order. They describe the source revisions pinned in each study. The experiments use different inputs, baselines and timing boundaries. Adding or multiplying the ratios would give a misleading prediction.
 
 | Question | What happened | Where to look |
 | --- | --- | --- |
@@ -76,6 +76,7 @@ The studies below ran on one shared arm64 Mac. The Python comparisons generally 
 | Can we sum a clipped grid without scanning its cells? | On 24 grids of 640 × 480 the loops took 201× and 132× as long, or 14.75× and 11.24× with a shortcut per column. Specialists won all 24 comparisons. | [Grid totals](grid-totals/RESULTS.md) |
 | When does a grid shortcut pay from launch? | On 24 grids with 100,000 columns and 120,000 rows, column arithmetic took 2.83× to 4.85× as long from launch. The 640 × 480 case fell short. | [Checked grid totals](grid-totals/interface/RESULTS.md) |
 | What if the source analysis costs less? | All 24 further large examples qualified. The ordinary functions took 2.00× to 3.15× as long from launch. The medium mix narrowly missed the target and tiny jobs lost. | [Follow-up comparison](ordinary-loops/analysis/RESULTS.md) |
+| Can we find many terms in files without a saved index? | For 64 terms on project files in memory, two ordinary byte-search loops took at least 20× as long. One and eight terms showed no gain. Other multi-pattern searches were much closer. | [Batch literal search](first-search/RESULTS.md) |
 | Can an existing function benefit without a rewrite? | The first wrapper chose a shortcut for 23 of 24 functions on larger inputs. The large mix reached 1.83× to 3.03× from launch. Medium and small sizes missed the target. | [First wrapper](ordinary-loops/RESULTS.md) |
 | Does the formula shortcut pay for itself from launch? | With a million terms or a 1,600 × 1,200 grid, loops took 2.59× to 4.79× as long. Tiny loops won all in-memory tests. | [One formula through process exit](formula-sums/interface/RESULTS.md) |
 | Can one sum select among four different calculations? | On 72 additional inputs, the syntax-tree reader took 2.31× and 2.55× as long as the selected reader. These times exclude the arithmetic. | [Four kinds of sum](formula-sums/RESULTS.md) |
