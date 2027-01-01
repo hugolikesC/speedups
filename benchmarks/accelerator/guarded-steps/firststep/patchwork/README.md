@@ -1,5 +1,7 @@
 # FirstStep on several repeating regions
 
+[Install FirstStep 0.3.0](USAGE.md) · [Results](RESULTS.md) · [Short account](SUMMARY.md) · [Mac tables](TABLES.md) · [Debian tables](linux/TABLES.md)
+
 The [one-region engine](../motifs/README.md) could lose its advantage when one byte changed near the middle of a repeated stream. This version searches for fresh evidence after each break. It takes fully expanded bytes and receives no regions or repeat lengths from the caller.
 
 ## How the scan works
