@@ -584,7 +584,7 @@ class Accelerator:
 
     def rounded_query(self, source, params):
         """Sum an expression over one rounded line, reading its syntax as data."""
-        from ._rounded_query import read
+        from ._round_fast import read
         return self._rounded(*read(source, params))
 
     def _rounded(self, n, a, b, d, coefficients):

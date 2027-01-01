@@ -27,7 +27,7 @@ def rounded_sum(n, a, b, d, coefficients):
 
 def rounded_query(source, params):
     """Read a bounded sum over one rounded line without executing its source."""
-    from ._rounded_query import read
+    from ._round_fast import read
     return _solve(*read(source, params))
 
 

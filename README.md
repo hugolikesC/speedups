@@ -29,7 +29,7 @@ Separate downloads are available for [Step](https://github.com/hugolikesC/speedu
 Install the wheel in a virtual environment with Python 3.10 or later. It has no required dependencies. The commands use local data.
 
 ~~~sh
-python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.29.0/speedups_lab-0.29.0-py3-none-any.whl
+python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.30.0/speedups_lab-0.30.0-py3-none-any.whl
 python3 -m speedups first
 python3 -m speedups demo
 python3 -m speedups plan
@@ -46,7 +46,9 @@ rule = "sum(((items+x+box-1)//box)*(price+rise*x) for x in range(n))"
 assert engine.rounded_query(rule, dict(n=5, items=9, box=5, price=10, rise=2)) == 188
 ```
 
-[Price orders, whole packs and other rounded quantities](docs/rounded.md) without visiting each position. On 24 applications at 200,000 positions the Python loops took [240× and 296× as long](benchmarks/accelerator/rounded/interface/RESULTS.md) as the checked formula in a running interpreter. In fresh processes without saved bytecode the ratios were 1.13× and 1.17×. The simple loop won every eight-position comparison against the formula reader.
+[Price orders, whole packs and other rounded quantities](docs/rounded.md) without visiting each position. On 24 applications at 200,000 positions the Python loops took [240× and 296× as long](benchmarks/accelerator/rounded/interface/RESULTS.md) as the checked formula in a running interpreter. In fresh processes without saved bytecode the ratios were 1.13× and 1.17×. The simple loop won every eight-position comparison against the 0.30.0 formula reader.
+
+In 0.30.0 the same API can [skip the general parser](benchmarks/accelerator/rounded/interface/readers/launch/RESULTS.md). Across 48 formulas, a fresh process with an empty bytecode directory took 1.76× and 1.14× as long with the previous version. Extra parentheses around the entire sum can still invoke the original reader.
 
 ### Count time at each load
 

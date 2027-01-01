@@ -129,5 +129,57 @@ class RoundedTests(unittest.TestCase):
             rounded_query(query("x//2 + x**k"), {"n": 0, "k": 2})
 
 
+    def test_short_reader_precedence_and_fallback(self):
+        from speedups._round_fast import _try_read, read as fast
+        self.assertEqual(_try_read(PACK, PARAMS), read(PACK, PARAMS))
+        for text in (f"({PACK})", "sum(((x//2) for x in range(n)))",
+                     query("("*165+"x//2"+")"*165)):
+            params = PARAMS if "items" in text else {"n": 9}
+            self.assertIsNone(_try_read(text, params))
+            self.assertEqual(fast(text, params), read(text, params))
+            self.assertEqual(rounded_query(text, params), rounded_sum(*read(text, params)))
+        for term in ("-x**2+(x//2)**2", "(-x)**2+-(x//2)**(3)", "(x//2)**0",
+                     "(-2*x+2)//4 * x - (-x+1)//2", "x//2-(x//2)**1", "x//2+2**3*x"):
+            text = query(term)
+            self.assertEqual(_try_read(text, {"n": 13}), read(text, {"n": 13}))
+            self.assertEqual(fast("  "+text+"  ", {"n": 13}), read(text, {"n": 13}))
+
+    def test_short_reader_observes_expression_limits(self):
+        from speedups._round_fast import read as fast
+        for term in ("x//2 + x**2**1", "x//2 + 00", "x//2 + 2_0", "x//2 + 0x1",
+                     "x//2 + n", "x//2 + 1//2", "x//2.0", "x//(2+(x//2)*0)",
+                     "x//2+x**-1", "x//2-"+"-"*24+"1", "x//2+(x//3)**0",
+                     "x//2+1000001", "x//2+1000000000000001*0"):
+            for fn in (read, fast):
+                with self.assertRaises(ValueError, msg=term):
+                    fn(query(term), {"n": 0})
+        # Balanced tree has legal depth but exceeds the number of nodes.
+        term = "x//2"
+        for _ in range(6):
+            term = "("+term+"+"+term+")"
+        for fn in (read, fast):
+            with self.assertRaises(ValueError):
+                fn(query(term), {"n": 0})
+
+    def test_short_reader_keeps_general_parser_lazy(self):
+        import subprocess
+        import sys
+        from pathlib import Path
+        import speedups
+        program = """
+import sys
+sys.path.insert(0, sys.argv[1])
+from speedups.rounded import rounded_query
+expr = 'sum(x//2 for x in range(n))'
+assert rounded_query(expr, {'n': 10}) == 20
+assert 'speedups._rounded_query' not in sys.modules
+assert 'speedups._conditional' not in sys.modules
+assert rounded_query('('+expr+')', {'n': 10}) == 20
+assert 'speedups._rounded_query' in sys.modules
+"""
+        subprocess.run([sys.executable, "-IBS", "-bb", "-c", program,
+                        str(Path(speedups.__file__).resolve().parent.parent)], check=True)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -55,6 +55,12 @@ Supply a plain string of at most 1,024 ASCII characters and a plain dictionary w
 
 An invalid input raises `ValueError` or `TypeError`. There is no automatic execution fallback. For a plain Python loop with just a few positions, keep the loop. For a price that changes at comparisons with zero, see [conditional sums](conditional.md).
 
+## Reading short formulas
+
+Version 0.30.0 can collect coefficients directly from an ordinary `sum(... for x in range(n))`. It keeps the full syntax reader available for other accepted forms, including parentheses surrounding the entire sum. Neither reader executes the input. All checks apply even when n is zero.
+
+In the [first-answer comparison](../benchmarks/accelerator/rounded/interface/readers/launch/RESULTS.md), the previous version took 2.29× and 2.38× as long for 48 formulas with imports already paid. At launch with an empty bytecode directory that became 1.76× and 1.14×. With prepared bytecode it became 1.25× and 1.09×. On 24 fallback controls the extra attempt added 15–17% on average in memory. Use the tuple form when the ten weights are already available.
+
 ## Where the time goes
 
 The [calculation study](../benchmarks/accelerator/rounded/RESULTS.md) compared 24 general methods with ordinary loops and specialized formulas. On the 24 transfer applications at 200,000 positions, loops took 4,220 and 4,055 times as long as the selected calculation. Tailored formulas beat it in most comparisons. The [checked interface study](../benchmarks/accelerator/rounded/interface/RESULTS.md) includes parameter conversion, parsing and separate launch measurements. Both studies used synthetic workloads on one Apple Silicon Mac.
