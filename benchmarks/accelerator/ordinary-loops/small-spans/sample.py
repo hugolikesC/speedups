@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import platform
 from random import Random
+from runpy import run_path
 from statistics import median
 from subprocess import PIPE, run
 import sys
@@ -17,7 +18,9 @@ sys.path[:0] = [str(HERE), str(BASE / "range-lengths"), str(BASE / "plain-sums")
 from check_length import Accelerator, HUGE, NAMES, ROOT, load, route
 import check_order
 import early
-from measure import sources
+
+# Several earlier studies have a measure.py. Pin this list by path.
+sources = run_path(str(BASE / "range-lengths" / "measure.py"))["sources"]
 
 SEEDS = (39350819, 79431447)
 MODES = ("call", "empty", "prepared")

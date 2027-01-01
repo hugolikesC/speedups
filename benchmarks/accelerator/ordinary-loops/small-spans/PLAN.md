@@ -18,3 +18,7 @@ Freeze the code and timing script before recording. Use the [24 programs with re
 Any wrong answer, hidden exception, double call or early decision on a case where 0.43 can skip the loop rejects the prototype. Compare the decisions to independently counted visits on these 48 functions. Exercise step signs, zero steps, empty inner ranges and argument shadowing. Check the 4,732 earlier cases and 418 large witnesses. Do not execute a giant original loop as a test. Restrict any conclusion to tested implementations and inputs.
 
 Use the [0.43 source](https://github.com/hugolikesC/speedups/tree/03c6b5c74908ee2de1afade34fbdb9c73551895d) for the baseline. Any later production proposal needs a separate review of the interpreter dependencies, the cost of large misses, calls that were already cheap, and evidence beyond the design programs.
+
+## Recording correction
+
+The first attempt started in a reduced checkout. A full-checkout smoke test showed that a same-named helper from another study could supply the list of files to hash. We stopped the incomplete pass without examining any timing values, pinned the helper by path and restarted from the beginning. The [original precommitment](https://github.com/hugolikesC/speedups/commit/555206a6a16728af8bd8663599765dfb5c68fcc0) preserves the same candidate, comparisons, input seeds, order and decision rule.
