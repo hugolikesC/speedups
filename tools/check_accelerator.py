@@ -78,6 +78,7 @@ STUDIES = {
     "rounded": ("audit", (), "boundary"),
     "rounded/interface": ("audit", (), "boundary"),
     "rounded/native": ("audit", (), "boundary"),
+    "rounded/native/selection": ("audit", (), "boundary"),
     "piecewise/command": ("audit", (), "boundary"),
     "piecewise/command/native": ("audit", (), "boundary"),
     "piecewise/command/kernels": ("audit", (), "boundary"),

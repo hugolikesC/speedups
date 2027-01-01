@@ -1,0 +1,11 @@
+# Spend less time decoding a mixed request
+
+Each line of a packet is a JSON array of three fields. The outer decoder needs the command, expression and raw data. The calculator then reads the data again. A narrow reader can handle common field spellings, leaving other lines to the general decoder. This is an optimization for prepared bytes. The primary question is how much time remains when validating each data field as a complete JSON value.
+
+## Protocol before timing
+
+1. Use the [ordinary decoder](../../cmd/combined/envelope.go) as the reference. Compare 24 partial readers. On their fast path require the data to be one valid JSON array or object. On fallback, run the ordinary decoder on the original line. The full reader must agree on command, expression, validity and all data bytes after trimming JSON whitespace.
+2. Require agreement on the eight cases in each [fixture](cases), all measured requests and separately generated variations of compact and escaped requests. Count any reader with a mismatch or a panic as ineligible regardless of speed. The first four short compact cases in each fixture should use the fast path.
+3. Use 24 applications with 32 mixed jobs each, from seed 321654 plus the zero-based application index for development. Test the same 24 applications with 32 new requests from seed 884910 plus the index, using large lengths in the new arithmetic jobs. This is a check on changed parameters in the same applications. Include a second version of each new packet whose command names contain JSON escapes and require the general path.
+4. Measure all 32 lines together. Use nine randomized blocks in a single Go process on one scheduler processor. Reverse job and method order in the second pass. Check all outputs outside the timer. Select by the sum of the 24 development medians in pass one, breaking ties by the published order. To adopt the result, require at least a 1.30× ratio over the ordinary decoder in both compact transfer passes and no more than 10% overhead on the escaped set in each pass. Keep the general decoder available in every case.
+5. Report ratios of sums of job medians and all losses. The timings exclude starting a process, reading files, solving a job and writing output. Do not project these ratios onto an entire command.
