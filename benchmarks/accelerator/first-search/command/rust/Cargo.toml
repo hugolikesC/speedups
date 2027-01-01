@@ -1,0 +1,12 @@
+[package]
+name = "speedfind-control"
+version = "0.1.0"
+publish = false
+edition = "2021"
+
+[dependencies]
+aho-corasick = "1"
+
+[[bin]]
+name = "ac-control"
+path = "main.rs"
