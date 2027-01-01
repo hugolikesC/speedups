@@ -2,7 +2,7 @@
 
 This experiment combines the [native compiler](../RESULTS.md) with a bounded search for exact cycles and [proven polynomial blocks](PROOF.md). A short checked interpreter runs the initial prefix. If it discovers an exact interval, the next calculation begins at the proved endpoint. If the discovery budget runs out, the command compiles the remaining loop using the actual state it has already reached. Nothing is learned across invocations.
 
-[Measured results](RESULTS.md) · [Full comparison](TABLES.md) · [Direct CPython calls](binding/README.md)
+[Measured results](RESULTS.md) · [Full comparison](TABLES.md) · [Direct CPython calls](binding/README.md) · [Debian ARM64 repeat](linux/RESULTS.md)
 
 ## Downloads
 
@@ -17,7 +17,7 @@ cargo build --release --locked --target-dir ./build
 ./build/release/stepfast ../../transfer/d6.py 17 11
 ~~~
 
-The expected answer is `(1052, 56)`. For the Python interface, save the following example beside [stepfast.py](stepfast.py). The native library filename depends on the platform. Development so far is on Apple Silicon.
+The expected answer is `(1052, 56)`. For the Python interface, save the following example beside [stepfast.py](stepfast.py). The native library filename depends on the platform. Tests cover macOS on Apple Silicon and Debian ARM64 in a virtual machine on that Mac.
 
 ~~~python
 from stepfast import StepFast

@@ -8,6 +8,8 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## First-use commands and conditional calculations
 
+- [First-use results on Debian ARM64](../benchmarks/accelerator/guarded-steps/first-process/native/hybrid/linux/SUMMARY.md) pairs 9,216 observations with matching positions in three Mac studies. Six of ten long jobs beat installed C twice on each system, with opposite results for the totals.
+
 - [Ordinary Python loops from source](../benchmarks/accelerator/guarded-steps/first-process/native/hybrid/binding/ordinary/SUMMARY.md) covers twelve new programs with checked integer state, full command timings, formulas and short-loop losses.
 
 - [The first call through CPython](../benchmarks/accelerator/guarded-steps/first-process/native/hybrid/binding/SUMMARY.md) measures two interfaces to the identical engine, including complete command times.
