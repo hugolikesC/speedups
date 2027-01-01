@@ -1,0 +1,26 @@
+[package]
+name = "stepfast"
+version = "0.2.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+cranelift-codegen = "=0.139.1"
+cranelift-frontend = "=0.139.1"
+cranelift-module = "=0.139.1"
+cranelift-jit = "=0.139.1"
+cranelift-native = "=0.139.1"
+
+[profile.release]
+debug = 0
+strip = "symbols"
+codegen-units = 16
+
+[[bin]]
+name = "stepfast"
+path = "main.rs"
+
+[lib]
+name = "stepfast"
+path = "lib.rs"
+crate-type = ["rlib", "cdylib"]
