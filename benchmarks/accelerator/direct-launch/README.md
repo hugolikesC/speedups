@@ -26,6 +26,8 @@ assert (status, out, err) == (0, b"hello world", b"")
 
 The local binary is specific to the Python version and machine. Use a separate build for each interpreter. To use it in a project, put the built extension in the same trusted import directory as the caller. Remove that file to remove the extension.
 
+[Compare all three ways of running FirstStep](THREE.md) before deciding whether a separate command is needed.
+
 ## Check both downloads together
 
 After checking the SHA-256 digests of the [Direct Launch](https://github.com/hugolikesC/speedups/releases/tag/directlaunch-v0.1.0) and [FirstStep](https://github.com/hugolikesC/speedups/releases/tag/firststep-v0.3.0) Mac bundles, extract them to trusted directories. Run the [paired example](combined.py) from this folder with the two resulting paths.
