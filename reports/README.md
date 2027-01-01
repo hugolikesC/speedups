@@ -8,6 +8,8 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## First-use commands and conditional calculations
 
+- [One pass over a new file](../benchmarks/accelerator/guarded-steps/bytes/SUMMARY.md) compares byte scans over one million bytes of public source and synthetic data, with every first-use cost included after installation.
+
 - [LoopRun on Mac and Debian](../benchmarks/accelerator/guarded-steps/first-process/native/hybrid/binding/ordinary/command/SUMMARY.md) compares 4,608 launches. The twelve new programs cleared the tenfold target over the better Python command on Debian and the twofold target over the previous translator on the Mac.
 
 - [First-use results on Debian ARM64](../benchmarks/accelerator/guarded-steps/first-process/native/hybrid/linux/SUMMARY.md) pairs 9,216 observations with matching positions in three Mac studies. Six of ten long jobs beat installed C twice on each system, with opposite results for the totals.

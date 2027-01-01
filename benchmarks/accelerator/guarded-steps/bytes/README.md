@@ -1,5 +1,7 @@
 # One pass over an actual file
 
+[Results](RESULTS.md) · [4,000-character account](SUMMARY.md) · [Timing decisions](PLAN.md)
+
 Can one installed command read an ordinary Python byte loop and a new file, check the arithmetic and compete with a purpose-built reader on the first request? The [range loop study](../first-process/native/hybrid/binding/ordinary/command/PLAN.md) generated each input inside the calculation. Here the input must be read from a separate file. No saved table, prepared index, warmed worker or previously compiled version of the application is available to the generic command.
 
 ## Development cases and controls
