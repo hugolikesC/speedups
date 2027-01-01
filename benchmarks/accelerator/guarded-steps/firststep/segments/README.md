@@ -1,5 +1,7 @@
 # FirstStep with longer exact advances
 
+[Install FirstStep 0.2.0](USAGE.md) · [First-use results](RESULTS.md) · [Short report](SUMMARY.md) · [Verify the tables](audit.py)
+
 The [previous engine](../skips/README.md) often spent most of a calculation on the part left after its short search. This experiment changes how that remaining work is handled. It uses the same CPython functions and [combined command syntax](../skips/README.md). All analysis is local to one request.
 
 ## What is new
