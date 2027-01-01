@@ -8,6 +8,8 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## First-use commands and conditional calculations
 
+- [A million bytes, a handful of updates](../benchmarks/accelerator/guarded-steps/firststep/motifs/SUMMARY.md) shows why verifying and skipping a repeated input block can repay setup on a first request, and how a single changed byte stopped that proof.
+
 - [FirstStep 0.2.0 and the value of a longer look](../benchmarks/accelerator/guarded-steps/firststep/segments/SUMMARY.md) traces two long cycles and a changing divisor through 11,280 measurements, including the cases where a ready Python solution still wins.
 
 - [Five ways to skip work](../benchmarks/accelerator/guarded-steps/firststep/skips/SUMMARY.md) explains why a strong development result yielded only two repeated improvements over 0.1.0 on twelve new Mac jobs and five in Debian.

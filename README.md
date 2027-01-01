@@ -8,6 +8,8 @@ Reusable algorithms for ordinary software, with differential tests and measured 
 
 [FirstStep 0.1.0](https://github.com/hugolikesC/speedups/releases/tag/firststep-v0.1.0) loads one Python module for integer loops, byte scans and state updates. The first import and answer beat all twelve new literal loops at one million units. Against independent Python solutions it retained four repeated wins on the Mac and five in Debian. [Install and try it](benchmarks/accelerator/guarded-steps/firststep/USAGE.md) · [All 7,488 observations and the limits of those gains](benchmarks/accelerator/guarded-steps/firststep/RESULTS.md).
 
+[Verified repetitions](benchmarks/accelerator/guarded-steps/firststep/motifs/RESULTS.md) let a first call skip over 99.97% of the rule updates on twelve programs sharing a repeated word. Including import, this experiment improved on 0.2.0 by 2.80× on the Mac and 5.04–6.96× in Debian. One changed byte stopped the proof.
+
 [Five ways to skip work](benchmarks/accelerator/guarded-steps/firststep/skips/RESULTS.md) improved the first answer on eight of twelve development programs twice on the Mac. Only two of the next twelve retained the advantage over FirstStep 0.1.0. The [full comparison](benchmarks/accelerator/guarded-steps/firststep/skips/TABLES.md) includes setup, command launch and C controls.
 
 [ByteStep](benchmarks/accelerator/guarded-steps/bytes/README.md) takes a byte loop and a separate input file. On a million bytes of public code, it beat the better Python command on twelve held-back programs twice on both tested systems. [Comparison with Python, the same compiler without shortcuts and dedicated C](benchmarks/accelerator/guarded-steps/bytes/RESULTS.md).

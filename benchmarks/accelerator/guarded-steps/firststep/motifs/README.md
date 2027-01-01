@@ -1,5 +1,7 @@
 # FirstStep on repeated byte blocks
 
+[Results and limitations](RESULTS.md) · [Short account](SUMMARY.md) · [Audit](audit.py)
+
 A compressed stream may tell you exactly how many times a block occurs. This experiment takes **ordinary, fully expanded bytes** with no hint about their structure. The engine looks for a repeat and verifies it during the first call. The [plan](PLAN.md) separates repeated, damaged, mixed and uniform inputs.
 
 ## What a skip proves
