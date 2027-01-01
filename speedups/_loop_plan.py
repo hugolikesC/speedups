@@ -409,6 +409,10 @@ def analyse(fn):
     _require(not code.co_flags & (4 | 8 | 32 | 128 | 256 | 512))
     node = _syntax(code)
     _require(sum(1 for _ in _walk(node)) <= 450)
-    plan = _Loop(code,node)
+    try:
+        plan = _Loop(code,node)
+    except (ValueError, TypeError):
+        from ._loop_routes import Routes
+        plan = Routes(code, node)
     _require(_same_code(node,code))
     return plan

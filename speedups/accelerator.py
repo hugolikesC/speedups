@@ -588,9 +588,9 @@ class Accelerator:
             if plan is not None:
                 request = plan.prepare(function, args, kwargs)
                 if request is not None:
-                    from .formula import _apply
-                    result = _apply(request)
-                    if self.verify and result != _apply(request, True):
+                    from .loops import _evaluate
+                    result = _evaluate(request)
+                    if self.verify and result != _evaluate(request, True):
                         raise AssertionError("loop total differs from the reference calculation")
                     return plan.initial + result
         return function(*args, **kwargs)

@@ -31,7 +31,7 @@ Separate downloads are available for [Step](https://github.com/hugolikesC/speedu
 Install the wheel in a virtual environment with Python 3.10 or later. It has no required dependencies. The commands use local data.
 
 ~~~sh
-python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.36.0/speedups_lab-0.36.0-py3-none-any.whl
+python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.37.0/speedups_lab-0.37.0-py3-none-any.whl
 python3 -m speedups first
 python3 -m speedups demo
 python3 -m speedups plan
@@ -71,6 +71,8 @@ def count_departures(minutes, interval):
 
 assert count_departures(720, 15) == 48
 ~~~
+
+Version 0.37 recognises timetable intersections, digit charges, weighted routes and conditional prices. At one million positions the original functions took [2.32× to 4.16× as long from launch](benchmarks/accelerator/ordinary-loops/routes/RESULTS.md) on two sets chosen for these calculations. Of 48 examples, 47 used a shortcut. On [24 new everyday programs](benchmarks/accelerator/ordinary-loops/field/PLAN.md) none did. Try the [four examples](docs/loops.md#timetables-digit-charges-journeys-and-changing-prices) before using the wrapper on your own code.
 
 Version 0.36 adds generator sums, one or two changing counters and periodic conditions such as `minute % 15 == 0`. Across 48 targeted large examples the original functions took [1.37× to 2.76× as long from launch](benchmarks/accelerator/ordinary-loops/expressions/RESULTS.md). Among 24 more varied functions, only three or four used a shortcut. For tiny workloads keep the plain function.
 

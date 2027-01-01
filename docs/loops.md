@@ -2,7 +2,7 @@
 
 Some functions visit a million positions to add up a predictable price, weight or count. When each term depends only on its position and the function's inputs, we can often add whole stretches at once. The original function stays available for comparison.
 
-[Install Python 0.36.0](first-install.md) · [See the timings](../benchmarks/accelerator/ordinary-loops/analysis/RESULTS.md) · [Read the tests](../tests/test_loops.py)
+[Install Python 0.37.0](first-install.md) · [See the timings](../benchmarks/accelerator/ordinary-loops/analysis/RESULTS.md) · [Read the tests](../tests/test_loops.py)
 
 ## Try a timetable
 
@@ -67,15 +67,76 @@ For `openings` the quotient jumps whenever another period ends. Counting the jum
 
 A bound such as `-n` computed inside a range, a changing step, a custom summation function or a coefficient outside the formula limits can still select `original`. In the first case, passing a negative starting value as a separate argument can help. The tests include [ordinals, binding and fallback](../tests/test_loop_forms.py).
 
+## Timetables, digit charges, journeys and changing prices
+
+Version 0.37 recognises four more patterns. These are ordinary functions that you can compare on a modest input before trying a large one. Put the definitions in a trusted Python file.
+
+~~~python
+from speedups.loops import accelerate, loop_method
+
+
+def connections(stop, platform_a, platform_b):
+    trains = range(0, stop, platform_a)
+    buses = range(2, stop, platform_b)
+    return sum(minute in buses for minute in trains)
+
+
+def print_cost(labels, base, start_fee):
+    total = 0
+    for label in range(labels):
+        while label:
+            label, digit = divmod(label, base)
+            total += start_fee + digit
+    return total
+
+
+def travel(stops, start, links, costs):
+    total = 0
+    state = start
+    for i in range(stops):
+        total += costs[state]
+        state = links[state]
+    return total
+
+
+def rental(days, cut, before, after):
+    total = 0
+    for day in range(days):
+        rate = before if day < cut else after
+        total += (day + 1) * rate
+    return total
+
+
+for fn, args, method in [
+    (connections, (9000, 6, 4), "meetings"),
+    (print_cost, (900, 10, 2), "digits"),
+    (travel, (900, 0, [1, 2, 1], [7, -2, 5]), "walk"),
+    (rental, (900, 500, 4, 3), "price"),
+]:
+    fast = accelerate(fn)
+    assert loop_method(fast, *args) == method
+    assert fast(*args) == fn(*args)
+~~~
+
+The first train that meets a bus arrives at minute 6. The next pairs arrive every 12 minutes. The wrapper checks the overlap and spacing directly. Either timetable can descend. Write each as a built-in `range(start, stop, step)`. Count membership of elements from the first in the second. Some equivalent orders still fall back. Both lengths must fit the interpreter’s length limit and arguments must be plain integers with magnitude below 2⁶³.
+
+For digit charges, label zero contributes nothing. The label 10 in base ten has two digits, so a start fee of 2 gives a charge of 5. The shortcut counts the positions where each digit occurs, removing leading zeros. Use bases 2 through 36 and a polynomial of degree at most three in the digit. An unsuitable base falls back to the original code. Never use a base that prevents your own loop from terminating.
+
+The journey starts by charging 7 and then alternates between −2 and 5. Moving first changes the charge. The wrapper checks both tables on every call, follows the initial route and skips complete cycles. Use plain lists or tuples of equal length, with 1 to 200,000 entries. Both tables need plain integers. Start and successor indices must be nonnegative and in bounds. Each cost must be within ±1,000,000. Do not change tables during a call.
+
+The rental rate is a temporary value. The wrapper finds the integer intervals where the comparison holds. A single comparison can have a quadratic difference, and charges on each branch can be cubic. Supported arithmetic uses addition, subtraction, multiplication and literal powers two and three. Intermediate coefficients are limited to 256 bits. Use a new name for each temporary, then update the total once with `+=` or `-=`.
+
+See the [additional tests](../tests/test_loop_routes.py) for the exact input choices, late errors, changed arguments and examples that run as written.
+
 ## What qualifies
 
-Use ordinary sequential Python on code you trust. Pass plain integers. Keep the function at the top level of a module. For an ordinary loop without extra counters, use three statements after any docstring.
+Use ordinary sequential Python on code you trust. Use plain integers for scalar arguments. Keep the function at the top level of a module. For an ordinary loop without extra counters, use three statements after any docstring.
 
 1. Initialise an integer total with a literal.
 2. Loop over a built-in `range` or two independent ranges. Assign simple temporary values if needed. Add or subtract one expression from the total. The final update may be conditional. The one-dimensional case may have an alternative update in an `else`.
 3. Return the total.
 
-A bound can be a parameter or integer literal. A range can start away from zero, take non-unit steps or count down. The update may use addition, subtraction, products, powers two and three, and supported floor divisions by a positive integer. Costs must reduce to one of the forms in the [formula guide](formula.md). Calls, mutable state, feedback from the running sum, arbitrary conditions and loops that may stop early generally run as written.
+A bound can be a parameter or integer literal. A range can start away from zero, take non-unit steps or count down. The update may use addition, subtraction, products, powers two and three, and supported floor divisions by a positive integer. For the original formula path, costs must reduce to one of the forms in the [formula guide](formula.md). Calls, mutable state, feedback from the running sum, arbitrary conditions and loops that may stop early generally run as written.
 
 `loop_method(fn, *args, **kwargs)` reports the path for **these arguments** without running the function.
 
@@ -85,11 +146,15 @@ A bound can be a parameter or integer literal. A range can start away from zero,
 | `rate` | Finds where a quadratic comparison changes and adds charges by interval. |
 | `paired` | Compares two rounded schedules, as in the timetable. |
 | `grid` | Adds contributions from a rectangle clipped by straight lines. |
+| `meetings` | Counts shared entries of two integer ranges. |
+| `digits` | Adds a charge per digit for the labels in a range. |
+| `walk` | Follows a weighted route and skips complete cycles. |
+| `price` | Splits a charge that uses one conditional choice. |
 | `original` | Uses the supplied function. Small inputs also take this path. |
 
-The wrapper checks Python argument binding, the running code, the built-in range and sum where used, integer types, size and divisors. Analysis needs a regular source file of at most 512 KiB and a small function. It checks compiled instructions and constants against the loaded function, including the inner generator. It does not run the file a second time. Individual parameters and axis lengths are limited to 10¹⁵ in magnitude. The formula reader has further limits on text, coefficients and degree. An eligible function can therefore take different paths for different arguments.
+The wrapper checks Python argument binding, the running code, the built-ins `range`, `sum`, `len` and `divmod` where used, integer types, size and divisors. Analysis needs a regular source file of at most 512 KiB and a small function. It checks compiled instructions and constants against the loaded function, including the inner generator. It does not run the file a second time. Except for the timetable rule above, scalar inputs and axis lengths are limited to 10¹⁵ in magnitude. The formula reader has further limits on text, coefficients and degree. An eligible function can therefore take different paths for different arguments.
 
-A shortcut requires more than 384 inner visits or more than 384 outer iterations. That cutoff prevents some unnecessary calculations. Analysing source and calling a wrapper still cost time, even when the original runs. Skip wrapping short functions whose inputs stay small.
+A shortcut requires more than 384 inner visits or more than 384 outer iterations. The four new patterns use the first timetable length or the outer loop count for this decision. That cutoff prevents some unnecessary calculations. Analysing source and calling a wrapper still cost time, even when the original runs. Skip wrapping short functions whose inputs stay small.
 
 ## Using the shared engine
 
@@ -107,6 +172,8 @@ assert engine.run_loop(departures, 720, interval=15) == 48
 Keep normal Python built-ins and avoid tracing, dynamic code replacement, concurrent mutation, or decorators that change behaviour. This interface is for values and ordinary exceptions. It does not preserve instruction counts, timing, frames or a debugger’s view of execution. Only use trusted functions and files. The fallback can run arbitrary Python supplied by the caller.
 
 ## What we observed
+
+In the [0.37 comparison](../benchmarks/accelerator/ordinary-loops/routes/RESULTS.md) the plain functions took 2.32× to 4.16× as long at a million positions from launch across two collections of 24. At size eight, plain calls in memory won every comparison. On 24 older varied programs the wrapper recognised seven or eight. On 24 new ones, none qualified. Check your actual call and compare the cost before adopting it.
 
 The [0.36 first-use comparison](../benchmarks/accelerator/ordinary-loops/expressions/RESULTS.md) covers 48 functions chosen for the new arithmetic. At a million positions or 1,600 × 1,200, the original functions took 1.37× to 2.76× as long from process launch. With imports already available the ratios were 99.64× to 204.58× including wrapping. At eight positions or 3 × 4, the plain functions won in aggregate.
 
