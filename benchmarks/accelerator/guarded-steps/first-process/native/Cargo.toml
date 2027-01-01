@@ -1,0 +1,21 @@
+[package]
+name = "steprun"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+cranelift-codegen = "=0.139.1"
+cranelift-frontend = "=0.139.1"
+cranelift-module = "=0.139.1"
+cranelift-jit = "=0.139.1"
+cranelift-native = "=0.139.1"
+
+[profile.release]
+debug = 0
+strip = "symbols"
+codegen-units = 16
+
+[[bin]]
+name = "steprun"
+path = "main.rs"
