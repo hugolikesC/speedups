@@ -8,6 +8,8 @@ Start with [which speedups we would use again](best.md) for the strongest result
 
 ## First-use commands and conditional calculations
 
+- [The first call through CPython](../benchmarks/accelerator/guarded-steps/first-process/native/hybrid/binding/SUMMARY.md) measures two interfaces to the identical engine, including complete command times.
+
 - [First-use shortcuts and native execution](../benchmarks/accelerator/guarded-steps/first-process/native/hybrid/SUMMARY.md) tracks 6,048 launches, the jobs where StepFast beat installed C and losses to short Python formulas.
 
 - [The value of a compiler you can throw away](../benchmarks/accelerator/guarded-steps/first-process/native/SUMMARY.md) tests StepRun against Python, installed C and the cost of compiling the same rule for a single use.

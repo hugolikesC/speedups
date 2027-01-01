@@ -2,6 +2,8 @@
 
 `stepfast_native` accepts the same trusted integer rules as [StepFast](../README.md). It returns a tuple of Python integers. To reduce what the interpreter must import for one call, a small C extension passes the input bytes directly to the existing shared library. The GIL is released for the engine call. Every request has independent state.
 
+[Measured first-use cost](RESULTS.md) · [Per-program comparisons](TABLES.md)
+
 ## Build a local copy
 
 Use normal GIL-enabled CPython 3.10 or later with development headers, a C compiler and a recent stable Rust toolchain. From this directory on macOS or Linux, use a new output directory.

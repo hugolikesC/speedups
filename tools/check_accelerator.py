@@ -108,6 +108,7 @@ STUDIES = {
     "guarded-steps/first-process": ("audit", (), "boundary"),
     "guarded-steps/first-process/native": ("audit", (), "boundary"),
     "guarded-steps/first-process/native/hybrid": ("audit", (), "boundary"),
+    "guarded-steps/first-process/native/hybrid/binding": ("audit", (), "boundary"),
     "ordinary-loops/single-count": ("audit", (), "boundary"),
     "rounded/interface": ("audit", (), "boundary"),
     "rounded/interface/readers": ("audit", (), "boundary"),
