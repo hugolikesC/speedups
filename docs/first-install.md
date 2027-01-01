@@ -2,13 +2,13 @@
 
 [Choose a first-run tool](first-run.md) for a single command, a packet of ready requests or in-process Python calculations.
 
-The [0.43.0 release](https://github.com/hugolikesC/speedups/releases/tag/v0.43.0) has a portable Python wheel and optional wheels for standard GIL-enabled CPython 3.10 through 3.15 on Apple Silicon. Each platform wheel contains the same Python package plus three compiled extensions. Use `speedups._frontier` via [rank_columns_bundled](columns.md) for ordering by column numbers, functions or both. Use `speedups._rankbuckets` via [rank_bundled](order.md) for stable two-key ordering. Use `speedups._fused` for [one transformation or two successive steps](first.md) and [an integer program](first-integers.md). Other optional extensions still require local builds.
+The [0.44.0 release](https://github.com/hugolikesC/speedups/releases/tag/v0.44.0) has a portable Python wheel and optional wheels for standard GIL-enabled CPython 3.10 through 3.15 on Apple Silicon. Each platform wheel contains the same Python package plus three compiled extensions. Use `speedups._frontier` via [rank_columns_bundled](columns.md) for ordering by column numbers, functions or both. Use `speedups._rankbuckets` via [rank_bundled](order.md) for stable two-key ordering. Use `speedups._fused` for [one transformation or two successive steps](first.md) and [an integer program](first-integers.md). Other optional extensions still require local builds.
 
 All seven wheels include [the Python loop wrapper](loops.md), [the formula reader](formula.md), [grid totals](grid.md), [paired schedules](paired.md), [tiered charges](tiered.md), [rounded totals](rounded.md), [conditional sums and load histograms](conditional.md), [weighted walks](walk.md), [nested range sums](range-sums.md), [repeated integer updates](periodic.md) and the [query and grouped sum interface](sums.md). The new calculations use the same Python code on each platform. The optional compiled ranking and mapping extensions serve their original operations.
 
 ## Run a job without installation
 
-For [ranking](order.md), put the [portable file](https://github.com/hugolikesC/speedups/releases/download/v0.43.0/speedups_order.py) beside your script and use `from speedups_order import rank_once`.
+For [ranking](order.md), put the [portable file](https://github.com/hugolikesC/speedups/releases/download/v0.44.0/speedups_order.py) beside your script and use `from speedups_order import rank_once`.
 
 The [single Python file](../examples/drop-in/README.md) contains the two portable map functions. Put it beside your program. It requires no wheel and performs no imports of its own. If a trusted wheel is already available locally, the [portable example](first-from-wheel.md) reads source directly from the archive and the [native example](../examples/native_from_wheel.md) loads three verified files in a temporary directory. The latter requires a matching interpreter and machine. Both examples are specific to the 0.21.0 release. Each new process pays for checking the file and loading its code.
 
@@ -20,22 +20,22 @@ Start outside the source checkout in a fresh virtual environment. These commands
 
 ~~~sh
 python3 -m venv .venv
-.venv/bin/python -m pip install --no-index --find-links https://github.com/hugolikesC/speedups/releases/expanded_assets/v0.43.0 speedups-lab==0.43.0
+.venv/bin/python -m pip install --no-index --find-links https://github.com/hugolikesC/speedups/releases/expanded_assets/v0.44.0 speedups-lab==0.44.0
 .venv/bin/python -m speedups first
 ~~~
 
-For a guaranteed portable install on any supported system use the [Python-only wheel](https://github.com/hugolikesC/speedups/releases/download/v0.43.0/speedups_lab-0.43.0-py3-none-any.whl). On Windows use `.venv\Scripts\python.exe` for the environment's interpreter. The portable and native packages have the same distribution name and version. Use a fresh environment when switching. An existing installation of that version already satisfies the requirement.
+For a guaranteed portable install on any supported system use the [Python-only wheel](https://github.com/hugolikesC/speedups/releases/download/v0.44.0/speedups_lab-0.44.0-py3-none-any.whl). On Windows use `.venv\Scripts\python.exe` for the environment's interpreter. The portable and native packages have the same distribution name and version. Use a fresh environment when switching. An existing installation of that version already satisfies the requirement.
 
 To select the binary explicitly, choose the matching minor version of **arm64** CPython. These are thin arm64 builds targeting macOS 11 or later. Availability of a matching Python installation and macOS release also matters. The binaries were tested on one Apple Silicon Mac. They have ad-hoc linker signatures and carry no Developer ID or notarization claim. Each includes the C source.
 
-- [CPython 3.10](https://github.com/hugolikesC/speedups/releases/download/v0.43.0/speedups_lab-0.43.0-cp310-cp310-macosx_11_0_arm64.whl)
-- [CPython 3.11](https://github.com/hugolikesC/speedups/releases/download/v0.43.0/speedups_lab-0.43.0-cp311-cp311-macosx_11_0_arm64.whl)
-- [CPython 3.12](https://github.com/hugolikesC/speedups/releases/download/v0.43.0/speedups_lab-0.43.0-cp312-cp312-macosx_11_0_arm64.whl)
-- [CPython 3.13](https://github.com/hugolikesC/speedups/releases/download/v0.43.0/speedups_lab-0.43.0-cp313-cp313-macosx_11_0_arm64.whl)
-- [CPython 3.14](https://github.com/hugolikesC/speedups/releases/download/v0.43.0/speedups_lab-0.43.0-cp314-cp314-macosx_11_0_arm64.whl)
-- [CPython 3.15](https://github.com/hugolikesC/speedups/releases/download/v0.43.0/speedups_lab-0.43.0-cp315-cp315-macosx_11_0_arm64.whl)
+- [CPython 3.10](https://github.com/hugolikesC/speedups/releases/download/v0.44.0/speedups_lab-0.44.0-cp310-cp310-macosx_11_0_arm64.whl)
+- [CPython 3.11](https://github.com/hugolikesC/speedups/releases/download/v0.44.0/speedups_lab-0.44.0-cp311-cp311-macosx_11_0_arm64.whl)
+- [CPython 3.12](https://github.com/hugolikesC/speedups/releases/download/v0.44.0/speedups_lab-0.44.0-cp312-cp312-macosx_11_0_arm64.whl)
+- [CPython 3.13](https://github.com/hugolikesC/speedups/releases/download/v0.44.0/speedups_lab-0.44.0-cp313-cp313-macosx_11_0_arm64.whl)
+- [CPython 3.14](https://github.com/hugolikesC/speedups/releases/download/v0.44.0/speedups_lab-0.44.0-cp314-cp314-macosx_11_0_arm64.whl)
+- [CPython 3.15](https://github.com/hugolikesC/speedups/releases/download/v0.44.0/speedups_lab-0.44.0-cp315-cp315-macosx_11_0_arm64.whl)
 
-If installing from a local download, verify the file against [SHA256SUMS](https://github.com/hugolikesC/speedups/releases/download/v0.43.0/SHA256SUMS) and install the matching filename using `python -m pip install --no-index ./FILENAME.whl`. Always use a trusted package. Importing a native extension runs machine code.
+If installing from a local download, verify the file against [SHA256SUMS](https://github.com/hugolikesC/speedups/releases/download/v0.44.0/SHA256SUMS) and install the matching filename using `python -m pip install --no-index ./FILENAME.whl`. Always use a trusted package. Importing a native extension runs machine code.
 
 ## Use the installed extensions
 

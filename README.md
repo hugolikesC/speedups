@@ -31,7 +31,7 @@ Separate downloads are available for [Step](https://github.com/hugolikesC/speedu
 Install the wheel in a virtual environment with Python 3.10 or later. It has no required dependencies. The commands use local data.
 
 ~~~sh
-python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.43.0/speedups_lab-0.43.0-py3-none-any.whl
+python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.44.0/speedups_lab-0.44.0-py3-none-any.whl
 python3 -m speedups first
 python3 -m speedups demo
 python3 -m speedups plan
@@ -71,6 +71,8 @@ def count_departures(minutes, interval):
 
 assert count_departures(720, 15) == 48
 ~~~
+
+Version 0.44 can [skip source analysis on some short loops](docs/loops.md#a-short-loop-with-a-large-price) over `range(n)`. At size eight, the 0.43 wrapper took 1.40–1.49× as long as the new one on a first answer with imports ready, across [384 cases](benchmarks/accelerator/ordinary-loops/single-count/RESULTS.md). Direct Python remained fastest on tiny jobs. On the larger mix the extra check cost 0.18–0.45% on average across the four passes.
 
 Version 0.43 recognises [ranges described by a start and a length](docs/loops.md#a-starting-position-and-a-length). In [24 targeted programs](benchmarks/accelerator/ordinary-loops/range-lengths/RESULTS.md) of size 200,000, plain Python took 49.52× to 54.72× as long with imports ready and 1.19× to 1.24× as long from launch with prepared bytecode. With empty bytecode the two were within 3%. The wrapper regressed at size eight. Use the ordinary call there.
 

@@ -2,7 +2,7 @@
 
 Some functions visit a million positions to add up a predictable price, weight or count. When each term depends only on its position and the function's inputs, we can often add whole stretches at once. The original function stays available for comparison.
 
-[Install Python 0.43.0](first-install.md) · [See the timings](../benchmarks/accelerator/ordinary-loops/analysis/RESULTS.md) · [Read the tests](../tests/test_loops.py)
+[Install Python 0.44.0](first-install.md) · [See the timings](../benchmarks/accelerator/ordinary-loops/analysis/RESULTS.md) · [Read the tests](../tests/test_loops.py)
 
 ## Try a timetable
 
@@ -263,6 +263,34 @@ The wrapper checks Python argument binding, the running code, the built-ins `ran
 
 A shortcut requires more than 384 inner visits or more than 384 outer iterations. For timetables the relevant size is the first timetable after any explicit swap. For the combined calculations the outer count determines eligibility. That cutoff prevents some unnecessary calculations. Analysing source and calling a wrapper still cost time, even when the original runs. Skip wrapping short functions whose inputs stay small.
 
+## A short loop with a large price
+
+When you know the loop is tiny, call it directly. When the count varies, `run_loop` can make its decision on the arguments in the current call. For example, a price of ten billion need not force the engine to read a file just to discover eight visits.
+
+~~~python
+from speedups.accelerator import Accelerator
+from speedups.loops import loop_method
+
+
+def tariff(price, n):
+    total = 0
+    for i in range(n):
+        total += price * i
+    return total
+
+
+engine = Accelerator()
+price = 10**10
+assert engine.run_loop(tariff, price, 8) == tariff(price, 8) == 280_000_000_000
+n = 10**12 + 17
+if loop_method(tariff, price, n) != "original":
+    assert engine.run_loop(tariff, price, n) == price * n * (n - 1) // 2
+~~~
+
+Version 0.44 adds a check after the existing small-input test. On recognised CPython builds, the wrapper compares the instructions up to the first loop with three short examples. These initialise a total and optionally copy a parameter into local state. The count must come from a supplied positional argument of exact type `int`, without an assignment to a parameter during setup. With a single loop over `range(n)` and `n <= 384` it can call the function immediately.
+
+This is a way to decline optimisation sooner. It cannot grant an arithmetic shortcut. Keywords, missing arguments, alternative initialisers and unknown instruction layouts still have the existing paths. The extra test applies to `Accelerator.run_loop` on an ordinary function. Calling `loop_method` or `accelerate` first can still read the file. No application code is rewritten and no background task is installed.
+
 ## Finding a function in a larger file
 
 Version 0.38 tries to parse just the requested definition when a file contains at least 4,096 bytes and the loaded function has at most 8,192 bytes of instructions. It uses the name, starting line and line information from the running function. A multiline expression can begin at the left margin inside a function. The parser uses the loaded line information before looking for the next definition.
@@ -287,6 +315,8 @@ Version 0.40 sometimes knows the answer to the size check before it reads the so
 Keep normal Python built-ins and avoid tracing, dynamic code replacement, concurrent mutation, or decorators that change behaviour. This interface is for values and ordinary exceptions. It does not preserve instruction counts, timing, frames or a debugger’s view of execution. Only use trusted functions and files. The fallback can run arbitrary Python supplied by the caller.
 
 ## What we observed
+
+In the [single-count comparison](../benchmarks/accelerator/ordinary-loops/single-count/RESULTS.md) the new decision saved 48–52 source analyses among 384 small cases per pass. Mean first-call time with imports ready fell from 106.23–127.41 µs to 71.63–91.16 µs. At size 4,096 it kept the same arithmetic selections and added 0.18–0.45% to elapsed time. On 31 deliberately selected programs with tiny inputs the reduction from launch was below 10% with both prepared and empty bytecode. The [tables](../benchmarks/accelerator/ordinary-loops/single-count/corrected/TABLES.md) distinguish version, group and input.
 
 The [short-span experiment](../benchmarks/accelerator/ordinary-loops/small-spans/RESULTS.md) asks whether a distant start and stop still describe a small loop. On eight visits with distant endpoints it brought the wrapper down to about six microseconds. Direct Python took less than two. This is an experimental preflight outside the installed package.
 
