@@ -31,7 +31,7 @@ Separate downloads are available for [Step](https://github.com/hugolikesC/speedu
 Install the wheel in a virtual environment with Python 3.10 or later. It has no required dependencies. The commands use local data.
 
 ~~~sh
-python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.41.0/speedups_lab-0.41.0-py3-none-any.whl
+python3 -m pip install https://github.com/hugolikesC/speedups/releases/download/v0.42.0/speedups_lab-0.42.0-py3-none-any.whl
 python3 -m speedups first
 python3 -m speedups demo
 python3 -m speedups plan
@@ -71,6 +71,8 @@ def count_departures(minutes, interval):
 
 assert count_departures(720, 15) == 48
 ~~~
+
+Version 0.42 reuses the expression it has already read for [sums with large coordinates](benchmarks/accelerator/ordinary-loops/plain-sums/RESULTS.md). On 24 distant inputs the earlier version took 1.28× to 1.34× as long with imports ready. With a fresh process and empty bytecode the average saving was 6–13 ms. The wrapper found [no shortcut in 24 more varied programs](benchmarks/accelerator/ordinary-loops/plain-sums/transfer/RESULTS.md).
 
 Version 0.41 can sum [polynomial charges far from zero](docs/loops.md#large-coordinates-and-higher-powers). At size 200,000 on [24 targeted programs](benchmarks/accelerator/ordinary-loops/power-sums/RESULTS.md), ordinary Python took 37.76× to 62.62× as long after imports. From launch it took 1.34× to 1.40× as long with prepared bytecode and 0.99× to 1.08× with an empty bytecode directory. Hand-written formulas were faster overall.
 

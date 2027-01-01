@@ -159,7 +159,11 @@ class _Loop:
             self.source = running(self, body)
         _require(len(self.source) <= 1024)
         # Only names that survive local substitution belong to the formula.
-        tags = {t.id for t in _walk(_parse(self.source,"<sum>","eval")) if isinstance(t,ast.Name)}
+        tree = _parse(self.source,"<sum>","eval")
+        tags = {t.id for t in _walk(tree) if isinstance(t,ast.Name)}
+        # A normalised charge containing a floor or filter still needs
+        # the formula reader. Retain syntax only for polynomial candidates.
+        self.plain = tree.body if "//" not in self.source and " if " not in self.source else None
         self.arguments = [(f"p{i}",i) for i in _range(len(self.names)) if f"p{i}" in tags]
 
     def _ordinary(self, body):
@@ -401,6 +405,14 @@ class _Loop:
                 visits *= size
             if max(visits,params["n"]) <= _SMALL:
                 return None
+            # A large origin or weight is a hint to check the polynomial
+            # first. Sizes alone say nothing about its coefficients.
+            if self.plain is not None and any(
+                    abs(v) > 10**6 for k,v in params.items() if k not in ("n","h")):
+                from ._loop_powers import direct
+                request = direct(self.plain, params, reverse)
+                if request is not None:
+                    return request
             from .formula import _read
             try:
                 return _read(self.source,params)
@@ -417,8 +429,10 @@ class _Loop:
                         return _read(self.source,other)
                     except ValueError:
                         pass
+                if self.plain is None:
+                    return None
                 from ._loop_powers import read
-                return read(self.source, params)
+                return read(self.plain, params)
         except (ValueError,TypeError,OverflowError,RecursionError):
             return None
 

@@ -42,7 +42,7 @@ Each program has an ordinary implementation, a separate small check and an indep
 
 [The compatibility checker](check_cases.py) compares result types, values, changes to arguments and exception classes on 4,732 more calls. These include 474 [new boundary cases](cases), with cancellation, high degrees, invalid arguments, shifted coordinates and signed strides. The engine retained 620 earlier shortcuts, chose the new calculation 149 times and preserved 910 exceptions. Checks ran on CPython 3.10 through 3.15.
 
-To verify the committed evidence run the first command after setting the directory below. For a separate timing run, use the last two commands with a fresh destination on each interpreter. Use 0.41.0 to compare the source checksums directly. The earlier [0.40 planner and engine](../release040) share unchanged modules.
+To verify the committed evidence run the first command after setting the directory below. For a separate timing run, use the last two commands with a fresh destination on each interpreter. Use 0.41.0 to compare the source checksums directly. The [0.40 planner and engine](../release040) and [0.41 arithmetic](../release041) share unchanged modules.
 
 ~~~sh
 dir=benchmarks/accelerator/ordinary-loops/power-sums

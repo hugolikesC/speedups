@@ -101,6 +101,7 @@ STUDIES = {
     "ordinary-loops/combinations": ("audit", (), "boundary"),
     "ordinary-loops/small-calls": ("audit", (), "boundary"),
     "ordinary-loops/power-sums": ("audit", (), "boundary"),
+    "ordinary-loops/plain-sums": ("audit", (), "boundary"),
     "rounded/interface": ("audit", (), "boundary"),
     "rounded/interface/readers": ("audit", (), "boundary"),
     "rounded/interface/readers/launch": ("audit", (), "boundary"),

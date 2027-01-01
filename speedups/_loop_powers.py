@@ -5,7 +5,7 @@ the normalised sum that _Loop constructed, with no tests or rounding.
 """
 from math import comb
 
-from ._loop_plan import _parse, _require, ast
+from ._loop_plan import _require, ast
 
 _DEGREE = 12
 _BITS = 2048
@@ -63,9 +63,8 @@ def _expand(node, params, axes):
     return {(0,0):value} if value else {}
 
 
-def read(source, params):
+def read(call, params):
     """Validate every operation before choosing the separate calculation."""
-    call = _parse(source, "<power sum>", "eval").body
     _require(isinstance(call, ast.Call) and isinstance(call.func, ast.Name)
              and call.func.id == "sum" and len(call.args) == 1 and not call.keywords)
     gen = call.args[0]
@@ -82,6 +81,34 @@ def read(source, params):
     terms = _expand(gen.elt, params, axes)
     return "powers", (params["n"], params["h"] if axes == "xy" else 1,
                       terms, gen.elt, params)
+
+
+def direct(call, params, reverse):
+    """Choose powers early only when every old orientation is impossible.
+
+    A unique monomial expansion of a pure polynomial must have degree
+    at most three and weights of at most a million for the older reader.
+    Anything ambiguous keeps its previous priority and all its checks.
+    """
+    original = None
+    for mask in range(1 << len(reverse)):
+        current = params
+        if mask:
+            current = params.copy()
+            for bit,(axis,base,step) in enumerate(reverse):
+                if mask & (1 << bit):
+                    current["base"+axis] = base
+                    current["step"+axis] = step
+        try:
+            request = read(call,current)
+        except ValueError:
+            return None
+        terms = request[1][2]
+        if all(i+j <= 3 and abs(v) <= 10**6 for (i,j),v in terms.items()):
+            return None
+        if not mask:
+            original = request
+    return original
 
 
 def _sums(n, degree):

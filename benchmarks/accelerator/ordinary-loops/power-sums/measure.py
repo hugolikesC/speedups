@@ -41,6 +41,8 @@ PROGRAMS = (PLAIN, ENGINE, ENGINE, PLAIN.replace("from workload", "from speciali
 def sources(old):
     for name in FILES + COMMON + (() if old else ("_loop_powers.py",)):
         folder = BASE / "release040" if old and name in FROZEN else ROOT / "speedups"
+        if not old and name in ("_loop_plan.py","_loop_powers.py"):
+            folder = BASE / "release041"
         yield name, folder / name
 
 

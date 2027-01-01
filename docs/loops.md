@@ -2,7 +2,7 @@
 
 Some functions visit a million positions to add up a predictable price, weight or count. When each term depends only on its position and the function's inputs, we can often add whole stretches at once. The original function stays available for comparison.
 
-[Install Python 0.41.0](first-install.md) · [See the timings](../benchmarks/accelerator/ordinary-loops/analysis/RESULTS.md) · [Read the tests](../tests/test_loops.py)
+[Install Python 0.42.0](first-install.md) · [See the timings](../benchmarks/accelerator/ordinary-loops/analysis/RESULTS.md) · [Read the tests](../tests/test_loops.py)
 
 ## Try a timetable
 
@@ -189,6 +189,14 @@ The charge is quadratic in the position. When the range starts at a billion, the
 Use one range or two independent ones. The charge can include signs, addition, subtraction, multiplication, squares and cubes. Products and repeated powers can give a total degree up to twelve. The engine checks intermediate degrees and caps stored coefficients at 2,048 bits. A higher degree, a floor division or a filter can rule out `powers`. The earlier methods still handle some cases with rounding or conditions. As always, a declined call will actually run the supplied function.
 
 Verification uses a table of forward differences from at most thirteen positions on each axis. This checks the arithmetic separately from the power sums. See the [derivation](../benchmarks/accelerator/ordinary-loops/power-sums/DERIVATION.md) and [boundary tests](../tests/test_loop_powers.py).
+
+## When reading the expression costs time
+
+In 0.42 the planner can reuse the tree it built to find the names in a plain sum. A large start or weight can prompt a check for `powers`. A long range by itself does not trigger that check. The planner tests all orientations of a decreasing range and keeps the earlier method if small coefficients might suffice. No new syntax or option is required.
+
+The [matched examples](../benchmarks/accelerator/ordinary-loops/plain-sums/RESULTS.md) start the same range near zero and ten billion positions farther away. On the distant examples 0.41 took 1.28× to 1.34× as long with imports ready. In a fresh process with prepared bytecode the difference fell below 4%. At eight positions an ordinary function call was faster on every example.
+
+Use the wrapper on a representative small input first. Keep existing direct formulas. In a [separate set of 24 programs](../benchmarks/accelerator/ordinary-loops/plain-sums/transfer/RESULTS.md) the wrapper chose the original function every time, even for questions with an arithmetic solution.
 
 ## What qualifies
 

@@ -10,8 +10,8 @@ ROOT = BASE.parents[2]
 sys.path[:0] = [str(ROOT), str(BASE)]
 from release040.loops import loop_method as previous
 from release040.accelerator import Accelerator as Earlier
-from speedups.loops import _plan, _evaluate, loop_method, accelerate
-from speedups.accelerator import Accelerator
+from release041.loops import _plan, _evaluate, loop_method, accelerate
+from release041.accelerator import Accelerator
 
 NAMES = tuple("D G R V AA AE AM AN AS AY BD BH BJ BO BP BQ BT BU BW BY CI CJ CO CR".split())
 SEEDS = (8331950, 11501739)
