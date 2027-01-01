@@ -15,6 +15,7 @@ Start with [which speedups we would use again](best.md) for the strongest result
 - [When the formula costs more than the arithmetic](../benchmarks/accelerator/rounded/interface/readers/launch/SUMMARY.md)
 - [The second copy of a request can be cheaper](../benchmarks/accelerator/first-command/combined/overlap/full/SUMMARY.md)
 - [How to price a staircase in one calculation](../benchmarks/accelerator/rounded/SUMMARY.md)
+- [A packet with eight operations](../benchmarks/accelerator/first-command/expanded/SUMMARY.md)
 - [When two processes can run together](../benchmarks/accelerator/first-command/combined/SUMMARY.md)
 - [When a fivefold gain saves only microseconds](../benchmarks/accelerator/first-command/fast-curve/SUMMARY.md)
 - [One rate formula in a fresh process](../benchmarks/accelerator/piecewise/command/SUMMARY.md)

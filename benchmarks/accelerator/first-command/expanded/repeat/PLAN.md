@@ -1,0 +1,7 @@
+# Repeat the Packet 1.1 comparison
+
+In the [original protocol](../PLAN.md), two of the four group comparisons flagged a slowdown of over 5%. In the first single-request pass one 1.2 median was 56.89 ms against 10.27 ms for 1.1. In the second 32-request pass another was 50.52 ms against 22.84 ms. Keep those observations. Do not use this follow-up to replace any of the original times.
+
+Repeat exactly the 48 existing jobs, retaining the same two binaries and output checks. In each of nine blocks per pass, shuffle the 48 jobs and use either 1.1, 1.2, 1.2, 1.1 or its mirror on each job. Reverse both jobs and versions across the second pass. This moves repeat observations apart and balances the mean position of the two commands even if system load changes during a block. Use 18 observations per version per job in each pass. Launch each command afresh on standard input and time through exit as before. Do not preload a background service. Collect 3,456 launch times and verify all outputs.
+
+For single and 32-job groups separately, report the change in the sum of per-job median times. Flag a slowdown over 5% in either pass. Also report individual win counts, median paired change, least and greatest change, and 95th percentile across all launches of each version by nearest rank. An aggregate within 5% in both passes means the repeat found no large aggregate regression. It is insufficient to establish equal performance. Report differences between the two protocols. These checks concern the previous operations only.

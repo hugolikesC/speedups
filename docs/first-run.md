@@ -6,7 +6,7 @@ Start with the work you already have. A single pending request, a full batch and
 | --- | --- | --- |
 | One supported job in a file | [Speedups First](https://github.com/hugolikesC/speedups/releases/tag/first-v1.0.0) | One combined program covers four kinds of calculation. An existing dedicated Go command is competitive. |
 | One or more piecewise integer formulas | [Speedups Curve](https://github.com/hugolikesC/speedups/releases/tag/curve-v1.1.0) | Up to 128 requests in the supported grammar with exact integer operations. |
-| Several independent jobs ready together | [Speedups Packet](https://github.com/hugolikesC/speedups/releases/tag/packet-v1.1.0) | Up to 128 requests. Waiting for the next request can erase a saving. |
+| Several independent jobs ready together | [Speedups Packet](https://github.com/hugolikesC/speedups/releases/tag/packet-v1.2.0) | Up to 128 requests. Waiting for the next request can erase a saving. |
 | A changing formula or a list of intervals in Python | [Python 0.34.0](first-install.md) | Parsing and validating a short formula can cost more than the loop. |
 | A fixed formula with a known exact shortcut | Keep the tailored formula as a control | Code that already knows the thresholds can skip general checks and planning. |
 
@@ -34,11 +34,13 @@ In 1.1, use `./speedups-curve --batch examples/together.jsonl` for formulas that
 
 ## Several files ready at the same time
 
-Packet accepts a file with one JSON request per line. It emits one answer per line, in order, after all requests succeed. In the [example folder](../benchmarks/accelerator/first-command/combined/RELEASE.md), run
+Packet accepts a file with one JSON request per line. It emits one answer per line, in order, after all requests succeed. In the [example folder](../benchmarks/accelerator/first-command/expanded/RELEASE.md), run
 
 ```sh
 ./speedups-packet examples/mixed.jsonl
 ```
+
+Packet 1.2 adds grid and paired schedule jobs. The Python shortcuts took [3.77× to 7.07× as long for large grids and 3.94× to 7.07× for million-term schedule comparisons](../benchmarks/accelerator/first-command/expanded/RESULTS.md) when each ran as a new process. Against 1.1, single requests were 12.56% slower on the first pass and 0.93% faster on the second. Batches of 32 were 12.21% faster and 8.98% slower.
 
 In the [six-operation study](../benchmarks/accelerator/first-command/combined/RESULTS.md), a batch of 32 requests including long formulas took 9.73 and 9.31 milliseconds from launch through exit. Starting two grouped commands concurrently took 12.66 and 12.16 milliseconds. A single Python interpreter handling all requests took 52.74 and 43.75 milliseconds. On single requests from the original four operations, Packet 1.0 usually finished faster.
 
