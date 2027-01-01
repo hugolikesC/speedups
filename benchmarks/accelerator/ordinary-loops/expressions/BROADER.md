@@ -1,0 +1,5 @@
+# Costs on a wider set of functions
+
+In addition to the two sets chosen for their arithmetic, replay the [24 earlier varied applications](../broader/applications) using the two original input seeds and both original sizes, 64 and 100,000. This is a regression check on known programs, outside the two targeted timing sets.
+
+Time the function on its own and compare it with building and applying a fresh wrapper in an already running interpreter, once per sample, under both 0.35 and the new implementation. Use CPython 3.13 and 3.15. Use seven shuffled blocks per job with the second input seed reversing job and method order. Check all results against the ordinary Python answer. Compare sums of per-job medians. Show the cost per call of a failed attempt separately for the functions both methods leave unchanged. Report the count, total time and worst ratio for each group. A 10% margin on both passes would qualify for a gain. Do not infer process performance or the prevalence of this arithmetic from these examples.
