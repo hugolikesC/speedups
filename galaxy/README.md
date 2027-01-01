@@ -1,12 +1,14 @@
 # Speedups Galaxy
 
-[Download the 2.2 vault](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.2.0/Speedups-Galaxy.zip) · [First-run field guide](first-run/README.md) · [Interactive chart](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.2.0/First-answer-atlas.svg) · [Files and checksums](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v2.2.0)
+[Download the 2.3 vault](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.3.0/Speedups-Galaxy.zip) · [First-run field guide](first-run/README.md) · [Interactive chart](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.3.0/First-answer-atlas.svg) · [Files and checksums](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v2.3.0)
 
-Version 2.2 has **791 linked notes** and ten canvases. Start at **Start Here** to explore 45 reports in eight groups, compare 70 sets of measurements and choose among 15 first-run guides. Each star in the new chart opens one report. The vault includes the complete earlier edition below. Keep any personal edits in your old copy by extracting the new archive to a separate folder.
+Version 2.3 has **796 linked notes** and ten canvases. Start at **Start Here** to explore 47 reports in eight groups, compare 73 sets of measurements and choose among 15 first-run guides. Each star in the new chart opens one report. The vault includes the complete earlier edition below. Keep any personal edits in your old copy by extracting the new archive to a separate folder.
 
-![Eight routes through 45 reports on getting the first answer sooner](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.2.0/First-answer-atlas.png)
+![Eight routes through 47 reports on getting the first answer sooner](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.3.0/First-answer-atlas.png)
 
-The [previous 739-note edition](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v2.1.0) remains available. The new map includes separate routes for ordinary Python loops and startup costs.
+The [request mix chart](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.3.0/First-answer-mix.html) shows when the 0.44 loop wrapper beat plain Python. Save the chart and open it in a browser. The chart works offline and needs no installation. You can also read the [calculations and limits](../benchmarks/accelerator/ordinary-loops/single-count/corrected/MIX.md).
+
+The [previous 791-note edition](https://github.com/hugolikesC/speedups/releases/tag/galaxy-v2.2.0) remains available.
 
 ## The original 650-note atlas in version 2.0
 

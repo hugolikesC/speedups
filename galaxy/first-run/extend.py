@@ -25,6 +25,10 @@ BASE = "de21fa0c471065ace23caf9f585e0caee73ded39d3370fc7400f6b7e43979ce1"
 PREFIX = "benchmarks/accelerator/"
 SITE = "https://github.com/hugolikesC/speedups"
 VAULT = "Speedups Galaxy"
+MIX = PREFIX+"ordinary-loops/single-count/corrected/"
+MIX_PAGE = MIX+"MIX.md"
+CHART_FILE = "First-answer-mix.html"
+DOWNLOAD = SITE+"/releases/download/galaxy-v2.3.0/"+CHART_FILE
 MANUAL = {
     "first-run":"Pick the first-run command",
     "first-install":"Install the Python tools",
@@ -74,7 +78,7 @@ def wiki(name,label=None):
 
 def note(title, kind, content, group="", **more):
     meta = dict(kind=kind,region="First runs",cssclasses=["sky-note","zone-1"],topic=title,
-                subgroup=group or HUB,edition="2.2",**more)
+                subgroup=group or HUB,edition="2.3",**more)
     header = "\n".join(k+": "+json.dumps(v,ensure_ascii=False) for k,v in meta.items())
     return ("---\n"+header+"\n---\n\n"+content.strip()+"\n").encode("utf-8")
 
@@ -98,6 +102,8 @@ def register(files,rev):
     changes = set(git("diff","--name-only",OLD,rev,"--",PREFIX).splitlines())
     summaries = {p for p in changes if p in tree and p.endswith("/SUMMARY.md")}
     results = {p for p in changes if p in tree and p.endswith("/RESULTS.md")}
+    assert {MIX_PAGE,MIX+"mix.html"} <= tree
+    results.add(MIX_PAGE)
     guides = {"speedfind": PREFIX+"first-search/command/stream/RELEASE.md",
               "packet": PREFIX+"formula-sums/native/command/RELEASE.md"}
     manuals = {guides.get(k, f"docs/{k}.md"): k for k in MANUAL}
@@ -156,6 +162,8 @@ def localize(text,src,names,tree,rev):
         raw,sep,frag = target.partition("#")
         path = posixpath.normpath(posixpath.join(posixpath.dirname(src),unquote(raw)))
         assert path in tree or any(item.startswith(path+"/") for item in tree),(src,path)
+        if path == MIX+"mix.html":
+            return "["+label+"]("+DOWNLOAD+")"
         if path != src and path in names and not sep:
             link = wiki(names[path]," ".join(label.split()))
             before = match.string[match.string.rfind("\n",0,match.start())+1:match.start()]
@@ -190,9 +198,15 @@ def assemble(files,rev,art):
              "Links to downloads and original code require a connection.", ""]
     home = ["# First-run field guide", "", "![[First answer chart.jpg|The first answer]]", "",
             wiki(CHART,"Open the map")+"  ·  "+wiki(TOOLS,"Choose a tool")+"  ·  "+wiki(INDEX,"Inspect the numbers"), "",
-            f"Browse {count('Report')} new reports, {count('Study')} measurement records and "
+            f"Browse {count('Report')} reports, {count('Study')} measurement records and "
             f"{count('Manual')} guides. Each bright star represents one report. A circle marks where to start. "
             "The colors identify subjects. Distance from the center has no numerical meaning.", "",
+            "## When does a shortcut pay off?", "",
+            "Across 384 cases at 30% large requests, 0.44 beat direct Python on all four passes "
+            "with imports ready. In the smaller sample of 31 programs timed from launch, direct "
+            "Python had the lower total at both sizes. "+wiki(names[MIX_PAGE],"Read the comparison")+
+            " or [download the interactive chart]("+DOWNLOAD+"). Open the chart locally to change "
+            "the request mix. The chart reads no vault data.", "",
             "## Pick a question", ""]
     for i,g in enumerate(GROUPS):
         anchor = wiki(g.title,g.label)
@@ -254,6 +268,8 @@ def assemble(files,rev,art):
                 related.append(wiki(names[peers[i+1]],"Next report"))
             else:
                 related.append(wiki(GROUPS[(groups[src]+1)%len(GROUPS)].title,"Next group"))
+        if src == MIX_PAGE:
+            related.append(wiki(names[PREFIX+"ordinary-loops/single-count/SUMMARY.md"],"Read the report"))
         if kind == "Study":
             related.append(wiki(INDEX,"All measurements"))
         if kind == "Manual":
@@ -267,13 +283,13 @@ def assemble(files,rev,art):
         assert text.count(pattern)==1
         files[target] = text.replace(pattern,pattern+fragment).encode()
     insert("Start Here.md","# Where would you like to start?\n",
-           "\n> [!tip] New in 2.2 · The first answer\n> "+wiki(CHART,"Explore the map")+"  ·  "+
-           wiki(HUB,f"Read {count('Report')} new reports")+"  ·  "+wiki(TOOLS,"Choose a first-run tool")+"\n")
+           "\n> [!tip] New in 2.3 · The first answer\n> "+wiki(CHART,"Explore the map")+"  ·  "+
+           wiki(HUB,f"Read {count('Report')} reports")+"  ·  "+wiki(TOOLS,"Choose a first-run tool")+"\n> "+wiki(names[MIX_PAGE],"When does the wrapper pay off?")+"  ·  [Download the chart]("+DOWNLOAD+")\n")
     insert("01 First runs/First runs.md","# First runs\n",
            "\n**"+wiki(HUB,"New first-run field guide")+"**  ·  "+wiki(CHART,"Open the new chart")+
            "  ·  "+wiki(INDEX,"See the results")+"\n")
     bookmarks = json.loads(files[".obsidian/bookmarks.json"])
-    for entry in (card(HUB),CHART):
+    for entry in (card("Measurements/"+names[MIX_PAGE]),card(HUB),CHART):
         bookmarks["items"].insert(1,dict(type="file",ctime=1798761600000,path=entry))
     files[".obsidian/bookmarks.json"] = (json.dumps(bookmarks,ensure_ascii=False,indent=2)+"\n").encode()
     return all_in
@@ -351,7 +367,7 @@ def archive(files,target):
         assert {p[len(VAULT)+1:]:z.read(p) for p in z.namelist()} == files
 
 
-REVISION = "03c6b5c74908ee2de1afade34fbdb9c73551895d"
+REVISION = "35310c436c2e49635a227b239a1f732bb03c221b"
 
 
 def main():
@@ -375,7 +391,7 @@ def main():
             art = args.artwork.resolve()
         assert (art/CHART).read_text(encoding="utf-8") == canvas()
         extra = assemble(files,REVISION,art)
-        assert extra == 141
+        assert extra == 146
         validate(files,extra)
         packed = work/"Speedups-Galaxy.zip"
         again = work/"check.zip"
@@ -388,7 +404,10 @@ def main():
         linked.write_bytes(interactive(files))
         dest.mkdir(parents=True)
         manifest = []
-        for item in (packed,preview,linked):
+        calculator = work/CHART_FILE
+        calculator.write_bytes(git("show",REVISION+":"+MIX+"mix.html").encode("utf-8"))
+        assert b'<script type="application/json" id="measurements">' in calculator.read_bytes()
+        for item in (packed,preview,linked,calculator):
             target = dest/item.name
             shutil.copyfile(item,target)
             digest = sha256(target.read_bytes()).hexdigest()

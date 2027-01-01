@@ -59,7 +59,8 @@ GROUPS = (
         ("ordinary-loops", "ordinary-loops/expressions", "ordinary-loops/routes",
          "ordinary-loops/field", "ordinary-loops/modules", "ordinary-loops/combinations",
          "ordinary-loops/small-calls", "ordinary-loops/power-sums", "ordinary-loops/plain-sums",
-         "ordinary-loops/plain-sums/transfer","ordinary-loops/range-lengths"),
+         "ordinary-loops/plain-sums/transfer","ordinary-loops/range-lengths",
+         "ordinary-loops/small-spans","ordinary-loops/single-count"),
         ("loops",)),
     Group(
         "Skip repeated steps", "Repeated steps", "#ffc574",

@@ -1,10 +1,14 @@
 # The first answer
 
-[Download the vault](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.2.0/Speedups-Galaxy.zip) · [Linked chart](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.2.0/First-answer-atlas.svg) · [Large preview](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.2.0/First-answer-atlas.png) · [Checksums](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.2.0/SHA256SUMS)
+[Download the vault](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.3.0/Speedups-Galaxy.zip) · [Linked chart](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.3.0/First-answer-atlas.svg) · [Large preview](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.3.0/First-answer-atlas.png) · [Checksums](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.3.0/SHA256SUMS)
 
-![The first answer. Eight color-coded routes lead to 45 reports in the new field guide.](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.2.0/First-answer-atlas.png)
+![The first answer. Eight color-coded routes lead to 47 reports in the new field guide.](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.3.0/First-answer-atlas.png)
 
-Version 2.2 contains the full [original 650-note vault](../README.md#the-original-650-note-atlas-in-version-20) and 141 additional notes. Open **Start Here** for a choice of map, reading order or tool guide. The eight routes cover 45 reports, 70 sets of measurements and 15 guides to the released software. Each report has a path back to its topic, a link to the original and a next step. Read the timing boundary before comparing two results.
+Version 2.3 contains the full [original 650-note vault](../README.md#the-original-650-note-atlas-in-version-20) and 146 additional notes. Open **Start Here** for a choice of map, reading order or tool guide. The eight routes cover 47 reports, 73 sets of measurements and 15 guides to the released software. Each report has a path back to its topic, a link to the original and a next step. Read the timing boundary before comparing two results.
+
+## Compare the same programs at different starting points
+
+Open the [request mix chart](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.3.0/First-answer-mix.html) locally. Select the 31 programs with imports ready, then compare them with the same 31 from launch. The slider changes how often a request has size 4,096 instead of 8. Each ratio uses the recorded times. The chart reads no personal files. The [method and sensitivity checks](../../benchmarks/accelerator/ordinary-loops/single-count/corrected/MIX.md) also appear in the vault.
 
 ## Open the map
 
@@ -14,11 +18,11 @@ For a larger interactive view open the downloaded SVG directly in a browser. Foc
 
 ## Build the supplement
 
-Use a full clone containing the [pinned 0.43.0 revision](https://github.com/hugolikesC/speedups/tree/03c6b5c74908ee2de1afade34fbdb9c73551895d) and the [original 2.0.0 archive](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.0.0/Speedups-Galaxy.zip). The builder checks the original archive against its fixed SHA-256. It reads the archive and the named revision. It never reads a working Obsidian vault. Use Python 3.12 or later, Git, Node, macOS `sips` and Firefox in the standard macOS Applications folder.
+Use a full clone containing the [pinned comparison and 0.44.0 source tree](https://github.com/hugolikesC/speedups/tree/35310c436c2e49635a227b239a1f732bb03c221b) and the [original 2.0.0 archive](https://github.com/hugolikesC/speedups/releases/download/galaxy-v2.0.0/Speedups-Galaxy.zip). The builder checks the original archive against its fixed SHA-256. It reads the archive and the named revision. It never reads a working Obsidian vault. Use Python 3.12 or later, Git, Node, macOS `sips` and Firefox in the standard macOS Applications folder.
 
 ```sh
-python3 -IBS -bb galaxy/first-run/extend.py --base ../Speedups-Galaxy.zip --output ../galaxy-22
-cd ../galaxy-22
+python3 -IBS -bb galaxy/first-run/extend.py --base ../Speedups-Galaxy.zip --output ../galaxy-23
+cd ../galaxy-23
 shasum -a 256 -c SHA256SUMS
 ```
 
